@@ -1,0 +1,24 @@
+room Art studio | group Hobby | 6 x 5 | wall white | floor wood
+drop-cloth at 2.2 2.4
+easel-open at 2.2 3.2 face S
+art-stool at 2.2 2.2
+artist-desk-flat wall E 2.6
+paint-palette-board-2 on artist-desk-flat -0.5 0
+paint-tube on artist-desk-flat 0 0.1
+paint-tube-2 on artist-desk-flat 0.2 0.05
+sketchbook on artist-desk-flat 0.55 0
+easel-folded corner NW
+shelf-4 wall N 3.4
+sculpt-one on shelf-4 -0.8 0
+sculpt-six on shelf-4 -0.4 0
+sculpt-three on shelf-4 0 0
+sculpt-five on shelf-4 0.4 0
+sculpt-two on shelf-4 0.8 0
+art-book-stack-4 on shelf-4 -0.8 0 shelf 2
+artist-desk-flat-no-paint corner WS
+art-stool at 1.5 1.2
+picture-frame-wall-4 wall W 3.6
+picture-frame-wall-6 wall E 4.2
+sketches wall W 1.6
+kentia-palm-m-pot corner ES
+floor-lamp-3 at 1.1 3.6

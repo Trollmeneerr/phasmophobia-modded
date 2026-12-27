@@ -1,0 +1,17 @@
+room Nursery | group Kids | 3.5 x 3.5 | wall paint-yellow | floor carpet-light
+nursery-rug at 1.8 1.6
+crib corner NW
+nursery-mobile at 1.75 2.9 face W
+nursery-chair corner SE turn 0
+nursery-chair-footrest at 2.6 1.5 face S
+chestof-drawers wall N 2.6
+baby-changing-station on chestof-drawers 0 0
+diaper-pack at 0.4 2.0 face E
+baby-wipes on chestof-drawers 0.3 0.1
+baby-monitor-signal wall W 1.4
+baby-rocker at 1.2 1.1 face NE
+toy-box wall W 0.9
+teddy on toy-box
+picture-frames-14 wall N 1.0
+nursery-cushion on nursery-chair
+kids-box-4 at 1.9 1.7

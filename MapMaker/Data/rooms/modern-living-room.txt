@@ -1,0 +1,24 @@
+room Modern living room | group Living | 7 x 5.5 | wall paint-grey | floor wood
+rug-6 at 4.4 3.0 size 0.75
+old-sofa wall N 4.2
+cushion-8 on old-sofa -0.7 0.1
+cushion-12 on old-sofa 0.7 0.1
+coffee-table-4 before old-sofa gap 0.5
+remote-3 on coffee-table-4 0.3 0
+vase-2 on coffee-table-4 -0.3 0
+armchair-3 at 2.2 3.2 face E
+armchair-3 at 6.1 3.0 face W
+floor-lamp-3 beside old-sofa left 0.2
+alocasia-plant-4 corner NE
+picture-frame-wall-4 above old-sofa -0.6
+picture-frame-wall-3 above old-sofa 0
+picture-frame-wall-2 above old-sofa 0.6
+tv-table wall S 4.2
+tv-2 on tv-table 0 0
+console-b-controller on tv-table 0.65 -0.05
+shelf-unit-2 wall W 3.2
+vase-7 on shelf-unit-2 0.6 0
+vase-9 on shelf-unit-2 -0.6 0
+book-stack-3-mixed on shelf-unit-2 -0.2 0 shelf 3
+book-stack-1b on shelf-unit-2 0.6 0 shelf 2
+fiddle-leaf-plant-7 corner SE

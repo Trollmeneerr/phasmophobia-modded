@@ -1,0 +1,24 @@
+room Modern dining room | group Dining | 5 x 4.5 | wall paint-grey | floor wood
+rug-3 at 2.5 2.1
+dining-table-2 at 2.5 2.1
+dining-chair before dining-table-2 back -0.65
+dining-chair before dining-table-2 back 0
+dining-chair before dining-table-2 back 0.65
+dining-chair before dining-table-2 front -0.65
+dining-chair before dining-table-2 front 0
+dining-chair before dining-table-2 front 0.65
+vase-4 on dining-table-2 0.1 0
+fruit-bowl on dining-table-2 -0.35 0
+painted-plate-11 on dining-table-2 0.65 -0.3
+painted-plate-13 on dining-table-2 0 0.32
+painted-plate-12 on dining-table-2 -0.65 -0.3
+wine-glass-two on dining-table-2 0.45 0
+side-board-wide wall N 2.5
+table-lamp-style-2 on side-board-wide -0.6 0
+vase-6 on side-board-wide 0.65 0
+soy-sauce on side-board-wide 0.3 0
+picture-frames-3 above side-board-wide 0
+fiddle-leaf-plant corner NW
+floor-lamp corner NE
+picture-frames-11 wall W 1.4
+picture-frames-20 wall E 2.2

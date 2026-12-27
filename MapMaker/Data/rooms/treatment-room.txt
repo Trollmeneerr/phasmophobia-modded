@@ -1,0 +1,23 @@
+room Treatment room | group Medical | 5.5 x 5 | wall plaster-green | floor lino-green
+infirmary-bed-2 wall N 1.2
+screen-4 at 2.5 3.7 face W
+desk-3 wall E 2
+pc-complete on desk-3 -0.4 0
+stethoscope on desk-3 0.3 -0.1
+clipboard-filled on desk-3 0.65 0.05
+chair-4 before desk-3
+chair-1-open at 3 1.9 face desk-3
+shelf-16 corner NE
+bandage on shelf-16 -0.2 0 shelf 3
+large-medicine-bottle on shelf-16 0.1 0 shelf 3
+jar-1-filled-2 on shelf-16 0.25 0 shelf 2
+jar-5 on shelf-16 -0.1 0 shelf 2
+jar-7 on shelf-16 0.2 0 shelf 4
+toilet-sink wall W 1.4
+soap-dispenser-3 wall W 0.9 height 1.3
+picture-frame-10 wall W 3.2
+picture-frame-8 wall E 0.6
+trolley-2 wall S 4.3
+bandage on trolley-2
+garbage-bin corner SW
+lamp-4 ceiling 2.8 2.4

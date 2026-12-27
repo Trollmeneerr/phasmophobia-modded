@@ -1,0 +1,4 @@
+<Project>
+  <!-- A normal build also copies the mod to the game. With -p:NoDeploy=true it doesn't: this empty target replaces the project's own. -->
+  <Import Project="$(MSBuildThisFileDirectory)NoDeploy.targets" Condition="'$(NoDeploy)' == 'true'" />
+</Project>

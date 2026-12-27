@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Makes small files of the furniture without the game: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RollForward>Major</RollForward>
+    <!-- Another catalogue: dotnet run -p:Catalog=C:/full/path/catalog.tsv -->
+    <Catalog Condition="'$(Catalog)' == ''">..\..\Data\catalog.tsv</Catalog>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\Data\*.cs" LinkBase="Data" />
+    <EmbeddedResource Include="$(Catalog)" LogicalName="MapMaker.catalog.tsv" />
+    <EmbeddedResource Include="..\..\Data\looks.tsv" LogicalName="MapMaker.looks.tsv" />
+    <EmbeddedResource Include="..\..\Data\hiding.tsv" LogicalName="MapMaker.hiding.tsv" />
+    <EmbeddedResource Include="..\..\Data\boxes.tsv" LogicalName="MapMaker.boxes.tsv" />
+    <EmbeddedResource Include="..\..\Data\tags.tsv" LogicalName="MapMaker.tags.tsv" />
+    <EmbeddedResource Include="..\..\Data\outside.tsv" LogicalName="MapMaker.outside.tsv" />
+    <EmbeddedResource Include="..\..\Data\doors.tsv" LogicalName="MapMaker.doors.tsv" />
+    <EmbeddedResource Include="..\..\Data\leaves.tsv" LogicalName="MapMaker.leaves.tsv" />
+    <EmbeddedResource Include="..\..\Data\windows.tsv" LogicalName="MapMaker.windows.tsv" />
+    <EmbeddedResource Include="..\..\Data\window-bars.tsv" LogicalName="MapMaker.window-bars.tsv" />
+    <EmbeddedResource Include="..\..\Data\switches.tsv" LogicalName="MapMaker.switches.tsv" />
+    <EmbeddedResource Include="..\..\Data\breakers.tsv" LogicalName="MapMaker.breakers.tsv" />
+  </ItemGroup>
+</Project>

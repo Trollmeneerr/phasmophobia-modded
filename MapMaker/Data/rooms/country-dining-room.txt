@@ -1,0 +1,24 @@
+room Country dining room | group Dining | 4.5 x 4.5 | wall white | floor wood
+carpet at 2.0 2.0 size 0.95
+dining-table-3 at 2.0 2.0
+dining-chair-2 before dining-table-3 back -0.4
+dining-chair-2 before dining-table-3 back 0.4
+dining-chair-2 before dining-table-3 front -0.4
+dining-chair-2 before dining-table-3 front 0.4
+plate-3 on dining-table-3 -0.4 -0.3
+plate-3 on dining-table-3 0.4 -0.3
+plate-3 on dining-table-3 0 0.3
+candle-big on dining-table-3 -0.15 0
+candle-big on dining-table-3 0.1 0.05
+glass-2 on dining-table-3 0.55 0
+dining-cupboard wall N 2.0
+plate-2 on dining-cupboard -0.3 0 shelf 3
+cup-6 on dining-cupboard 0.2 0 shelf 3
+kitchen-jar-4 on dining-cupboard 0.3 0 shelf 4
+plant-2 on dining-cupboard 0 0
+floor-lamp-2 corner NE
+hallway-dresser wall E 1.8
+lamp-table on hallway-dresser 0.25 0
+dvd-set on hallway-dresser -0.2 0
+picture-frame-5 wall E 1.8 height 1.45
+picture-1-big wall W 2.0

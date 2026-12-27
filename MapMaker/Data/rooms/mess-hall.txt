@@ -1,0 +1,22 @@
+room Mess hall | group Camping | 9 x 6 | wall panel | floor wood
+picnic-bench at 2 3.2 face E
+picnic-bench at 4.5 3.2 face E
+picnic-bench at 7 3.2 face E
+foldup-table wall N 1.6 as serve
+pottery-pot-2 on serve -0.6 0
+pottery-pot on serve -0.1 0
+plastic-bowl-2 on serve 0.25 0
+plastic-cup on serve 0.85 0.1
+fridge-3 wall N 3.4
+cupboard-kitch-up beside fridge-3 right 0.05 as cu
+pottery-teapot on serve 0.6 -0.15
+cooler-box-2 wall N 6.2
+cooler-box-3 beside cooler-box-2 right 0.1
+trash-can-big corner NE
+large-map-frame wall W 3 height 1
+paint-15 wall E 4.2 height 1.2
+food-can-4 on cu 0.3 0
+ring-toss-base at 8.2 0.9
+soccer-ball at 0.8 0.8
+lamp ceiling 2.4 3.2
+lamp ceiling 6.6 3.2

@@ -1,0 +1,144 @@
+house Lighthouse | A sailor's home against the foot of the light; the lamp room is at the far end
+outside hills
+shell render-white
+roof hip terracotta
+room Entrance | 4 x 5 | at 8 9 | wall white | floor wood
+shoe-rack wall S 1.4
+left-welly-2 on shoe-rack -0.2 0.05 turn 90
+shoes on shoe-rack 0.15 0
+hanging-coat wall S 2.8 height 0.8
+life-ring wall N 1.2
+grandfather-clock-2 wall S 3.4
+stairs-chest wall W 0.9
+oar-one corner WN
+wooden-walking-stick wall E 0.5
+runner-rug-2 at 2 2.4 size 0.8
+lamp ceiling 2 2.5
+room Living room | 7 x 6 | at 12 8 | wall paint-beige | floor wood
+living-room-rug-2 at 3.6 3
+three-seater-fabric-sofa at 3.6 1.3 face N
+leather-armchair-red at 5.7 3.4 face W
+armchair-footstool-2 at 4.9 4.4
+coffee-table-7 at 3.6 3
+board-game-one on coffee-table-7 0.4 0
+porcelain-mug on coffee-table-7 -0.3 0.1
+book-open on coffee-table-7 -0.6 0
+stairs-chest wall N 4.8
+tv-6 on stairs-chest size 0.75
+wood-burner corner NE size 0.85
+kindling-box wall E 4.6
+boat-bookcase wall W 1
+floor-lamp-9 corner SE
+bedside-table-7 wall S 5.6
+small-clock-2 on bedside-table-7
+medium-painting-4 wall W 4.6
+medium-painting wall N 1.4
+small-painting-7 wall E 1
+glass-float-2 ceiling 0.6 5.4
+lamp ceiling 3.6 3.1
+room Kitchen | 6 x 5 | at 10 14 | wall cream | floor wood
+kitchen-7 wall N 2.4
+kitchen-sink-2 beside kitchen-7 right
+kitchen-2 beside kitchen-sink-2 right
+oven-2 beside kitchen-7 left 0.03
+kitchen-large-american-fridge wall W 3.5
+porcelain-teapot on kitchen-2 0.2 0
+jar-4 on kitchen-7 0.2 0.1
+tall-cabinet corner EN
+dining-table-6 at 3.2 2.2
+dining-chair-5 before dining-table-6 N -0.5
+dining-chair-5 before dining-table-6 N 0.5
+dining-chair-5 before dining-table-6 S -0.5
+dining-chair-5 before dining-table-6 S 0.5
+porcelain-plate on dining-table-6 -0.5 0.25
+porcelain-plate on dining-table-6 0.5 -0.25
+porcelain-bowl on dining-table-6 0 0
+porcelain-mug on dining-table-6 0.7 0.1
+frying-pan-large wall N 1.2
+small-painting-3 wall W 2
+small-painting-5 wall W 0.8
+lamp ceiling 3.2 2.3
+hide-tray-trolley wall S 5.2
+room Bathroom | 3 x 5 | at 16 14 | wall tiles-small | floor concrete
+bath-4 corner NW
+downstairs-bathroom-sink wall W 2.2
+bathroom-shower-mat at 1.4 3.4
+bathroom-bench-3 wall S 1.2
+towel-15 on bathroom-bench-3
+bathroom-soap on downstairs-bathroom-sink 0.25 -0.1
+lamp ceiling 1.5 2.5
+room Tower corridor | 2 x 11 | at 19 8 | wall white | floor concrete
+runner-rug-2 at 1 4.4 face E size 0.9
+large-wooden-trunk-with-clasps wall W 8.0
+float on large-wooden-trunk-with-clasps
+rope at 1.6 10.4
+medium-painting-2 wall W 4.4
+glass-float-4 ceiling 1 9.8
+lamp ceiling 1 2.4
+lamp ceiling 1 7
+room Keeper's bedroom | 5 x 5 | at 14 3 | wall cream | floor wood
+bed-7 wall S 1.6 size 1.1
+bedroom-small-table wall S 2.7
+desk-lamp-4 on bedroom-small-table
+fur-rug at 3 2.8
+chest-of-drawers-4 wall S 3.7
+small-painting on chest-of-drawers-4
+large-wardrobe wall N 0.95 size 0.95
+suitcase-4 at 4.4 0.5
+medium-painting-3 wall E 3
+lamp ceiling 2.8 2.8
+hide-wardrobe wall E 2.0
+room Children's room | 5 x 5 | at 9 3 | wall white | floor wood
+rug-9 at 2.6 2.5
+boat-bed corner SW
+bedside-table-8 wall S 1.9
+kids-table-lamp on bedside-table-8
+childs-desk wall S 3.4
+wooden-ship on childs-desk 0 0
+kids-tent corner NW size 0.85
+rocking-horse at 3.4 3.6 face SW
+shark-plush at 2 2.2
+parrot-plush at 2.6 3
+pirate-poster wall W 3
+wicker-blanket-chest wall N 2.2
+wooden-ship-2 on wicker-blanket-chest 0.2 0
+pirate-hat on wicker-blanket-chest -0.25 0
+lamp ceiling 2.6 2.4
+put Lantern room at 21 8.5
+room Clockwork room | 6 x 5 | at 21 14.5 | wall brick | floor concrete
+table-1a at 2.6 2.4
+gear-one-2 on table-1a 0.4 0.1
+gear-two on table-1a 0 0
+gear-three on table-1a -0.4 0.2
+hammer-3 on table-1a 0.2 -0.3
+bar-wooden-stool before table-1a S
+central-cog at 4.5 2.9
+cog-7 wall N 1
+large-electricity-box wall S 4.8 height 1.2
+stairs-chest corner EN
+plastic-storage-box at 5.4 1
+paint-can at 5.4 1.8
+rope at 1 3.4
+large-crate-one corner SW
+lamp ceiling 2.6 2.6
+hide-storage-boxes wall S 4.2
+put Wine cellar at 19 3 turn 180
+door 8 11.5
+passage 12 11.2
+door 11 14
+door 13.8 14
+door 19 10
+door 19 14.8
+door 16.8 8
+door 13 8
+door 14 6
+door 21 11.5
+door 21 17
+door 24 14.5
+door 20 8
+door 19 6.2
+breaker 26.9 16.5
+closet 27 9.8
+closet 10 16.4
+closet 9 6.6
+closet 23.6 19.5

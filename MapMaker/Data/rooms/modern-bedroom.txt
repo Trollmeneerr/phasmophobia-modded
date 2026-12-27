@@ -1,0 +1,21 @@
+room Modern bedroom | group Bedroom | 5 x 4.5 | wall green | floor wood
+rug-7 at 2.6 2.4
+bed-2 wall N 2.6
+bedside-table-4 beside bed-2 left 0.05 as b1
+bedside-table-4 beside bed-2 right 0.05 as b2
+table-lamp-2 on b1
+table-lamp on b2 -0.1 0
+book-15 on b2 0.1 -0.1
+cushion-13 on bed-2 -0.3 -0.1
+throw on bed-2 0.3 -0.8
+side-board wall S 2.6
+tablet on side-board -0.5 0
+vase-9 on side-board 0.5 0
+folded-blanket-2 on side-board 0 0
+dressing-room-cabinet corner WN
+dressing-room-cabinet beside dressing-room-cabinet left as d2
+back-pack at 0.5 2.7 face E
+chair-2 corner SW
+fiddle-leaf-plant-7 corner SE size 0.9
+picture-frame-wall-6 above bed-2
+picture-frame-wall-3 wall E 1.8

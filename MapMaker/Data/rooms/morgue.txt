@@ -1,0 +1,17 @@
+room Morgue | group Medical | 7 x 5.5 | wall tiles-rusty | floor tiles-grimy
+embalming-table at 4.3 2.6
+operating-lamp ceiling 4.3 2.7 size 0.65
+bed-14 wall N 1.5
+bed-4 wall N 0.6
+small-medical-cabinet wall S 2.6
+bone-saw on small-medical-cabinet 0 0
+syringe-3 on small-medical-cabinet 0.1 0.3
+jar-1-filled-3 on small-medical-cabinet 0 -0.4
+metal-table-3 wall N 5.6
+tray-2 on metal-table-3 0.4 0
+cart-2 wall N 4
+shelve-4 wall E 3.2
+picture-frame-9 wall N 3
+picture-frame-11 wall W 1.6
+plastic-bucket at 5.6 1
+drain at 4.3 1.4

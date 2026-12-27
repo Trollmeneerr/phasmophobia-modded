@@ -1,0 +1,14 @@
+room Single bedroom | group Bedroom | 3 x 3.5 | wall paint-blush | floor carpet
+rug-runner at 1.9 1.4 turn 90 size 0.7
+single-bed corner NW
+bedside-table beside single-bed right 0.05
+desk-lamp on bedside-table size 0.8
+chest-of-drawers-2 corner EN
+radio on chest-of-drawers-2 -0.2 0
+jewellery-box on chest-of-drawers-2 0.2 0
+round-dining-table-chair corner SW
+folded-shirt on round-dining-table-chair
+suitcase-2 corner SE
+big-frame-19 above single-bed 0
+big-frame-10 wall E 1.6
+night-light wall E 0.8

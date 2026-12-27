@@ -1,0 +1,18 @@
+house Family house | Seven rooms around a hallway
+outside street
+shell siding-cream
+roof gable shingles
+put Hallway at 8 8.5
+hide-moving-boxes wall E 2.6
+put Living room at 10.5 8.5
+put Kitchen at 10.5 13.5
+hide-tray-trolley wall W 2.8
+put Bedroom at 16.5 9
+hide-wardrobe wall E 2.0
+put Kids' room at 15 13.5
+hide-spacecraft wall W 1.0
+put Bathroom at 7.5 14.5
+put Utility room at 19 13.5
+hide-locker wall S 1.6
+door 10.5 9.75
+door 13.25 13.5

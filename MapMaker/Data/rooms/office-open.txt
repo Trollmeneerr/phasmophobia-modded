@@ -1,0 +1,42 @@
+room Open office | group Work | 10 x 7 | wall paint-office | floor carpet-woven | ceiling office
+# two rows of desks, back to back
+desk-3 at 2.7 4.1 face N as a1
+desk-3 at 2.7 3.05 face S as a2
+desk-3 at 4.8 4.1 face N as b1
+desk-1-custom-color at 4.8 3.05 face S as b2
+desk-3 at 6.9 4.1 face N as c1
+desk-3 at 6.9 3.05 face S as c2
+pc-complete on a1 -0.4 0.1
+pc-complete on a2 -0.4 0.1
+pc-complete on b1 -0.4 0.1
+pc-complete on b2 -0.4 0.1
+pc-complete on c1 -0.4 0.1
+document-10 on c2 0 -0.15
+folders-row-2 on c2 0.6 0.2
+folders-row on a1 0.6 0.2
+clipboard-filled on a2 0.45 -0.1
+document-8 on b1 0.45 -0.1
+donut-box on b2 0.5 0
+folder on c1 0.6 0.2
+office-chair-2 before a1 turn 15
+office-chair-2 before a2 turn -10
+office-chair-2 before b1
+office-chair-2 before b2 turn 20
+office-chair-2 before c1 turn -15
+office-chair-2 before c2
+shelf-9-full wall N 1.2 size 0.94
+shelf-9-full beside shelf-9-full right 0.05 size 0.94
+file-cabinet-2 wall N 6.5
+file-cabinet-2 beside file-cabinet-2 left
+file-cabinet-2 beside file-cabinet-2 left
+folders-row-2 on file-cabinet-2 0 0 turn 90
+table-4 wall E 5.0
+printer on table-4 -0.2 0
+notebook-8 on table-4 0.35 0
+whiteboard wall S 5 height 0.9
+noticeboard wall E 3.2 height 1.1
+watercooler corner NE
+garbage-bin corner ES
+plant-5 corner WS
+lamp-4 ceiling 3 3.5
+lamp-4 ceiling 6.8 3.5

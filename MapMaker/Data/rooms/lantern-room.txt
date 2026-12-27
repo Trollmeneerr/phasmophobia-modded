@@ -1,0 +1,15 @@
+room Lantern room | group Other | 6 x 6 | wall white | floor concrete
+top-light at 3 3 size 0.55
+ship-wheel wall N 3 height 0.6
+life-ring wall W 3 height 0.9
+telescope-2 at 5 4.6 face NE
+large-crate-one corner NW
+rope on large-crate-one
+oar-one wall W 4.2
+glass-float-4 ceiling 5.4 3
+bar-wooden-stool at 4 5
+bedroom-small-table wall S 4.8
+candle-8 on bedroom-small-table -0.15 0.05
+book-open on bedroom-small-table 0.05 -0.05
+large-crate-two-closed corner WS
+rope on large-crate-two-closed

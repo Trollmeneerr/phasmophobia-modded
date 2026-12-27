@@ -1,0 +1,19 @@
+room Doll room | group Other | 5 x 5 | wall paper-old-red | floor wood-old | ceiling plaster-old
+round-small-rug at 2.4 2.4
+seamstress-storage wall N 2.5
+doll-base-dirty on seamstress-storage -0.7 0
+doll-short-hair-dirty-2 on seamstress-storage -0.2 0
+doll-bald-dirty on seamstress-storage 0.3 0
+doll-short-hair-dirty-2 on seamstress-storage 0.75 0
+rocking-chair at 3.9 3 face SW
+doll-base-dirty at 2.4 3.3 face S
+doll-short-hair-dirty-2 at 1.6 2.3 face E
+doll-long-hair-dirty-2 at 3.2 2 face W
+child-bed corner WS
+corner-table-dirty wall W 3.4
+table-lamp-4 on corner-table-dirty
+mannequin-with-stand-dirty corner EN
+framed-photo-portrait-dirty-3 wall W 3.4
+painting-frame-1b-dirty-2 wall E 1.6 height 1.4
+suitcase-5 at 4.4 0.7
+stool-dirty at 4.3 1.7

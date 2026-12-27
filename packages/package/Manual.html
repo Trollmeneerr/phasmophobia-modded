@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phasmophobia Modded: manual</title>
+<style>
+  body { margin: 0; background: #0C0D10; color: #C7E4E9; font: 17px/1.6 "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; color: #E3FBFF; }
+  h2 { font-size: 22px; margin: 44px 0 10px; color: #F6B610; border-bottom: 1px solid #404B50; padding-bottom: 4px; }
+  li { margin: 8px 0; }
+  li::marker { color: #A0B8BC; }
+  b { color: #E3FBFF; }
+  a { color: #F6B610; }
+  ::selection { background: #F6B610; color: #1D1604; }
+  code, kbd { background: #2A3034; color: #E3FBFF; border: 1px solid #404B50; border-radius: 4px; padding: 1px 6px; font: 15px Consolas, monospace; overflow-wrap: anywhere; }
+  .note { border: 1px solid #404B50; background: #181A1A; border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Phasmophobia Modded</h1>
+<!--version-->
+<!--setup:drop-->
+<p>Phasmophobia with mods, in your own game folder. You can still play the normal game.</p>
+
+<h2>Install</h2>
+<ol>
+  <li>Install <a href="https://aka.ms/dotnet/6.0/dotnet-runtime-win-x64.exe">Microsoft's .NET 6 runtime</a>, if you don't have it yet.</li>
+  <li>Close the game.</li>
+  <li>Unzip the download.</li>
+  <li>Open your game folder: in Steam, right-click <b>Phasmophobia</b>, then <b>Manage</b> &rarr; <b>Browse local files</b>. It has <code>Phasmophobia.exe</code> in it.</li>
+  <li>Drag everything from the zip into that folder.</li>
+  <li>Start <code>Phasmophobia Modded.exe</code> in that folder and click <b>Play</b>.</li>
+</ol>
+<div class="note">The <b>first start is slow</b>: it can take several minutes and needs internet, because MelonLoader prepares its files. Don't close it. Later starts are faster.</div>
+
+<h2>The launcher</h2>
+<ul>
+  <li><b>Server</b>, at the top: the server you play on. Click <b>Change</b>, type the address and click <b>Save</b>. Leave it empty to play alone.</li>
+  <li><b>Mods</b>: switch each mod on or off. Some are always on.</li>
+  <li><b>Settings</b> &rarr; <b>Theme</b>: Phasmophobia, Blender or Blue.</li>
+  <li><b>Settings</b> &rarr; <b>Updates</b>: empty at first. Paste the update address that the mod maker gives you and click <b>Save</b>. Without it everything works, you just get no updates.</li>
+  <li><b>Update</b> installs new versions. <b>Play</b> starts the game with mods.</li>
+  <li><b>Play without mods</b> starts the normal game, so you can play official online games again. Click <b>Play</b> to get the mods back.</li>
+</ul>
+<div class="note">While the mods are on, the game <b>can't reach the official servers</b>, also when you start it from Steam. For official games, use <b>Play without mods</b> first.</div>
+
+<h2>Play with friends</h2>
+<ol>
+  <li>Somebody needs a server. That is a separate download, <b>Phasmophobia Modded Server</b>, for Windows and Linux, with a short guide. You can also use a friend's server.</li>
+  <li>Everyone needs the <b>same game version</b>, the <b>same mods</b> and the <b>same server address</b>. Everyone needs to own the game on Steam.</li>
+  <li>Start the launcher, set the server address and click <b>Play</b>.</li>
+  <li>The main menu says <b>PHASMOPHOBIA (Modded)</b>. <b>(Modded, no server)</b> means no server address is set.</li>
+  <li>Click <b>Multiplayer</b>. One player creates a lobby, the others join it from the list or with the lobby code.</li>
+  <li>Voice chat on your own server is new. If you can't hear each other, use a Discord call.</li>
+</ol>
+<p>The mods have their <b>own save</b>. It starts as a copy of yours, and after that the two stay separate.</p>
+<!--/setup:drop-->
+<!--setup:installer-->
+<p>It's installed. You now have two separate games: the normal Phasmophobia, and Phasmophobia Modded, which plays on our own server.</p>
+
+<h2>Add it to Steam</h2>
+<ol>
+  <li>In Steam, click <b>Games</b> at the top, then <b>Add a Non-Steam Game to My Library</b>.</li>
+  <li>If <b>Phasmophobia Modded</b> is in the list, tick it. If not, right-click the <b>Phasmophobia Modded</b> shortcut on your desktop and choose <b>Open file location</b> to see where it's installed. Then click <b>Browse</b> in Steam, go to that folder and choose <code>Phasmophobia Modded.exe</code>.</li>
+  <li>Click <b>Add Selected Programs</b>.</li>
+  <li>If the name in your library is different, right-click it, choose <b>Properties</b> and change it to <b>Phasmophobia Modded</b>.</li>
+</ol>
+
+<h2>Play together</h2>
+<ol>
+  <li>Keep Steam open and start <b>Phasmophobia Modded</b> from Steam or your desktop. A window opens that shows if there are updates; click <b>Play</b>. A black window with text opens too. That's normal, leave it open.</li>
+  <li>Check that the main menu says <b>PHASMOPHOBIA (Modded)</b>. <b>(Modded, no server)</b> means the next step isn't done yet.</li>
+  <li>The first time only: in the window before the game starts, click <b>Change</b> next to <b>Server</b>, type the address you got from us (like <code>exampledomain.com:16311</code>) and click <b>Save</b>. In the game it is in your journal under <b>Pause Menu</b> &rarr; <b>Mod Manager</b> &rarr; <b>Settings</b> &rarr; <b>Server address</b>, with its <b>Status</b> under it.</li>
+  <li>Click <b>Multiplayer</b>. One player creates a lobby, the others join it from the list or with the lobby code.</li>
+  <li>Join a Discord call. In-game voice chat doesn't work here.</li>
+</ol>
+<p>Everyone needs the same game version and the same mods.</p>
+<!--/setup:installer-->
+
+<!--news-->
+<!--setup:drop-->
+<h2>Updates</h2>
+<p>Updates come from the update address under <b>Settings</b> in the launcher. When there is a new version, click <b>Update</b>. Your songs, settings and save stay as they are. With friends, everyone should have the same versions.</p>
+<!--/setup:drop-->
+<!--setup:installer-->
+<h2>Updates</h2>
+<p>The window before the game starts has one list with all your mods. There you can update, install, switch off and remove each one. <b>Update all</b> installs every update at once. Your songs, settings and save stay as they are, and the old files are kept in <code>UserData\Launcher\previous</code>. With friends, everyone should have the same versions.</p>
+<ul>
+  <li><b>Not installed</b> is a mod you don't have. Click <b>Install</b> if you want it.</li>
+  <li><b>Different build</b> is a file that was never released, such as a test version. It stays until you click <b>Replace</b>.</li>
+  <li><b>Remove</b> takes a mod out of the game. The file is kept in <code>UserData\Launcher\removed</code>.</li>
+  <li><b>Your mods must be reinstalled</b> means you still have old separate mods that are now part of another one. Click <b>Delete old mods and reinstall</b>: only the mods are replaced, not the game.</li>
+  <li><b>Songs</b> has our songs with their light colours and short names. Songs that aren't on the website need your own <code>.mp3</code> with exactly the name in the list: click <b>Songs</b> at the bottom of the window to open the folder.</li>
+  <li><b>Archive: old mods</b> has mods from earlier releases. You don't need them: they get no updates and can clash with your other mods.</li>
+  <li>In the same window you can open the last log and the songs folder.</li>
+  <li>The window always opens before the game. Click <b>Play</b> to start.</li>
+</ul>
+<!--/setup:installer-->
+
+<h2>What the mods do</h2>
+<ul>
+<!--mod:PrivateServer-->  <li><b>Private Server</b> connects you to the server you chose and blocks the official ones. Without a server it blocks every connection. The server is in the launcher, and under <b>Mod Manager</b> &rarr; <b>Settings</b> &rarr; <b>Server address</b>.</li>
+<!--/mod:PrivateServer-->
+<!--mod:OfflineBypass-->  <li><b>Offline Bypass</b> lets the game run with mods. It is always on. It never lets a modded game reach the official servers.</li>
+<!--/mod:OfflineBypass-->
+<!--mod:CustomCassettes-->  <li><b>Custom Cassettes</b> adds music tapes to every map with a cassette player: 42 Edgefield Road, and maps from the Map Maker where one was placed. <!--mod:songs-->Our songs are included. <!--/mod:songs-->By default at most 8 songs get a tape; change that with <b>Custom tapes at most</b> in <b>Mod Manager</b> under <b>Settings</b>, with the menu on <b>Expert</b> (<b>General</b> &rarr; <b>Menu</b>). To add your own, put <code>.mp3</code> files in <code>UserData\CustomCassettes</code> in the <!--setup:installer--><code>Phasmophobia Modded</code><!--/setup:installer--><!--setup:drop-->game<!--/setup:drop--> folder. With friends, everyone sees the host's tapes. To hear a song, you need the same file with the same name; otherwise that tape is silent for you. <kbd>,</kbd> makes tapes quieter and <kbd>.</kbd> makes them louder, only for you.</li>
+<!--/mod:CustomCassettes-->
+<!--mod:GhostHuntingSong-->  <li><b>Ghost hunting song</b> lets the ghost play a song while it hunts, with house lights that follow it. Choose the song in <b>Mod Manager</b> under <b>Settings</b>; with friends, the host's choice plays. Choose <b>None</b> for no song in normal hunts<!--mod:TwitchIntegration-->; songs Twitch viewers ask for with <b>!huntmusic</b> still play<!--/mod:TwitchIntegration-->. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> change the volume. <b>Warning: the lights flash, often in red.</b> If you're sensitive to flashing lights, set <b>Lights during a hunt</b> to <b>Calm</b> or <b>Off</b> under <b>Mod Manager</b> &rarr; <b>Settings</b> before you play. The game's own flickering stays.<!--setup:drop--> No songs are included: it plays your own, from <code>UserData\CustomCassettes</code>.<!--/setup:drop--></li>
+<!--/mod:GhostHuntingSong-->
+<!--mod:ModManager-->  <li><b>Mod Manager</b> switches mods on and off and has their settings and keys. Open your journal, go to the <b>Pause Menu</b> tab and click <b>Mod Manager</b>. For every other option, set <b>General</b> &rarr; <b>Menu</b> to <b>Expert</b>.</li>
+<!--/mod:ModManager-->
+<!--mod:MapMaker-->  <li><b>Map Maker</b> lets you build your own maps and play them. Click <b>Map Editor</b> in the main menu. Custom maps only work online on a private server.<!--setup:drop--> <b>OliveTown StreetHouse</b> and <b>Maxstreet House</b> are fully handmade by the author. The other ready-made maps are made with AI and are kind of bad.<!--/setup:drop--></li>
+<!--/mod:MapMaker-->
+<!--mod:PhasmophobiaHelper-->  <li><b>Phasmophobia Helper</b> shows an overlay with a timer, ghost speeds and a footstep counter. <kbd>F1</kbd> shows or hides it. The other keys are in <b>Mod Manager</b> under <b>Keys</b>.</li>
+<!--/mod:PhasmophobiaHelper-->
+<!--mod:CustomGhosts-->  <li><b>Custom Ghosts</b> adds three new ghost types, each with its own evidence and a page in the journal's <b>Ghosts</b> tab:
+    <ul>
+      <li><b>Hundun</b> (EMF 5, Ghost Orb, Freezing): very fast in a hunt, but blind and deaf. It can't see you or hear you, your radio or your electronics, and only finds you by bumping into you.</li>
+      <li><b>Jibakurei</b> (Ghost Orb, Ultraviolet, Ghost Writing): claims one hiding place in or near its favourite room, which never changes. Stand still in that hiding place for 5 seconds and you die, hunt or no hunt. Its hunts start there.</li>
+      <li><b>Dybbuk</b> (Spirit Box, Freezing, D.O.T.S): slow until it sees you. Smudge it during a hunt and it ignores the smoke, spares you and runs at everyone else.</li>
+    </ul>
+    How often you get one is under <b>Mod Manager</b> &rarr; <b>Settings</b> &rarr; <b>How often they appear</b>. To play against one of them, make a <b>Custom</b> difficulty and pick it under <b>Ghost</b>. Everyone in the lobby needs this mod.</li>
+<!--/mod:CustomGhosts-->
+<!--mod:PhasmophobiaQOL-->  <li><b>Phasmophobia QOL</b> has five small mods. Each has its own switch in <b>Mod Manager</b> and in the launcher:
+    <ul>
+      <li><b>Ghost Book Order</b> sorts the ghosts in your journal, on the Evidence tab and the Ghosts tab with its pages, in the order they were released in (on) or from A to Z like the normal game (off). <kbd>F4</kbd> switches between the two.</li>
+      <li><b>Ghost Walking Fix</b> fixes the ghost's walking on event maps. The game doesn't keep the ghost's paths on event versions of maps up to date: some are from before the map changed and one is missing, so the ghost walks through walls or gets stuck. With an event on, the mod gives the ghost the normal map's paths, except on maps the game repaired itself; the decorations stay. To choose which event maps it fixes and see what it does on the current map, set <b>Mod Manager</b> to <b>Expert</b> (<b>General</b> &rarr; <b>Menu</b>) and look under <b>Settings</b>.</li>
+      <li><b>Prestige Button Hider</b> hides the prestige buttons. Switch it off when you want to prestige.</li>
+      <li><b>Realistic Sound</b> makes sounds behind walls softer and duller, only for you. It is off until you switch it on.</li>
+      <li><b>Faster Cameras</b> makes photo and video cameras slow the game down less. Their screens get a smaller picture and fewer new pictures per second. Photos keep their full quality. Change both under <b>Mod Manager</b> &rarr; <b>Settings</b>.</li>
+    </ul></li>
+<!--/mod:PhasmophobiaQOL-->
+<!--mod:SmootherMultiplayer-->  <li><b>Smoother Multiplayer</b> gives your PC less work when you play with others. Your friends don't need it for this.</li>
+<!--/mod:SmootherMultiplayer-->
+<!--mod:TwitchIntegration-->  <li><b>Twitch Integration</b> lets a streamer's Twitch chat start hunts, ghost events, songs (<code>!huntmusic caramel</code>) and more. Click <b>Twitch</b> in the pause menu, type the channel name under <b>Setup</b>, and click <b>Log in with Twitch</b> if the mod should answer in chat. Only the host's Twitch counts in a lobby. Switch it off in <b>Mod Manager</b> if you don't stream.</li>
+<!--/mod:TwitchIntegration-->
+<!--mod:GhostAIDebug-->  <li><b>Ghost AI Debug</b> shows what the ghost is doing. It's for testing mods and spoils normal games. <kbd>F3</kbd> shows or hides it.</li>
+<!--/mod:GhostAIDebug-->
+</ul>
+
+<h2>Keep your account safe</h2>
+<!--setup:drop-->
+<ul>
+  <li>Play official online games only after <b>Play without mods</b>.</li>
+  <li>Don't delete single mod files or add other mods yourself. <code>PrivateServer.dll</code> and <code>OfflineBypass.dll</code> keep a modded game away from the official servers.</li>
+</ul>
+<!--/setup:drop-->
+<!--setup:installer-->
+<ul>
+  <li>Never copy files from the Modded folder into the normal Phasmophobia folder.</li>
+  <li>Don't delete <code>PrivateServer.dll</code> or add other mods yourself. That file keeps modded games away from the official servers.</li>
+  <li>Always start it through <b>Phasmophobia Modded</b>, never through <code>Phasmophobia.exe</code> in the Modded folder.</li>
+  <li>Modded has its own save. It starts as a copy of yours, and after that the two stay separate.</li>
+</ul>
+<!--/setup:installer-->
+<div class="note">Mods aren't supported by the developers, so using them is at your own risk. Steam still shows that you're playing Phasmophobia.</div>
+
+<h2>If something goes wrong</h2>
+<ul>
+  <li><b>"Your Phasmophobia version is different"</b> or <b>"isn't checked with these mods":</b> check in Steam that Phasmophobia has no update waiting. If the message stays, the game was updated and the mods weren't yet: wait for an update in the window before the game. The normal game still works<!--setup:drop-->: click <b>Play without mods</b><!--/setup:drop-->.</li>
+  <li><b>"Private server mode failed":</b> the mod couldn't block the official servers, so it closed the game to keep your account safe. After a game update, look for an update in the window before the game. Otherwise start it again.</li>
+  <li><b>The game doesn't open, or a .NET message appears:</b> install <a href="https://aka.ms/dotnet/6.0/dotnet-runtime-win-x64.exe">Microsoft's .NET 6 runtime</a> and try again.</li>
+  <li><b>You can't connect:</b> look at the <b>Status</b> of Private Server under <b>Mod Manager</b> &rarr; <b>Settings</b>. <b>Not set</b>, <b>Not usable</b> or <b>Server not found</b>: check the address for typos, then restart. <b>Steam check failed</b>: start Steam, log in and restart the game. <b>Set, not connected</b>: the server may be off, so ask the person who <!--setup:installer-->sent you this<!--/setup:installer--><!--setup:drop-->runs it<!--/setup:drop-->.</li>
+<!--setup:drop-->
+  <li><b>The launcher doesn't find the game:</b> the files must be in the same folder as <code>Phasmophobia.exe</code>, not in a folder inside it.</li>
+<!--/setup:drop-->
+</ul>
+
+<h2>If Windows Defender removes a file</h2>
+<ol>
+  <li>Open <b>Windows Security</b>, then <b>Virus &amp; threat protection</b> and <b>Protection history</b>.</li>
+  <li>Open the newest item and send a screenshot of the threat name and the file to the <!--setup:installer-->person who gave you this<!--/setup:installer--><!--setup:drop-->mod maker, where you downloaded it<!--/setup:drop-->.</li>
+  <li>Wait for their answer before you restore or allow anything. Leave Defender on.</li>
+</ol>
+<p>The files are home-made and unsigned, so Windows doesn't know them. "Windows protected your PC" only means that: it isn't a virus report.</p>
+
+<h2>Remove it</h2>
+<!--setup:installer-->
+<p>Delete the <code>Phasmophobia Modded</code> folder and the desktop shortcut. Your normal game and save stay as they are.</p>
+<!--/setup:installer-->
+<!--setup:drop-->
+<p>Close the game. In the game folder, delete:</p>
+<ul>
+  <li>the files <code>version.dll</code> (or <code>version.dll.off</code>), <code>Phasmophobia Modded.exe</code>, <code>Manual.html</code>, <code>README - Phasmophobia Modded.txt</code> and <code>game-version.txt</code></li>
+  <li>the folders <code>MelonLoader</code>, <code>Mods</code>, <code>Plugins</code> and <code>UserLibs</code></li>
+</ul>
+<p><code>UserData</code> has your maps and songs, and <code>ModdedSave</code> has your modded progress: keep or delete those yourself. Don't delete anything else: it belongs to the game.</p>
+<!--/setup:drop-->
+</main>
+</body>
+</html>

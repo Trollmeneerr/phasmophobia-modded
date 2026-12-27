@@ -1,0 +1,717 @@
+# What a thing is, by its name: words > type; category; usual rooms; material
+# The first line that fits counts: first those of its own group, then those under "*", and the part of the name before the comma goes first.
+# A material in the name ("steel", "wood") goes before the one here. "-" is nothing. "?" as a room: the room it stands in in the game, if the name of that says something.
+
+## Hiding places
+lockers > locker; furniture; hallway, classroom; metal
+.*wardrobe > wardrobe; furniture; bedroom; wood
+cardboard spacecraft > play tent; children; kids room; cardboard
+small tent > tent; camping; campsite; fabric
+behind (storage boxes|moving boxes|boxes of books) > box; container; attic, garage; cardboard
+behind filing cabinets.* > cabinet; furniture; office; metal
+behind a bookshelf > bookcase; furniture; living room, library; wood
+behind hospital screens > folding screen; medical; hospital; fabric
+behind a folding screen > folding screen; furniture; bedroom; wood
+behind old mattresses > mattress; furniture; attic, bedroom; fabric
+behind an old fridge > fridge; appliance; kitchen, garage; metal
+behind a broken armchair > armchair; furniture; living room, attic; fabric
+behind a painter's easel > easel; art; hobby room; wood
+behind a drying rack > drying rack; cleaning; laundry; metal
+behind a kitchen trolley > trolley; furniture; kitchen, restaurant; metal
+behind rubbish bins > bin; container; garden, street; plastic
+behind barrels > barrel; container; garage, basement; metal
+behind rolled sleeping bags > sleeping bag; camping; campsite; fabric
+
+## Seats
+.*sofa > sofa; furniture; living room; fabric
+diner corner booth|curved bench|padded bench > bench; furniture; restaurant; leather
+bench cushion > cushion; textile; living room, kitchen; fabric
+church pew > bench; furniture; church; wood
+window bench > bench; furniture; living room, bedroom; fabric
+waiting room bench, [34] seats, green > bench; furniture; hospital, office; fabric
+waiting room bench > bench; furniture; hospital, office; plastic
+park bench > bench; furniture; garden, street; wood
+gym bench > bench; sport; gym; leather
+.*bench > bench; furniture; hallway, garden; wood
+folding step stool > step stool; furniture; kitchen, garage; metal
+bar chair|bar stool|wooden bar stool > stool; furniture; kitchen, restaurant; wood
+diner stool > stool; furniture; restaurant; leather
+workshop stool > stool; furniture; garage; metal
+nursery footstool > footstool; furniture; kids room; fabric
+nursery rocking chair > chair; furniture; kids room; fabric
+.*footstool|ottoman > footstool; furniture; living room; leather
+.*stool > stool; furniture; kitchen, hobby room; wood
+office chair > chair; furniture; office; fabric
+gaming chair > chair; furniture; bedroom, office; leather
+teacher's chair|school chair > chair; furniture; classroom; wood
+library chair > chair; furniture; library; wood
+garden chair|folding garden chair|plastic garden chair|wooden deck chair > chair; furniture; garden; wood
+folding chair > chair; furniture; garage, hobby room; metal
+.*armchair.*|wing chair > armchair; furniture; living room; fabric
+rocking chair > chair; furniture; living room, bedroom; wood
+steel tube chair > chair; furniture; office, dining room; metal
+shell chair > chair; furniture; dining room, living room; plastic
+.*chair.* > chair; furniture; dining room; wood
+
+## Tables
+artist's desk > desk; art; hobby room; wood
+sewing room table > desk; furniture; hobby room; wood
+bedside table > bedside table; furniture; bedroom; wood
+(log |small )?coffee table > coffee table; furniture; living room; wood
+diner table.* > table; furniture; restaurant; wood
+.*dining table.* > table; furniture; dining room, kitchen; wood
+dressing table.* > dressing table; furniture; bedroom; wood
+console table > side table; furniture; hallway, living room; wood
+corner desk|desk|writing desk > desk; furniture; office, bedroom; wood
+office desk|metal desk > desk; furniture; office; wood
+reception desk.* > desk; furniture; office, hospital; wood
+security desk.* > desk; furniture; office, prison; wood
+library table > table; furniture; library; wood
+school table > table; furniture; classroom; wood
+garden table > table; furniture; garden; wood
+work table.* > table; furniture; hobby room, garage; wood
+plant stand > side table; furniture; living room; wood
+small side table.*|side table.*|log table > side table; furniture; living room, bedroom; wood
+round bar table.* > table; furniture; restaurant; wood
+.*table > table; furniture; dining room, kitchen; wood
+
+## Beds
+dog bed > pet bed; pet; living room; fabric
+boat bed.*|loft bed.* > bed; furniture; kids room; wood
+canopy bed > bed; furniture; kids room, bedroom; fabric
+hospital bed.* > bed; medical; hospital; metal
+mattress > mattress; furniture; bedroom; fabric
+metal bed.* > bed; furniture; bedroom, prison; metal
+.*bed.* > bed; furniture; bedroom; wood
+
+## Storage
+long low shelf > shelf; furniture; living room; wood
+antique chest|wooden chest|.*travel trunk.* > chest; furniture; bedroom, attic; wood
+wicker blanket chest > chest; furniture; bedroom; wicker
+kid's wardrobe > wardrobe; furniture; kids room; wood
+.*wardrobe > wardrobe; furniture; bedroom; wood
+backpack|duffle bag|handbag|old doctor's bag > bag; clothing; hallway, bedroom; fabric
+bag of (cat|dog) food|bag of cat litter > pet food; pet; kitchen, laundry; paper
+bin bag|rubbish bag > bin bag; container; garage, kitchen; plastic
+(large |swing-lid |pedal |kitchen )bin.*|bin with dome lid > bin; container; kitchen; plastic
+metal dustbin.* > bin; container; garden, garage; metal
+waste (basket|paper bin) > bin; container; office, bedroom; metal
+rubbish bin > bin; container; street, office; metal
+boat bookcase > bookcase; furniture; kids room; wood
+library bookcase > bookcase; furniture; library; wood
+.*bookcase.* > bookcase; furniture; living room, office; wood
+box for kindling > box; container; living room; wood
+brochure stand > shelf; furniture; hallway, office; metal
+cabinet full of binders > cabinet; furniture; office; metal
+cardboard box.*|archive box > box; container; attic, garage; cardboard
+.*moving box.* > box; container; attic, garage; cardboard
+evidence box > box; container; office, prison; cardboard
+shoe box > box; container; bedroom, hallway; cardboard
+jewellery box|trinket box > jewellery box; decoration; bedroom; wood
+parcel|paper bag > box; container; hallway; cardboard
+milk crate > crate; container; kitchen, restaurant; plastic
+soda crate|wine crate > crate; container; kitchen, restaurant; wood
+storage box, (blue|brown|cream|green).* > storage box; container; bedroom, attic; cardboard
+(stacking|storage) (box|cube).*|low box.* > storage box; container; garage, attic; plastic
+storage crate > storage box; container; garage; plastic
+chest of.*drawers.*|small box of drawers|cube with 2 drawers > drawers; furniture; bedroom; wood
+closet shelves.*|clothes rail > clothes rail; furniture; bedroom; wood
+clothes bag.*|short clothes bag|long coat.*|short coat.* > clothes; clothing; bedroom, hallway; fabric
+coat hanger > coat hanger; clothing; bedroom; wood
+coat hooks.*|wall hook|coat stand > coat rack; furniture; hallway; wood
+shoe rack > shelf; furniture; hallway; wood
+umbrella basket > umbrella stand; furniture; hallway; wicker
+cube shelves.* > shelf; furniture; living room, bedroom; wood
+curved sideboard|sideboard|side cabinet|wide side cabinet > sideboard; furniture; dining room, living room; wood
+(narrow |tall )?(display|china|liquor) cabinet|glass cabinet > display cabinet; furniture; dining room, living room; wood
+dog cage > pet cage; pet; living room; metal
+filing cabinet > cabinet; furniture; office; metal
+hall dresser > drawers; furniture; hallway; wood
+kitchen dresser|large dresser > dresser; furniture; kitchen, dining room; wood
+ice pack > cool box; camping; kitchen, campsite; plastic
+large wall unit.* > cabinet; furniture; living room; wood
+.*wooden crate.* > crate; container; garage, basement; wood
+library card cabinet > cabinet; furniture; library; wood
+lid of a moving box > box; container; attic; cardboard
+oil drum|plastic barrel > barrel; container; garage; metal
+pigeonhole cabinet > cabinet; furniture; office; metal
+round wine rack > wine rack; furniture; dining room, basement; wood
+safe > safe; furniture; office, bedroom; metal
+shelves|tall shelves|wall shelf|small wall shelf > shelf; furniture; living room; wood
+shop basket > basket; container; kitchen, restaurant; wood
+trolley suitcase.* > suitcase; container; bedroom, attic; fabric
+suitcase > suitcase; container; bedroom, attic; leather
+tv table > tv stand; furniture; living room; wood
+wicker box.* > basket; container; bedroom; wicker
+wooden rack > shelf; furniture; garage, basement; wood
+workroom cabinet.* > cabinet; furniture; hobby room, garage; wood
+.*(cabinet|cupboard) > cabinet; furniture; living room, hallway; wood
+
+## Kitchen
+oven glove > oven glove; textile; kitchen; fabric
+tea towel > towel; textile; kitchen; fabric
+napkin dispenser|straw dispenser|drinking straw > dispenser; kitchenware; restaurant; metal
+(stack of )?napkins?.* > napkin; kitchenware; dining room, restaurant; paper
+coaster|placemat > placemat; textile; dining room; fabric
+complete kitchen > kitchen counter; furniture; kitchen; wood
+bar counter.*|diner back counter|curved kitchen counter > counter; furniture; restaurant; wood
+restaurant counter.* > counter; furniture; restaurant; metal
+(kitchen )?sink counter|kitchen sink counter|dishwashing station|steel kitchen sink > sink; furniture; kitchen; wood
+steel kitchen table, (sink|two sinks).* > sink; furniture; restaurant, kitchen; metal
+fridge counter.* > fridge; appliance; restaurant; metal
+kitchen counter with black sink > sink; furniture; kitchen; wood
+(kitchen|corner) counter|counter with drawer|kitchen island|kitchen cabinet > kitchen counter; furniture; kitchen; wood
+steel (kitchen|work) table.* > table; furniture; restaurant, kitchen; metal
+(kitchen |corner |steel )?wall (end )?cabinet > wall cabinet; furniture; kitchen; wood
+kitchen wall end cabinet > wall cabinet; furniture; kitchen; wood
+kitchen wall shel.*|kitchen rack > shelf; furniture; kitchen; metal
+tall kitchen cabinet > cabinet; furniture; kitchen; wood
+.*vending machine|soda machine|cold drink dispenser > vending machine; appliance; hallway, restaurant; metal
+water cooler > water cooler; appliance; office, hallway; plastic
+cash register > cash register; electronics; restaurant; plastic
+hot food display case|shop display fridge > display cabinet; appliance; restaurant; metal
+.*fridge.*|chest freezer > fridge; appliance; kitchen; metal
+restaurant (fryer|griddle|grill|cooker).* > cooker; appliance; restaurant; metal
+restaurant mixer > small appliance; appliance; restaurant; metal
+old brick oven|long tiled stove > cooker; appliance; kitchen; stone
+cooker hood|kitchen extractor.* > cooker hood; appliance; kitchen; metal
+cooker.*|hob|glass hob|table oven > cooker; appliance; kitchen; metal
+microwave > microwave; appliance; kitchen; metal
+toaster|air fryer|waffle iron > small appliance; appliance; kitchen; metal
+(copper )?kettle > kettle; kitchenware; kitchen; metal
+espresso machine > coffee machine; appliance; restaurant; metal
+(filter )?coffee machine|coffee pot|moka coffee pot|coffee filter holder|coffee tamper > coffee machine; appliance; kitchen; metal
+tray trolley > trolley; furniture; restaurant; metal
+bread bin.*|lid of a bread bin > bread bin; kitchenware; kitchen; wood
+.*(bread|chopping|cutting) boards? > chopping board; kitchenware; kitchen; wood
+(knife block).* > knife; kitchenware; kitchen; wood
+.*(knife|cleaver) > knife; kitchenware; kitchen; metal
+(carving )?fork|.*wooden spoon|ladle|.*spatula|tongs|whisk|skimmer|pestle|rack with .*|kitchen scissors > utensil; kitchenware; kitchen; metal
+(table |tea )?spoon > cutlery; kitchenware; kitchen, dining room; metal
+kitchen sponge|egg timer > utensil; kitchenware; kitchen; plastic
+kitchen roll > utensil; kitchenware; kitchen; paper
+pepper mill|kitchen roll holder > utensil; kitchenware; kitchen; wood
+mortar|colander|kitchen scales|fryer basket|whipped cream dispenser > utensil; kitchenware; kitchen; metal
+pepper shaker > salt and pepper; kitchenware; kitchen, dining room; ceramic
+(beer|tall|whiske?y|wine) glass > drinking glass; kitchenware; kitchen, dining room; glass
+(jar of|glass jar|jar|preserving jar|stoneware jar|coffee jar|tea jar|sugar jar|lid of the|stoneware pot).* > jar; kitchenware; kitchen; glass
+food container|food box.*|lunch ?box > food box; kitchenware; kitchen; plastic
+.*(frying pan|hanging pan.*|cooking pot|saucepan|wok|pan)|lid of a pot|steel food pan > pan; kitchenware; kitchen; metal
+(cream |milk |glass )jug|sugar bowl.* > jug; kitchenware; kitchen, dining room; ceramic
+.*(bowl|fruit bowl) > bowl; kitchenware; kitchen, dining room; ceramic
+teapot > teapot; kitchenware; kitchen, dining room; ceramic
+soda cup|(stack of )?plastic cups?.* > cup; kitchenware; kitchen, restaurant; plastic
+mug.*|cup.*|teacup|saucer > cup; kitchenware; kitchen, dining room; ceramic
+butter dish.*|.*cake (stand|dome).*|glass dome.* > serving dish; kitchenware; dining room, kitchen; glass
+.*tray > tray; kitchenware; kitchen, dining room; metal
+.*plates?.*|long white dish > plate; kitchenware; kitchen, dining room; ceramic
+dish tub > box; kitchenware; restaurant; plastic
+bottle of cooking oil > sauce; food; kitchen; plastic
+
+## Food
+bag of.*|sack of.*|box of (cereal|butter).*|butter|tub of butter > ingredient; food; kitchen; paper
+baguette|loaf.*|slice of (tiger bread|toast)|pretzel > bread; food; kitchen; -
+.*banana.*|orange|.*apple|pineapple|bowl of fruit|plate with fruit|.*orange, mouldy > fruit; food; kitchen, dining room; -
+courgette|tomato|.*mushroom.*|garlic bulb|onion|potato|.*pumpkin.*|red chilli pepper|string of (chillies|garlic|onions)|bunch of dried.* > vegetable; food; kitchen; -
+(baked beans|food|sausages and beans|tuna) can > food can; food; kitchen; metal
+(beer|wine|whiske?y) bottle|broken bottle|bottle with cork > alcohol; food; kitchen, living room; glass
+(drinks|energy drink|soda) can > drink; food; kitchen, living room; metal
+water jug|water bottle|box of water bottles|root beer bottle > drink; food; kitchen; plastic
+juice box.*|milk (carton|bottle).*|orange juice carton|fruit punch|milkshake|paper coffee cup|protein shaker > drink; food; kitchen; cardboard
+biscuit tin.*|tea tin > biscuit tin; food; kitchen; metal
+pizza box.*|noodle box|doughnut box > takeaway; food; kitchen, living room; cardboard
+burger|pile of chips.*|slice of pizza|pretzel > takeaway; food; kitchen, restaurant; -
+cigar.* > cigar; decoration; living room; -
+.*(cake|pie|doughnut|waffles?|wafer biscuit|doughnut in a box|protein bar).* > cake; food; kitchen, restaurant; -
+(box of |fried |splattered )?eggs? > egg; food; kitchen; -
+.*cheese.* > cheese; food; kitchen; -
+steak|(string of )?sausages? > meat; food; kitchen; -
+garlic powder > spice; food; kitchen; plastic
+heap of salt > spice; food; kitchen; -
+garlic and herbs|pepper|salt|seasoned salt|spice jar|pepper shaker|salt shaker > spice; food; kitchen; glass
+sugar dispenser|syrup dispenser > sauce; food; restaurant, kitchen; glass
+jar of pickled.* > jar; food; kitchen; glass
+hot sauce|ketchup.*|maple syrup|mayonnaise jar|mustard.*|olive oil bottle|slush syrup|soy sauce|vinegar bottle > sauce; food; kitchen, restaurant; glass
+
+## Bathroom
+.*(towel rail|towel rail with.*) > towel rail; furniture; bathroom; metal
+ball of used paper towel > tissues; toiletry; bathroom; paper
+paper towel dispenser|hand dryer > hand dryer; appliance; bathroom, restaurant; metal
+.*tea towel > towel; textile; kitchen; fabric
+.*towel > towel; textile; bathroom; fabric
+bathrobe|bath slipper > clothes; clothing; bathroom, bedroom; fabric
+.*(anti-slip|bath) mat > mat; textile; bathroom; fabric
+bath brush|loofah.*|nail brush > brush; toiletry; bathroom; wood
+hairbrush|hair (dryer|straightener) > hair care; toiletry; bathroom, bedroom; plastic
+bath|bath (with|on).* > bath; furniture; bathroom; ceramic
+bathroom mirror cabinet|bathroom shelves.*|bathroom wall cabinet|mirror cabinet > wall cabinet; furniture; bathroom; wood
+make-up mirror > mirror; toiletry; bathroom, bedroom; metal
+.*mirror > mirror; furniture; bathroom, hallway; glass
+washbasin cabinet|washbasin.*|wall washbasin > sink; furniture; bathroom; ceramic
+bottle of (cleaner|toilet cleaner|washing-up liquid)|box of washing powder|spray (bottle|can).* > cleaning product; cleaning; laundry, bathroom; plastic
+bottle of.*|kid's sh.*|can of deodorant|shampoo.*|conditioner.*|tube of (cream|face cream|shower gel) > toiletry bottle; toiletry; bathroom; plastic
+bar of soap > soap; toiletry; bathroom; -
+(hand |wall |shower gel )?(soap|shower gel) ?(dispenser|dish)?.* > soap; toiletry; bathroom; plastic
+aftershave|perfume > perfume; toiletry; bathroom, bedroom; glass
+lip gloss|lipstick|mascara|make-up (brush|palette).* > make-up; toiletry; bathroom, bedroom; plastic
+.*tooth(brush|paste).* > toothbrush; toiletry; bathroom; plastic
+cleaning trolley.* > trolley; cleaning; laundry, hallway; plastic
+cloth > cloth; cleaning; kitchen, laundry; fabric
+clothes drying rack > drying rack; cleaning; laundry; wood
+drinking fountain > sink; furniture; classroom, hallway; metal
+shower curtain on a rail > shower; furniture; bathroom; fabric
+electric shower|shower.* > shower; furniture; bathroom; metal
+laundry basket > basket; container; laundry, bathroom; wicker
+pedal bin > bin; container; bathroom, kitchen; metal
+plunger|toilet brush > toilet brush; cleaning; bathroom; plastic
+prison toilet > toilet; furniture; prison; ceramic
+toilet roll.*|large toilet roll.*|scraps of toilet paper > toilet roll; toiletry; bathroom; paper
+toilet cubicle > wall panel; building; bathroom, classroom; metal
+toilet.* > toilet; furniture; bathroom; ceramic
+urinal > toilet; furniture; bathroom, restaurant; ceramic
+tap > tap; furniture; bathroom, kitchen; metal
+
+## Lamps
+.*candelabra|candlestick > candle; lighting; living room, dining room; metal
+candle.* > candle; lighting; living room, dining room; wax
+(kid's|mushroom) .*lamp|mushroom lamp|moon lamp.*|wooden base of the moon lamp|lava lamp > lamp; lighting; kids room; plastic
+(desk|banker's) lamp > lamp; lighting; office, bedroom; metal
+floor.*lamp > floor lamp; lighting; living room; fabric
+antique floor lamp > floor lamp; lighting; living room; fabric
+salt lamp > lamp; lighting; bedroom, living room; stone
+table lamp|paper table lamp > lamp; lighting; bedroom, living room; fabric
+light above a mirror > wall lamp; lighting; bathroom; metal
+light under a cabinet > wall lamp; lighting; kitchen; plastic
+picture light|wall lamp > wall lamp; lighting; hallway, living room; metal
+outdoor wall lamp > wall lamp; lighting; garden; metal
+building lamp.*|caged lamp > lamp; lighting; garage; metal
+.*(fluorescent|panel light).* > ceiling light; lighting; office, classroom; metal
+fairy lights.* > fairy lights; lighting; garden; plastic
+garden (light|path light) > garden light; lighting; garden; metal
+(stadium lights|street l(amp|ight)).* > street light; lighting; street; metal
+lamp of a lighthouse > lamp; lighting; street; glass
+small battery light > lamp; lighting; bedroom, garage; plastic
+hanging lamp, green, gym > ceiling light; lighting; gym; metal
+.*chandelier > chandelier; lighting; dining room, living room; metal
+hanging (lamp|bulb)|ceiling (lamp|light)|round ceiling light|ceiling spot|sloping ceiling light > ceiling light; lighting; living room, kitchen; glass
+
+## Electronics
+desk fan > fan; appliance; office, bedroom; metal
+ceiling fan.* > fan; appliance; living room, bedroom; wood
+wall arm with.* > tv stand; furniture; living room; metal
+.*tv remote.* > remote; electronics; living room; plastic
+garage door remote > remote; electronics; garage; plastic
+.*tv.* > tv; electronics; living room; plastic
+.*(telephone|\bphone|smartphone|dock of a cordless phone) > phone; electronics; office, living room; plastic
+vacuum cleaner.* > vacuum cleaner; cleaning; laundry, hallway; plastic
+water heater|huge old boiler > boiler; appliance; laundry, basement; metal
+alarm clock.* > clock; electronics; bedroom; plastic
+wall clock, grey, school|station clock > clock; electronics; classroom, hallway; metal
+grandfather clock > clock; furniture; hallway, living room; wood
+.*clock > clock; decoration; living room, kitchen; wood
+.*(computer|laptop|monitor|keyboard|mouse mat|computer mouse).* > computer; electronics; office; plastic
+reception bell > bell; stationery; office, restaurant; metal
+card reader|cash machine > cash register; electronics; restaurant, office; metal
+dictaphone|walkie-talkie > phone; electronics; office; plastic
+dvd|row of dvds|video tape > film; electronics; living room; plastic
+video recorder > film; electronics; living room; plastic
+electric heater > heater; appliance; living room, bedroom; metal
+headphones|.*(speaker|loudspeaker horn) > speaker; electronics; living room, hobby room; plastic
+radio.* > radio; electronics; living room, kitchen; plastic
+iron > iron; appliance; laundry; metal
+oscilloscope > tool; electronics; hobby room, office; metal
+outdoor (air conditioner|cooling unit)|satellite dish > outdoor unit; electronics; garden, street; metal
+siren.*|warning light > alarm; electronics; prison, street; metal
+printer > printer; electronics; office; plastic
+.*(washing machine|tumble dryer).* > washing machine; appliance; laundry; metal
+
+## Decoration
+long cushion|round cushion|square cushion|cushions?|(bed )?cushion.*|pillow > cushion; textile; living room, bedroom; fabric
+bed sheet|folded blanket|throw blanket > bedding; textile; bedroom; fabric
+sea shell|scallop shell > shell; decoration; bathroom, living room; ceramic
+fridge magnet > magnet; decoration; kitchen; plastic
+(painted|small)? ?wall plate > wall plate; decoration; kitchen, dining room; ceramic
+plate stand > ornament; decoration; dining room; wood
+child's drawing > picture; decoration; kids room; paper
+sticky notes? > note; stationery; office, kitchen; paper
+football shirt.* > picture; decoration; bedroom, hobby room; wood
+framed (rules|list).* > sign; decoration; hospital; paper
+framed (certificate|diploma).* > picture; decoration; office; paper
+(band|game) poster|poster > poster; decoration; bedroom, hobby room; paper
+framed poster > picture; decoration; living room, restaurant; paper
+anatomy print > poster; decoration; hospital, classroom; paper
+bird print > picture; decoration; living room, hallway; paper
+(old )?(world )?map.* > map; decoration; office, classroom; paper
+cork board.* > notice board; stationery; office; wood
+.*(photo|polaroid).* > photo; decoration; living room, hallway; paper
+picture.*standing|picture (of|,).* > photo; decoration; living room, bedroom; paper
+.*(painting|canvas) > painting; decoration; living room, hallway; fabric
+(old )?framed.*|empty picture frame|old framed.* > picture; decoration; living room, hallway; paper
+bamboo blind|.*blinds?|window shade > blind; textile; living room, office; plastic
+curtain pole > curtain; textile; living room, bedroom; metal
+curtains?.*|net curtain > curtain; textile; living room, bedroom; fabric
+banner > flag; decoration; street, hallway; fabric
+doormat|rubber mat > mat; textile; hallway; rubber
+cutting mat > mat; art; hobby room, office; rubber
+.*rug.* > rug; textile; living room, bedroom; fabric
+doily > placemat; textile; dining room, living room; fabric
+(dirty|dust) sheet.*|draped cloth|drop cloth.* > dust sheet; textile; attic; fabric
+exit sign > sign; lighting; hallway, office; plastic
+road sign > sign; decoration; street, garage; metal
+metal sign > sign; decoration; garage; metal
+sign|no entry sign|warning sign > sign; decoration; office, hallway; metal
+folding screen > folding screen; furniture; bedroom; wood
+globe bar.* > globe; furniture; living room, office; wood
+(old )?(standing )?mirror > mirror; furniture; bedroom, hallway; glass
+broken (white )?glass.* > rubble; building; kitchen; glass
+broken vase > vase; decoration; living room, attic; ceramic
+.*(vase|urn)s?.* > vase; decoration; living room, dining room; ceramic
+clay.* > pot; decoration; living room, garden; ceramic
+glass bottle > glass bottle; decoration; living room, kitchen; glass
+glass float.*|fishing float|life ring.*|ship's wheel|anchor ornament > sea decoration; decoration; living room, hallway; wood
+terrarium.* > terrarium; decoration; living room; glass
+.*crystal|rose quartz|quartz ball|amethyst.* > crystal; decoration; living room, bedroom; stone
+sculpture|marble head bust > sculpture; decoration; living room, hallway; stone
+sword|halberd|lance > weapon; decoration; hallway, living room; metal
+.*(medal|medal case).* > medal; decoration; living room, office; metal
+deer head trophy > ornament; decoration; living room, hallway; -
+wooden cross > ornament; decoration; church; wood
+arrow.*|.*arrowhead|.*spearhead|ammonite fossil|canopic jar|dinosaur tooth|old mask|stone tablet > relic; decoration; living room, office; stone
+elephant ornament|ornate egg|stand for ornate egg > ornament; decoration; living room; ceramic
+
+## Books
+letter tray > folder; stationery; office; metal
+blueprint.*|document|exercise book|letters?.*|notebooks?|notepad.*|pile of (papers|notebooks)|planner > document; stationery; office; paper
+clipboard|(magazine file|folder|ring binders?|row of (magazine files|old folders|ring binders)|letter tray).* > folder; stationery; office; cardboard
+brochure|road map > magazine; reading; hallway, office; paper
+diner menu > menu; reading; restaurant; paper
+magazine|pile of magazines > magazine; reading; living room, bathroom; paper
+.*newspapers? > newspaper; reading; living room, kitchen; paper
+(cookbook|recipe book|open cookbook).* > book; reading; kitchen; paper
+row of children's books|children's books, row > books; reading; kids room; paper
+.*children's books?.*|book: fairytales > book; reading; kids room; paper
+school book > book; reading; classroom, kids room; paper
+open music book > book; reading; hobby room; paper
+open witch's book > book; reading; attic, living room; paper
+(art|old) books, (pile|row|high pile|small pile|three).* > books; reading; living room, library; paper
+row of.*books.*|pile of.*books.*|books in a heap > books; reading; living room, library; paper
+.*books?.* > book; reading; living room, office; paper
+
+## Small things
+greeting card > document; stationery; living room; paper
+.*\b(pumps|boots?|shoes?|heel|sneakers?|slipper)( with stripes)? > shoes; clothing; hallway, bedroom; leather
+fly swatter|insect killer|mousetrap > pest control; cleaning; kitchen, garage; plastic
+air freshener > toiletry bottle; toiletry; bathroom; plastic
+animal (box|cage)|bird cage > pet cage; pet; living room; metal
+apron > clothes; clothing; kitchen; fabric
+ashtray > ashtray; decoration; living room, restaurant; glass
+backpack|briefcase|leather pouch > bag; clothing; hallway, office; leather
+ball of paper|page with scribbles|papers.*|pile of paper|printed page|sheet of paper|roll of blue paper > document; stationery; office; paper
+bleach bottle|cleaning spray|washing (detergent|pod)|window cleaner > cleaning product; cleaning; laundry, kitchen; plastic
+box of tissues > tissues; toiletry; bathroom, bedroom; cardboard
+broom|.*mop.*|scrubbing brush|window squeegee|sponge.*|window cleaner on a pole|rubber gloves|caution sign > cleaning tool; cleaning; laundry, kitchen; plastic
+cleaner's bucket.*|bucket > bucket; cleaning; laundry, garage; metal
+(cat|dog|pet) .*(food|water).*|cat food tin|pet (food|water) bowl|dog bowl.* > pet bowl; pet; kitchen; ceramic
+spilled dog food > pet food; pet; kitchen; -
+covered cat litter box > litter box; pet; laundry, bathroom; plastic
+dog bed > pet bed; pet; living room; fabric
+dog leash > pet lead; pet; hallway; fabric
+.*(cardigan|clothes.*|dress.*|shirt.*|trousers|scarf|raincoat).* > clothes; clothing; bedroom, laundry; fabric
+folded cloths > cloth; cleaning; laundry, kitchen; fabric
+.*hat.* > hat; clothing; hallway, bedroom; fabric
+glasses > glasses; clothing; bedroom, living room; plastic
+clipboard.* > folder; stationery; office; cardboard
+desk bell > bell; stationery; office, restaurant; metal
+(curled )?scissors > scissors; stationery; office, hobby room; metal
+folding ruler|ruler > ruler; stationery; office, classroom; wood
+paper clips > clips; stationery; office; metal
+felt pen|marker pen|pen|pencil.* > pen; stationery; office, classroom; plastic
+dummy of a dead man > body; medical; hospital; -
+fire(place)? (tongs|brush|poker)|stand for fireplace tools > fireplace tool; building; living room; metal
+heap of ash > rubble; building; living room; -
+id badge > document; stationery; office, prison; plastic
+ironing board > ironing board; cleaning; laundry; fabric
+newton's cradle > ornament; decoration; office; metal
+red umbrella > umbrella; clothing; hallway; fabric
+swiss army knife > tool; hardware; garage, campsite; metal
+sword sheath > weapon; decoration; hallway, living room; leather
+tarantula > animal; pet; attic, basement; -
+walking stick > walking stick; clothing; hallway; wood
+wooden hand > ornament; decoration; hobby room; wood
+
+## Kids
+.*book.* > book; reading; kids room; paper
+giant bear|.*(teddy bear|soft toy).* > soft toy; children; kids room; fabric
+.*doll|princess doll > doll; children; kids room; fabric
+doll's house > doll's house; children; kids room; wood
+bean bag|child's chair > chair; furniture; kids room; fabric
+child's desk > desk; furniture; kids room; wood
+child's table|puzzle table > table; furniture; kids room; wood
+child's wardrobe > wardrobe; furniture; kids room; wood
+toy chest > chest; furniture; kids room; wood
+crib > bed; furniture; kids room; wood
+hospital child bed.* > bed; medical; hospital, kids room; metal
+play tent.*|cardboard rocket > play tent; children; kids room; fabric
+(cloud )?rug.* > rug; textile; kids room; fabric
+framed picture > picture; decoration; kids room; paper
+fridge magnet > magnet; decoration; kitchen, kids room; plastic
+glow in the dark star > ornament; decoration; kids room; plastic
+night light > lamp; lighting; kids room; plastic
+mushroom cushion|nursing pillow > cushion; textile; kids room; fabric
+cat.* > pet toy; pet; living room; plastic
+dog toy.* > pet toy; pet; living room, garden; rubber
+kid's.*(flip-flop|boot|shoe|sandal|trainer) > shoes; clothing; kids room, hallway; rubber
+cardboard space helmet|pirate hat > hat; clothing; kids room; cardboard
+school bag > bag; clothing; kids room, classroom; fabric
+baby.*|cot mobile|dummy .*|pack of diapers|pushchair|sippy cup > baby things; children; kids room; plastic
+(kids' )?game box.* > board game; game; kids room, living room; cardboard
+puzzle box.* > puzzle; game; kids room, living room; cardboard
+shape sorter.* > toy; children; kids room; wood
+yo-yo > toy; children; kids room; wood
+beach ball|ball|small ball > ball; children; kids room, garden; rubber
+ball rack > shelf; furniture; kids room, gym; metal
+pool float.* > pool float; children; garden; plastic
+letter block|toy block|wooden shape|toy pyramid > toy block; children; kids room; wood
+toy (butter|cake slice|donut|fork|ice cream|knife|plate|spoon|sugar pot|tea cup|teapot|waffle) > toy food; children; kids room; plastic
+rocking horse|toy horse.* > rocking horse; children; kids room; wood
+.*(train|toy car|toy robot|boat|space shuttle).* > toy vehicle; children; kids room; plastic
+rubber duck.* > bath toy; children; bathroom, kids room; rubber
+pirate treasure map > map; decoration; kids room; paper
+toy.*|wooden duck|moo box > toy; children; kids room; plastic
+
+## Hobby
+.*(dumbbell|kettlebell|weight plate|barbell|weight bench).* > weights; sport; gym; metal
+rowing machine|treadmill|exercise bike|gym rack|pull-up bars > gym machine; sport; gym; metal
+yoga mat|gym mat > mat; sport; gym; rubber
+gym bench > bench; sport; gym; leather
+gym mirror > mirror; sport; gym; glass
+exercise ball|punching bag|wall bracket for a punching bag > gym equipment; sport; gym; rubber
+american football|baseball|basketball|football.*|skittle ball|tennis ball > ball; sport; hobby room, garden; leather
+baseball bat|basketball backboard.* > sports gear; sport; garden, hobby room; wood
+baseball cap > hat; clothing; bedroom, hallway; fabric
+paintbrush > paint; art; hobby room; wood
+rack for paint pots > shelf; art; hobby room; wood
+(small )?paint (pot|bottle) > paint; art; hobby room; plastic
+.*(paint tube|paint bottle|paint pot|paintbrush|palette|water pot|airbrush|palette knife).*|painter's.*|artist's palette > paint; art; hobby room; metal
+easel > easel; art; hobby room; wood
+sketch.* > document; art; hobby room; paper
+craft knife > tool; art; hobby room; metal
+glass jar > jar; art; hobby room; glass
+.*guitar amplifier.*|guitar (speaker cabinet|pedal board)|flight case.*|.*four-track.*|cassette tape.* > music gear; music; hobby room; plastic
+guitar (case|stand) > music gear; music; hobby room; leather
+.*guitar > guitar; music; hobby room, bedroom; wood
+drum.* > drum; music; hobby room; wood
+(electric |grand )?piano.* > piano; music; living room, hobby room; wood
+microphone.*|desk microphone|metronome > music gear; music; hobby room; metal
+zither > instrument; music; living room, hobby room; wood
+jukebox > jukebox; music; restaurant, hobby room; metal
+box of records|gold record.*|record sleeve > record; music; living room, hobby room; plastic
+arcade machine > arcade machine; game; hobby room, restaurant; wood
+board game box|chess.* > board game; game; living room, hobby room; wood
+cornhole bag > board game; game; garden; fabric
+dart.* > darts; game; hobby room, restaurant; wood
+game con.* > game console; electronics; living room, bedroom; plastic
+playing card|tarot card > playing cards; game; living room, hobby room; paper
+pool.* > pool; game; hobby room; wood
+cat (shelf|steps).* > cat furniture; pet; living room; wood
+cat.*|cushion with cat scratches > cat furniture; pet; living room; fabric
+crystal ball|stand for a crystal ball > crystal; decoration; living room, attic; glass
+desk mat > mat; stationery; office; rubber
+dressmaker's dummy|mannequin.*|wooden mannequin > mannequin; art; hobby room, attic; fabric
+gun case > weapon; hardware; garage, basement; plastic
+roll of fabric|sewing.*|spool of thread|wicker basket for yarn > sewing; art; hobby room; fabric
+spyglass|telescope > telescope; decoration; bedroom, attic; metal
+typewriter > typewriter; electronics; office; metal
+
+## Garage
+drill|jigsaw|sander > power tool; hardware; garage; plastic
+caulk|paint.*|spray paint|roll of tape > paint; hardware; garage; metal
+paintbrush > tool; hardware; garage; wood
+kid's bicycle > bicycle; vehicle; garage, garden; metal
+pine cone > pine cone; nature; garden, living room; -
+bag of charcoal|lump of coal.* > fuel; hardware; garage, basement; -
+.*firewood.* > firewood; nature; living room, garden; wood
+box of matches > matches; hardware; living room, kitchen; cardboard
+gas (bottle|cylinder)|oil can.* > fuel; hardware; garage; metal
+board with tool hooks|bench vice|.*workbench.*|work table.* > workbench; furniture; garage; wood
+boards nailed.*|sheet of plywood|small plank|wooden plank|wood shavings > planks; building; garage, attic; wood
+bollard|parking block|traffic barrel|wooden road block > road block; outdoor; street; metal
+car (tyre|wheel) > wheel; vehicle; garage; rubber
+car > car; vehicle; garage, street; metal
+van > van; vehicle; garage, street; metal
+.*cog.*|small disc wheel > cog wheel; hardware; garage; metal
+coil of rope > rope; hardware; garage; fabric
+dumpster > bin; container; street; metal
+electricity substation > electricity box; outdoor; street; metal
+fire (alarm|bell) > alarm; electronics; hallway; metal
+fire (blanket|extinguisher|hose).* > fire extinguisher; hardware; hallway, kitchen; metal
+fire hydrant > hydrant; outdoor; street; metal
+fume extractor box > outdoor unit; appliance; garage; metal
+.*hose.* > garden hose; hardware; garden, garage; rubber
+hand truck|.*trolley.* > trolley; furniture; garage; metal
+laundry cart.* > trolley; furniture; laundry; metal
+.*ladder|step stool > ladder; hardware; garage, attic; wood
+number plate > sign; decoration; garage; metal
+speed limit sign.* > sign; outdoor; street; metal
+pallet > pallet; container; garage; wood
+(storage|work) rack > shelf; furniture; garage, basement; metal
+tool bin|toolbox > toolbox; hardware; garage; metal
+tool cabinet|workshop drawers > drawers; furniture; garage; metal
+workshop mat > mat; textile; garage; rubber
+.* > tool; hardware; garage; metal
+
+## Garden
+barbecue.* > barbecue; outdoor; garden; metal
+garden gnome > garden ornament; outdoor; garden; ceramic
+lawnmower > garden tool; outdoor; garden, garage; metal
+(folding garden|picnic|round concrete picnic|round garden) table > table; furniture; garden; wood
+bag of compost > plant pot; outdoor; garden; plastic
+(clay flower pot|plant pot).* > plant pot; outdoor; garden, living room; ceramic
+flower box.*|long plant box.* > flower; nature; garden; -
+.*(fence|picket|railing|lattice|fence post|banister).* > fence; outdoor; garden; wood
+.*gate.* > gate; outdoor; garden, street; metal
+garden arch.*|pergola post|wooden post|parasol.* > garden structure; outdoor; garden; wood
+garden shed > shed; outdoor; garden; wood
+bird feeder.* > garden ornament; outdoor; garden; metal
+chopping block|.*(tree )?stump.*|fallen (log|branch).*|stick|tree roots > log; nature; garden; wood
+.*(boulder|rock).*|stepping stone > rock; nature; garden; stone
+paving.*|drain.* > paving; outdoor; garden, street; stone
+clock tower|head of a windmill > tower; outdoor; street; metal
+fountain > fountain; outdoor; garden, street; stone
+fireplace screen|fireplace shovel > fireplace tool; building; living room; metal
+garden hose.*|watering can.* > watering can; outdoor; garden; metal
+garden shears|gardening gloves.*|hand (fork|rake)|hoe|pitchfork|rake|.*shovel.*|spade|wheelbarrow > garden tool; outdoor; garden, garage; metal
+mailbox.* > mailbox; outdoor; street, garden; metal
+(metal dustbin|wheelie bin).* > bin; container; garden, street; plastic
+power pole|roadside utility box > electricity box; outdoor; street; metal
+roll of wire mesh > fence; outdoor; garden, garage; metal
+street name sign.* > sign; outdoor; street; metal
+.*(fern|ivy|climbing plant|vine).* > plant; nature; garden, living room; -
+cactus.* > plant; nature; garden, living room; -
+.*palm (tree|leaf).* > tree; nature; garden, street; -
+umbrella plant.*|potted.*|low green plant|small tree with.*|weeping fig.* > plant; nature; living room, office; -
+.*(bush|hedge|shrub).* > bush; nature; garden; -
+.*tree.* > tree; nature; garden, street; -
+.*grass.*|weeds|.*clover.*|row of corn > grass; nature; garden; -
+fallen leaves|pile of leaves > leaves; nature; garden; -
+.*flowers?.*|daisy patch|yellow lupins|wild ginger > flower; nature; garden; -
+.* > plant; nature; living room, office; -
+
+## Outside
+heap of leaves > leaves; nature; garden; -
+.*(fence|garden wall).* > fence; outdoor; garden; wood
+street lamp > street light; lighting; street; metal
+power pole.* > electricity box; outdoor; street; metal
+mailbox > mailbox; outdoor; street, garden; metal
+wheelie bin > bin; container; garden, street; plastic
+road block > road block; outdoor; street; concrete
+parked car > car; vehicle; street, garage; metal
+parked van > van; vehicle; street, garage; metal
+windmill > tower; outdoor; garden; metal
+camp gate.* > gate; outdoor; campsite; wood
+.*stump > log; nature; garden, campsite; wood
+.*rock.* > rock; nature; garden; stone
+.*(bush|shrub|hedge).* > bush; nature; garden; -
+.*fern > plant; nature; garden; -
+.*(grass|corn).* > grass; nature; garden; -
+mountains|neighbour house|trees far away|forest far away > scenery; outdoor; street; -
+.* > tree; nature; garden, street; -
+
+## School
+abacus > toy; children; classroom, kids room; wood
+.*flag.*|(basketball team |library )?banner.*|sports pennant|pennant.* > flag; decoration; classroom, gym; fabric
+basketball > ball; sport; gym; rubber
+bleachers > bench; sport; gym; wood
+basketball hoop.*|scoreboard > sports gear; sport; gym; metal
+(small )?(blackboard|chalkboard|whiteboard) > blackboard; stationery; classroom; wood
+globe > globe; decoration; classroom, office; plastic
+lectern > desk; furniture; classroom, church; wood
+library sign > sign; decoration; library; wood
+library step stool > step stool; furniture; library; wood
+.*lockers?.* > locker; furniture; classroom, hallway; metal
+notice board > notice board; stationery; office, hallway; wood
+pavement sign > sign; outdoor; street, restaurant; wood
+pair of compasses > ruler; stationery; classroom, office; metal
+pencil holder|piece of chalk > pen; stationery; classroom, office; metal
+school chair.* > chair; furniture; classroom; wood
+(school|teacher's) desk.* > desk; furniture; classroom; wood
+trophy display case > display cabinet; furniture; classroom, hallway; wood
+wooden stage > stage; building; classroom; wood
+world map.* > map; decoration; classroom, office; paper
+
+## Medical
+hospital bed.* > bed; medical; hospital; metal
+hospital screen.* > folding screen; medical; hospital; fabric
+medical cabinet.* > cabinet; medical; hospital; metal
+(morgue|embalming).* > medical table; medical; hospital; metal
+operating lamp > lamp; medical; hospital; metal
+puddle of water|spill > puddle; cleaning; bathroom, hospital; -
+wheelchair > wheelchair; medical; hospital; metal
+(glass vial|medicine bottle).* > medicine; medical; bathroom, hospital; glass
+(allergy tablets|ibuprofen|paracetamol).* > medicine; medical; bathroom, hospital; cardboard
+aspirin.* > medicine; medical; bathroom, hospital; plastic
+box of plasters|first aid kit|roll of bandage > first aid; medical; bathroom, hospital; plastic
+.* > medical tool; medical; hospital; metal
+
+## Prison
+cell wall desk.*|cell wall table.* > desk; furniture; prison; metal
+cell wall shelf > shelf; furniture; prison; metal
+(belt barrier|metal detector|parking barrier).* > barrier post; building; prison, street; metal
+dish tub > box; container; prison; plastic
+guard booth > shed; building; prison; metal
+handcuffs > handcuffs; hardware; prison; metal
+keypad > alarm; electronics; prison, office; plastic
+prison cell set.* > bed; furniture; prison; metal
+prison food tray > tray; kitchenware; prison; metal
+prison mail shelves > shelf; furniture; prison, office; metal
+prison table.*|wall table > table; furniture; prison; metal
+restraint chair > chair; medical; prison, hospital; metal
+steel toilet.* > toilet; furniture; prison; metal
+
+## Camping
+bear trap > trap; camping; campsite, garage; metal
+.*fishing rod > fishing gear; camping; campsite, garage; wood
+burnt log|campfire|firewood holder > campfire; camping; campsite; wood
+camping chair > chair; camping; campsite, garden; fabric
+(camping|folding) table > table; camping; campsite, garden; plastic
+camping lantern > lamp; camping; campsite, garage; metal
+camping stove|mess tin|skewer.* > camping kitchen; camping; campsite; metal
+campsite gate sign > gate; outdoor; campsite; wood
+canoe|canoe paddle|oar > boat; vehicle; campsite, garage; wood
+circle of logs.*|log to sit on|log stool > bench; camping; campsite, garden; wood
+cooler box > cool box; camping; campsite, garage; plastic
+cornhole game board|ring.* > board game; game; garden, campsite; wood
+hanging net.* > sea decoration; decoration; garage, hallway; fabric
+jerry can > fuel; hardware; garage, campsite; metal
+marshmallow.* > snack; food; campsite, kitchen; -
+rolled-up windbreak|windbreak > windbreak; camping; campsite, garden; fabric
+.*(sleeping (bag|mat|roll)).* > sleeping bag; camping; campsite; fabric
+tent peg > tool; camping; campsite; metal
+.*tent.* > tent; camping; campsite, garden; fabric
+thermos flask > drink; camping; campsite, kitchen; metal
+
+## Building parts
+air duct.*|vent.* > vent; building; office, basement; metal
+archway|door frame|white door.* > door; building; hallway; wood
+attic hatch > door; building; attic, hallway; wood
+.*(steps|staircase).* > stairs; building; hallway; wood
+banister.*|handrail|white handrail > railing; building; hallway; wood
+.*window shutter.* > window; building; garden; wood
+bathroom window > window; building; bathroom; wood
+kitchen window > window; building; kitchen; wood
+basement window > window; building; basement; wood
+attic window|round church window > window; building; attic, church; wood
+.*window.* > window; building; living room, bedroom; wood
+broken tiles > rubble; building; basement; ceramic
+copper pipe|drainpipe|water pipe.*|drain grate > pipe; building; basement, garage; metal
+(electricity|fuse).* > electricity box; building; garage, basement; metal
+fireplace.*|hearth stone.*|wood burner.* > fireplace; building; living room; stone
+pillar|wooden ceiling beam|wooden tower frame > pillar; building; living room; wood
+power socket > socket; building; living room, bedroom; plastic
+radiator > radiator; building; living room, bedroom; metal
+smoke detector > alarm; electronics; hallway, bedroom; plastic
+wooden (decking|platform) > decking; building; garden; wood
+
+## *
+.*stairs.*|.*staircase.* > stairs; building; hallway; wood
+invisible wall > wall panel; building; -; -

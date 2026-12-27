@@ -1,0 +1,10 @@
+room Shower room | group Bathroom | 2.5 x 2.5 | wall paint-ice | floor lino-cross
+shower-cubicle-1m-off corner NW
+toilet-2 wall N 1.8
+bathroom-sink-2 wall E 0.9
+bathroom-mirror wall E 0.9 height 1.15
+bathroom-toiletries-toothbrush on bathroom-sink-2
+bathroom-toiletries-bath-mat at 0.7 1.1
+laundry-basket-2 corner WS
+towel-hanging-2 wall W 1.05 height 1.1
+bathroom-bin corner EN

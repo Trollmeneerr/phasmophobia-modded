@@ -1,0 +1,49 @@
+# Built files
+bin/
+obj/
+.vs/
+.dotnet/
+.agents/
+*.dll
+*.exe
+*.pdb
+*.zip
+*.log
+# Music that may not be shared
+*.mp3
+# Never: keys and personal settings
+*.dat
+*.pfx
+*.key
+server-key.txt
+PrivateServer.json
+packages/PackageMaker.ini
+# Copies of the game, old versions and large work files
+/_archive/
+/_mapmaker_work/
+
+/packages/package/build/
+/packages/package/Phasmophobia Modded Setup/
+/packages/replaced/
+/packages/server/
+# Only on this PC: tests and notes
+*.md
+!/README.md
+*.Tests/
+/PrivateServer/launcher/tests/
+/MapMaker/Tools/packs/findtest.cs.txt
+# Only for friends: not in the public package
+/TwitchIntegration/
+/PhasmophobiaHelper/
+/GhostAIDebug/
+# One script in the repo, build.cmd; the others are for this PC
+/dist/
+*.ps1
+*.sh
+*.cmd
+!/build.cmd
+# Package Maker and what was published: only the pictures and fonts are needed by the launcher
+/packages/releases/
+/packages/maker/*
+!/packages/maker/assets/
+/packages/package/file-hashes*

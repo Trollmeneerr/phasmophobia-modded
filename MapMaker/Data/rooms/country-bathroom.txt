@@ -1,0 +1,10 @@
+room Country bathroom | group Bathroom | 3.5 x 3 | wall white | floor concrete
+bath-tub corner WN
+bathroom-sink-3 wall N 1.65
+toilet-closed wall N 2.7
+toilet-paper wall E 2.4
+bath-mat-2 at 1.3 1.7 turn 90
+clothes-basket corner ES
+towel-2 at 1.5 0.7
+plant-2 corner WS
+picture-frame-5 wall E 1.5 height 1.4 size 0.7

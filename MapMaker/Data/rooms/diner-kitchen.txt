@@ -1,0 +1,28 @@
+room Diner kitchen | group Diner | 8 x 5 | wall tiles-small | floor tiles-brown | ceiling office
+kitchen-modular-kit-counter-hob wall N 0.7
+kitchen-modular-kit-counter-griddl beside kitchen-modular-kit-counter-hob right
+kitchen-modular-kit-counter-fryer beside kitchen-modular-kit-counter-griddl right
+kitchen-modular-kit-counter-flat beside kitchen-modular-kit-counter-fryer right
+convection-oven on kitchen-modular-kit-counter-flat
+kitchen-dishwasher-station wall N 5.6
+kitchen-worktable at 2.6 2.1
+kitchen-worktable at 4.2 2.1
+cutting-board-large on kitchen-worktable -0.3 0
+chef-knife on kitchen-worktable 0 0
+onion-2 on kitchen-worktable 0.3 0.05
+mixer on kitchen-worktable 0.6 0
+fridge-2 corner WS
+drinks-fridge wall W 1.8
+metal-shelf wall E 3.9
+bulk-ketchup on metal-shelf -0.3 0 shelf 3
+bulk-mustard on metal-shelf 0 0 shelf 3
+bulk-flour on metal-shelf 0 0 shelf 2
+bulk-salt on metal-shelf 0.35 0 shelf 3
+cooking-oil on metal-shelf -0.35 0.05 shelf 2
+kitchen-tray-trolley-2 wall W 3.3
+kitchen-wall-cabinet-closed wall N 3.2 height 1.5
+wash-hands-sign wall N 7.3 height 1.6
+mop-bucket at 6.6 0.6
+bin-3 wall S 2.6
+lamp-4 ceiling 2.6 3
+lamp-4 ceiling 5.6 3

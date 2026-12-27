@@ -1,0 +1,21 @@
+room Abandoned kitchen | group Kitchen | 5 x 4.5 | wall plaster-old | floor tiles-checker | ceiling plaster-old
+old-fridge-dirty corner NW
+side-cabinet-dirty beside old-fridge-dirty right 0.1
+oven-dirty beside side-cabinet-dirty right 0.05
+kitchen-sink-2 beside oven-dirty right 0.02
+plate-stack-2 on side-cabinet-dirty -0.3 0
+clay-pot-dirty on side-cabinet-dirty 0.3 0
+bottle-dirty-2 on side-cabinet-dirty 0 0.1
+plate-dirty-3 on kitchen-sink-2 0 -0.1
+table-3 at 2.6 1.6 turn 7
+plate-dirty-2 on table-3 0.3 0
+candelabra-base-dirty on table-3 0 0
+dining-chair-b-broken at 1.3 0.9 face NE
+dining-chair-4 at 3.6 2.4 face W turn 15
+crate-small corner EN
+shelf-dirty wall E 2.6 height 1.3
+mixing-bowl-dirty on shelf-dirty 0 0 shelf 2
+newspaper-dirty at 1.6 2.9
+food-can at 3.9 1.0
+crumpled-cardigan at 4.4 0.5
+newspaper-dirty at 0.8 1.8

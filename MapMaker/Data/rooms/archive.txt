@@ -1,0 +1,20 @@
+room Archive | group Work | 5 x 5 | wall plaster-ochre | floor mosaic-brown | ceiling school
+garage-shelves-3 wall N 0.9 size 0.94
+garage-shelves-3 beside garage-shelves-3 right 0.05 size 0.94
+garage-shelves-3 beside garage-shelves-3 right 0.05 size 0.94
+archive-drawers wall E 3
+archive-drawers beside archive-drawers right
+archive-drawers beside archive-drawers right
+file-cabinet-6 beside archive-drawers right
+file-cabinet-5 beside file-cabinet-6 right
+folder-set-3 on archive-drawers
+library-card-catalog-3 wall W 2.6
+library-table at 2.2 2.2
+library-chair before library-table S
+lamp-desk-4 on library-table 0.4 0.4
+folder-set-2 on library-table -0.3 0.3
+newspapers on library-table 0.1 -0.1
+book-stack-17 at 3.4 3.2
+cardboard-box-b-open-books-3 wall S 1.2
+box-portable-5 corner WS
+lamp ceiling 2.2 2.2

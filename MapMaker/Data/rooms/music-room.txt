@@ -1,0 +1,20 @@
+room Music room | group Hobby | 6 x 5 | wall paint-teal | floor carpet-purple
+rug-3 at 3 2.6
+drumkit wall N 3.8
+guitar-amp wall W 3.9
+guitar-amp-2 on guitar-amp
+guitar-amp-3 wall W 2.9 height 0
+electric-guitar wall W 2.1
+speaker wall E 4.2
+keyboard wall E 2.4
+mic-stand at 2.6 2.6
+pedal-board-2 at 2.3 2.2 height 0
+instrument-case wall S 1.2
+guitar-case-2 on instrument-case
+acoustic-guitar wall W 0.5
+band-poster-11 wall N 1.2
+band-poster-6 wall N 2.0
+band-poster-12 wall W 2
+band-poster-3 wall E 3.3
+band-poster-9 wall E 1.4
+hanging-bulb-0-2 ceiling 3 2.5

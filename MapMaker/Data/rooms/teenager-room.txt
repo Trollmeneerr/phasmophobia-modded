@@ -1,0 +1,22 @@
+room Teenager's room | group Bedroom | 4.5 x 4.5 | wall paint-blue | floor carpet-purple
+rug at 2.2 1.9 size 0.8
+gamer-bed corner NW
+gamer-desk corner NE
+gaming-chair at 2.95 2.85 face E
+gaming-monitor-horizontal at 4.1 3.1 face W height 0.73
+gaming-keyboard at 3.8 3.1 face W height 0.73
+gaming-pc at 4.1 2.4 face W height 0.73
+gaming-poster wall N 1.0
+gaming-poster-2 wall N 1.8
+band-poster-10 wall E 3.2
+band-poster-6 wall W 2.6
+electric-guitar wall E 1.6
+guitar-amp corner ES
+bean-bag-chair-2 at 0.8 0.8 face NE
+game-console at 2.2 1.6
+console-b-controller at 2.6 1.7
+pizza-box-stack at 1.7 1.3 size 0.7
+energy-drink-open at 2.4 1.2
+clothes-pile-medium at 1.4 2.3 size 0.7
+side-board-narrow wall S 1.9
+tv-2 on side-board-narrow size 0.8

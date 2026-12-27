@@ -1,0 +1,69 @@
+id	what	field	value
+cab1	its real front looks north at angle 0, not south	front	0
+cab2	its real front looks north at angle 0, not south	front	0
+cab3	its real front looks north at angle 0, not south	front	0
+cab4	its real front looks north at angle 0, not south	front	0
+cab5	its real front looks north at angle 0, not south	front	0
+sink	its real front looks north at angle 0, not south	front	0
+wall6	its real front looks north at angle 0, not south	front	0
+wall7	its real front looks north at angle 0, not south	front	0
+wall8	its real front looks north at angle 0, not south	front	0
+wall9	its real front looks north at angle 0, not south	front	0
+tall10	its real front looks north at angle 0, not south	front	0
+tall11	its real front looks north at angle 0, not south	front	0
+tall12	its real front looks north at angle 0, not south	front	0
+tall13	its real front looks north at angle 0, not south	front	0
+heater	its real front looks north at angle 0, not south	front	0
+vacuum	its real front looks north at angle 0, not south	front	0
+lawnmower	its real front looks north at angle 0, not south	front	0
+caulk	its real front looks north at angle 0, not south	front	0
+rockinghorse	its real front looks north at angle 0, not south	front	0
+dollhouse	its real front looks north at angle 0, not south	front	0
+slipper	its real front looks north at angle 0, not south	front	0
+vacuum2	its real front looks west at angle 0, not south	front	270
+artdesk	its real front looks west at angle 0, not south	front	270
+sander	its real front looks west at angle 0, not south	front	270
+sugar	its real front looks west at angle 0, not south	front	270
+flour	its real front looks west at angle 0, not south	front	270
+card1	its real front looks west at angle 0, not south	front	270
+card2	its real front looks west at angle 0, not south	front	270
+boots	its real front looks west at angle 0, not south	front	270
+heels	its real front looks west at angle 0, not south	front	270
+lowshelf	its real front looks west at angle 0, not south	front	270
+remote	its real front looks west at angle 0, not south	front	270
+teddy	its real front looks east at angle 0, not south	front	90
+phone	its real front looks east at angle 0, not south	front	90
+bigframe	its real front looks east at angle 0, not south	front	90
+frame	its real front looks east at angle 0, not south	front	90
+frame2	its real front looks east at angle 0, not south	front	90
+lighthouse	its real front looks east at angle 0, not south	front	90
+fan	its real front looks east at angle 0, not south	front	90
+gnome	its real front looks east at angle 0, not south	front	90
+paintpot	its real front looks east at angle 0, not south	front	90
+book1	its real front looks east at angle 0, not south	front	90
+book2	its real front looks east at angle 0, not south	front	90
+sink	size from the vertices is a bit different (sink: with its tap)	w h d	1.21 1.06 0.48
+largebear	size from the vertices is a bit different (sink: with its tap)	w h d	0.96 0.87 0.93
+teddy	size from the vertices is a bit different (sink: with its tap)	w h d	0.24 0.33 0.26
+swatter	size from the vertices is a bit different (sink: with its tap)	w h d	0.37 0.01 0.24
+heater	size from the vertices is a bit different (sink: with its tap)	w h d	0.57 1.93 0.65
+rowing	size from the vertices is a bit different (sink: with its tap)	w h d	2.08 0.84 0.61
+kidsbox	is a purple pyramid, not a box	name	Toy pyramid
+kidsbox2	is a plain blue block	name	Blue toy block
+tomato	mouldy, as in the game: fine		
+bigframe	only a frame with glass, without a picture in it	name	Empty picture frame
+# second batch: catalogue of 00:53 (4771 assets), sheets Seats 1, Kitchen 1, Decoration 1 only; not processed by the index
+brass-serving-tray-2	a tray and a loose pepper mill 3 metres apart: junk	remove	
+big-spoon-dirty	stands up slanted, should lie down	r	
+boning-knife	stands up slanted, should lie down	r	
+bar-counter-2	long side runs north-south; probably needs a quarter turn	front	
+big-frame	plain grey, looks like the back or a frame without a picture	name	Empty big frame
+big-frame-14	a wall picture that is marked Top	stands	Wall
+big-frame-15	a wall picture that is marked Top	stands	Wall
+bedroom-furniture	seems to be a doll's house bed (0.47 m)	name	
+attic-cloth-9	a table with a cloth over it, not only a cloth	name	
+dumbbell	pieces.json has only the bar; the catalogue size is of the whole dumbbell, so the picture is of half a thing	renderers	
+light-charge	nothing to see, no picture	remove	
+top-window..top-window-32, window-2, window-glass	only a pane of glass: invisible picture, junk to a player	remove	
+graffiti-*	dark writing on nothing: nearly invisible picture (the picture needs a light background, not the index)		
+grandfather-clock-broken, interior-lights, wood-trim, broken-bathtub, food-and-drink	nearly empty picture, not looked into		

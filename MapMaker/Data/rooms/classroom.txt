@@ -1,0 +1,27 @@
+room Classroom | group School | 8 x 7 | wall tiles-yellow | floor wood-gym | ceiling school
+blackboard-small wall N 4
+teacher-table-3 at 4 5.6 face N
+teacher-chair before teacher-table-3
+globe on teacher-table-3 0.55 0
+notebook-stack-big on teacher-table-3 -0.5 0.1
+book-107 on teacher-table-3 -0.15 -0.1
+student-desk at 1.8 4 face N
+student-desk-b-plastic-blue at 3.2 4 face N
+student-desk at 4.6 4 face N
+student-desk-b-plastic-red at 6 4 face N
+student-desk-b-plastic-red at 1.8 2.7 face N turn 6
+student-desk at 3.2 2.7 face N
+student-desk-b-plastic-blue at 4.6 2.7 face N turn -8
+student-desk at 6 2.7 face N
+student-desk at 1.8 1.4 face N
+student-desk-b-plastic-red at 3.2 1.4 face N
+student-desk at 6 1.4 face N turn 12
+bookcase-3 corner WN
+bookcase-3 beside bookcase-3 left
+map-5 wall E 4.5
+archive-drawers corner NE
+archive-drawers beside archive-drawers left
+folder-set on archive-drawers
+clock-5 wall N 6 height 1.9
+trash-can-small corner SE
+flag wall N 1.6

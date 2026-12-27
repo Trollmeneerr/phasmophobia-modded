@@ -1,0 +1,99 @@
+house Primary school | Classrooms, a gym and a library on both sides of the locker hall; many ways round
+outside woodroad
+shell brick
+roof flat
+room School entrance | 5 x 5 | at 8 9 | wall tiles-blue | floor mosaic-blue | ceiling school
+notice-board-office wall W 1.2 height 1.1
+bench-5 wall W 1.2
+chair-8 wall E 4.2
+map-5 wall N 1.8
+library-card-catalog-3 wall S 4.2
+globe on library-card-catalog-3
+plant-9 corner NW
+flag wall W 3.8
+lamp ceiling 2.5 2.5
+put Locker hall at 13 9.5
+room East hall | 2.5 x 15.5 | at 23 5 | wall paint-grey | floor concrete
+locker-9 wall W 14.6
+locker-8 beside locker-9 left
+locker-9 beside locker-8 left
+locker-7 beside locker-9 left
+locker-8 beside locker-7 left
+bench-5 wall E 13.6
+drinking-fountain wall E 4
+sign-exit wall S 1.2 height 2.1
+trash-can-big corner ES
+pennants-7 wall W 8
+book-heap-2 at 1.4 12
+lamp ceiling 1.2 3
+lamp ceiling 1.2 8
+lamp ceiling 1.2 13
+put Classroom at 15 13.5
+hide-filing-cabinets wall N 6.0
+put Classroom at 13 2.5 turn 180 wall cream
+put School gym at 25.5 5 turn 90
+put Science room at 18.5 20.5
+put Staff room at 9 14
+hide-filing-cabinets-2 wall S 3.6
+room Caretaker's room | 2 x 4.5 | at 21 5 | wall offwhite | floor concrete-brown
+garage-shelves-3 wall S 1 size 0.92
+trash-can-big at 1.6 4.1
+lamp ceiling 1 2
+room Toilets | 5 x 4 | at 8 5 | wall paint-ice | floor mosaic-blue
+toilet-urinal wall S 0.7
+toilet-urinal wall S 1.4
+toilet-urinal wall S 2.1
+toilet-urinal wall S 3.6
+metal-table-2 wall E 1.2
+metal-table-2 beside metal-table-2 left
+trash-can-small corner EN
+lamp ceiling 2.5 2
+room School library | 7 x 6 | at 26.5 17 | wall plaster-ochre | floor carpet | ceiling school
+bookcase-3 wall N 1.6
+bookcase-3 beside bookcase-3 right
+bookcase-3 beside bookcase-3 right
+bookcase-3 beside bookcase-3 right
+library-banner wall N 6 height 0.7
+bookcase-3 at 4 2.2 face N
+bookcase-3 at 5 2.2 face N
+bookcase-3 at 4 1.85 face S
+bookcase-3 at 5 1.85 face S
+library-table at 2.2 3.4
+library-chair before library-table N
+library-chair before library-table S
+library-chair before library-table W
+book-stack-17 on library-table 0.3 0.3
+book-86 on library-table -0.2 -0.2
+lamp-desk-4 on library-table -0.3 0.35
+library-table at 4.9 4.1
+library-chair before library-table W
+library-chair before library-table E turn 20
+book-stack-16 on library-table 0.2 0
+book-heap at 3 0.8
+library-banner wall E 2.6
+library-card-catalog-3 wall E 4.6
+notebook-stack-big on library-card-catalog-3
+lamp ceiling 2.4 3
+lamp ceiling 5 3
+door 8 11.5
+passage 13 11.5
+passage 23 11.5
+door 17.6 13.5
+door 23 15.7
+door 18.4 9.5
+door 21 7
+door 23 7
+passage 25.5 11.5
+door 24.3 20.5
+door 11.2 14
+door 15 15
+door 10.5 9
+door 26.5 21.5
+door 27.7 17
+breaker 21.1 8.6
+closet 25.5 26.5
+closet 34.5 13.8
+closet 27 5
+closet 18.8 2.5
+closet 9 14.9
+closet 8 6.2

@@ -1,0 +1,8 @@
+room Small toilet | group Bathroom | 1.5 x 2 | wall paint-ice | floor lino-cross
+toilet-2 wall N 0.75
+bathroom-toiletries-toilet-roll at 0.35 1.3
+bathroom-bin at 1.2 1.2
+picture-frames-14 wall W 0.9
+towel-hanging-3 wall E 0.5 height 1.0
+door-mat at 0.75 0.8 size 0.8
+toilet-cleaner at 0.35 1.6

@@ -1,0 +1,23 @@
+room Hospital ward | group Medical | 8 x 6 | wall plaster-green | floor lino-green
+infirmary-bed wall N 1.4
+infirmary-bed-2 wall N 4
+infirmary-bed wall N 6.6
+screen-4 at 2.7 4.8 face W
+screen-4 at 5.3 4.8 face W
+trolley-2 wall S 1.2
+stethoscope on trolley-2 -0.2 0
+bandage on trolley-2 0.2 0
+large-medicine-bottle on trolley-2 0.4 0.1
+file-cabinet-4 wall S 2.3
+clipboard-filled on file-cabinet-4
+file-cabinet-4 wall E 2.6
+syringe-3 on file-cabinet-4
+chair-5 at 7 2 face W
+wheelchair at 5.8 0.9 face W
+toilet-sink wall S 6.9
+soap-dispenser-3 wall S 7.6 height 1.2
+sign-infirmary wall S 4.9 height 1.5
+radiator-lg wall W 4.2
+garbage-bin corner SE
+lamp-4 ceiling 2.5 3
+lamp-4 ceiling 5.5 3

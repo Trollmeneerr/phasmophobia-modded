@@ -1,0 +1,27 @@
+room Locker hall | group School | 10 x 4 | wall tiles-blue | floor mosaic-blue | ceiling school
+locker-9 wall N 0.5
+locker-8 beside locker-9 right
+locker-9 beside locker-8 right
+locker-7 beside locker-9 right
+locker-8 beside locker-7 right
+locker-9 beside locker-8 right
+locker-8 beside locker-9 right
+locker-9 wall N 6.3
+locker-8 beside locker-9 right
+locker-7 beside locker-8 right
+locker-9 beside locker-7 right
+locker-8 beside locker-9 right
+locker-9 beside locker-8 right
+locker-8 beside locker-9 right
+locker-9 beside locker-8 right
+bench-5 before locker-7 gap 0.9
+bench-5 at 2 2.3
+banner-3 wall S 2
+drinking-fountain wall S 7.6
+book-heap at 3.6 1.6
+back-pack-boy at 1 1.9
+basketball at 8.8 2
+trash-can-big corner SE
+clock-5 wall N 5.4 height 1.9
+pennants wall S 6.6
+pennants-2 wall N 3.3

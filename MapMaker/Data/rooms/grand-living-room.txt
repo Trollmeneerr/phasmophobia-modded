@@ -1,0 +1,29 @@
+room Grand living room | group Living | 8 x 6 | wall wood-wainscot | floor wood-dark
+rectangle-large-rug-3 at 2.7 2.8
+fireplace-2 wall N 2.7
+painting-frame-1c wall N 2.7 height 1.4 size 0.9
+sofa-3 at 2.7 1.3 face N
+coffee-table-5 at 2.7 2.55
+book-stack-a-mixed on coffee-table-5 0.2 0
+teacup-2 on coffee-table-5 -0.2 0.05
+arm-chair-b-leather at 0.9 3.2 face E
+arm-chair-b-leather at 4.5 3.2 face W
+farmhouse-cushion-off-white on sofa-3 -0.7 0
+farmhouse-cushion-red-2 on sofa-3 0.7 0
+framed-photo-landscape wall N 1.2
+framed-photo-landscape-3 wall N 4.2
+fire-poker-stand beside fireplace-2 right 0.1
+grandfather-clock wall N 5.1
+piano-2 at 6.7 4.7 face S
+globe-bar corner SW
+display-cupboard wall E 1.0
+books-x-10a on display-cupboard 0 0 shelf 4
+books-x-7b on display-cupboard 0.1 0 shelf 5
+books-x-3a on display-cupboard -0.2 0 shelf 6
+display-cupboard wall E 2.15 as b2
+books-x-10b on b2 0 0 shelf 5
+books-x-7b on b2 0 0 shelf 6
+teapot-2 on b2 0 0 shelf 4
+floor-lamp-4 corner WN
+vase-1a corner SE
+painting-frame-2b wall S 5.5 height 1.1

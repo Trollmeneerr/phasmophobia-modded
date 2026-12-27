@@ -1,0 +1,15 @@
+id	of	name	group	border	depth	iron	upright	level
+school-single				0.06	0.3		-0.005:0.09	0.41:0.05;0.845:0.08;1.31:0.11
+school-broken				0.06	0.3		-0.005:0.09	0.41:0.05;0.845:0.08;1.31:0.11
+school-shards				0.06	0.3		-0.005:0.09	0.41:0.05;0.845:0.08;1.31:0.11
+school-double				0.06	0.3		-0.665:0.09;0:0.64;0.685:0.09	0.41:0.05;0.845:0.08;1.31:0.11
+school-double-broken				0.06	0.3		-0.665:0.09;0:0.64;0.685:0.09	0.41:0.05;0.845:0.08;1.31:0.11
+prison				0.06	0.12		-0.45:0.15;0.45:0.15	
+cross	medium	Medium, cross	Small panes	0	0.06		0:0.035	0.67:0.035
+six	medium	Medium, six panes	Small panes	0	0.06		0:0.035	0.45:0.035;0.9:0.035
+small-cross	small	Small, cross	Small panes	0	0.06		0:0.035	0.62:0.035
+many	large	Large, many panes	Small panes	0	0.06		-0.715:0.03;-0.3575:0.03;0:0.03;0.3575:0.03;0.715:0.03	0.46:0.03;0.9:0.03
+columns	wide	Extra large, tall panes	Small panes	0	0.06		-0.693:0.04;0:0.04;0.693:0.04	1.35:0.04
+bars	medium	Medium, iron bars	Behind bars	0	0.024	iron	-0.5:0.022;-0.375:0.022;-0.25:0.022;-0.125:0.022;0.0:0.022;0.125:0.022;0.25:0.022;0.375:0.022;0.5:0.022	0.3:0.03;1.05:0.03
+bars-small	small	Small, iron bars	Behind bars	0	0.024	iron	-0.24:0.022;-0.12:0.022;0.0:0.022;0.12:0.022;0.24:0.022	0.25:0.03;0.73:0.03
+bars-large	large	Large, iron bars	Behind bars	0	0.024	iron	-0.9:0.022;-0.75:0.022;-0.6:0.022;-0.45:0.022;-0.3:0.022;-0.15:0.022;0.0:0.022;0.15:0.022;0.3:0.022;0.45:0.022;0.6:0.022;0.75:0.022;0.9:0.022	0.3:0.03;1.06:0.03

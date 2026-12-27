@@ -1,0 +1,17 @@
+room Pirate room | group Kids | 4.5 x 4 | wall panel | floor wood
+rug-9 at 2.4 1.8
+boat-bed corner NW
+childs-desk corner NE
+bar-wooden-stool before childs-desk size 0.6
+kids-table-lamp on childs-desk 0.15 0.1
+pencil-cup on childs-desk -0.15 0
+large-wooden-trunk-with-clasps wall E 1.4
+pirate-hat on large-wooden-trunk 0 0
+shark-plush at 1.8 1.4 face NE
+pirate-poster wall N 2.4 height 1.2
+rocking-horse at 3.1 0.8 face NW
+wooden-sword at 2.7 2.0 turn 30
+large-crate-two-closed corner SW
+board-game-one on large-crate-two-closed
+glass-float at 1.0 0.5
+medium-painting-2 wall S 2.0

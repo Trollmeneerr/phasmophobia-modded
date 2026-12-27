@@ -1,0 +1,21 @@
+room Old ward | group Medical | 10 x 6.5 | wall tiles | floor concrete
+bed-10 wall N 1.6 turn 0 as b1
+bed-11 wall S 1.6
+bed-13 wall N 4.4
+bed-8 wall N 6.6
+bed-13 wall S 7.6
+bed-7 wall N 8.7
+screen-6 at 3.2 5 face W
+small-medical-cabinet corner ES
+jar-1-filled on small-medical-cabinet 0.1 0
+syringe-3 on small-medical-cabinet -0.2 0
+wheelchair at 4.8 3.4 face SW
+trolley-3 at 5.8 1
+bandage on trolley-3
+heater-2 wall S 4.4
+picture-frame-8 wall N 3
+picture-frame-9 wall N 5.6
+poster-6 wall W 1.2
+poster-7 wall E 4.5
+lamp ceiling 3 3.2
+lamp ceiling 7 3.4

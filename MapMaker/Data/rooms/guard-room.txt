@@ -1,0 +1,19 @@
+room Guard room | group Prison | 5 x 4 | wall paint-office | floor tiles-grey | ceiling concrete
+table-cctv wall N 1.6
+pc-monitor on table-cctv
+mic-2 on table-cctv 0.6 -0.1
+chair-4 before table-cctv
+desk-1-custom-color wall N 3.6
+pc-complete on desk-1-custom-color -0.4 0
+clipboard-filled on desk-1-custom-color 0.4 -0.1
+handcuffs on desk-1-custom-color 0.7 0.1
+chair-4 before desk-1-custom-color
+locker-5 wall E 1.7
+file-cabinet-2 wall W 2.8
+file-cabinet-2 beside file-cabinet-2 left
+utility-box wall W 1.4
+speaker-2 wall S 1.2 height 2
+keypad wall S 2.4 height 1.3
+sign-central-control wall N 2.5 height 1.7
+garbage-bin corner SE
+lamp-4 ceiling 2.5 2

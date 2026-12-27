@@ -1,0 +1,27 @@
+room Pantry | group Utility | 3 x 3 | wall cream | floor wood
+shelf-16 wall N 0.9 as s1
+shelf-16 beside s1 right 0.05 as s2
+kitchen-jar-10 on s2 -0.3 0 shelf 3
+kitchen-jar-11 on s2 -0.1 0 shelf 3
+kitchen-jar-12 on s2 0.1 0 shelf 3
+kitchen-jar-6 on s2 0.3 0 shelf 3
+kitchen-jar-7 on s2 -0.25 0 shelf 2
+kitchen-jar-8 on s2 0 0 shelf 2
+kitchen-jar-9 on s2 0.25 0 shelf 2
+flour on s2 -0.2 0
+sugar on s2 0.1 0
+food-can-8 on s1 -0.3 0 shelf 3
+food-can-8 on s1 -0.15 0 shelf 3
+food-can-8 on s1 0.05 0.05 shelf 3
+food-can-8 on s1 0.25 0 shelf 3
+pottery-pot-4 on s1 -0.2 0 shelf 2
+pottery-pot-3 on s1 0.2 0 shelf 2
+cheese-slice-2 on s1 0 0 shelf 1
+butter-box on s1 0.3 0 shelf 1
+milk-bottle on s1 -0.2 0
+milk-bottle on s1 0 0.05
+food-basket wall W 1.4
+food-basket-3 beside food-basket left 0.05
+lamp ceiling 1.5 1.5
+pumpkin-2 at 2.5 0.5
+pumpkin-3 at 2.55 1

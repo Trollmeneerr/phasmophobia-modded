@@ -1,0 +1,32 @@
+room Library | group Work | 9 x 7 | wall wood-wainscot | floor wood-dark
+rectangle-large-rug-3 at 4.5 3.4
+display-cupboard wall N 1
+half-cupboard beside display-cupboard right
+display-cupboard-dirty beside half-cupboard right
+fireplace-2 wall N 4.5
+half-cupboard-2 wall N 6.85
+display-cupboard beside half-cupboard-2 right
+half-cupboard-3 beside display-cupboard right
+large-sofa at 4.5 2.4 face N
+arm-chair-2 at 2.7 4.0 face E
+arm-chair-2 at 6.3 4.0 face W
+coffee-table-5 at 4.5 3.9
+chess-set on coffee-table-5
+painting-frame-1c wall N 4.5 height 1.35
+shelf-6 on display-cupboard-dirty shelf 2
+shelf-9 on display-cupboard-dirty shelf 3
+extended-writing-desk wall E 2.6
+stool-3 before extended-writing-desk
+bankers-lamp on extended-writing-desk -0.7 0.1
+typewriter-body on extended-writing-desk 0 0
+side-cabinet-wide wall W 3.5
+head-bust on side-cabinet-wide -0.8 0
+small-clock on side-cabinet-wide 0 0
+candelabra on side-cabinet-wide 0.8 0
+framed-photo-landscape-2 wall W 3
+framed-photo-landscape-6 wall W 4
+floor-lamp-4 at 2.4 2.7
+telescope-2 corner SE
+globe-bar corner WS
+drawing-frame-1a wall S 5
+drawing-frame-1b wall S 5.8

@@ -1,0 +1,2319 @@
+# corrections by eye for Seats, Tables, Beds, Storage, Kitchen, Bathroom, Lamps, Electronics: id, column, value (see fixes.tsv). tilt: x or z and degrees, before turn
+arm-chair	name	Tufted armchair, cream
+arm-chair-dirty	name	Chesterfield armchair, red, dirty
+arm-chair-2	name	Chesterfield armchair, red
+arm-chair-b-broken	name	Tufted armchair, green, damaged
+arm-chair-b-leather	name	Tufted armchair, red leather
+arm-chair-green-dirty	name	Chesterfield armchair, green, dirty
+armchair	name	Armchair, flowers
+armchair-2	name	Armchair, brown leather and wood
+armchair-3	name	Armchair, white and wood
+armchair-4	name	Wide armchair with cushions, grey
+armchair-5	name	Armchair, worn brown leather
+armchair-footstool	name	Footstool, blue leather
+armchair-footstool-2	name	Footstool, red leather
+art-stool	name	Wooden stool, low
+bar-seat	name	Bar chair, yellow
+bar-stool	name	Wooden bar stool
+bar-wooden-stool	name	Bar stool, red seat
+bench	name	Waiting room bench, 3 seats, white
+bench-2	name	Waiting room bench, 4 seats, blue
+bench-3	name	Long bench, pale wood
+bench-4	group	Garden
+bench-4	name	Round concrete picnic table
+bench-5	name	Bench, wood on steel feet
+bench-6	name	Bench, grey wood
+bench-cushion	name	Bench cushion, green
+bench-cushion	turn	90
+breakroom-chair	name	Shell chair, dark red
+chair	name	Antique wooden chair
+chair-1-closed	name	Folding chair, folded
+chair-1-open	name	Folding chair
+chair-10	name	Waiting room bench, 3 seats, green
+chair-2	name	Dining chair with arms, red
+chair-3	name	Antique chair with arms
+chair-4	name	Steel tube chair, blue
+chair-5	name	Steel tube chair, black
+chair-6	name	Wing chair, brown leather
+chair-7	name	School chair, wood
+chair-8	name	Bench, 3 wooden seats
+chair-9	name	Waiting room bench, 4 seats, green
+chair-office-2-white	name	Office chair, white, high back
+cruve-booth	name	Diner corner booth, red, open end
+cruve-booth-2	name	Diner corner booth, red
+curved-bench	name	Curved bench, red
+deck-chair	name	Wooden deck chair
+dining-chair	name	Dining chair, blue
+dining-chair-2	name	Dining chair, white
+dining-chair-3	name	Dining chair, dark wood
+dining-chair-4	name	Dining chair, dark wood, large
+dining-chair-5	name	Dining chair, grey wood
+dining-chair-a-broken	name	Dining chair, broken
+dining-chair-a-broken-2	junk	1
+dining-chair-b-broken	name	Dining chair, dark wood, worn
+foot-stool	name	Footstool, flowers
+garage-workbench	group	Garage
+garage-workbench	name	Workshop trolley, blue
+garage-workbench	turn	270
+garage-workbench-2	group	Garage
+garage-workbench-2	name	Workbench with back board
+garden-furniture-chair	name	Folding garden chair
+l-sofa	name	Corner sofa, brown leather, blanket
+large-sofa	name	Chesterfield sofa, red
+large-sofa	turn	180
+large-sofa-dirty	name	Chesterfield sofa, green, dirty
+large-sofa-dirty	turn	180
+leather-armchair-red	name	Wing chair, red leather
+office-chair	name	Office chair, dark grey
+office-chair-2	name	Office chair, light grey
+old-sofa	name	Sofa, light grey, old
+ottoman	name	Ottoman, red leather
+ottoman-2	name	Padded bench, red
+ottoman-broken	name	Ottoman, green, damaged
+ottoman-broken	tilt	x -90
+ottoman-broken	turn	90
+outside-bench	name	Park bench, dark wood
+outside-bench-pale-wood	name	Park bench, light wood, large
+picnic-bench	group	Garden
+picnic-bench	name	Picnic table
+plastic-chair	name	Plastic garden chair, white
+plastic-chair	stands	Floor
+pouf-big	name	Padded bench, turquoise
+round-dining-table-chair	name	Dining chair, pink seat
+round-dining-table-chair-2	name	Dining chair with arms, pink seat
+sofa-2	name	Sofa with cushions, grey
+sofa-1a	name	Large sofa, brown leather
+sofa-1b	name	Large sofa, green
+sofa-3	name	Antique sofa, cream
+stool	name	Diner stool, brown
+stool-dirty	name	Square stool, grey, dirty
+stool-2	name	Square stool, wood
+stool-3	name	Square stool, pink seat
+stool-4	name	Bar stool, broken
+stool-4	tilt	x 180
+velvet-sofa	name	Sofa, red velvet
+vintage-bench	name	Bench, rough wood, old
+vintage-bench	tilt	z 90
+work-shop-bench	group	Garage
+work-shop-bench	name	Workbench, light wood
+workbench-stool-base	name	Workshop stool
+workbenches	junk	1
+fan	group	Electronics
+fan	name	Desk fan, cream
+artist-desk-flat	name	Artist's desk, flat, paint stains
+artist-desk-flat	turn	90
+artist-desk-flat-no-paint	name	Artist's desk, flat
+artist-desk-flat-no-paint	turn	90
+artist-desk-tilted-no-paint	name	Artist's desk, tilted
+bedroom-small-table	name	Small side table, dark wood
+bedside-table	name	Bedside table, 3 drawers, wood
+bedside-table-dirty	name	Bedside table, dark wood, dirty
+bedside-table-2	name	Bedside table, cherry wood, tall legs
+bedside-table-3	name	Bedside table, white, dark top
+bedside-table-4	name	Bedside table, white
+bedside-table-5	name	Bedside table, red wood
+bedside-table-6	name	Bedside table, grey, 2 drawers
+bedside-table-7	name	Bedside table, dark wood
+bedside-table-8	name	Bedside table, rustic, 2 drawers
+bedside-table-shorter	name	Bedside table, cherry wood
+box-portable	group	Storage
+box-portable	name	Moving box, brown, closed
+box-portable-2	group	Storage
+box-portable-2	name	Moving box, brown, plain side
+box-portable-3	group	Storage
+box-portable-3	name	Moving box, brown, open
+box-portable-4	group	Storage
+box-portable-4	name	Moving box, grey, closed
+box-portable-5	group	Storage
+box-portable-5	name	Moving box, brown, empty
+box-portable-5	stands	Top
+box-portable-5	tilt	x 90
+box-portable-cap	group	Storage
+box-portable-cap	name	Lid of a moving box, grey
+box-portable-cap	stands	Top
+breakroom-table	name	Round table, white
+coffee-table	name	Coffee table, glass top, light wood
+coffee-table-2	name	Coffee table, glass top, high
+coffee-table-3	name	Coffee table, square, white legs
+coffee-table-4	name	Coffee table, white, drawer
+coffee-table-5	name	Coffee table, oval, dark wood
+coffee-table-6	name	Coffee table, oval, dark wood, large
+coffee-table-7	name	Coffee table, low, brown
+corner-table	name	Small side table with shelves, white
+corner-table-dirty	name	Side table with drawer, dark, dirty
+corner-table-2	name	Side table with drawer, red wood
+curved-sideboard	group	Storage
+curved-sideboard	name	Curved sideboard, dark wood
+desk	name	Desk, white
+desk-1-custom-color	name	Metal desk, blue
+desk-2	name	Corner desk, brown
+desk-3	name	Metal desk, grey
+desk-4	name	Desk, oak, large
+desk-4	turn	90
+desk-fan	group	Electronics
+desk-fan	name	Desk fan, metal
+desk-fan	stands	Top
+desktop-drawers	group	Storage
+desktop-drawers	name	Small box of drawers, pale wood
+dining-table	name	Dining table, dark wood
+dining-table-dirty	name	Long dining table, dark, dirty
+dining-table-2	name	Dining table, oval, pale wood
+dining-table-3	name	Dining table, white
+dining-table-4	name	Dining table with 6 chairs
+dining-table-5	name	Dining table with 8 chairs, green cloth
+dining-table-6	name	Dining table, grey wood
+dressing-table	name	Desk, white, plain
+dressing-table-2	name	Dressing table with mirror
+dressing-table-3	junk	1
+dressing-table-4	junk	1
+extended-writing-desk	name	Writing desk, leather top
+garden-furniture-table	group	Garden
+garden-furniture-table	name	Folding garden table
+inflatable-flamingo	group	Kids
+inflatable-flamingo	name	Pool float, flamingo
+metal-table	group	Kitchen
+metal-table	name	Steel kitchen table, small
+metal-table-2	group	Kitchen
+metal-table-2	name	Steel kitchen sink, small
+metal-table-3	group	Kitchen
+metal-table-3	name	Steel kitchen table, sink left
+metal-table-4	group	Kitchen
+metal-table-4	name	Steel kitchen table
+metal-table-5	group	Kitchen
+metal-table-5	name	Steel kitchen table, corner
+metal-table-6	group	Kitchen
+metal-table-6	name	Steel kitchen table, sink right
+metal-table-7	group	Kitchen
+metal-table-7	name	Steel kitchen table, two sinks
+metal-table-set	junk	1
+office-desk	name	Office desk, brown
+plastic-table	group	Garden
+plastic-table	name	Round garden table, white plastic
+reception-desk	name	Reception desk with computer
+reception-desk-2	name	Reception desk, dark wood, large
+reception-desk-2	turn	270
+round-dining-table	name	Dining table, oval, wood
+side-board	group	Storage
+side-board	name	Sideboard, white, wooden top
+side-board-narrow	group	Storage
+side-board-narrow	name	Small cabinet, cherry wood
+side-board-wide	group	Storage
+side-board-wide	name	Sideboard, cherry wood
+side-table	name	Console table, cherry wood
+side-table-dirty	name	Console table, dark wood, dirty
+side-table-2	name	Console table, white
+side-table-3	name	Console table, red wood
+sideboard	group	Storage
+sideboard	name	Sideboard, oak, sliding doors
+small-table	name	Small side table with drawer, dark
+small-table-2	name	Small side table, green cloth
+table	name	Table, pale wood, steel legs
+table-10	name	Coffee table, square, white wood
+table-11	name	Work table with a cloth
+table-1a	name	Dining table, old grey wood
+table-2	name	Small coffee table, brown
+table-2	tilt	x 90
+table-3	name	Round table, dark wood
+table-4	name	School table, narrow, wood
+table-5	name	Desk, dark grey wood
+table-6	name	Dining table, red-brown wood
+table-7	name	School table, long, yellow wood
+table-8	name	School table, long, white
+table-9	group	Prison
+table-9	name	Prison table with stools, steel
+table-cctv	name	Security desk with monitors
+table-foodservice	group	Kitchen
+table-foodservice	name	Steel kitchen table with shelf, long
+table-foodservice	turn	270
+table-rug	group	Decoration
+table-rug	name	Rug, grey zigzag
+table-vase	group	Decoration
+table-vase	name	Vase with striped plant, low
+table-vase-2	group	Decoration
+table-vase-2	name	Vase, white and gold
+table-vase-2	stands	Top
+table-vase-3	group	Decoration
+table-vase-3	name	Vase with striped plant
+tv-table	group	Storage
+tv-table	name	TV table, white, wooden top
+vintage-sideboard	junk	1
+vintage-sideboard-2	group	Storage
+vintage-sideboard-2	name	Sideboard, dark wood, old
+wardrobe-table	group	Storage
+wardrobe-table	name	Chest of 2 drawers, red wood
+bed	name	Double bed, white, blue blanket
+bed-10	name	Hospital bed on wheels, dirty
+bed-10	turn	270
+bed-11	name	Hospital bed on wheels, white sheet
+bed-11	turn	270
+bed-12	name	Hospital bed frame on wheels
+bed-12	shelves	0.69:-0.50:-1.00:0.50:1.00
+bed-12	tilt	x -90
+bed-12	turn	90
+bed-13	name	Hospital bed on wheels, raised back
+bed-14	group	Medical
+bed-14	name	Morgue trolley, three pads
+bed-14	turn	90
+bed-2	name	Double bed, white and orange
+bed-3	name	Metal bed frame
+bed-3	shelves	0.38:-0.48:-0.95:0.48:0.95
+bed-3	tilt	z -90
+bed-4	group	Medical
+bed-4	name	Morgue trolley
+bed-4	turn	90
+bed-5	junk	1
+bed-6	group	Medical
+bed-6	junk	1
+bed-6	name	Morgue trolley, copy 2
+bed-6	turn	90
+bed-7	name	Antique single bed, dark red, dirty
+bed-8	name	Metal bed, grey
+bed-9	group	Medical
+bed-9	name	Morgue trolley, broken pads
+bed-9	turn	90
+dog-bed	name	Dog bed, blue tartan
+double-bed	name	Double bed, wood, cream
+double-bed-2	name	Double bed, wood, striped
+loft-bed-desk	name	Loft bed with desk
+master-bed	name	Four-poster bed, red
+master-bed-dirty	name	Four-poster bed, dirty
+master-bed-2	name	Double bed, wood, red tartan
+mattress	name	Mattress, single
+mattress	turn	90
+single-bed	name	Single bed, pine, cream
+single-bed-2	name	Single bed, dark wood, purple
+single-bed-3	name	Single bed, dark wood, blue stripes
+single-bed-no-sheets	name	Single bed frame, green, old
+single-bed-no-sheets	shelves	0.43:-0.50:-1.02:0.50:1.02
+single-mattresses-dirty	name	Mattress, single, dirty
+single-mattresses-dirty	tilt	x -90
+4-track	group	Hobby
+4-track	name	Cassette player, four-track recorder
+archive-drawers	name	Filing cabinet, 4 drawers, old
+back-pack	name	Backpack, black
+back-pack-boy	group	Kids
+back-pack-boy	name	School bag, space
+back-pack-girl	group	Kids
+back-pack-girl	name	School bag, stars
+bankers-box-music-box	name	Storage box, cream
+barrel	name	Plastic barrel, blue
+barrel-2	name	Oil drum, green, rusty
+barrel-3	name	Oil drum, grey, rusty
+barrel-4	name	Oil drum, yellow, gasoline
+basement-paint-rack	group	Hobby
+basement-paint-rack	name	Rack for paint pots
+bin	name	Pedal bin, white, slim
+bin-2	name	Bin with dome lid, grey
+bin-3	name	Metal dustbin with lid
+bin-assorted-nuts-and-bolts	group	Garage
+bin-assorted-nuts-and-bolts	name	Tool bin, red, nuts and bolts
+bin-bag	name	Bin bag, grey
+bin-bag	stands	Floor
+bin-empty-blue	group	Garage
+bin-empty-blue	name	Tool bin, blue, empty
+bin-empty-red	group	Garage
+bin-empty-red	name	Tool bin, red, empty
+bin-empty-yellow	group	Garage
+bin-empty-yellow	name	Tool bin, yellow, empty
+bin-nails	group	Garage
+bin-nails	name	Tool bin, blue, nails
+bin-nuts-andbolts	group	Garage
+bin-nuts-andbolts	name	Tool bin, blue, nuts and bolts
+bin-screws	group	Garage
+bin-screws	name	Tool bin, yellow, screws
+box	name	Cardboard box, flat, brown
+box	stands	Top
+box-2	name	Storage crate, blue, yellow lid
+box-2	stands	Floor
+box-3	name	Storage crate, orange, black lid
+box-3	stands	Floor
+box-4	name	Storage crate, green, white lid
+box-5	name	Cardboard box, flat, grey
+box-6	name	Archive box, brown
+box-6	stands	Top
+box-7	name	Evidence box, white
+box-7	stands	Top
+box-big	name	Cardboard box, tall, brown
+box-big-2	name	Storage box, green, large
+box-big-3	name	Storage box, blue, small
+box-big-4	name	Storage box, brown, small
+box-big-open	name	Cardboard box, tall, open, grey
+box-big-open	stands	Top
+box-big-open-2	name	Cardboard box, tall, open, brown
+box-mid	name	Storage box, blue
+box-mid-2	name	Storage box, brown
+box-of-tissues	group	Small things
+box-of-tissues	name	Box of tissues, flowers
+box-of-tissues-2	group	Small things
+box-of-tissues-2	name	Box of tissues, dots
+box-open	name	Cardboard box, flat, open, grey
+box-open-2	name	Cardboard box, flat, open, brown
+box-small	name	Storage box, green, handle in front
+box-small-2	name	Storage box, blue, handle in front
+box-small-3	name	Storage box, brown, handle in front
+boxes-hiding	name	Pile of moving boxes, one open
+bread-bin	group	Kitchen
+bread-bin	name	Bread bin without lid
+bread-bin-lid	group	Kitchen
+bread-bin-lid	name	Lid of a bread bin
+broken-shelf	junk	1
+cabinet	group	Kitchen
+cabinet	junk	1
+cabinet	name	Low kitchen cabinet, white, dark top
+cabinet	turn	180
+cabinet-2-cupboards-0-5m	group	Kitchen
+cabinet-2-cupboards-0-5m	name	Kitchen cabinet, pine, without worktop
+cabinet-2-cupboards-0-5m	turn	270
+cabinet-mirror	group	Bathroom
+cabinet-mirror	hangs	1.1
+cabinet-mirror	name	Bathroom mirror cabinet, tall
+cabinet-mirror	stands	Wall
+cabinet-top-2-0m	junk	1
+cabinet-top-2-0m-2	junk	1
+cardboard-box	name	Cardboard box, taped, old
+cardboard-box-10	name	Cardboard box, this way up, wide
+cardboard-box-11	name	Cardboard box, open, dirty
+cardboard-box-12	name	Cardboard box, this way up, red
+cardboard-box-13	name	Cardboard box, silver tape
+cardboard-box-2	name	Cardboard box, low, old
+cardboard-box-3	name	Cardboard box, long
+cardboard-box-4	name	Cardboard box, brown tape
+cardboard-box-5	name	Cardboard box, closed
+cardboard-box-6	name	Cardboard box, half open
+cardboard-box-7	name	Cardboard box, small, half open
+cardboard-box-8	name	Cardboard box, open, clean
+cardboard-box-9	name	Cardboard box, high, dirty
+cardboard-box-9	stands	Floor
+cardboard-box-a-open	name	Cardboard box, large, open, old
+cardboard-box-a-open-2	name	Cardboard box, wide, open, old
+cardboard-box-b-open	name	Cardboard box, half open, old
+cat-food-bag	name	Bag of cat food
+cat-litter-bag	name	Bag of cat litter
+chest	name	Antique chest, leather
+chest	stands	Floor
+chest-of-drawers	name	Chest of drawers, wide, pine
+chest-of-drawers-2	name	Chest of drawers, narrow, pine
+chest-of-drawers-3	name	Chest of drawers, tall, pine
+chest-of-drawers-4	name	Chest of drawers, dark rough wood
+chestof-drawers	name	Chest of 5 drawers, cherry wood
+chestof-drawers-2	name	Chest of 6 drawers, cherry wood
+closet-shelf	name	Closet shelves, corner, 3.2 m
+closet-shelf-2	junk	1
+closet-shelf-single	name	Closet shelves, 5 boards
+closet-shelf-single-2	name	Closet shelves with clothes rail
+closet-shelf-triple	name	Closet shelves, 4 boards, 2 m
+closet-shelf-triple-2	name	Closet shelves, 4 boards, 1.8 m
+clothes-bag	hangs	0.6
+clothes-bag	name	Clothes bag on hanger, grey
+clothes-bag	stands	Wall
+clothes-bag-dirty	hangs	0.6
+clothes-bag-dirty	name	Clothes bag on hanger, grey, dirty
+clothes-bag-dirty	stands	Wall
+clothes-bag-folded	hangs	1.1
+clothes-bag-folded	name	Short clothes bag, cream
+clothes-bag-folded	stands	Wall
+clothes-bag-folded-dirty	junk	1
+clothes-bag-folded-dirty-2	hangs	1.3
+clothes-bag-folded-dirty-2	name	Short clothes bag, dirty
+clothes-bag-folded-dirty-2	stands	Wall
+clothes-basket	group	Bathroom
+clothes-basket	name	Laundry basket, wicker, round
+clothes-drying-rack	group	Bathroom
+clothes-drying-rack	name	Clothes drying rack
+clothes-rack	junk	1
+clothes-rack-2	junk	1
+coat-hanger	name	Coat hanger, wood
+coat-hanger	tilt	x 90
+coat-hanger-dirty	name	Coat hanger, wood, dirty
+coat-hanger-dirty	tilt	z 90
+coat-hanger-dirty	turn	90
+coat-hanger-broken	junk	1
+coat-hanger-broken-2	junk	1
+coat-rack	name	Coat stand, carved, red wood
+coat-rack-2	name	Coat stand, carved, dark wood
+coat-stand	name	Coat stand, curved hooks
+coatrack-coat	hangs	0.9
+coatrack-coat	name	Short coat on a hook, brown
+coatrack-coat	stands	Wall
+coatrack-coat	turn	180
+coatrack-coat-2	hangs	0.5
+coatrack-coat-2	name	Long coat on a hook, beige
+coatrack-coat-2	stands	Wall
+coatrack-coat-3	hangs	0.5
+coatrack-coat-3	name	Long coat on a hook, grey
+coatrack-coat-3	stands	Wall
+coatrack-coat-3	turn	180
+compost-bag-side	group	Garden
+compost-bag-side	name	Bag of compost, lying
+compost-bag-standing	group	Garden
+compost-bag-standing	name	Bag of compost, standing
+cornbag	group	Hobby
+cornbag	name	Cornhole bag, blue
+cornbag-2	group	Hobby
+cornbag-2	name	Cornhole bag, red
+crate	name	Milk crate, blue plastic
+crate	stands	Floor
+crate-2	name	Wooden crate, tall
+crate-3	name	Soda crate, wood, low
+crate-3	stands	Top
+crate-4	name	Wooden crate with handles, open
+crate-5	junk	1
+crate-6	name	Large wooden crate, straps
+crate-lid	junk	1
+crate-small	name	Small wooden crate, open side
+cupboard	name	Bookcase with cupboards, red wood
+cupboard-2	name	Low cupboard, dark wood, old
+cupboard-2	turn	180
+cupboard-3	name	Tall cupboard, old, crooked doors
+cupboard-kitch-down	group	Kitchen
+cupboard-kitch-down	name	Kitchen cabinet, old brown, grey top
+cupboard-kitch-up	group	Kitchen
+cupboard-kitch-up	hangs	1.45
+cupboard-kitch-up	name	Kitchen wall cabinet, old brown
+cupboard-kitch-up	stands	Wall
+cupboard-old	hangs	1.4
+cupboard-old	name	Wall shelf, old wood
+cupboard-old	stands	Wall
+cupboard-old-2	name	Tall shelves, old grey wood
+cupboard-old-2	turn	270
+diaper-pack	group	Kids
+diaper-pack	name	Pack of diapers
+dining-cupboard	name	Display cabinet, white
+display-cupboard	name	Display cabinet, red wood
+display-cupboard-dirty	name	Bookcase, dark red wood, dirty
+display-cupboard-dirty-2	name	Display cabinet, red wood, dirty
+display-cupboard-dirty-3	junk	1
+display-cupboard-dirty-4	junk	1
+display-cupboard-dirty-5	junk	1
+display-cupboard-dirty-6	name	Display cabinet, door open, dirty
+display-cupboard-dirty-7	name	Display cabinet, two doors open, dirty
+display-cupboard-dirty-8	name	Display cabinet, drawer open, dirty
+display-cupboard-broken	name	Display cabinet, broken doors
+display-cupboard-broken-2	name	Display cabinet, broken, drawer in it
+display-cupboard-broken-3	name	Bookcase, red wood, damaged
+display-cupboard-broken-4	name	Display cabinet, broken, no doors
+display-drawer-broken	junk	1
+dog-crate	name	Dog cage
+dog-food-bag	name	Bag of dog food
+drawer-dirty	junk	1
+drawers-and-tools	junk	1
+dresser	name	Chest of 3 drawers, white, dark top
+dresser-dirty	name	Large dresser, red wood, dirty
+dresser-dirty-2	name	Large dresser, red wood, door open
+dresser-2	name	Large dresser, red wood
+dressing-room-cabinet	name	Tall narrow cabinet, pale wood
+duffle-bag	name	Duffle bag, grey
+file-cabinet	name	Filing cabinet, 4 drawers, blue-grey
+file-cabinet-2	name	Filing cabinet, 4 drawers, beige
+file-cabinet-3	name	Filing cabinet, 2 drawers, beige
+file-cabinet-4	group	Medical
+file-cabinet-4	name	Medical cabinet, white, old
+file-cabinet-5	name	Filing cabinet, 4 drawers, one open
+file-cabinet-6	name	Filing cabinet, 4 drawers, grey
+fire-extinguisher-hanger	junk	1
+flower-box	group	Garden
+flower-box	name	Flower box with flowers
+food-basket	name	Shop basket, green vegetables
+food-basket-2	name	Shop basket, brown potatoes
+food-basket-3	name	Shop basket, onions
+food-basket-4	name	Shop basket, empty
+garage-box	name	Storage box with lid, blue
+garage-box-2	name	Storage box with lid, orange
+garage-box-3	name	Storage box with lid, green
+garage-box-filled-small	name	Low box, orange, black bag in it
+garage-box-filled-small-2	name	Low box, green, black bag in it
+garage-box-small	name	Low box with lid, green
+garage-box-small-2	name	Low box with lid, orange
+garage-box-small-empty	name	Low box, orange, empty
+garage-box-small-empty-2	name	Low box, green, empty
+garage-shelf	group	Garage
+garage-shelf	name	Storage rack, chipboard, 5 shelves
+garage-shelves	group	Garage
+garage-shelves	name	Storage rack, grey metal, 3 shelves
+garage-shelves-2	junk	1
+garage-shelves-3	group	Garage
+garage-shelves-3	name	Storage rack, dark metal, 5 shelves
+garbage-bin	name	Swing-lid bin, cream
+garbage-bin-2	name	Large bin with lid, yellow
+gun-case	group	Hobby
+gun-case	name	Gun case, open
+gun-case	turn	90
+half-cupboard	name	Narrow display cabinet, red wood
+half-cupboard-2	name	Narrow display cabinet, worn
+half-cupboard-3	name	Narrow display cabinet, dirty
+half-cupboard-4	name	Narrow bookcase, red wood
+half-cupboard-broken	junk	1
+hallway-dresser	name	Hall dresser, white, dark top
+handbag	name	Handbag, brown leather
+hanger	name	Coat stand, light wood
+hanger-low	name	Coat hanger, plastic, grey
+hanger-low	tilt	z 90
+hanger-low	turn	90
+hiding-spot-closet	junk	1
+hiding-spot-closet-2	junk	1
+hiding-spot-closet-3	junk	1
+hiding-spot-closet-4	junk	1
+hiding-spot-closet-5	junk	1
+ice-pack	name	Ice pack, blue
+jewellery-box	name	Jewellery box, dark wood
+jewellery-box-2	name	Trinket box, round, silver
+kallax-inset	name	Cardboard box with lid and handles
+kallax-inset-2	name	Storage cube, white
+kallax-unit	name	Cube shelves, 2 by 2, dark wood
+kallax-unit-drawer	name	Cube with 2 drawers, grey
+kallax-unit-drawer	turn	270
+large-crate-one	name	Wooden crate, closed, brown
+large-crate-one-2	name	Wooden crate, closed, light brown
+large-crate-one-3	name	Wooden crate, closed, red-brown
+large-crate-one-4	name	Wooden crate, large, closed, grey
+large-crate-one-5	name	Wooden crate, open, brown
+large-crate-one-6	name	Wooden crate, large, open, grey
+large-crate-one-lid	junk	1
+large-crate-two-closed	name	Long wooden crate, closed, pale
+large-crate-two-closed	stands	Floor
+large-wardrobe	name	Wardrobe, 3 doors, wood
+large-wooden-trunk-with-clasps	name	Old travel trunk with clasps
+large-wooden-trunk-with-clasps	turn	180
+laundry-basket	group	Bathroom
+laundry-basket	name	Laundry basket, blue plastic
+laundry-basket-2	group	Bathroom
+laundry-basket-2	name	Laundry basket, wicker, square
+liquor-cabinet	name	Tall liquor cabinet, wood
+lunch-box-boy	group	Kitchen
+lunch-box-boy	name	Lunch box, blue
+lunch-box-girl	group	Kitchen
+lunch-box-girl	name	Lunch box, pink
+medal-case-large	group	Decoration
+medal-case-large	name	Medal case, open
+medal-case-large	turn	180
+medal-case-large-no-lid	group	Decoration
+medal-case-large-no-lid	name	Medal case, open, without lid
+medal-case-small	group	Decoration
+medal-case-small	name	Medal case, small, closed
+metal-shelf	group	Garage
+metal-shelf	name	Storage rack, light metal, 5 shelves
+mobile-shelves	group	Garage
+mobile-shelves	name	Trolley with 3 shelves, red
+pack	name	Parcel, wide
+pack	stands	Floor
+pack-2	name	Parcel, large
+pack-2	stands	Floor
+pack-3	name	Parcel, large, red print
+pack-3	stands	Floor
+pack-4	name	Parcel, square
+pack-5	name	Parcel, brown
+painted-wooden-shelving-unit	name	Tall shelves, white painted wood
+pallet	group	Garage
+pallet	name	Pallet, light wood
+pallet	tilt	x 90
+pantry-shelves	junk	1
+paper-bag	name	Paper bag, brown
+pc-case	group	Electronics
+pc-case	name	Computer case, beige
+pencil-box	name	Waste basket, wire
+pencil-box	stands	Floor
+pencil-box-filled	group	Small things
+pencil-box-filled	name	Pencil holder with pens
+plant-box	group	Garden
+plant-box	name	Long plant box with plants
+plaster-box	group	Medical
+plaster-box	name	Box of plasters
+plastic-storage-box	name	Storage box, white, blue lid
+plastic-storage-box	stands	Floor
+plastic-trash-bin	name	Kitchen bin, grey
+rubbish-bag	name	Rubbish bag, red stains, tall
+rubbish-bag	stands	Floor
+rubbish-bag-2	name	Rubbish bag, red stains, wide
+rubbish-bag-2	stands	Floor
+rubbish-bag-3	name	Rubbish bag, red stains, round
+rubbish-bag-3	stands	Floor
+rubbish-bag-4	name	Rubbish bag, red stains, pointed
+rubbish-bag-4	stands	Floor
+safe-no-interface	name	Safe, open
+shelf	junk	1
+shelf-dirty	hangs	1.3
+shelf-dirty	name	Small wall shelf, carved, dirty
+shelf-dirty	stands	Wall
+shelf-10	junk	1
+shelf-11	name	Pigeonhole cabinet, grey, large
+shelf-12	group	Prison
+shelf-12	hangs	0.42
+shelf-12	name	Wall table, white, folding
+shelf-13	group	Prison
+shelf-13	hangs	0.38
+shelf-13	name	Cell wall desk with seat and shelves
+shelf-13	stands	Wall
+shelf-14	group	Prison
+shelf-14	hangs	0.33
+shelf-14	name	Cell wall table with seat
+shelf-14	stands	Wall
+shelf-15	group	Prison
+shelf-15	hangs	1.4
+shelf-15	name	Cell wall shelf, metal
+shelf-15	stands	Wall
+shelf-16	name	Bookcase, light brown, 3 shelves
+shelf-17	junk	1
+shelf-2	junk	1
+shelf-3	junk	1
+shelf-4	name	Large wall unit with drawers, pale wood
+shelf-5	hangs	1.3
+shelf-5	name	Small wall shelf, carved, red wood
+shelf-5	stands	Wall
+shelf-6	group	Books
+shelf-6	name	Row of old books, red and green
+shelf-7	junk	1
+shelf-8	group	Books
+shelf-8	name	Row of old books, green and red
+shelf-9	group	Books
+shelf-9	name	Row of old books with a gap
+shelf-9-full	name	Cabinet full of binders
+shelf-unit	name	Shelves, pale wood, 5 boards
+shelf-unit-2	name	Cube shelves with drawers, 4 by 4
+shelve	group	Kitchen
+shelve	name	Kitchen rack, wide, steel, 5 shelves
+shelve	shelves	0.22:-0.79:-0.28:0.79:0.28;0.62:-0.79:-0.28:0.79:0.28;1.03:-0.79:-0.28:0.79:0.28;1.44:-0.79:-0.28:0.79:0.28;1.85:-0.79:-0.28:0.79:0.28
+shelve-2	junk	1
+shelve-3	group	Kitchen
+shelve-3	name	Kitchen rack, low, steel
+shelve-3	shelves	0.22:-0.40:-0.28:0.40:0.28;0.62:-0.40:-0.28:0.40:0.28;1.01:-0.40:-0.28:0.40:0.28
+shelve-4	group	Kitchen
+shelve-4	name	Kitchen rack, narrow, steel
+shoe-rack	name	Shoe rack
+shoebox	name	Shoe box, brown
+side-cabinet	name	Side cabinet, red wood
+side-cabinet-dirty	name	Side cabinet, red wood, dirty
+side-cabinet-broken	name	Side cabinet, red wood, damaged
+side-cabinet-broken	turn	90
+side-cabinet-wide	name	Wide side cabinet, red wood
+side-cabinet-wide-dirty	name	Wide side cabinet, dirty
+side-cabinet-wide-dirty-2	name	Wide side cabinet, broken shelf
+side-cabinet-wide-dirty-3	name	Wide side cabinet, one door missing
+side-cabinet-wide-dirty-4	junk	1
+side-cabinet-wide-dirty-5	name	Wide side cabinet, doors missing
+side-cabinet-wide-dirty-6	junk	1
+single-shelf	hangs	1.4
+single-shelf	name	Wall shelf, black, 0.9 m
+single-shelf	stands	Wall
+single-shelf-2	hangs	1.4
+single-shelf-2	name	Wall shelf, black, 0.5 m
+single-shelf-2	stands	Wall
+small-crate-one	name	Small wooden crate, open
+small-crate-two	name	Wooden crate of planks
+small-dresser	name	Small cupboard, 2 doors, oak
+small-wicker-chest	name	Wicker box with lid
+stackable-box-1-lid	name	Stacking box, light grey
+stackable-box-1-lid-dirty	name	Stacking box, light grey, dirty
+stackable-box-1-lid-dirty-2	name	Stacking box, light grey, dirty, wide
+stackable-box-1-lid-dirty-2	stands	Floor
+stackable-box-1-lid-2	name	Stacking box, light grey, dark lid
+stackable-box-1-lid-2	stands	Floor
+stackable-box-2-lid	name	Stacking box, dark grey
+stackable-box-2-lid	stands	Floor
+stackable-box-2-lid-dirty	name	Stacking box, dark grey, dirty
+stackable-box-2-lid-dirty	stands	Floor
+stackable-box-2-lid-dirty-2	name	Stacking box, dark grey, dirty, large
+stackable-box-2-lid-2	name	Stacking box, dark grey, wide
+stackable-box-2-lid-2	stands	Floor
+stackable-box-3-lid	name	Stacking box, white
+stackable-box-3-lid	stands	Floor
+stackable-box-3-lid-dirty	name	Stacking box, white, dirty
+stackable-box-3-lid-dirty	stands	Floor
+stackable-box-3-lid-dirty-2	name	Stacking box, white, dirty, open
+stackable-box-3-lid-2	name	Stacking box, white, wide
+stackable-box-3-lid-2	stands	Floor
+storage-box-albums	group	Hobby
+storage-box-albums	name	Box of records
+storage-box-albums	stands	Floor
+storage-trunk	name	Old travel trunk, brown
+storage-trunk-cardigans	junk	1
+suitcase	name	Suitcase, brown leather
+suitcase-2	name	Trolley suitcase, purple
+suitcase-3	name	Suitcase, brown leather, flat
+suitcase-4	name	Suitcase, brown, standing
+suitcase-5	name	Suitcase, old, brown
+suitcase-6	name	Suitcase, old, green check
+suitcase-7	name	Old doctor's bag
+suitcase-clothes-and-shelf	junk	1
+tall-cabinet	name	Kitchen dresser, blue-grey, wood top
+tall-china-cabinet	name	Narrow china cabinet, blue-grey
+tool-cabinet	group	Garage
+tool-cabinet	name	Tool cabinet, red
+tool-cabinet-blue	group	Garage
+tool-cabinet-blue	name	Tool cabinet, blue
+tools-chest	group	Garage
+tools-chest	name	Tool trolley, red
+trash-bin	group	Garden
+trash-bin	name	Wheelie bin, green, old
+trashbag	name	Bin bag, black
+trashbag	stands	Floor
+trashbin	group	Garden
+trashbin	name	Wheelie bin, dark grey, white label
+tree-trunk	group	Garden
+tree-trunk	name	Tree, broad, green
+tree-trunk-2	group	Garden
+tree-trunk-2	name	Tree, green
+tree-trunk-3	group	Garden
+tree-trunk-3	junk	1
+tree-trunk-3	name	Tree, green, slim
+utility-box	group	Garden
+utility-box	name	Roadside utility box, grey
+walk-in-wardrobe	junk	1
+wall-cabinet-1-cuboard-open-0-5m	group	Kitchen
+wall-cabinet-1-cuboard-open-0-5m	hangs	1.45
+wall-cabinet-1-cuboard-open-0-5m	name	Kitchen wall end cabinet, pine
+wall-cabinet-1-cuboard-open-0-5m	stands	Wall
+wall-cabinet	group	Kitchen
+wall-cabinet	hangs	1.45
+wall-cabinet	name	Kitchen wall cabinet, white, round side
+wall-cabinet	stands	Wall
+wall-cabinet-2-cupboards-0-3m	group	Kitchen
+wall-cabinet-2-cupboards-0-3m	hangs	1.45
+wall-cabinet-2-cupboards-0-3m	name	Kitchen wall cabinet, pine, narrow
+wall-cabinet-2-cupboards-0-3m	stands	Wall
+wall-cabinet-2-cupboards-0-3m	turn	270
+wall-cabinet-2-cupboards-0-6m	group	Kitchen
+wall-cabinet-2-cupboards-0-6m	hangs	1.45
+wall-cabinet-2-cupboards-0-6m	name	Kitchen wall cabinet, pine, 2 doors
+wall-cabinet-2-cupboards-0-6m	stands	Wall
+wall-cabinet-2	group	Kitchen
+wall-cabinet-2	hangs	1.45
+wall-cabinet-2	name	Kitchen wall cabinet, white, low
+wall-cabinet-2	stands	Wall
+wall-cabinet-3	group	Kitchen
+wall-cabinet-3	hangs	1.45
+wall-cabinet-3	name	Kitchen wall cabinet, white, high
+wall-cabinet-3	stands	Wall
+wall-cabinet-4	group	Kitchen
+wall-cabinet-4	hangs	1.45
+wall-cabinet-4	name	Kitchen wall shelves, white
+wall-cabinet-4	stands	Wall
+wall-cabinet-5	group	Kitchen
+wall-cabinet-5	hangs	1.45
+wall-cabinet-5	name	Kitchen wall cabinets, white, 1.8 m
+wall-cabinet-5	stands	Wall
+wardrobe	name	Wardrobe, white, 2 doors
+wardrobe-dirty	junk	1
+wardrobe-dirty-2	name	Wardrobe, red wood, door off
+wardrobe-2	name	Antique wardrobe, white
+wardrobe-3	name	Wardrobe, red wood, no doors
+wardrobe-3	turn	180
+wardrobe-4	name	Narrow wardrobe, red wood
+wardrobe-5	name	Large antique wardrobe, dark wood
+wardrobe-6	name	Antique wardrobe, brown
+wardrobe-broken	name	Wide wardrobe, no doors, damaged
+wardrobe-broken	turn	180
+wardrobe-broken-2	name	Wardrobe, broken door
+wardrobe-broken-2	turn	180
+wardrobe-broken-door	junk	1
+wardrobe-part	junk	1
+wardrobe-pole	junk	1
+wardrobe-shelf	junk	1
+wardrobe-shoe-shelf	junk	1
+wardrobe-top-section	junk	1
+wheelie-bin-black	group	Garden
+wheelie-bin-black	name	Wheelie bin, dark grey
+wheelie-bin-blue	group	Garden
+wheelie-bin-blue	name	Wheelie bin, blue
+wheelie-bin-green	group	Garden
+wheelie-bin-green	name	Wheelie bin, green
+wicker-blanket-chest	name	Wicker blanket chest
+wodden-storage-crate	name	Wooden crate, slats, open
+wooden-hanger	name	Coat hooks, wooden board
+wooden-hanger-2	group	Kitchen
+wooden-hanger-2	hangs	1.3
+wooden-hanger-2	name	Rack with wooden spoons
+wooden-pallet	group	Garage
+wooden-pallet	name	Pallet, old wood
+wooden-pallet	tilt	x 90
+wooden-shelving-unit	name	Wooden rack, tall, 5 shelves
+wooden-shelving-unit	turn	90
+wooden-shelving-unit-2	name	Wooden rack, low, 3 shelves
+wooden-shelving-unit-2	turn	90
+wooden-shelving-unit-3	junk	1
+wooden-shelving-unit-4	junk	1
+work-shop-shelf	group	Garage
+work-shop-shelf	name	Work table with shelf, long
+work-shop-shelf-2	group	Garage
+work-shop-shelf-2	name	Work rack, 3 shelves
+work-shop-shelf-3	group	Garage
+work-shop-shelf-3	name	Work table with shelf, square
+workshop-drawers	group	Garage
+workshop-drawers	name	Workshop drawers, green
+workshop-drawers-2	group	Garage
+workshop-drawers-2	name	Workshop drawers, red
+cab4	name	Kitchen counter, blue door
+cab5	name	Kitchen counter, blue, door and drawer
+cab1	name	Kitchen counter, blue, very narrow
+wall9	name	Kitchen wall cabinet, blue, very narrow
+paintpot	group	Hobby
+paintpot	name	Paint bottle, red
+cab2	name	Kitchen counter, blue, narrow
+cab3	name	Kitchen counter, blue, 3 drawers
+wall7	name	Kitchen wall cabinet, blue, narrow
+tall11	name	Tall kitchen cabinet, blue
+tall12	name	Tall kitchen cabinet, blue, for an oven
+tall13	name	Tall kitchen cabinet, blue, open middle
+tall10	name	Tall kitchen cabinet, blue, narrow
+wall6	name	Kitchen wall cabinet, blue
+wall8	name	Kitchen wall cabinet, blue, plain
+ashtray	group	Small things
+ashtray	name	Ashtray, stone, light
+ashtray-dirty	group	Small things
+ashtray-dirty	name	Ashtray, stone, dirty
+ashtray-2	group	Small things
+ashtray-2	name	Ashtray, glass, Nell's
+bake-oven	name	Old brick oven, one door open
+bake-oven-2	name	Old brick oven, closed below
+bake-oven-3	name	Old brick oven, open
+bar-counter	name	Bar counter with shelves, green
+bar-counter-2	name	Bar counter, green
+bar-counter-2	turn	270
+big-fork	name	Fork, steel
+big-spoon-dirty	name	Large wooden spoon, dirty
+big-spoon-dirty	tilt	z -61
+blue-food-bowl	group	Small things
+blue-food-bowl	name	Pet food bowl, Blue
+boning-knife	name	Boning knife
+boning-knife	tilt	z 49 x 90
+bowl	name	Bowl, grey metal
+bowl-2	name	Bowl, brown, wide
+brass-serving-tray	name	Serving tray, brass
+brass-serving-tray-2	junk	1
+bustub	name	Dish tub, grey
+bustub-black	group	Prison
+bustub-black	name	Dish tub, black, metal detection
+butcher-knife	name	Butcher's cleaver, bloody
+cat-bowl-food	group	Small things
+cat-bowl-food	name	Cat bowl with food, glass
+cat-bowl-water	group	Small things
+cat-bowl-water	name	Cat bowl with water, glass
+cat-tray	group	Small things
+cat-tray	name	Covered cat litter box
+cat-tray	stands	Floor
+chest-freezer	name	Chest freezer, white
+china-jar	name	Stoneware jar, wooden lid, small
+chopping-block	group	Garden
+chopping-block	name	Chopping block, tree stump
+chopping-block	stands	Floor
+chopping-board	name	Chopping board, pale wood
+chopping-board-2	name	Chopping board, wood
+clay-jug	group	Decoration
+clay-jug	name	Clay jug, brown, large
+clay-jug-2	group	Decoration
+clay-jug-2	name	Clay jar with two handles
+clay-jug-3	group	Decoration
+clay-jug-3	name	Clay vase, dark brown
+clay-jug-3	stands	Top
+clay-jug-4	group	Decoration
+clay-jug-4	name	Clay bottle, cream
+clay-pot	group	Garden
+clay-pot	name	Clay flower pot
+clay-pot-dirty	group	Garden
+clay-pot-dirty	name	Clay flower pot, large, mossy
+clay-pot-2	group	Garden
+clay-pot-2	name	Clay flower pot, upside down
+clay-pot-3	group	Garden
+clay-pot-3	name	Clay flower pot, light, small
+clay-pot-4	group	Garden
+clay-pot-4	name	Clay flower pot, large
+clay-pot-5	group	Garden
+clay-pot-5	name	Clay flower pot, orange, small
+coaster	name	Coaster, cork
+coaster-2	name	Coaster, blue
+coffee-holder	name	Coffee filter holder
+coffee-machine	name	Coffee machine, black
+coffee-machine-2	name	Coffee machine, black and white
+coffee-machine-3	name	Espresso machine, large, steel
+coffee-machine-3	stands	Top
+coffee-maker	name	Filter coffee machine
+coffee-press	name	Coffee tamper
+cold-drink-dispenser	name	Cold drink dispenser, juice
+convection-oven	name	Table oven, steel
+cooker-hood	name	Cooker hood, black
+cooker-stove	name	Cooker, black
+cooking-oil	name	Bottle of cooking oil, large
+cooking-pot	name	Cooking pot, white with flowers
+cooking-pot-lid	name	Lid of a pot, red
+copper-tray	name	Copper tray
+counter-fridge	name	Fridge counter, 2 doors, steel
+counter-fridge-2	name	Fridge counter, 4 drawers, steel
+counter-fridge-3	name	Fridge counter, 4 doors, steel
+counter-fridge-3	turn	90
+cream-jug-closed	name	Cream jug, steel, closed
+cream-jug-o-pen	name	Cream jug, steel, open
+cup	name	Mug, white, no handle
+cup-2	name	Tea bowl, white
+cup-3	name	Mug, white
+cup-4	name	Mug, yellow
+cup-5	name	Mug, blue
+cup-6	name	Mug, purple
+cup-7	name	Cup of coffee, white
+cup-8	name	Cup, white
+cup-9	name	Plastic cup, grey
+cup-empty	name	Mug, grey
+cup-full	name	Mug of coffee, grey
+cup-plate	name	Saucer, white
+cup-stack	name	Stack of plastic cups
+cup-stack-2	name	Stack of plastic cups, high
+curved-knife	name	Hooked knife, rusty
+cutting-board	name	Cutting board, green
+cutting-board-large	name	Cutting board, brown, large
+cutting-board-small	name	Cutting board, brown, small
+cutting-board-small	tilt	x 75
+cutting-board-stand	name	Stand with cutting boards
+diner-rear-counter	name	Diner back counter, 3.2 m
+diner-stool	group	Seats
+diner-stool	name	Diner stool, red
+diner-table	group	Tables
+diner-table	name	Diner table with two red benches
+diner-table-2	group	Tables
+diner-table-2	name	Diner table
+dining-room-placemats	junk	1
+displayfridge	name	Shop display fridge
+displayfridge	turn	180
+dog-bowl-food	group	Small things
+dog-bowl-food	name	Dog bowl with food, Izzy
+dog-bowl-water	group	Small things
+dog-bowl-water	name	Dog bowl with water, Izzy
+drink-machine	name	Soda machine, Mr Sprinkle
+drink-machine	stands	Top
+drinks-fridge	name	Drinks fridge with glass door
+eight-stacked-plates	name	Stack of 8 plates, gold rim
+empty-jar	name	Glass jar, green lid, empty
+fast-food-cup-closed	name	Soda cup, red
+fast-food-cup-crushed	name	Soda cup, red, crushed
+fast-food-cup-open	name	Soda cup, red, lid open
+fire-tongs	group	Small things
+fire-tongs	name	Fire tongs
+fire-tongs	tilt	x 90
+food-storage-bin	name	Food box with lid, blue
+food-storage-box	name	Food box with lid, red
+food-storage-container	name	Food container, brown sugar
+food-storage-container-2	name	Food container, pink, long
+food-storage-container-3	name	Food container, flour, high
+food-storage-container-4	name	Food container, oats, high
+food-storage-jar	name	Preserving jar, pink filling
+food-storage-jar-large	name	Preserving jar, grey filling
+food-tray-empty	group	Prison
+food-tray-empty	name	Prison food tray, empty
+fork	name	Fork, blue handle
+fork-2	name	Fork, dark steel
+fork-3	name	Carving fork, wooden handle
+four-stacked-plates	name	Stack of 4 plates, gold rim
+fourteen-stacked-plates	name	Stack of 14 plates, gold rim
+freezer-unit	group	Electronics
+freezer-unit	hangs	1.7
+freezer-unit	name	Outdoor cooling unit, 2 fans
+freezer-unit	stands	Wall
+fridge	name	Fridge, 4 doors, light grey
+fridge-2	name	Fridge, light grey, small
+fridge-3	name	Fridge, black, retro
+fridge-drawings-dog	group	Decoration
+fridge-drawings-dog	hangs	1.3
+fridge-drawings-dog	name	Child's drawing, yellow dog
+fridge-drawings-dog	stands	Wall
+fridge-drawings-dog	tilt	x -90
+fridge-drawings-dog-2	group	Decoration
+fridge-drawings-dog-2	hangs	1.3
+fridge-drawings-dog-2	name	Child's drawing, black dog
+fridge-drawings-dog-2	stands	Wall
+fridge-drawings-dog-3	group	Decoration
+fridge-drawings-dog-3	hangs	1.3
+fridge-drawings-dog-3	name	Child's drawing, brown dog
+fridge-drawings-dog-3	stands	Wall
+fridge-drawings-family	group	Decoration
+fridge-drawings-family	hangs	1.3
+fridge-drawings-family	name	Child's drawing, family
+fridge-drawings-family	stands	Wall
+fridge-drawings-moth	group	Decoration
+fridge-drawings-moth	hangs	1.3
+fridge-drawings-moth	name	Child's drawing, pink moth
+fridge-drawings-moth	stands	Wall
+fridge-drawings-moth	tilt	x -90
+fridge-drawings-moth-2	group	Decoration
+fridge-drawings-moth-2	hangs	1.3
+fridge-drawings-moth-2	name	Child's drawing, blue moth
+fridge-drawings-moth-2	stands	Wall
+fridge-drawings-moth-3	group	Decoration
+fridge-drawings-moth-3	hangs	1.3
+fridge-drawings-moth-3	name	Child's drawing, green moth
+fridge-drawings-moth-3	stands	Wall
+fridge-drawings-space	group	Decoration
+fridge-drawings-space	hangs	1.3
+fridge-drawings-space	name	Child's drawing, moon
+fridge-drawings-space	stands	Wall
+fridge-drawings-space-2	group	Decoration
+fridge-drawings-space-2	hangs	1.3
+fridge-drawings-space-2	name	Child's drawing, rocket
+fridge-drawings-space-2	stands	Wall
+frying-pan-large	hangs	1.3
+frying-pan-large	name	Hanging frying pan, large
+frying-pan-large	stands	Wall
+frying-pan-medium	hangs	1.3
+frying-pan-medium	name	Hanging frying pan, medium
+frying-pan-medium	stands	Wall
+frying-pan-small	hangs	1.35
+frying-pan-small	name	Hanging frying pan, small
+frying-pan-small	stands	Wall
+glass	name	Beer glass
+glass-2	name	Whisky glass
+glass-3	name	Wine glass, grey
+glass-4	name	Tall glass
+glass-5	junk	1
+glass-6	junk	1
+glass-debris	junk	1
+glass-debris-2	group	Decoration
+glass-debris-2	name	Broken glass on the floor
+glass-debris-3	junk	1
+glass-jar	name	Glass jar, wooden lid, empty
+glass-pile	junk	1
+glass-pile-2	junk	1
+glass-pile-3	group	Decoration
+glass-pile-3	name	Broken white glass on the floor
+glass-pile-4	junk	1
+glass-top	junk	1
+hand-fork	group	Garden
+hand-fork	name	Hand fork
+hanging-flower-pot	group	Garden
+hanging-flower-pot	name	Hanging fern in brass pot, medium
+hanging-flower-pot-large	group	Garden
+hanging-flower-pot-large	name	Hanging fern in brass pot, large
+hanging-flower-pot-large-2	group	Garden
+hanging-flower-pot-large-2	name	Hanging zz plant, large
+hanging-flower-pot-smaller	group	Garden
+hanging-flower-pot-smaller	name	Hanging zz plant, small
+hanging-flower-pot-smaller-2	group	Garden
+hanging-flower-pot-smaller-2	name	Hanging fern in brass pot, small
+hob	name	Hob, black, crosses
+hob-2	name	Hob, black, circles
+hob-2	stands	Top
+hob-kettle	name	Copper kettle
+jar	name	Stoneware jar, wooden lid
+jar-1-filled	name	Glass jar, dark red filling
+jar-1-filled-2	name	Glass jar, green filling
+jar-1-filled-3	name	Glass jar, dark red filling, large
+jar-1-filled-4	name	Glass jar, olive filling
+jar-1-filled-5	name	Glass jar, light green filling
+jar-1-filled-6	name	Glass jar with glass lid, empty
+jar-1-filled-7	junk	1
+jar-1-filled-8	junk	1
+jar-1-filled-9	name	Glass jar, brown filling
+jar-1ca-beans	name	Jar of beans, green lid
+jar-1cb-beans	name	Jar of beans, yellow lid
+jar-2	name	Jar, white lid, dark red filling
+jar-3	name	Stoneware pot, open, high
+jar-4	name	Stoneware pot, open, small
+jar-5	name	Jar, white lid, green filling
+jar-6	name	Glass jar with glass lid, clear
+jar-7	name	Jar, white lid, dark red, large
+jar-coffee	name	Coffee jar, red and white
+jar-coffee-lid	name	Lid of the coffee jar, red
+jar-tea	name	Tea jar, blue and white
+jar-tea-lid	name	Lid of the tea jar, blue
+jug	name	Milk jug, white
+jug-glass	name	Glass jug
+kentia-palm-m-pot	group	Garden
+kentia-palm-m-pot	name	Palm in a pot, medium
+kentia-palm-s-pot	group	Garden
+kentia-palm-s-pot	name	Palm in a pot, small
+kitchen	junk	1
+kitchen-dirty	junk	1
+kitchen-dirty-2	junk	1
+kitchen-10	hangs	1.45
+kitchen-10	name	Corner wall cabinet, white
+kitchen-10	stands	Wall
+kitchen-11	name	Kitchen counter, white, open shelves
+kitchen-12	junk	1
+kitchen-13	name	Kitchen counter, wood, black top, 1 m
+kitchen-14	junk	1
+kitchen-15	name	Corner counter, wood, black top
+kitchen-15	turn	90
+kitchen-16	hangs	1.45
+kitchen-16	name	Corner wall cabinet, wood
+kitchen-16	stands	Wall
+kitchen-17	hangs	1.45
+kitchen-17	name	Kitchen wall cabinet, wood, 2 doors
+kitchen-17	stands	Wall
+kitchen-2	name	Kitchen counter, white, red top, 1 m
+kitchen-3	name	Kitchen counter, white, red top, 0.4 m
+kitchen-4	name	Kitchen counter, white, red top, 0.6 m
+kitchen-5	name	Counter with drawer, white, red, 0.4 m
+kitchen-6	name	Corner counter, white, red top
+kitchen-6	turn	90
+kitchen-7	name	Kitchen counter, white, 2 doors, 1 m
+kitchen-8	hangs	1.45
+kitchen-8	name	Kitchen wall cabinet, white, 2 doors
+kitchen-8	stands	Wall
+kitchen-9	junk	1
+kitchen-bread-bin	name	Bread bin, blue wood
+kitchen-bread-bin	turn	180
+kitchen-cabinet	name	Kitchen counter, green, shelves
+kitchen-cabinet-2	name	Kitchen counter, green, for an oven
+kitchen-cabinet-3	name	Kitchen counter, green, one door
+kitchen-cabinet-4	name	Kitchen counter, green, door and drawer
+kitchen-cabinet-5	name	Kitchen counter, green, drawer on top
+kitchen-cabinet-6	name	Kitchen counter, green, 4 drawers
+kitchen-cabinet-7	name	Kitchen counter, green, narrow
+kitchen-cabinet-8	hangs	1.45
+kitchen-cabinet-8	name	Kitchen wall cabinet, blue, wide
+kitchen-cabinet-8	stands	Wall
+kitchen-cabinet-9	name	Tall kitchen cabinet, blue, with oven
+kitchen-cloth	group	Decoration
+kitchen-cloth	name	Dirty sheet over a table
+kitchen-clothes	junk	1
+kitchen-counters	name	Complete kitchen, wood, U-shape
+kitchen-cutting-board	name	Bread board with handle
+kitchen-dishwasher-station	name	Dishwashing station, steel
+kitchen-fryer-basket	name	Fryer basket
+kitchen-fryer-basket	stands	Top
+kitchen-island	name	Kitchen island, green
+kitchen-jar	name	Jar of tomatoes, blue cloth
+kitchen-jar-10	name	Jar of apricots, red cloth
+kitchen-jar-11	name	Jar of beetroot
+kitchen-jar-12	name	Jar of gherkins, high
+kitchen-jar-2	name	Jar of peaches, blue cloth
+kitchen-jar-3	name	Jar of carrots
+kitchen-jar-4	name	Jar of peppers, green
+kitchen-jar-5	name	Jar of apricots, red cloth, small
+kitchen-jar-6	name	Jar of tomatoes, blue cloth, dark
+kitchen-jar-7	name	Jar of peaches, blue cloth, dark
+kitchen-jar-8	name	Jar of carrots, dark
+kitchen-jar-9	name	Jar of peppers, green, dark
+kitchen-knife	name	Kitchen knife, long
+kitchen-knife-2	name	Kitchen knife, wide
+kitchen-knife-3	name	Kitchen knife, short
+kitchen-knife-stand	name	Knife block with 5 knives, wood
+kitchen-large-american-fridge	name	Fridge, American, 2 doors, steel
+kitchen-modular-kit-counter-chargr	name	Restaurant grill, ribbed
+kitchen-modular-kit-counter-flat	name	Restaurant counter with doors
+kitchen-modular-kit-counter-fryer	name	Restaurant fryer
+kitchen-modular-kit-counter-griddl	name	Restaurant griddle, flat
+kitchen-modular-kit-counter-hob	name	Restaurant cooker, 6 plates
+kitchen-oven	name	Long tiled stove, old
+kitchen-oven	turn	90
+kitchen-roll	name	Kitchen roll
+kitchen-roll-holder	name	Kitchen roll holder
+kitchen-scales-green	name	Kitchen scales, green
+kitchen-scissors-d-in	name	Kitchen scissors
+kitchen-set	name	Kitchen counter, white, marble, 0.6 m
+kitchen-set-2	name	Kitchen counter, white, marble, 0.4 m
+kitchen-set-3	hangs	1.45
+kitchen-set-3	name	Kitchen wall shelves, white, open
+kitchen-set-4	name	Kitchen counter with black sink, white
+kitchen-set-5	hangs	1.45
+kitchen-set-5	name	Kitchen wall cabinet, white, knobs
+kitchen-set-5	stands	Wall
+kitchen-set-spoons	hangs	1.3
+kitchen-set-spoons	name	Rack with ladles and spatulas
+kitchen-set-spoons	stands	Wall
+kitchen-shelf-piece	hangs	1.4
+kitchen-shelf-piece	name	Kitchen wall shelf, white, 1 m
+kitchen-steel-tray-large	name	Steel food pan, deep
+kitchen-steel-tray-medium	name	Steel food pan, medium
+kitchen-steel-tray-medium	tilt	x 55
+kitchen-steel-tray-small	name	Steel food pan, shallow
+kitchen-tray-trolley	name	Tray trolley, empty
+kitchen-tray-trolley-2	name	Tray trolley, 3 deep pans
+kitchen-tray-trolley-3	name	Tray trolley, 5 pans
+kitchen-tray-trolley-4	name	Tray trolley, one pan
+kitchen-tray-trolley-5	name	Tray trolley, pans and one standing up
+kitchen-waffle-maker	name	Waffle iron, double, steel
+kitchen-wall-cabinet-body	hangs	1.45
+kitchen-wall-cabinet-body	name	Steel wall cabinet, open
+kitchen-wall-cabinet-body	stands	Wall
+kitchen-wall-cabinet-closed	hangs	1.45
+kitchen-wall-cabinet-closed	name	Steel wall cabinet, closed
+kitchen-wall-cabinet-closed	stands	Wall
+kitchen-worktable	name	Steel work table with 2 shelves
+knife	name	Knife, blue handle
+knife-2	name	Knife, dark steel, old
+knife-3	name	Knife, wooden handle
+knife-4	name	Table knife
+knife-block	name	Knife block, empty
+knife-block-2	name	Knife block, black, 5 knives
+knife-stand	name	Knife block, striped wood
+ladle	name	Ladle
+ladle	tilt	z -45
+large-glass-bowl-one	name	Glass bowl, large
+large-glass-bowl-two	name	Glass bowl, large, bright
+large-wooden-spoon	name	Wooden spoon, large
+large-wooden-spoon	stands	Top
+large-wooden-spoon	tilt	x 90
+lyla-food-bowl	group	Small things
+lyla-food-bowl	name	Pet food bowl, Lyla
+maidenhair-fern-l-pot	group	Garden
+maidenhair-fern-l-pot	name	Fern in a pot, large
+maidenhair-fern-s-pot	group	Garden
+maidenhair-fern-s-pot	name	Fern in a pot, small
+maya-food-bowl	group	Small things
+maya-food-bowl	name	Pet food bowl, Maya
+microwave	name	Microwave, grey, small
+microwave-2	name	Microwave, dark grey
+microwave-oven	name	Microwave, steel
+mini-fridge	name	Mini fridge, white
+mixer	name	Restaurant mixer
+mixing-bowl	name	Mixing bowl, yellow
+mixing-bowl-dirty	name	Mixing bowl, grey, dirty
+moka-pot	name	Moka coffee pot
+mortar	name	Mortar, stone
+napkin	name	Napkin, folded, white
+napkin-2	name	Napkin, folded, white, sideways
+napkin-2	turn	90
+napkin-dispenser	name	Napkin dispenser
+number-plate-arizona	group	Garage
+number-plate-arizona	hangs	1.5
+number-plate-arizona	name	Number plate, Arizona
+number-plate-california	group	Garage
+number-plate-california	hangs	1.5
+number-plate-california	name	Number plate, California
+number-plate-texas	group	Garage
+number-plate-texas	hangs	1.5
+number-plate-texas	name	Number plate, Texas
+number-plate-utah	group	Garage
+number-plate-utah	hangs	1.5
+number-plate-utah	name	Number plate, Utah
+offset-stacked-plates	name	Stack of plates, askew, gold rim
+old-fridge	name	Old fridge, white
+old-fridge-dirty	name	Old fridge, white, open, dirty
+ornamental-bowl	name	Bowl, gold
+oval-plate	name	Oval plate, gold rim
+oval-plate	turn	90
+oven	name	Cooker with gas hob, black
+oven-dirty	name	Cooker with gas hob, dirty
+oven-2	name	Cooker with gas hob, white
+oven-3	junk	1
+paint-pot	group	Hobby
+paint-pot	name	Glass jar, empty, dirty
+paint-pot-2	group	Garage
+paint-pot-2	name	Paint bucket, blue, rusty
+paint-pot-2	stands	Floor
+paint-pot-3	group	Hobby
+paint-pot-3	name	Painter's water pot, white
+paint-pot-4	group	Hobby
+paint-pot-4	name	Painter's water pot, stained
+painted-plate	name	Painted plate, yellow goose
+painted-plate-10	group	Decoration
+painted-plate-10	hangs	1.5
+painted-plate-10	name	Painted wall plate, star
+painted-plate-10	stands	Wall
+painted-plate-11	name	Painted plate, blueberries
+painted-plate-12	name	Painted plate, olives
+painted-plate-13	name	Painted plate, tomatoes
+painted-plate-2	name	Painted plate, grapes, red rim
+painted-plate-3	group	Decoration
+painted-plate-3	hangs	1.5
+painted-plate-3	name	Painted wall plate, purple grapes
+painted-plate-3	stands	Wall
+painted-plate-4	group	Decoration
+painted-plate-4	hangs	1.5
+painted-plate-4	name	Painted wall plate, red grapes
+painted-plate-4	stands	Wall
+painted-plate-5	group	Decoration
+painted-plate-5	hangs	1.5
+painted-plate-5	name	Painted wall plate, yellow bellflowers
+painted-plate-5	stands	Wall
+painted-plate-6	group	Decoration
+painted-plate-6	hangs	1.5
+painted-plate-6	name	Painted wall plate, red flower
+painted-plate-6	stands	Wall
+painted-plate-7	group	Decoration
+painted-plate-7	hangs	1.5
+painted-plate-7	name	Painted wall plate, red peppers
+painted-plate-7	stands	Wall
+painted-plate-8	group	Decoration
+painted-plate-8	hangs	1.5
+painted-plate-8	name	Painted wall plate, snake
+painted-plate-8	stands	Wall
+painted-plate-9	group	Decoration
+painted-plate-9	hangs	1.5
+painted-plate-9	name	Painted wall plate, blue duck
+painted-plate-9	stands	Wall
+pairing-knife	name	Paring knife
+pairing-knife	tilt	z 48 x 90
+pallet-knife	group	Hobby
+pallet-knife	name	Palette knife, wooden handle
+pan-large	hangs	1.3
+pan-large	name	Hanging pan, grey, large
+pan-large	stands	Wall
+pan-large-2	hangs	1.3
+pan-large-2	name	Hanging pan on hook, grey, large
+pan-large-2	stands	Wall
+pan-small	name	Pan, grey, low
+pan-small-2	hangs	1.3
+pan-small-2	name	Hanging pan on hook, grey, small
+pan-small-2	stands	Wall
+pan-wok	name	Wok, dark
+pan-wok-2	name	Wok, dark, with hook
+parlour-palm-l-pot	group	Garden
+parlour-palm-l-pot	name	Parlour palm in a pot, large
+parlour-palm-m-pot	group	Garden
+parlour-palm-m-pot	name	Parlour palm in a pot, medium
+pencil-cup	group	Small things
+pencil-cup	name	Pencil cup, blue
+pepper-mill	name	Pepper mill, dark wood
+pepper-shaker	name	Pepper shaker, white
+pestle	name	Pestle, stone
+pestle	tilt	z -50
+pet-plate-tea-room	group	Decoration
+pet-plate-tea-room	hangs	1.5
+pet-plate-tea-room	name	Wall plate, otter
+pet-plate-tea-room	stands	Wall
+pet-plate-tea-room-10	group	Decoration
+pet-plate-tea-room-10	hangs	1.5
+pet-plate-tea-room-10	name	Wall plate, dog 1
+pet-plate-tea-room-10	stands	Wall
+pet-plate-tea-room-11	group	Decoration
+pet-plate-tea-room-11	hangs	1.5
+pet-plate-tea-room-11	name	Wall plate, cat 1
+pet-plate-tea-room-11	stands	Wall
+pet-plate-tea-room-12	group	Decoration
+pet-plate-tea-room-12	hangs	1.5
+pet-plate-tea-room-12	name	Wall plate, cat 2
+pet-plate-tea-room-12	stands	Wall
+pet-plate-tea-room-13	group	Decoration
+pet-plate-tea-room-13	hangs	1.5
+pet-plate-tea-room-13	name	Wall plate, dog 2
+pet-plate-tea-room-13	stands	Wall
+pet-plate-tea-room-14	group	Decoration
+pet-plate-tea-room-14	hangs	1.5
+pet-plate-tea-room-14	name	Wall plate, dog 3
+pet-plate-tea-room-14	stands	Wall
+pet-plate-tea-room-15	group	Decoration
+pet-plate-tea-room-15	hangs	1.5
+pet-plate-tea-room-15	name	Wall plate, dog 4
+pet-plate-tea-room-15	stands	Wall
+pet-plate-tea-room-16	group	Decoration
+pet-plate-tea-room-16	hangs	1.5
+pet-plate-tea-room-16	name	Wall plate, cat 3
+pet-plate-tea-room-16	stands	Wall
+pet-plate-tea-room-17	group	Decoration
+pet-plate-tea-room-17	hangs	1.5
+pet-plate-tea-room-17	name	Wall plate, cat 4
+pet-plate-tea-room-17	stands	Wall
+pet-plate-tea-room-18	group	Decoration
+pet-plate-tea-room-18	hangs	1.5
+pet-plate-tea-room-18	name	Wall plate, dog 5
+pet-plate-tea-room-18	stands	Wall
+pet-plate-tea-room-19	group	Decoration
+pet-plate-tea-room-19	hangs	1.5
+pet-plate-tea-room-19	name	Wall plate, cat 5
+pet-plate-tea-room-19	stands	Wall
+pet-plate-tea-room-2	group	Decoration
+pet-plate-tea-room-2	hangs	1.5
+pet-plate-tea-room-2	name	Wall plate, dog 6
+pet-plate-tea-room-2	stands	Wall
+pet-plate-tea-room-20	group	Decoration
+pet-plate-tea-room-20	hangs	1.5
+pet-plate-tea-room-20	name	Wall plate, cat 6
+pet-plate-tea-room-20	stands	Wall
+pet-plate-tea-room-21	group	Decoration
+pet-plate-tea-room-21	hangs	1.5
+pet-plate-tea-room-21	name	Wall plate, dog 7
+pet-plate-tea-room-21	stands	Wall
+pet-plate-tea-room-22	group	Decoration
+pet-plate-tea-room-22	hangs	1.5
+pet-plate-tea-room-22	name	Wall plate, cat 7
+pet-plate-tea-room-22	stands	Wall
+pet-plate-tea-room-23	group	Decoration
+pet-plate-tea-room-23	hangs	1.5
+pet-plate-tea-room-23	name	Wall plate, cat 8
+pet-plate-tea-room-23	stands	Wall
+pet-plate-tea-room-24	group	Decoration
+pet-plate-tea-room-24	hangs	1.5
+pet-plate-tea-room-24	name	Wall plate, dog on its back
+pet-plate-tea-room-24	stands	Wall
+pet-plate-tea-room-25	group	Decoration
+pet-plate-tea-room-25	hangs	1.5
+pet-plate-tea-room-25	name	Wall plate, dog 8
+pet-plate-tea-room-25	stands	Wall
+pet-plate-tea-room-26	group	Decoration
+pet-plate-tea-room-26	hangs	1.5
+pet-plate-tea-room-26	name	Wall plate, cat 9
+pet-plate-tea-room-26	stands	Wall
+pet-plate-tea-room-27	group	Decoration
+pet-plate-tea-room-27	hangs	1.5
+pet-plate-tea-room-27	name	Wall plate, cat 10
+pet-plate-tea-room-27	stands	Wall
+pet-plate-tea-room-28	group	Decoration
+pet-plate-tea-room-28	hangs	1.5
+pet-plate-tea-room-28	name	Wall plate, cat 11
+pet-plate-tea-room-28	stands	Wall
+pet-plate-tea-room-29	group	Decoration
+pet-plate-tea-room-29	hangs	1.5
+pet-plate-tea-room-29	name	Wall plate, cat 12
+pet-plate-tea-room-29	stands	Wall
+pet-plate-tea-room-3	group	Decoration
+pet-plate-tea-room-3	hangs	1.5
+pet-plate-tea-room-3	name	Wall plate, cat 13
+pet-plate-tea-room-3	stands	Wall
+pet-plate-tea-room-30	group	Decoration
+pet-plate-tea-room-30	hangs	1.5
+pet-plate-tea-room-30	name	Wall plate, cat 14
+pet-plate-tea-room-30	stands	Wall
+pet-plate-tea-room-31	group	Decoration
+pet-plate-tea-room-31	hangs	1.5
+pet-plate-tea-room-31	name	Wall plate, dog 9
+pet-plate-tea-room-31	stands	Wall
+pet-plate-tea-room-32	group	Decoration
+pet-plate-tea-room-32	hangs	1.5
+pet-plate-tea-room-32	name	Wall plate, dog 10
+pet-plate-tea-room-32	stands	Wall
+pet-plate-tea-room-33	group	Decoration
+pet-plate-tea-room-33	hangs	1.5
+pet-plate-tea-room-33	name	Wall plate, cat 15
+pet-plate-tea-room-33	stands	Wall
+pet-plate-tea-room-4	group	Decoration
+pet-plate-tea-room-4	hangs	1.5
+pet-plate-tea-room-4	name	Wall plate, cat 16
+pet-plate-tea-room-4	stands	Wall
+pet-plate-tea-room-5	group	Decoration
+pet-plate-tea-room-5	hangs	1.5
+pet-plate-tea-room-5	name	Wall plate, cat 17
+pet-plate-tea-room-5	stands	Wall
+pet-plate-tea-room-6	group	Decoration
+pet-plate-tea-room-6	hangs	1.5
+pet-plate-tea-room-6	name	Wall plate, dog 11
+pet-plate-tea-room-6	stands	Wall
+pet-plate-tea-room-7	group	Decoration
+pet-plate-tea-room-7	hangs	1.5
+pet-plate-tea-room-7	name	Wall plate, cat 18
+pet-plate-tea-room-7	stands	Wall
+pet-plate-tea-room-8	group	Decoration
+pet-plate-tea-room-8	hangs	1.5
+pet-plate-tea-room-8	name	Wall plate, cat 19
+pet-plate-tea-room-8	stands	Wall
+pet-plate-tea-room-9	group	Decoration
+pet-plate-tea-room-9	hangs	1.5
+pet-plate-tea-room-9	name	Wall plate, dog 12
+pet-plate-tea-room-9	stands	Wall
+philodendron-l-pot	group	Garden
+philodendron-l-pot	name	Philodendron in a pot, large
+philodendron-m-pot	group	Garden
+philodendron-m-pot	name	Philodendron in a pot, medium
+plant-pot	group	Garden
+plant-pot	name	Plant pot with earth, white
+plant-pot-2	group	Garden
+plant-pot-2	name	Plant pot with earth, dark grey
+plastic-bowl	name	Plastic bowl, green, low
+plastic-bowl-2	name	Plastic bowl, yellow
+plastic-cup	name	Plastic cup, white
+plate	name	Plate, white
+plate-dirty	name	Plate, mouldy
+plate-dirty	tilt	x 90
+plate-dirty-2	name	Plate, old, blue pattern
+plate-dirty-3	name	Plate, old, cracked, yellow rim
+plate-dirty-4	junk	1
+plate-dirty-5	name	Plate, old, yellow rim
+plate-dirty-6	name	Plate, white, food left on it
+plate-dirty-7	name	Plate, white, food left on it, round
+plate-2	name	Deep plate, white
+plate-3	name	Square plate, white
+plate-4	name	Deep plate, light blue
+plate-5	group	Decoration
+plate-5	hangs	1.5
+plate-5	name	Wall plate, green leaves
+plate-5	stands	Wall
+plate-6	group	Decoration
+plate-6	hangs	1.5
+plate-6	name	Wall plate, green rim, small
+plate-6	stands	Wall
+plate-7	name	Plate, gold rim
+plate-8	group	Decoration
+plate-8	hangs	1.5
+plate-8	name	Wall plate, blue rim, small
+plate-8	stands	Wall
+plate-big	name	Plate, pale green, large
+plate-on-stand	group	Decoration
+plate-on-stand	name	Plate stand, empty
+plate-small	name	Plate, pale green, small
+plate-stack	name	Stack of 4 plates, white
+plate-stack-dirty	name	Stack of plates, white, food on it
+plate-stack-dirty-2	name	Stack of plates, white, stained
+plate-stack-dirty-3	name	Stack of plates, white, mouldy, high
+plate-stack-2	name	Stack of plates, old, yellow rim
+plate-stack-3	name	Stack of small plates, white
+plate-stack-4	name	Stack of 6 plates, white
+plate-stack-5	name	Stack of plates, white, high
+porcelain-bowl	name	Bowl, white
+porcelain-mug	name	Mug, blue and white pattern
+porcelain-plate	name	Plate, white, porcelain
+porcelain-teapot	name	Teapot, white
+pot-short	name	Cooking pot, steel, low
+pot-short-lid	name	Lid of a pot, steel, medium
+pot-short-lid-2	junk	1
+pot-tall	name	Cooking pot, steel, high
+pot-tall-lid	name	Lid of a pot, steel, small
+pot-wide	name	Cooking pot, steel, wide
+pot-wide-lid	name	Lid of a pot, steel, large
+pottery-pan	name	Frying pan, red and black
+pottery-plate	name	Deep plate, stone grey, large
+pottery-plate-2	name	Plate, stone grey
+pottery-plate-3	junk	1
+pottery-pot	name	Saucepan, white, old
+pottery-pot-2	name	Cooking pot, red
+pottery-pot-3	name	Cooking pot, dark grey, large
+pottery-pot-4	name	Cooking pot, green
+pottery-spoon	name	Spoon, grey, large
+pottery-teapot	name	Kettle, blue, old
+rect-placemat	name	Placemat, beige
+rect-placemat-2	name	Placemat, blue
+refrigerator	name	Fridge freezer, dark grey, tall
+round-placemat	name	Placemat, beige, round
+rusty-scissors	group	Small things
+rusty-scissors	name	Curled scissors, rusty
+scissors	group	Small things
+scissors	name	Scissors, old
+scissors-dirty	group	Small things
+scissors-dirty	name	Scissors, open, dirty
+scissors-2	group	Small things
+scissors-2	name	Scissors, half open, old
+silver-tray	name	Silver tray
+silver-tray-2	junk	1
+single-napkin	name	Napkin, brown
+small-fork	name	Fork, steel, small
+small-glass-bowl	name	Glass bowl, small
+small-paint-pot	group	Hobby
+small-paint-pot	name	Paint bottle, white, dropper
+small-paint-pot-2-skin	group	Hobby
+small-paint-pot-2-skin	name	Small paint pot, green
+small-paint-pot-4-white	group	Hobby
+small-paint-pot-4-white	name	Small paint pot, white, black cap
+small-paint-pot-5-skin	group	Hobby
+small-paint-pot-5-skin	name	Small paint pot, red
+small-pet-plate-tea-room	group	Decoration
+small-pet-plate-tea-room	hangs	1.5
+small-pet-plate-tea-room	name	Small wall plate, dog 1
+small-pet-plate-tea-room	stands	Wall
+small-pet-plate-tea-room	tilt	x -14
+small-pet-plate-tea-room-10	group	Decoration
+small-pet-plate-tea-room-10	hangs	1.5
+small-pet-plate-tea-room-10	name	Small wall plate, cat 1
+small-pet-plate-tea-room-10	stands	Wall
+small-pet-plate-tea-room-10	tilt	x -14
+small-pet-plate-tea-room-11	group	Decoration
+small-pet-plate-tea-room-11	hangs	1.5
+small-pet-plate-tea-room-11	name	Small wall plate, dog 2
+small-pet-plate-tea-room-11	stands	Wall
+small-pet-plate-tea-room-11	tilt	x -14
+small-pet-plate-tea-room-12	group	Decoration
+small-pet-plate-tea-room-12	hangs	1.5
+small-pet-plate-tea-room-12	name	Small wall plate, dog 3
+small-pet-plate-tea-room-12	stands	Wall
+small-pet-plate-tea-room-12	tilt	x -14
+small-pet-plate-tea-room-2	group	Decoration
+small-pet-plate-tea-room-2	hangs	1.5
+small-pet-plate-tea-room-2	name	Small wall plate, dog 4
+small-pet-plate-tea-room-2	stands	Wall
+small-pet-plate-tea-room-2	tilt	x -14
+small-pet-plate-tea-room-3	group	Decoration
+small-pet-plate-tea-room-3	hangs	1.5
+small-pet-plate-tea-room-3	name	Small wall plate, dog 5
+small-pet-plate-tea-room-3	stands	Wall
+small-pet-plate-tea-room-3	tilt	x -14
+small-pet-plate-tea-room-4	group	Decoration
+small-pet-plate-tea-room-4	hangs	1.5
+small-pet-plate-tea-room-4	name	Small wall plate, cat 2
+small-pet-plate-tea-room-4	stands	Wall
+small-pet-plate-tea-room-4	tilt	x -14
+small-pet-plate-tea-room-5	group	Decoration
+small-pet-plate-tea-room-5	hangs	1.5
+small-pet-plate-tea-room-5	name	Small wall plate, cat 3
+small-pet-plate-tea-room-5	stands	Wall
+small-pet-plate-tea-room-5	tilt	x -14
+small-pet-plate-tea-room-6	group	Decoration
+small-pet-plate-tea-room-6	hangs	1.5
+small-pet-plate-tea-room-6	name	Small wall plate, dog 6
+small-pet-plate-tea-room-6	stands	Wall
+small-pet-plate-tea-room-6	tilt	x -14
+small-pet-plate-tea-room-7	group	Decoration
+small-pet-plate-tea-room-7	hangs	1.5
+small-pet-plate-tea-room-7	name	Small wall plate, cat 4
+small-pet-plate-tea-room-7	stands	Wall
+small-pet-plate-tea-room-7	tilt	x -14
+small-pet-plate-tea-room-8	group	Decoration
+small-pet-plate-tea-room-8	hangs	1.5
+small-pet-plate-tea-room-8	name	Small wall plate, cat 5
+small-pet-plate-tea-room-8	stands	Wall
+small-pet-plate-tea-room-8	tilt	x -14
+small-pet-plate-tea-room-9	group	Decoration
+small-pet-plate-tea-room-9	hangs	1.5
+small-pet-plate-tea-room-9	name	Small wall plate, two dogs
+small-pet-plate-tea-room-9	stands	Wall
+small-pet-plate-tea-room-9	tilt	x -14
+small-spoon	name	Wooden spoon, dark, small
+small-spoon	tilt	z 43.5
+small-wooden-spoon	name	Wooden spoon, small
+small-wooden-spoon	stands	Top
+small-wooden-spoon	tilt	x 90
+spatula	name	Wooden spatula, dark
+spatula-2	name	Spatula, black handle
+sponge-kitchen	name	Kitchen sponge
+spoon	name	Spoon, dark steel
+spoon-2	name	Butter knife, wooden handle
+stack-napkin	name	Stack of napkins, brown
+straining-spoon	name	Skimmer
+straw	name	Drinking straw, red and white
+straw-dispenser	name	Straw dispenser
+swiss-army-knife	group	Small things
+swiss-army-knife	name	Swiss army knife
+table-spoon	name	Spoon, blue handle
+table-spoon-2	name	Table spoon
+tea-spoon	name	Tea spoon
+teacup	name	Teacup, cream
+teacup-2	name	Teacup, cream, old
+teapot	name	Kettle, black
+teapot-2	name	Teapot, cream and gold
+thin-knife	name	Thin knife, rusty
+toaster-2	name	Toaster, steel
+toaster-3	name	Toaster, black
+tongs	name	Tongs
+tray	name	Metal tray, wide
+tray-2	name	Metal tray, small
+tray-2	turn	90
+tray-3	name	Metal tray, bloody
+tray-and-frame	group	Bathroom
+tray-and-frame	name	Shower tray with glass wall
+tray-and-frame	turn	180
+vending-machine	name	Vending machine, red, Mr Sprinkle
+vending-machine-2	name	Vending machine, blue, Cosmic
+vending-machine-3	junk	1
+water-bowl	group	Small things
+water-bowl	name	Pet water bowl, stone
+water-cooler	name	Water cooler, white, small
+watercooler	name	Water cooler, blue
+weeping-fig-m-pot	group	Garden
+weeping-fig-m-pot	name	Weeping fig in a pot, medium
+weeping-fig-s-pot	group	Garden
+weeping-fig-s-pot	name	Weeping fig in a pot, small
+whipped-cream-dispenser	name	Whipped cream dispenser
+whisk	name	Whisk
+wok	name	Wok, wooden handle
+wok	tilt	x -30 z 30
+wonky-spatula	name	Wooden spatula, dark, curved
+wonky-spatula	tilt	z 40
+wooden-spatula-one	name	Wooden spatula, light
+wooden-spatula-two	name	Wooden spatula, light, straight
+wooden-spatula-two	stands	Top
+wooden-spatula-two	tilt	x 90
+sink	group	Kitchen
+sink	name	Kitchen sink counter, blue
+bath	name	Bath, cream
+bath	turn	270
+bath-2	name	Bath, white, round corners
+bath-3	name	Bath on feet, rusty
+bath-3	turn	90
+bath-4	name	Bath on feet, old
+bath-4	turn	90
+bath-5	name	Bath on feet, bloody water, large
+bath-5	turn	90
+bath-mat	name	Bath mat, pink
+bath-mat-dirty	name	Bath mat, dirty
+bath-mat-2	name	Bath mat, grey knit
+bath-mat-3	name	Bath mat, light grey, large
+bath-robe	hangs	0.3
+bath-robe	name	Bathrobe, dark red
+bath-robe-2	hangs	0.3
+bath-robe-2	name	Bathrobe, white
+bath-slipper-left	name	Bath slipper
+bath-tap	name	Bath on feet, pink, with shower tap
+bath-tub	name	Bath with shower, white
+bath-tub	turn	270
+bath-tub-long	name	Bath with shower, white, long
+bath-tub-long	turn	90
+bathroom-bench	group	Seats
+bathroom-bench	name	Small slatted bench, dark wood
+bathroom-bench	stands	Floor
+bathroom-bench-2	group	Seats
+bathroom-bench-2	name	Slatted bench, light wood
+bathroom-bench-3	group	Seats
+bathroom-bench-3	name	Bench, grey-brown wood
+bathroom-bin	name	Pedal bin, grey
+bathroom-bin	stands	Floor
+bathroom-cabinet-wall	hangs	1.1
+bathroom-cabinet-wall	name	Bathroom wall cabinet, wood
+bathroom-cabinet-wall	stands	Wall
+bathroom-cleaner	name	Spray bottle of bathroom cleaner
+bathroom-cleaner-dirty	name	Spray bottle of cleaner, dirty
+bathroom-conditioner	name	Bottle of conditioner, black
+bathroom-dispenser-conditioner	name	Conditioner dispenser, red
+bathroom-dispenser-shampoo	name	Shampoo dispenser, brown
+bathroom-dispenser-shower-gel	name	Shower gel dispenser, red-brown
+bathroom-hand-brush	name	Nail brush, wood
+bathroom-mirror	hangs	1.25
+bathroom-mirror	name	Round mirror, 0.7 m
+bathroom-mirror	stands	Wall
+bathroom-shampoo	name	Bottle of shampoo, black and blue
+bathroom-shelves	name	Bathroom shelves, around a mirror
+bathroom-shower-mat	name	Anti-slip mat, light blue
+bathroom-shower-mat	stands	Floor
+bathroom-sink	name	Washbasin cabinet, wood, drawers
+bathroom-sink-dirty	junk	1
+bathroom-sink-dirty-2	junk	1
+bathroom-sink-2	name	Washbasin cabinet, cherry wood
+bathroom-sink-3	name	Washbasin, white, with mirror
+bathroom-sink-4	name	Washbasin cabinet, light wood
+bathroom-sink-5	name	Washbasin cabinet, dark red wood
+bathroom-soap	name	Bar of soap, white and pink
+bathroom-toilet-brush	name	Toilet brush
+bathroom-toilet-brush	stands	Floor
+bathroom-toiletries-bath-mat	name	Bath mat, beige, dirty
+bathroom-toiletries-face-wash	name	Tube of face cream, white
+bathroom-toiletries-face-wash-2	name	Tube of face cream, pink
+bathroom-toiletries-toilet-roll	name	Toilet roll, large
+bathroom-toiletries-toothbrush	name	Electric toothbrush, white and blue
+bathroom-toiletries-toothpaste	name	Toothpaste, white and green
+bathroom-toothbrush-holder	name	Toothbrush holder, white
+bathroom-unit-cloth	group	Decoration
+bathroom-unit-cloth	name	Dirty sheet over something tall
+bathroom-unit-cloth-2	group	Decoration
+bathroom-unit-cloth-2	name	Dirty sheet over something narrow
+bathroom-unit-cloth-3	group	Decoration
+bathroom-unit-cloth-3	name	Dirty sheet over something wide
+bathroom-wall-unit	hangs	1.3
+bathroom-wall-unit	name	Mirror cabinet, wood
+bathroom-wall-unit	stands	Wall
+bathroom-wooden-blinds	group	Decoration
+bathroom-wooden-blinds	hangs	1.35
+bathroom-wooden-blinds	name	Wooden blind, 0.7 m
+bathroom-wooden-blinds	stands	Wall
+broken-bathtub	junk	1
+cabinet-3-cupboards-sink-1-0m	group	Kitchen
+cabinet-3-cupboards-sink-1-0m	name	Kitchen sink counter, pine
+cleaning-cart	name	Cleaning trolley
+cleaning-cart-2	name	Cleaning trolley with mop bucket
+conditioner-argan	name	Bottle of conditioner, argan
+cosmetics	name	Toothbrush, yellow
+cosmetics-10	name	Bottle of shampoo, yellow
+cosmetics-11	name	Bottle of washing-up liquid
+cosmetics-12	name	Tube of cream, black
+cosmetics-13	name	Bottle of shampoo, green cap
+cosmetics-14	name	Spray can, pink
+cosmetics-15	name	Spray can, green and yellow
+cosmetics-16	name	Spray can, lying, yellow
+cosmetics-17	name	Bottle of shower gel, blue cap
+cosmetics-18	name	Can of deodorant, black, small
+cosmetics-2	name	Tube of toothpaste, lying
+cosmetics-2-gruop	name	Cup with toothbrush and paste
+cosmetics-3	name	Toilet roll, very large
+cosmetics-4	name	Bottle of lotion, light blue
+cosmetics-5	name	Tube of cream, pink
+cosmetics-6	name	Bottle of shampoo, blue, purple cap
+cosmetics-7	name	Bottle of cleaner, brown
+cosmetics-8	name	Bottle of cleaner, orange
+cosmetics-9	name	Box of washing powder
+deodorant	name	Can of deodorant, black
+electric-shower	hangs	1.15
+electric-shower	name	Electric shower
+en-suite-bathroom	junk	1
+garden-hose-tap	group	Garden
+garden-hose-tap	name	Garden hose with tap
+hair-dryer	name	Hair dryer, black
+hand-soap-from-yesterday	name	Hand soap, blue
+kitchen-sink	group	Kitchen
+kitchen-sink	name	Kitchen sink counter, green
+kitchen-sink-2	group	Kitchen
+kitchen-sink-2	name	Kitchen sink counter, white, red top
+kitchen-sink-3	group	Kitchen
+kitchen-sink-3	name	Kitchen sink counter, wood, black top
+large-hanging-towel	hangs	0.9
+large-hanging-towel	name	Large hanging towel, white
+large-hanging-towel	stands	Wall
+large-kitchen-counter-with-curved	group	Kitchen
+large-kitchen-counter-with-curved	name	Curved kitchen counter, white, 5.3 m
+large-kitchen-counter-with-curved	turn	180
+lip-gloss	name	Lip gloss
+lip-stick	name	Lipstick
+loofah	hangs	1.3
+loofah	name	Loofah on a cord
+loofah	stands	Wall
+makeup-brush	name	Make-up brush, fan
+makeup-brush-2	name	Make-up brush, thick
+makeup-brush-3	name	Make-up brush, flat
+makeup-brush-4	name	Make-up brush, thin
+mirror-2-bathroom	hangs	1.2
+mirror-2-bathroom	name	Oval mirror, white rim
+mirror-2-bathroom	stands	Wall
+paper-towel-ball	name	Ball of used paper towel
+paper-towel-ball-2	name	Ball of used paper towel, round
+paper-towel-dispenser	hangs	1.2
+paper-towel-dispenser	name	Paper towel dispenser, steel
+paper-towel-dispenser	stands	Wall
+perfume	name	Perfume, round bottle
+perfume-2	name	Perfume, brown bottle
+plunger	name	Plunger
+plunger	stands	Floor
+restroom-toilet	name	Toilet with high cistern, black seat
+shampoo	name	Bottle of shampoo, brown
+shampoo-2	name	Bottle of shampoo, argan, green
+shower-brush	name	Bath brush, short
+shower-brush-2	name	Bath brush, long
+shower-cubicle	name	Shower cubicle, sliding door, 3 m high
+shower-cubicle-1m-off	name	Shower cubicle, blue tiles, open
+shower-cubicle-1m-on	name	Shower cubicle, blue tiles, closed
+shower-cubicle-2	name	Shower cubicle, open, 3 m high
+shower-curtain	name	Shower curtain on a rail, white
+shower-curtain	turn	180
+shower-gel	name	Tube of shower gel, green
+showertap	hangs	0.6
+showertap	name	Shower head and tap
+sink-2	hangs	0.45
+sink-2	name	Wall washbasin, white
+sink-2	stands	Wall
+sink-3	hangs	0.45
+sink-3	name	Wall washbasin, old
+soap	name	Soap dispenser, blue liquid
+soap-2	name	Soap dispenser, marble, grey
+soap-2	stands	Top
+soap-3	name	Soap dispenser, marble, white
+soap-3	stands	Top
+soap-4	name	Bar of soap, yellow
+soap-dish-white	name	Soap dish, brown
+soap-dish-white-dirty	name	Soap dish, dirty
+soap-dispenser	name	Soap dispenser, round, brown
+soap-dispenser-dirty	name	Soap dispenser, round, dirty
+soap-dispenser-2	name	Wall soap dispenser, white
+soap-dispenser-3	hangs	1.2
+soap-dispenser-3	name	Wall soap dispenser, large
+soap-dispenser-3	stands	Wall
+soap-pink	name	Bar of soap, pink
+soap-white	name	Bar of soap, white
+soap-white-2	name	Bar of soap, dirty
+straighteners	name	Hair straightener
+tap	name	Tap, curved, steel
+tea-towel-draped	group	Kitchen
+tea-towel-draped	hangs	0.7
+tea-towel-draped	name	Tea towel, draped, blue
+tea-towel-draped	stands	Wall
+toilet	name	Toilet with mat, old, pink seat
+toilet-10	name	Prison toilet, seat down
+toilet-11	name	Prison toilet, seat up
+toilet-12	junk	1
+toilet-2	name	Toilet, wooden seat, open
+toilet-3	name	Toilet, white, closed
+toilet-4	name	Toilet with high cistern, old
+toilet-5	name	Toilet with high cistern, wooden rim
+toilet-6	name	Toilet with high cistern, very dirty
+toilet-7	name	Toilet bowl, old, without cistern
+toilet-7	stands	Floor
+toilet-8	group	Prison
+toilet-8	name	Steel toilet with washbasin
+toilet-9	name	Prison toilet without seat
+toilet-cabin-openable	name	Toilet cubicle, side and door
+toilet-cabin-wall	name	Toilet cubicle, side wall
+toilet-cleaner	name	Bottle of toilet cleaner
+toilet-cleaner-dirty	name	Bottle of toilet cleaner, dirty
+toilet-closed	name	Toilet, white, modern, closed
+toilet-clutter	junk	1
+toilet-clutter-2	junk	1
+toilet-clutter-3	name	Scraps of toilet paper, spread
+toilet-clutter-4	name	Scraps of toilet paper, heap
+toilet-mirror	hangs	1.2
+toilet-mirror	name	Wall mirror, grey frame
+toilet-mirror	stands	Wall
+toilet-mirror-2	hangs	1.2
+toilet-mirror-2	name	Wall mirror, cracked
+toilet-mirror-2	stands	Wall
+toilet-mirror-3	hangs	1.2
+toilet-mirror-3	name	Wall mirror, broken
+toilet-mirror-3	stands	Wall
+toilet-paper	hangs	0.65
+toilet-paper	name	Toilet roll on brass holder
+toilet-paper-dispenser	name	Toilet roll, unrolled on the floor
+toilet-paper-dispenser-2	name	Large toilet roll on the wall
+toilet-paper-holder	name	Toilet roll holder, empty
+toilet-roll	name	Toilet roll
+toilet-sink	hangs	0.45
+toilet-sink	name	Wall washbasin, stone, old
+toilet-table	group	Tables
+toilet-table	name	Dressing table, white, with mirror
+toilet-urinal	name	Urinal, old
+tooth-brush	name	Electric toothbrush, white
+tooth-brush-2	name	Electric toothbrush, black
+tooth-paste	name	Tube of toothpaste, standing
+towel	name	Folded towel, grey
+towel-10	name	Loose tea towel, green check
+towel-11	name	Loose towel, orange-brown, dirty
+towel-12	name	Tea towel, folded, green check
+towel-13	hangs	0.6
+towel-13	name	Hanging towel, cream
+towel-14	name	Rolled towel, cream, thin
+towel-15	name	Crumpled towel, green, dirty
+towel-16	name	Cloth, green-grey, dirty
+towel-17	name	Loose towel, green-blue, dirty
+towel-18	hangs	0.8
+towel-18	name	Draped towel, green
+towel-18	stands	Wall
+towel-19	name	Folded towel, pink, dirty
+towel-2	name	Loose towel, grey
+towel-20	name	Loose towel, pink
+towel-21	name	Folded towel, white knit
+towel-22	name	Loose towel, white knit
+towel-3	name	Crumpled towel, striped
+towel-4	name	Folded towel, grey, square
+towel-5	name	Folded towel, green, untidy
+towel-6	name	Folded towel, green
+towel-7	name	Loose towel, light grey, large
+towel-8	name	Folded towel, striped, untidy
+towel-9	name	Folded towel, striped
+towel-folded	name	Folded towel, blue
+towel-folded-2	name	Folded towel, orange
+towel-folded-3	name	Folded towel, white
+towel-folded-4	name	Folded towel, pink
+towel-hanger	hangs	0.9
+towel-hanger	name	Towel rail with white towel
+towel-hanging	hangs	0.9
+towel-hanging	name	Hanging towel, orange
+towel-hanging	stands	Wall
+towel-hanging-2	hangs	0.9
+towel-hanging-2	name	Hanging towel, pink
+towel-hanging-2	stands	Wall
+towel-hanging-3	hangs	0.9
+towel-hanging-3	name	Hanging towel, blue
+towel-hanging-3	stands	Wall
+towel-hanging-4	hangs	0.9
+towel-hanging-4	name	Hanging towel, white
+towel-hanging-4	stands	Wall
+towel-rolled	name	Rolled towel, orange
+towel-rolled-2	name	Rolled towel, white
+urinal	hangs	0.4
+urinal	name	Urinal, white
+urinal	stands	Wall
+candle	name	Candle in a glass, white
+floorlamp	name	Floor lamp, pink
+bankers-lamp	name	Banker's lamp, green
+bankers-lamp-dirty	name	Banker's lamp, green, dirty
+bathroom-light	name	Round ceiling light, small
+bathroom-light	stands	Ceiling
+bed-2-lamp	junk	1
+bulb	name	Hanging bulb, short
+bulb	stands	Ceiling
+c-clamp	group	Garage
+c-clamp	name	Clamp, blue
+candelabra	name	Candelabra, silver
+candelabra-dirty	name	Candelabra, silver, dirty
+candelabra-2	name	Floor candelabra, iron, red candles
+candelabra-base	name	Candlestick, silver
+candelabra-base-dirty	name	Candlestick, silver, dirty
+candelabra-base-dirty-2	name	Candlestick, silver, very dirty
+candelabra-base-2	name	Candlestick, silver, worn
+candle-10	name	Candle, red, burnt down
+candle-11	name	Candle, red, dripping, high
+candle-12	name	Candle, red, medium
+candle-13	name	Candle, red, long and thin
+candle-2	name	Candle, lit yellow, short
+candle-3	name	Candle, lit yellow, high
+candle-4	name	Candle, lit yellow, thin
+candle-5	name	Candle, yellow, burnt down, wide
+candle-6	name	Candle, yellow, dripping, high
+candle-7	name	Candle, yellow, dripping, medium
+candle-8	name	Candle, yellow, burnt down
+candle-9	name	Candle, red, dripping, wide
+candle-big	name	Candle, white, high
+candle-small	name	Candle, white, short
+carpet-round-blue-light	group	Decoration
+carpet-round-blue-light	name	Round rug, light blue, 2 m
+ceiling-bulb	name	Round ceiling light, 23 cm
+ceiling-bulb	stands	Ceiling
+ceiling-light	name	Ceiling light, flat round, grey
+ceiling-light	stands	Ceiling
+ceiling-light-2	name	Ceiling lamp, red, fringe
+ceiling-light-2	stands	Ceiling
+ceiling-light-broken-middle	name	Ceiling lamp, old, torn
+ceiling-light-broken-middle	stands	Ceiling
+ceiling-light-kitchen	h	0.8
+ceiling-light-kitchen	name	Hanging lamp, white globe, long cord
+ceiling-light-kitchen	stands	Ceiling
+ceiling-lights	name	Hanging lamp, white globe, short cord
+ceiling-lights-2	name	Hanging lamp, wicker
+ceiling-lights-3	name	Hanging lamp, three glass balls
+ceiling-lights-3	stands	Ceiling
+chandelier	h	0.9
+chandelier	name	Chandelier, brass, with candles
+chandelier	stands	Ceiling
+chandelier-2	h	1.2
+chandelier-2	name	Large iron chandelier, red candles
+chandelier-broken	junk	1
+chandelier-broken-arm	junk	1
+chandelier-broken-arm-1a	junk	1
+chandelier-broken-arm-2	junk	1
+chandelier-broken-arm-3	junk	1
+chandelier-broken-bottom	junk	1
+chandelier-broken-top	junk	1
+chandelier-brokencandle-holder	junk	1
+desk-lamp	name	Table lamp, pink shade
+desk-lamp-2	name	Desk lamp, grey, slim
+desk-lamp-3	name	Table lamp, white shade
+desk-lamp-4	name	Table lamp, red shade, fringe
+fairy-lights	hangs	1.8
+fairy-lights	name	Fairy lights, string of 7 m
+fairy-lights	stands	Wall
+fairy-lights	turn	90
+fairy-lights-2	name	Fairy lights between two posts, 10 m
+fairy-lights-3	name	Fairy lights with one post, 8 m
+fairy-lights-4	name	Fairy lights with one post, 6 m
+fairy-lights-5	name	Fairy lights between two posts, 7 m
+fairy-lights-6	name	Fairy lights with a cable, 8 m
+fairy-lights-post	group	Garden
+fairy-lights-post	name	Wooden post, 4 m
+floodlight	name	Building lamp on a tripod
+floodlight	tilt	z -90
+floodlight	turn	180
+floor-lamp-9	name	Floor lamp, red shade, fringe
+floor-lamp	name	Floor lamp, slim, light upwards
+floor-lamp-2	name	Floor lamp, green-brown shade
+floor-lamp-3	name	Floor reading lamp, light blue
+floor-lamp-4	name	Floor lamp, white shade
+floor-lamp-5	name	Floor lamp, old, crooked shade
+floor-lamp-6	name	Floor lamp, old, very crooked shade
+floor-lamp-7	name	Floor lamp, old, shade fallen off
+floor-lamp-8	name	Floor lamp, old, straight shade
+floor-lamp-b-broken-bulb	name	Floor lamp, old, broken bulb
+fluorescent-light	name	Fluorescent light, hanging, 1.5 m
+hallway-light	name	Round ceiling light, 36 cm
+hallway-light	stands	Ceiling
+hanging-bulb	h	0.8
+hanging-bulb	name	Hanging bulb, long cord
+hanging-bulb-0-2	name	Hanging bulb, brass
+interior-lights	junk	1
+lamp	name	Hanging lamp, blue metal shade
+lamp-1-b-point	name	Ceiling panel light, 0.9 m
+lamp-1-b-point	stands	Ceiling
+lamp-1-spot	name	Ceiling panel light with cage, 1.2 m
+lamp-1-spot	stands	Ceiling
+lamp-2	name	Antique floor lamp, cream shade
+lamp-3	name	Caged lamp
+lamp-3	stands	Ceiling
+lamp-4	name	Sloping ceiling light, 1 m
+lamp-desk	name	Desk lamp, green, old
+lamp-desk-2	name	Desk lamp, brown
+lamp-desk-3	name	Desk lamp, grey, with springs
+lamp-desk-3	stands	Top
+lamp-desk-4	name	Desk lamp, red-brown, old
+lamp-f-on	name	Fluorescent light, open, 1.2 m
+lamp-f-on	stands	Ceiling
+lamp-fluorescent	name	Fluorescent tube, 1 m
+lamp-fluorescent	stands	Ceiling
+lamp-fluorescent-builtin	name	Broken ceiling panel light, hangs down
+lamp-fluorescent-builtin-a-on-poin	name	Ceiling panel light, 1.4 m
+lamp-fluorescent-builtin-a-on-poin	stands	Ceiling
+lamp-fluorescent-hanging	name	Broken fluorescent light, no cover
+lamp-fluorescent-hanging-2	name	Broken fluorescent light, hangs down
+lamp-fluorescent-hanging-a-on	name	Fluorescent light, hanging, 1.2 m, old
+lamp-fluorescent-hanging-a-on	stands	Ceiling
+lamp-fluorescent-small	name	Fluorescent light, 0.5 m
+lamp-fluorescent-small	stands	Ceiling
+lamp-garden-small	name	Garden light, small
+lamp-garden-small	stands	Floor
+lamp-point	name	Ceiling spot, 10 cm
+lamp-point	stands	Ceiling
+lamp-street-high	name	Street light, 7.8 m
+lamp-table	name	Table lamp, square beige shade
+lamp-wall	hangs	1.6
+lamp-wall	name	Wall lamp, white glass
+lamp-wall	stands	Wall
+light-charge	junk	1
+mirror-light	hangs	2.0
+mirror-light	name	Light above a mirror, 1 m
+mirror-light	stands	Wall
+moon-lamp	name	Wooden base of the moon lamp
+moon-lamp-2	name	Moon lamp without base
+outdoor-light	hangs	1.75
+outdoor-light	name	Outdoor wall lamp, brown
+outdoor-light	stands	Wall
+path-light	name	Garden path light
+rocket-lamp	name	Lava lamp, rocket
+salt-lamp	name	Salt lamp
+searchlight	name	Stadium lights on a pole, 10 m
+small-battery-light	name	Small battery light
+street-lamp	name	Street lamp, iron, 3.6 m
+street-lamp-broken	name	Street lamp, old, broken, 4.3 m
+table-lamp	name	Paper table lamp, square
+table-lamp-2	name	Desk lamp, orange
+table-lamp-3	name	Table lamp, old, shade fallen off
+table-lamp-4	name	Table lamp, old, crooked shade
+table-lamp-5	name	Table lamp, old, torn shade
+table-lamp-6	name	Table lamp, old
+table-lamp-a-1-broken-bulb	name	Table lamp, broken bulb, no shade
+table-lamp-b-1-broken-bulb	name	Table lamp, broken bulb, shade beside
+table-lamp-style	name	Table lamp, white round foot
+table-lamp-style-2	name	Table lamp, blue pattern
+table-lamp-style-3	name	Table lamp, cream wooden foot
+top-light	name	Lamp of a lighthouse, 4.3 m high
+under-light	hangs	1.4
+under-light	name	Light under a cabinet, 0.6 m
+under-light	stands	Wall
+wall-light	hangs	1.95
+wall-light	name	Picture light
+wall-light	stands	Wall
+woodwind-tree-lights	name	Fairy lights around a tree, 3.7 m
+vacuum2	name	Vacuum cleaner with hose
+ac-unit	name	Outdoor air conditioner
+alarm-clock	name	Alarm clock, digital, black
+alarm-clock-2	name	Alarm clock, digital, off
+alpinist-radio	name	Radio, cream and blue
+antenna	name	Satellite dish
+atm	name	Cash machine
+boiler	name	Huge old boiler, 3 m high
+call-bell	name	Reception bell
+card-reader	name	Card reader
+ceiling-fan	name	Ceiling fan, light wood
+ceiling-fan	stands	Ceiling
+ceiling-fan-2	name	Ceiling fan, dark wood
+ceiling-fan-2	stands	Ceiling
+clock	name	Wall clock, light blue
+clock-2	hangs	1.6
+clock-2	name	Wall clock, wood, no hands
+clock-2	stands	Wall
+clock-3	name	Grandfather clock, brown, 2.5 m
+clock-3	turn	180
+clock-4	hangs	2.0
+clock-4	name	Station clock, two sides
+clock-5	hangs	1.9
+clock-5	name	Wall clock, grey, school
+clock-6	name	Alarm clock with bells, old
+clock-centre	junk	1
+clock-tower	group	Garden
+clock-tower	name	Clock tower, 13 m
+clothes-iron	name	Iron, standing
+console-b-controller	group	Hobby
+console-b-controller	name	Game controller
+dictaphone	name	Dictaphone
+dryer	junk	1
+dryer-2	group	Bathroom
+dryer-2	hangs	1.1
+dryer-2	name	Hand dryer, white, round
+dryer-3	group	Bathroom
+dryer-3	hangs	1.05
+dryer-3	name	Hand dryer, white, wide
+dryer-3	stands	Wall
+dryer-machine	name	Tumble dryer, white
+dvd	name	DVD, The Uncertain
+dvd-2	name	DVD, 35 mm
+dvd-set	name	Row of DVDs
+electric-heater	name	Electric heater, white
+electric-heater	stands	Floor
+fan-2	name	Ceiling fan with lamp, black
+fan-base-normal	group	Garden
+fan-base-normal	name	Head of a windmill
+fan-base-windy	junk	1
+fan-little	name	Desk fan, small, old
+fan-little	turn	270
+folded-screen	group	Decoration
+folded-screen	name	Folding screen, red wood
+folded-screen-broken	group	Decoration
+folded-screen-broken	name	Folding screen, red wood, damaged
+garage-door-remote	name	Garage door remote
+grandfather-clock	name	Grandfather clock, red-brown
+grandfather-clock-2	name	Grandfather clock, blue-grey, 2.4 m
+grandfather-clock-broken	junk	1
+handheld-radio	name	Walkie-talkie, orange
+heater-2	group	Building parts
+heater-2	name	Radiator, old, 2 m
+house-phone	name	Dock of a cordless phone
+house-phone-2	name	Cordless phone
+keyboard	group	Hobby
+keyboard	name	Electric piano on a stand
+keyboard-2	name	Computer keyboard, white
+keyboard-3	name	Computer keyboard, black
+laptop	name	Laptop, closed, silver
+laptop-2	name	Laptop, closed, black
+laptop-3	name	Laptop, open
+laptop-3	turn	180
+mobile-phone	name	Mobile phone, black
+monitor	name	Computer monitor, white foot
+monitor	turn	180
+mouse	name	Computer mouse, white
+mouse-2	name	Computer mouse, black, wireless
+mouse-mat	name	Mouse mat, large
+mouse-pad	name	Mouse mat
+office-phone	name	Office phone, dark grey
+old-pc	name	Old computer with monitor
+old-pc	stands	Top
+oscilloscope	name	Oscilloscope
+pc	name	All-in-one computer
+pc-complete	name	Old computer, complete, beige
+pc-complete	stands	Top
+pc-keyboard	name	Computer keyboard, old, beige
+pc-monitor	name	Old monitor, beige, switched on
+pc-mouse	name	Computer mouse, old, beige
+phone-2	name	Mobile phone, black, light rim
+phone-dirty	name	Old telephone, cream, dirty
+phone-3	name	Old telephone, black
+phone-4	name	Mobile phone, screen on
+printer	name	Printer, beige
+radio	name	Radio, red
+radio-2	name	Radio, black
+radio-3	name	Radio with long antenna
+remote-2	name	TV remote, dark
+remote-dirty	name	TV remote, dark, dirty
+remote-3	name	TV remote, small
+screen	group	Medical
+screen	name	Hospital screen, 1 m, dark
+screen	turn	90
+screen-2	group	Medical
+screen-2	name	Hospital screen, 1 m, light
+screen-2	turn	90
+screen-3	group	Medical
+screen-3	name	Hospital screen, 1.9 m, dark
+screen-3	turn	90
+screen-4	group	Medical
+screen-4	name	Hospital screen, 1.9 m, light
+screen-4	turn	90
+screen-5	group	Medical
+screen-5	name	Hospital screen, 3 parts, dark
+screen-6	group	Medical
+screen-6	name	Hospital screen, 3 parts, light
+screen-7	group	Medical
+screen-7	name	Hospital screen, 0.6 m, light
+screen-7	turn	90
+screen-8	group	Medical
+screen-8	name	Hospital screen, 3 parts, light, bent
+siren	name	Warning light, orange
+siren-system	hangs	1.65
+siren-system	name	Siren with horn and light
+siren-system	stands	Wall
+small-clock	name	Mantel clock, dark red wood
+small-clock-2	name	Mantel clock, dark red wood, dirty
+smartphone	name	Smartphone, black
+speaker	name	Large speaker, black
+speaker-2	hangs	2.0
+speaker-2	name	Wall speaker, square
+speaker-2	stands	Wall
+speaker-3	hangs	1.95
+speaker-3	name	Loudspeaker horn, green, rusty
+speaker-3	stands	Wall
+stone-tablet	group	Decoration
+stone-tablet	name	Stone tablet, broken
+tablet	name	Tablet computer
+telephone	name	Telephone, beige
+telephone-2	name	Telephone, beige, receiver beside it
+telephone-3	junk	1
+tv-2	name	Flat TV on a foot
+tv-dirty	name	Old TV, small, dusty
+tv-3	name	Old TV, grey, medium
+tv-4	name	Old TV, small
+tv-5	name	Old TV, wood, wide
+tv-5	stands	Top
+tv-6	name	Old TV, black, large
+tv-arm	hangs	1.3
+tv-arm	name	Wall arm with a shelf for a TV
+tv-arm	stands	Wall
+tv-hanging	hangs	1.1
+tv-hanging	name	Flat TV on the wall
+tv-hanging	stands	Wall
+tv-hanging	turn	180
+tv-remote	name	TV remote, colour buttons
+vacuum-2	name	Vacuum cleaner, orange
+vcr	name	Video recorder
+vhs	name	Video tape
+vhs-tape	name	Video tape, clear windows
+wall-clock	hangs	1.6
+wall-clock	name	Wall clock, black rim
+wall-clock	stands	Wall
+washer-machine	name	Washing machine, top loader, old
+washing-machine	name	Washing machine, narrow
+washing-machine-2	name	Washing machine with laundry basket
+washing-machine-3	name	Washing machine, white
+washing-machine-4	name	Old industrial washing machine, 2.2 m
+wooden-screen-1a	group	Decoration
+wooden-screen-1a	name	Folding screen, carved wood

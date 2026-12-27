@@ -1,0 +1,13 @@
+room School gym | group School | 12 x 9 | wall tiles-yellow | floor wood-gym | ceiling school
+rostrums corner NE
+rostrums beside rostrums left 0.2
+scoreboard wall W 4.5 height 1
+ball-racks corner WS
+basketball at 5 3.6
+basketball at 3 5
+banner wall N 1.4
+banner-2 wall S 8.5
+pennants-2 wall S 1.8
+pennants-4 wall S 3.2
+bench-5 wall S 2.8
+backboard-indoor wall E 3.5 height 1.25

@@ -1,0 +1,19 @@
+room Sewing room | group Hobby | 4.5 x 4 | wall paper-pink | floor wood-dark
+rug-oval at 2.3 1.7 size 0.8
+seamstress-storage wall N 2.9
+side-table-3 wall W 2.2
+sewing-machine on side-table-3
+stool-2 before side-table-3
+thread-spool-red on side-table-3 0.5 0.05
+thread-spool-blue on side-table-3 0.55 -0.05
+yarn-basket on seamstress-storage -0.5 0
+sewing-machine-case on seamstress-storage 0.4 0
+mannequin-with-stand at 0.9 3.4 face SE
+mannequin-with-stand-dirty-2 at 3.7 2.2 face W
+fabric-roll corner ES
+fabric-roll at 3.6 0.35
+dress wall E 1.1
+framed-photo-portrait-7 wall W 2.8
+framed-photo-portrait-4 wall W 1.6
+floor-lamp-4 corner WS
+hanging-bulb ceiling 2.2 2

@@ -1,0 +1,11 @@
+house Small house | A living room, bedroom and bathroom to try things out
+outside street
+shell siding-white
+roof gable shingles
+put Living room at 8 9
+hide-locker wall N 0.8
+put Bedroom at 14 9
+hide-wardrobe wall E 2.0
+put Bathroom at 9 14
+door 8 10.25
+door 10.75 14

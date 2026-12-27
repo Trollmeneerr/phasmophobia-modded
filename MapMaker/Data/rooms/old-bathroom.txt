@@ -1,0 +1,12 @@
+room Old bathroom | group Bathroom | 3.5 x 3 | wall green | floor wood
+bath-tap wall N 1.5
+bathroom-sink-2 wall E 1.2
+bathroom-mirror wall E 1.2 height 1.15
+toilet-2 wall N 3.05
+bathroom-bench at 0.5 1.4 face E
+towel-folded-2 on bathroom-bench -0.15 0
+bathroom-dispenser-shampoo on bathroom-bench 0.2 0
+canopy-rug at 1.7 1.0 size 0.7
+bath-robe wall W 0.7
+picture-frames-13 wall W 1.8
+alocasia-plant corner SE

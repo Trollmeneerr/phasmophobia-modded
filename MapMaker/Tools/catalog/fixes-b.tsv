@@ -1,0 +1,4378 @@
+# corrections by eye of all groups that are no furniture; same columns as fixes.tsv
+# Decoration
+amethyst	name	Amethyst crystal
+amethyst-2	junk	1
+amethyst-3	name	Amethyst crystal, lying
+anchor	name	Anchor ornament, small
+anti-slip-fatigue-mat-one	name	Rubber mat
+anti-slip-fatigue-mat-two	junk	1
+attic-bedroom-cloth	junk	1
+attic-cloth	name	Dust sheet over furniture
+attic-cloth-2	junk	1
+attic-cloth-3	name	Dust sheet over furniture 2
+attic-cloth-4	name	Dust sheet over furniture 3
+attic-cloth-5	junk	1
+attic-cloth-6	junk	1
+attic-cloth-7	junk	1
+attic-cloth-8	junk	1
+attic-cloth-9	junk	1
+band-poster	name	Band poster, Eyelash
+band-poster	hangs	1.05
+band-poster-10	name	Band poster, Sugar Smear
+band-poster-10	hangs	1.02
+band-poster-11	name	Band poster, Blue Stockings
+band-poster-11	hangs	1.05
+band-poster-12	name	Band poster, Petty Criminals
+band-poster-12	hangs	1.05
+band-poster-2	name	Band poster, Marmalade
+band-poster-2	hangs	1.05
+band-poster-3	name	Band poster, Savasana
+band-poster-3	hangs	1.02
+band-poster-4	name	Band poster, Seven Night Romance
+band-poster-4	hangs	1.05
+band-poster-5	name	Band poster, Rubylies
+band-poster-5	hangs	1.08
+band-poster-6	name	Band poster, Ethel
+band-poster-6	hangs	1.02
+band-poster-7	name	Band poster, The Campones
+band-poster-7	hangs	1.01
+band-poster-8	name	Band poster, spider
+band-poster-8	hangs	1.05
+band-poster-9	name	Band poster, Toadstools
+band-poster-9	hangs	1.03
+bed-cushion	name	Bed cushion, blue
+bed-cushion-2	name	Bed cushion, blue 2
+bedroom-furniture	junk	1
+big-frame	junk	1
+big-frame-10	tilt	z -90
+big-frame-10	name	Bird print, duck's head
+big-frame-10	hangs	1.35
+big-frame-11	tilt	z -90
+big-frame-11	name	Bird print, duck
+big-frame-11	hangs	1.31
+big-frame-12	tilt	z -90
+big-frame-12	name	Bird print, brown duck
+big-frame-12	hangs	1.31
+big-frame-13	name	Painting, forest at night
+big-frame-13	hangs	1.27
+big-frame-14	name	Painting, dark landscape
+big-frame-14	stands	Wall
+big-frame-14	hangs	1.18
+big-frame-15	name	Painting, red hills
+big-frame-15	stands	Wall
+big-frame-15	hangs	1.27
+big-frame-16	name	Painting, clouds and trees
+big-frame-16	hangs	1.2
+big-frame-17	name	Photo in frame, grandfather
+big-frame-17	stands	Wall
+big-frame-17	hangs	1.32
+big-frame-18	tilt	z -90
+big-frame-18	name	Bird print, blue jay
+big-frame-18	hangs	1.35
+big-frame-19	tilt	z -90
+big-frame-19	name	Bird print, sparrow
+big-frame-19	hangs	1.35
+big-frame-2	name	Photo in frame, sunset
+big-frame-2	hangs	1.31
+big-frame-3	name	Photo in frame, beach at sunset
+big-frame-3	hangs	1.33
+big-frame-4	tilt	z -90
+big-frame-4	name	Bird print, oriole
+big-frame-4	hangs	1.34
+big-frame-5	tilt	z -90
+big-frame-5	name	Bird print, bluebird on a branch
+big-frame-5	hangs	1.34
+big-frame-6	name	Photo in frame, dog
+big-frame-6	stands	Wall
+big-frame-6	hangs	1.36
+big-frame-7	name	Photo in frame, child in the grass
+big-frame-7	stands	Wall
+big-frame-7	hangs	1.29
+big-frame-8	name	Painting, autumn trees at a lake
+big-frame-8	stands	Wall
+big-frame-8	hangs	1.27
+big-frame-9	name	Painting, red meadow
+big-frame-9	stands	Wall
+big-frame-9	hangs	1.3
+blinds-full-c-losed	name	Blinds, narrow, closed
+blinds-full-c-losed	stands	Wall
+blinds-full-c-losed	hangs	1.1
+blinds-full-c-losed-2	name	Blinds, wide, closed
+blinds-full-c-losed-2	stands	Wall
+blinds-full-c-losed-2	hangs	0.9
+blinds-full-open	turn	270
+blinds-full-open	name	Blinds, narrow, open
+blinds-full-open	stands	Wall
+blinds-full-open	hangs	1.1
+blinds-full-open-2	name	Blinds, wide, open
+blinds-full-open-2	stands	Wall
+blinds-full-open-2	hangs	0.9
+blinds-half-closed	name	Blinds, narrow, half down
+blinds-half-closed	stands	Wall
+blinds-half-closed	hangs	1.5
+blinds-half-closed-2	name	Blinds, wide, half down
+blinds-half-closed-2	stands	Wall
+blinds-half-closed-2	hangs	1.4
+blinds-half-open	name	Blinds, narrow, half down, open
+blinds-half-open	hangs	1.5
+blinds-half-open-2	name	Blinds, wide, half down, open
+blinds-half-open-2	stands	Wall
+blinds-half-open-2	hangs	1.4
+blinds-narrow	name	Curtains, white
+blinds-narrow	stands	Wall
+blinds-narrow	hangs	0.1
+blinds-rotate	junk	1
+blinds-rotate-2	junk	1
+blinds-string	junk	1
+blinds-string-2	junk	1
+blinds-top	junk	1
+blinds-top-2	junk	1
+bronze-arrowhead	name	Arrow with bronze tip
+bronze-arrowhead-2	junk	1
+bronze-arrowhead-3	name	Bronze spearhead
+bronze-arrowhead-4	junk	1
+bronze-arrowhead-5	name	Bronze arrowhead
+bronze-arrowhead-6	junk	1
+canopic	name	Canopic jar
+canopy-cushion	name	Cushion, pink
+canopy-cushion-2	name	Cushion, pink, small
+canopy-cushions	name	Cushions, pile
+canopy-rug	name	Fur rug, round
+carpet	name	Rug, beige pattern
+carpet-2	name	Rug, brown pattern
+carpet-3	name	Rug, brown with fringe
+carpet-4	name	Rug, old and worn
+chapel-crucifix	name	Wooden cross, very large
+clay-dish	name	Clay saucer
+clay-dish-dirty	name	Clay saucer (dirty)
+claypot	name	Clay pot
+climb-barrier-sign	turn	180
+climb-barrier-sign	name	Warning sign, yellow, worn
+cloth	junk	1
+cloth-10	name	Bed sheet, grey
+cloth-10	stands	Top
+cloth-11	name	Bed sheet, white
+cloth-11	stands	Top
+cloth-2	junk	1
+cloth-3	junk	1
+cloth-4	junk	1
+cloth-5	junk	1
+cloth-6	junk	1
+cloth-7	name	Bed sheet, dark red
+cloth-7	stands	Top
+cloth-8	junk	1
+cloth-9	name	Bed sheet, brown
+cloth-9	stands	Top
+curtain	name	Curtain, one side, beige
+curtain	stands	Wall
+curtain	hangs	0.42
+curtain-2	name	Pull-down blind, white
+curtain-2	stands	Wall
+curtain-2	hangs	0.34
+curtain-3	name	Curtain, one side, old
+curtain-3	stands	Wall
+curtain-3	hangs	0.11
+curtain-4	junk	1
+curtain-5	name	Curtain, one side, torn
+curtain-5	stands	Wall
+curtain-5	hangs	0.02
+curtain-6	junk	1
+curtain-7	junk	1
+curtain-narrow	junk	1
+curtain-narrow-2	junk	1
+curtain-pole	stands	Wall
+curtain-pole	hangs	2.2
+curtain-pole-2	junk	1
+curtain-wide	name	Net curtain
+curtain-wide	stands	Wall
+curtain-wide	hangs	0.82
+curtain-wide-2	name	Net curtain, long
+curtain-wide-2	stands	Wall
+curtain-wide-2	hangs	0.29
+curtains	junk	1
+curtains-10	name	Curtains, dark blue, old
+curtains-10	stands	Wall
+curtains-10	hangs	0.39
+curtains-11	name	Curtains, dark blue, closed
+curtains-11	stands	Wall
+curtains-11	hangs	0.4
+curtains-12	name	Curtains, red, old
+curtains-12	stands	Wall
+curtains-12	hangs	0.39
+curtains-2	junk	1
+curtains-3	name	Curtains, yellow stripes
+curtains-3	stands	Wall
+curtains-3	hangs	0.05
+curtains-4	name	Curtains, pink stripes
+curtains-4	stands	Wall
+curtains-4	hangs	0.05
+curtains-5	junk	1
+curtains-6	name	Curtains, blue stripes
+curtains-6	stands	Wall
+curtains-6	hangs	0.09
+curtains-7	junk	1
+curtains-8	name	Curtains, blue and black
+curtains-8	stands	Wall
+curtains-8	hangs	0.39
+curtains-9	name	Curtains, dark blue, tied
+curtains-9	stands	Wall
+curtains-9	hangs	0.4
+curtains-base-pole	name	Curtain pole, old
+curtains-base-pole	stands	Wall
+curtains-base-pole	hangs	2.2
+curtains-black-small	name	Curtain, one side, brown
+curtains-black-small	hangs	0.18
+curtains-s-aa	junk	1
+curtains-s-aa-2	name	Curtains, black
+curtains-s-aa-2	stands	Wall
+curtains-s-aa-2	hangs	0.04
+cushion-2	name	Cushion, orange
+cushion-11	name	Cushion, dark orange
+cushion-12	name	Cushion, harlequin
+cushion-13	name	Cushion, sun and waves
+cushion-14	name	Cushion, white
+cushion-3	name	Cushion, red with flowers
+cushion-4	name	Cushion, teal
+cushion-5	name	Cushion, teal waves
+cushion-6	name	Cushion, lotus flower
+cushion-7	name	Cushion, red checkers
+cushion-8	name	Cushion, yellow
+cushion-9	name	Cushion, grey stripes
+cushion-10	name	Cushion, cream
+cushion-red	name	Cushion, dark red
+cushion-tan	name	Cushion, brown
+cushion-tan-2	junk	1
+cutting-mat	name	Cutting mat, green
+deer-head	name	Deer head trophy
+deer-head	stands	Wall
+deer-head	hangs	1.3
+dining-room-cloth	name	Dust sheet over furniture 4
+dining-room-rug	name	Rug, cream with lines
+dining-room-rug-2	name	Rug, cream, blood stain
+display-board	junk	1
+doily-tablecloth	name	Doily, oval
+doily-tablecloth-2	name	Doily, round
+doily-tablecloth-3	name	Doily, round, open
+door-mat	name	Doormat, plain
+door-mat-2	turn	270
+door-mat-2	name	Doormat, welcome
+door-mat-3	turn	180
+door-mat-3	name	Doormat, welcome, round corners
+draped-cloth	name	Draped cloth, dirty
+drawing-frame-1a	name	Framed drawing, cactuses
+drawing-frame-1a	hangs	1.26
+drawing-frame-1b	name	Framed drawing, hills
+drawing-frame-1b	hangs	1.26
+drawing-frame-1b-dirty	name	Old framed drawing, hills
+drawing-frame-1b-dirty	stands	Wall
+drawing-frame-1b-dirty	hangs	1.26
+drawing-frame-1c	name	Framed drawing, houses
+drawing-frame-1c	hangs	1.26
+drawing-frame-1c-dirty	name	Old framed drawing, houses
+drawing-frame-1c-dirty	stands	Wall
+drawing-frame-1c-dirty	hangs	1.26
+drawing-frame-1d	name	Framed drawing, temple
+drawing-frame-1d	hangs	1.26
+drawing-frame-1e	name	Framed drawing, river
+drawing-frame-1e	hangs	1.26
+drawing-frame-1e-dirty	name	Old framed drawing, river
+drawing-frame-1e-dirty	stands	Wall
+drawing-frame-1e-dirty	hangs	1.26
+drawing-frame-1f	name	Framed drawing, valley
+drawing-frame-1f	hangs	1.26
+drawing-frame-1g	name	Framed drawing, row of trees
+drawing-frame-1g	hangs	1.26
+dreamcatchers	junk	1
+dressing-room-curtain	name	Curtain, orange, one side
+dressing-room-curtain	stands	Wall
+dressing-room-curtain	hangs	0.05
+dressing-room-curtain-short	junk	1
+drop-cloth	name	Drop cloth with paint
+entrance-nells-mat	turn	180
+entrance-nells-mat	name	Doormat, Nell's Diner
+entrance-plaque-and-photo	junk	1
+farmhouse-curtains	name	Curtains, beige, tied
+farmhouse-curtains	stands	Wall
+farmhouse-curtains	hangs	0.08
+farmhouse-curtains-10	name	Curtains, white, one tied
+farmhouse-curtains-10	stands	Wall
+farmhouse-curtains-10	hangs	0.09
+farmhouse-curtains-11	junk	1
+farmhouse-curtains-12	name	Curtains, grey flowers, closed
+farmhouse-curtains-12	stands	Wall
+farmhouse-curtains-12	hangs	0.08
+farmhouse-curtains-2	name	Curtains, beige
+farmhouse-curtains-2	stands	Wall
+farmhouse-curtains-2	hangs	0.08
+farmhouse-curtains-3	junk	1
+farmhouse-curtains-4	name	Curtains, grey flowers, tied
+farmhouse-curtains-4	stands	Wall
+farmhouse-curtains-4	hangs	0.08
+farmhouse-curtains-5	name	Curtains, grey flowers
+farmhouse-curtains-5	stands	Wall
+farmhouse-curtains-5	hangs	0.08
+farmhouse-curtains-6	name	Curtains, white, half open
+farmhouse-curtains-6	stands	Wall
+farmhouse-curtains-6	hangs	0.08
+farmhouse-curtains-7	junk	1
+farmhouse-curtains-8	junk	1
+farmhouse-curtains-9	name	Curtains, white, closed
+farmhouse-curtains-9	stands	Wall
+farmhouse-curtains-9	hangs	0.08
+farmhouse-cushion-dirty	name	Cushion, green (dirty)
+farmhouse-cushion-dirty-2	name	Cushion, purple (dirty)
+farmhouse-cushion-dirty-3	junk	1
+farmhouse-cushion-dirty-4	name	Cushion, red (dirty)
+farmhouse-cushion-dirty-5	junk	1
+farmhouse-cushion-dirty-6	name	Cushion, blue (dirty)
+farmhouse-cushion-green	name	Cushion, green
+farmhouse-cushion-green-2	junk	1
+farmhouse-cushion-off-white	name	Cushion, cream 2
+farmhouse-cushion-off-white-2	junk	1
+farmhouse-cushion-red	junk	1
+farmhouse-cushion-red-2	name	Cushion, red pattern
+flint-arrowhead	name	Flint arrowhead, white
+flint-arrowhead-2	name	Flint arrowhead, brown
+flint-arrowhead-3	junk	1
+flint-arrowhead-4	junk	1
+flint-arrowhead-5	junk	1
+float	name	Fishing float, orange
+float-2	name	Fishing float, white
+floor-picture-frame-portrait	name	Framed picture, moons
+floor-picture-frame-portrait	stands	Wall
+floor-picture-frame-portrait	hangs	1.2
+floor-picture-frame-square	name	Framed picture, clouds
+floor-picture-frame-square	hangs	1.25
+folded-blanket	name	Folded blanket, yellow
+folded-blanket-2	name	Folded blanket, green
+frame-2	name	Family photo, standing
+frame-3	name	Photo of two parrots, standing
+frame-4	name	Photo of two boys, standing
+frame-5	name	Framed certificate
+frame-5	hangs	1.35
+frame-6	name	Framed certificate 2
+frame-6	hangs	1.35
+frame-7	name	Framed certificate, broken glass
+frame-7	hangs	1.35
+frame-8	name	Framed certificate, broken glass 2
+frame-8	hangs	1.35
+framed-photo-landscape	name	Old photo, village
+framed-photo-landscape	hangs	1.31
+framed-photo-landscape-dirty	name	Old photo, village (torn)
+framed-photo-landscape-dirty	stands	Wall
+framed-photo-landscape-dirty	hangs	1.33
+framed-photo-landscape-dirty-2	name	Old photo, mountain (torn)
+framed-photo-landscape-dirty-2	stands	Wall
+framed-photo-landscape-dirty-2	hangs	1.33
+framed-photo-landscape-dirty-3	name	Old photo, garden (torn)
+framed-photo-landscape-dirty-3	stands	Wall
+framed-photo-landscape-dirty-3	hangs	1.33
+framed-photo-landscape-dirty-4	name	Old photo, school class (torn)
+framed-photo-landscape-dirty-4	stands	Wall
+framed-photo-landscape-dirty-4	hangs	1.33
+framed-photo-landscape-dirty-5	name	Old photo, crowd in street (torn)
+framed-photo-landscape-dirty-5	stands	Wall
+framed-photo-landscape-dirty-5	hangs	1.33
+framed-photo-landscape-2	name	Old photo, front door
+framed-photo-landscape-2	hangs	1.33
+framed-photo-landscape-3	name	Old photo, mountain
+framed-photo-landscape-3	hangs	1.33
+framed-photo-landscape-4	name	Old photo, garden
+framed-photo-landscape-4	hangs	1.33
+framed-photo-landscape-5	name	Old photo, school class
+framed-photo-landscape-5	hangs	1.33
+framed-photo-landscape-6	name	Old photo, people on the ice
+framed-photo-landscape-6	hangs	1.33
+framed-photo-landscape-7	name	Old photo, crowd in street
+framed-photo-landscape-7	hangs	1.3
+framed-photo-portrait	name	Old photo, children in the woods
+framed-photo-portrait	hangs	1.34
+framed-photo-portrait-dirty	name	Old photo, hot-air balloons (torn)
+framed-photo-portrait-dirty	hangs	1.3
+framed-photo-portrait-dirty-2	name	Old photo, children in the woods (torn)
+framed-photo-portrait-dirty-2	stands	Wall
+framed-photo-portrait-dirty-2	hangs	1.3
+framed-photo-portrait-dirty-3	name	Old photo, soldier and family
+framed-photo-portrait-dirty-3	hangs	1.3
+framed-photo-portrait-dirty-4	name	Old photo, old woman (torn)
+framed-photo-portrait-dirty-4	stands	Wall
+framed-photo-portrait-dirty-4	hangs	1.3
+framed-photo-portrait-dirty-5	name	Old photo, waterfall (torn)
+framed-photo-portrait-dirty-5	stands	Wall
+framed-photo-portrait-dirty-5	hangs	1.3
+framed-photo-portrait-dirty-6	name	Old photo, seated boy (torn)
+framed-photo-portrait-dirty-6	stands	Wall
+framed-photo-portrait-dirty-6	hangs	1.3
+framed-photo-portrait-dirty-7	name	Old photo, young man (torn)
+framed-photo-portrait-dirty-7	stands	Wall
+framed-photo-portrait-dirty-7	hangs	1.3
+framed-photo-portrait-dirty-8	name	Old photo, young woman (torn)
+framed-photo-portrait-dirty-8	stands	Wall
+framed-photo-portrait-dirty-8	hangs	1.3
+framed-photo-portrait-dirty-9	name	Old photo, dark forest (torn)
+framed-photo-portrait-dirty-9	stands	Wall
+framed-photo-portrait-dirty-9	hangs	1.3
+framed-photo-portrait-10	name	Old photo, woman in black
+framed-photo-portrait-10	hangs	1.3
+framed-photo-portrait-11	name	Old photo, dark forest
+framed-photo-portrait-11	hangs	1.29
+framed-photo-portrait-2	name	Old photo, soldier and family, large
+framed-photo-portrait-2	hangs	1.3
+framed-photo-portrait-3	name	Old photo, old woman
+framed-photo-portrait-3	hangs	1.33
+framed-photo-portrait-4	name	Old photo, mother and baby
+framed-photo-portrait-4	hangs	1.33
+framed-photo-portrait-5	name	Old photo, hot-air balloons
+framed-photo-portrait-5	stands	Wall
+framed-photo-portrait-5	hangs	1.3
+framed-photo-portrait-6	name	Old photo, waterfall
+framed-photo-portrait-6	hangs	1.3
+framed-photo-portrait-7	name	Old photo, seated boy
+framed-photo-portrait-7	hangs	1.3
+framed-photo-portrait-8	name	Old photo, young man
+framed-photo-portrait-8	hangs	1.27
+framed-photo-portrait-9	name	Old photo, young woman
+framed-photo-portrait-9	hangs	1.33
+framed-photo-portrait-b-d-irty-dir	name	Old photo, woman in black, standing
+fur-rug	name	Rug, cream, plain
+glass-float	name	Glass float in a net
+glass-float-2	name	Glass float on a rope, long
+glass-float-2	stands	Ceiling
+glass-float-3	name	Glass float on a rope
+glass-float-3	stands	Ceiling
+glass-float-4	name	Glass float on a rope, short
+glass-float-4	stands	Ceiling
+glass-float-4	hangs	0
+glass-floats	junk	1
+graffiti	junk	1
+graffiti-1-angry	junk	1
+graffiti-1-behind	junk	1
+graffiti-1-beware	junk	1
+graffiti-1-fools	junk	1
+graffiti-1-free	junk	1
+graffiti-1-lonely	junk	1
+graffiti-1-phantom	junk	1
+graffiti-1-sacred	junk	1
+graffiti-1-snail	junk	1
+graffiti-1-taken	junk	1
+graffiti-1-what-lost	junk	1
+graffiti-1-zec	junk	1
+graffiti-10	junk	1
+graffiti-11	junk	1
+graffiti-12	junk	1
+graffiti-13	junk	1
+graffiti-14	junk	1
+graffiti-1kg	junk	1
+graffiti-1x	junk	1
+graffiti-1xo	junk	1
+graffiti-2	junk	1
+graffiti-2-apoc	junk	1
+graffiti-2-console	junk	1
+graffiti-2-demon-dog	junk	1
+graffiti-2-deo	junk	1
+graffiti-2-dmn	junk	1
+graffiti-2-dont-trust	junk	1
+graffiti-2-eye	junk	1
+graffiti-2-heart	junk	1
+graffiti-2-hunt	junk	1
+graffiti-2-obake	junk	1
+graffiti-2-writing	junk	1
+graffiti-2-writing-2	junk	1
+graffiti-2-writing-3	junk	1
+graffiti-2rpa	junk	1
+graffiti-3	junk	1
+graffiti-3-arrow	junk	1
+graffiti-3-oni	junk	1
+graffiti-3-raju	junk	1
+graffiti-3-sanity	junk	1
+graffiti-3-skull	junk	1
+graffiti-3-thave	junk	1
+graffiti-3-wraith	junk	1
+graffiti-4	junk	1
+graffiti-5	junk	1
+graffiti-6	junk	1
+graffiti-7	junk	1
+graffiti-8	junk	1
+graffiti-9	junk	1
+halberd	name	Halberd, lying
+hanging-cloth	junk	1
+hanging-cloth-2	junk	1
+hanging-cloth-3	junk	1
+hanging-cloth-4	junk	1
+head-bust	name	Marble head bust
+head-piece-damaged	junk	1
+hot-food-display	name	Hot food display case
+hot-food-display	group	Kitchen
+hot-food-display	stands	Top
+join-rug	junk	1
+lance	name	Lance, lying
+left-curtain	name	Curtain, one side, blue
+left-curtain	stands	Wall
+left-curtain	hangs	0.02
+left-curtain-2	name	Curtain, one side, red, tied
+left-curtain-2	stands	Wall
+left-curtain-2	hangs	0.4
+left-curtain-3	name	Curtain, one side, red
+left-curtain-3	stands	Wall
+left-curtain-3	hangs	0.4
+life-ring	name	Life ring with rope
+life-ring	stands	Wall
+life-ring	hangs	0.9
+lion-magnet	name	Fridge magnet, lion
+lion-magnet	stands	Wall
+lion-magnet	hangs	1.4
+living-room-cloth	junk	1
+living-room-cloth-2	junk	1
+living-room-rug	name	Rug, red with border
+living-room-rug-2	name	Rug, red Persian
+long-rug	name	Rug, red runner, very long
+magnet-apple	name	Fridge magnet, apple
+magnet-apple	stands	Wall
+magnet-apple	hangs	1.4
+magnet-banana	name	Fridge magnet, bananas
+magnet-banana	stands	Wall
+magnet-banana	hangs	1.4
+magnet-cherry	name	Fridge magnet, cherries
+magnet-cherry	stands	Wall
+magnet-cherry	hangs	1.4
+magnet-grape	name	Fridge magnet, grapes
+magnet-grape	stands	Wall
+magnet-grape	hangs	1.4
+magnet-orange	name	Fridge magnet, orange
+magnet-orange	stands	Wall
+magnet-orange	hangs	1.4
+magnet-pineapple	name	Fridge magnet, pineapple
+magnet-pineapple	stands	Wall
+magnet-pineapple	hangs	1.4
+magnet-strawberry	name	Fridge magnet, strawberry
+magnet-strawberry	stands	Wall
+magnet-strawberry	hangs	1.4
+magnet-sweet	name	Fridge magnet, sweet
+magnet-sweet	stands	Wall
+magnet-sweet	hangs	1.4
+master-bedroom-cloth	junk	1
+medium-painting	name	Framed picture, moon at night
+medium-painting	stands	Wall
+medium-painting	hangs	1.18
+medium-painting-2	name	Framed picture, field
+medium-painting-2	hangs	1.25
+medium-painting-3	name	Photo in frame, fishing at a lake
+medium-painting-3	stands	Wall
+medium-painting-3	hangs	1.23
+medium-painting-4	name	Framed picture, waves on beach
+medium-painting-4	stands	Wall
+medium-painting-4	hangs	1.23
+military-medal	name	Military medal, silver
+mirror	name	Mirror, plain
+mirror	stands	Wall
+mirror	hangs	1.17
+mirror-2	name	Make-up mirror, standing
+mirror-2	group	Bathroom
+mirror-3	turn	270
+mirror-3	name	Standing mirror, tall
+mirror-4	name	Mirror, plain with clips
+mirror-4	stands	Wall
+mirror-4	hangs	1.19
+mirror-frame	name	Mirror, gold frame
+mirror-frame	stands	Wall
+mirror-frame	hangs	1.1
+mirror-frame-dirty	name	Mirror, gold frame (dirty)
+mirror-frame-dirty	stands	Wall
+mirror-frame-dirty	hangs	1.04
+mirror-frame-2	name	Mirror, gold frame, large
+mirror-frame-2	stands	Wall
+mirror-frame-2	hangs	0.95
+neon-sign	junk	1
+neon-text	junk	1
+no-entry-sign	name	No entry sign, round
+no-entry-sign	stands	Wall
+no-entry-sign	hangs	1.33
+nursing-pillow	group	Kids
+office-poster	name	Framed poster, lotus flower
+office-poster	stands	Wall
+office-poster	hangs	1.05
+office-poster-2	name	Poster, fried egg
+office-poster-2	stands	Wall
+office-poster-2	hangs	1.17
+old-mask	stands	Wall
+old-mask	hangs	1.38
+old-mirror	name	Old mirror, ornate frame
+old-mirror	hangs	0.95
+painting-frame-1a	name	Painting, clouds and trees, gold frame
+painting-frame-1a	stands	Wall
+painting-frame-1a	hangs	0.84
+painting-frame-1a-dirty	name	Old painting, clouds and trees
+painting-frame-1a-dirty	stands	Wall
+painting-frame-1a-dirty	hangs	1.22
+painting-frame-1b	name	Painting, forest at night, gold frame
+painting-frame-1b	stands	Wall
+painting-frame-1b	hangs	1.12
+painting-frame-1b-dirty	name	Old painting, forest path
+painting-frame-1b-dirty	stands	Wall
+painting-frame-1b-dirty	hangs	1.02
+painting-frame-1b-dirty-2	name	Old painting without frame
+painting-frame-1b-dirty-2	stands	Wall
+painting-frame-1b-dirty-2	hangs	1.17
+painting-frame-1c	name	Painting, stormy mountains
+painting-frame-1c	stands	Wall
+painting-frame-1c	hangs	0.97
+painting-frame-1d-dirty	junk	1
+painting-frame-1e	name	Painting, brown moor
+painting-frame-1e	stands	Wall
+painting-frame-1e	hangs	0.93
+painting-frame-1f	name	Painting, moon over lake
+painting-frame-1f	stands	Wall
+painting-frame-1f	hangs	1.11
+painting-frame-1f-dirty	name	Old painting, moon over lake
+painting-frame-1f-dirty	stands	Wall
+painting-frame-1f-dirty	hangs	1.16
+painting-frame-2a	name	Painting, dark landscape, gold frame
+painting-frame-2a	stands	Wall
+painting-frame-2a	hangs	1.08
+painting-frame-2a-dirty	name	Old painting, faded
+painting-frame-2a-dirty	stands	Wall
+painting-frame-2a-dirty	hangs	1.1
+painting-frame-2b	tilt	z 90
+painting-frame-2b	name	Painting, portrait of a woman
+painting-frame-2b	stands	Wall
+painting-frame-2b	hangs	0.96
+painting-frame-2b-dirty	tilt	z 90
+painting-frame-2b-dirty	name	Old painting, portrait of a woman
+painting-frame-2b-dirty	stands	Wall
+painting-frame-2b-dirty	hangs	1.06
+painting-frame-2c	tilt	z 90
+painting-frame-2c	name	Painting, portrait of an old man
+painting-frame-2c	stands	Wall
+painting-frame-2c	hangs	0.7
+painting-frame-2c-dirty	tilt	z 90
+painting-frame-2c-dirty	name	Old painting, portrait of an old man
+painting-frame-2c-dirty	stands	Wall
+painting-frame-2c-dirty	hangs	1
+painting-frame-2d	name	Painting, sea at night
+painting-frame-2d	stands	Wall
+painting-frame-2d	hangs	0.94
+painting-frame-2d-dirty	name	Old painting, dark and faded
+painting-frame-2d-dirty	stands	Wall
+painting-frame-2d-dirty	hangs	1.1
+painting-frame-2e	name	Painting, ships in a storm
+painting-frame-2e	stands	Wall
+painting-frame-2e	hangs	0.91
+painting-frame-2e-dirty	name	Old painting, scratched
+painting-frame-2e-dirty	stands	Wall
+painting-frame-2e-dirty	hangs	1.1
+painting-frame-2f	name	Painting, moon at sea
+painting-frame-2f	stands	Wall
+painting-frame-2f	hangs	0.98
+painting-frame-2f-dirty	name	Old painting, moon at sea
+painting-frame-2f-dirty	stands	Wall
+painting-frame-2f-dirty	hangs	1.03
+painting-frame-2g	name	Painting, storm clouds
+painting-frame-2g	stands	Wall
+painting-frame-2g	hangs	0.94
+painting-frame-2g-dirty	name	Old painting, trees
+painting-frame-2g-dirty	stands	Wall
+painting-frame-2g-dirty	hangs	1.1
+painting-frame-2g-dirty-2	junk	1
+penguin-a-magnet	name	Fridge magnet, penguin with bow
+penguin-a-magnet	stands	Wall
+penguin-a-magnet	hangs	1.4
+penguin-b-magnet	name	Fridge magnet, penguin with hat
+penguin-b-magnet	stands	Wall
+penguin-b-magnet	hangs	1.4
+pet-polaroid	junk	1
+pet-polaroid-2	name	Polaroid photo, lizard
+pet-polaroid-2	stands	Wall
+pet-polaroid-2	hangs	1.44
+pet-polaroid-3	name	Polaroid photo, lying
+photo-frame	turn	180
+photo-frame	name	Photo of a cat, standing
+photo-frame-2	turn	180
+photo-frame-2	name	Photo of two cats, standing
+photo-frame-3	turn	180
+photo-frame-3	name	Photo of blue leaves, standing
+photo-frames	junk	1
+picture	name	Metal sign, my garage my rules
+picture	hangs	1.05
+picture-1-big	name	Framed photo, purple sea
+picture-1-big	hangs	1.2
+picture-2	name	Metal sign, old motorcycle
+picture-2	hangs	1.25
+picture-2-big	name	Framed photo, mountain stream
+picture-2-big	hangs	1.2
+picture-collage	name	Photo collage in long frame
+picture-collage	stands	Wall
+picture-collage	hangs	1.3
+picture-frame	turn	180
+picture-frame	name	Picture of a face, standing
+picture-frame-10	name	Anatomy print, bones
+picture-frame-10	hangs	1.12
+picture-frame-11	name	Anatomy print, head from the side
+picture-frame-11	hangs	1.12
+picture-frame-2	turn	180
+picture-frame-2	name	Picture of a sun, standing
+picture-frame-3	turn	180
+picture-frame-3	name	Picture of a flower, standing
+picture-frame-4	name	Picture of a girl, standing
+picture-frame-5	name	Framed photo, grey hills
+picture-frame-5	stands	Wall
+picture-frame-5	hangs	1.12
+picture-frame-6	name	Framed photo, autumn forest
+picture-frame-6	stands	Wall
+picture-frame-6	hangs	1.12
+picture-frame-7	name	Picture of paw prints, standing
+picture-frame-8	name	Anatomy print, ear
+picture-frame-8	hangs	1.12
+picture-frame-9	name	Anatomy print, skull
+picture-frame-9	hangs	1.12
+picture-frame-wall	name	Framed poster, Strike Fast
+picture-frame-wall	hangs	1.06
+picture-frame-wall-2	name	Framed picture, orange
+picture-frame-wall-2	hangs	1.18
+picture-frame-wall-3	name	Framed picture, yellow with woman
+picture-frame-wall-3	hangs	1.06
+picture-frame-wall-4	name	Framed picture, blue marble
+picture-frame-wall-4	hangs	1.18
+picture-frame-wall-5	name	Framed picture, two circles, small
+picture-frame-wall-5	hangs	1.37
+picture-frame-wall-6	name	Framed picture, orange, large
+picture-frame-wall-6	hangs	0.98
+picture-frame-wood	junk	1
+picture-frame-wood-2	turn	180
+picture-frame-wood-2	name	Framed photo, sunset over a field
+picture-frame-wood-2	hangs	1.11
+picture-frame-wood-3	turn	180
+picture-frame-wood-3	name	Framed photo, pond
+picture-frame-wood-3	stands	Wall
+picture-frame-wood-3	hangs	1.22
+picture-frames	name	Framed print, oranges
+picture-frames	hangs	1.15
+picture-frames-10	name	Framed print, face black and white
+picture-frames-10	hangs	1.25
+picture-frames-11	name	Framed print, blue leaves
+picture-frames-11	hangs	0.98
+picture-frames-12	name	Framed print, fruit
+picture-frames-12	hangs	1.24
+picture-frames-13	name	Framed print, deep blue
+picture-frames-13	hangs	1.21
+picture-frames-14	name	Framed pressed flowers, small
+picture-frames-14	hangs	1.21
+picture-frames-15	name	Framed print, white flowers on blue
+picture-frames-15	stands	Wall
+picture-frames-15	hangs	1.29
+picture-frames-16	name	Framed print, man black and white
+picture-frames-16	hangs	1.25
+picture-frames-17	name	Framed print, vase of flowers
+picture-frames-17	hangs	1.19
+picture-frames-18	name	Framed print, woman black and white
+picture-frames-18	hangs	1.34
+picture-frames-19	name	Framed print, lady black and white
+picture-frames-19	stands	Wall
+picture-frames-19	hangs	1.27
+picture-frames-2	name	Framed pressed flowers, brown frame
+picture-frames-2	hangs	1.26
+picture-frames-20	name	Framed print, yellow flower
+picture-frames-20	hangs	1.02
+picture-frames-3	name	Framed print, abstract figures
+picture-frames-3	hangs	1.15
+picture-frames-4	name	Framed print, yellow daisies
+picture-frames-4	hangs	1.16
+picture-frames-5	name	Framed pressed flowers, grey frame
+picture-frames-5	hangs	1.18
+picture-frames-6	name	Framed print, pink rose
+picture-frames-6	hangs	1.25
+picture-frames-7	name	Framed print, child black and white
+picture-frames-7	hangs	1.29
+picture-frames-8	name	Framed print, white roses on blue
+picture-frames-8	hangs	1.27
+picture-frames-9	name	Framed pressed fern
+picture-frames-9	hangs	1.2
+pillow	name	Cushion, orange stripes
+pillow-2	name	Cushion, red flowers, flat
+pillow-3	name	Cushion, brown swirls, flat
+pillows	name	Pillow, brown
+pillows-2	name	Pillow, white knitted
+pillows-3	junk	1
+pillows-4	turn	90
+pillows-4	name	Cushion, brown leather
+pillows-5	turn	90
+pillows-5	name	Cushion, dark grey
+pillows-6	name	Cushion, light grey
+polaroids	junk	1
+polaroids-2	junk	1
+polaroids-3	junk	1
+poster	name	Banner, Edgefield
+poster	hangs	1.11
+poster-2	name	Poster, red demon
+poster-2	hangs	0.82
+poster-3	name	Poster, Deogen
+poster-3	stands	Wall
+poster-3	hangs	0.98
+poster-4	name	Poster, Phobia festival
+poster-4	hangs	0.98
+poster-5	name	Framed rules, asylum admission
+poster-5	hangs	1.06
+poster-6	name	Framed rules for nurses
+poster-6	hangs	1.06
+poster-7	name	Framed rules for patients
+poster-7	hangs	1.06
+poster-8	name	Framed list, danger signals
+poster-8	hangs	1.06
+poster-demon-dog-framed	name	Framed poster, Demon Dog
+poster-demon-dog-framed	stands	Wall
+poster-demon-dog-framed	hangs	1.1
+poster-grand-canyon-framed	name	Framed poster, Grand Canyon
+poster-grand-canyon-framed	stands	Wall
+poster-grand-canyon-framed	hangs	1.13
+poster-hoizer-coffee-framed	name	Framed poster, Holzer's coffee
+poster-hoizer-coffee-framed	stands	Wall
+poster-hoizer-coffee-framed	hangs	1.09
+poster-malibu	name	Framed poster, Malibu
+poster-malibu	stands	Wall
+poster-malibu	hangs	1.09
+poster-santa-cruz-framed	name	Framed poster, Cyric's Carnival
+poster-santa-cruz-framed	stands	Wall
+poster-santa-cruz-framed	hangs	1.11
+poster-the-trail-framed	name	Framed poster, The Trail Tucson
+poster-the-trail-framed	stands	Wall
+poster-the-trail-framed	hangs	1.11
+rat-magnet	name	Fridge magnet, rat
+rat-magnet	stands	Wall
+rat-magnet	hangs	1.4
+rect-frame	name	Framed print, pink orchids
+rect-frame	hangs	1.1
+rectangle-large-rug	name	Rug, red with diamonds
+rectangle-large-rug-dirty	name	Rug, faded (dirty)
+rectangle-large-rug-dirty-2	junk	1
+rectangle-large-rug-dirty-3	name	Rug, faded, large (dirty)
+rectangle-large-rug-2	name	Rug, dark red Persian
+rectangle-large-rug-3	name	Rug, orange with red centre
+right-curtain	name	Curtain, one side, black
+right-curtain	stands	Wall
+right-curtain	hangs	0.02
+right-curtain-2	junk	1
+rolled-rug	name	Rolled-up rug, standing
+rolled-rug-1-bent	junk	1
+rolled-rug-1-flat	junk	1
+rolled-rug-2	junk	1
+rolled-rug-2-bent	junk	1
+rolled-rug-3	junk	1
+rolled-rug-3-bent	junk	1
+rolled-rug-4-flat	name	Rolled-up rug, lying
+rosequartz	name	Rose quartz, lying
+rosequartz-2	junk	1
+rosequartz-3	name	Rose quartz
+round-large-rug	name	Rug, round, dark with flowers
+round-large-rug-dirty	name	Rug, round, faded (dirty)
+round-rug-and-bed-cushions	name	Rug, round, dark red flowers
+round-small-rug	name	Rug, round, red Persian
+round-small-rug-dirty	junk	1
+rug	name	Rug, orange diamonds
+rug-2	name	Rug, red blocks
+rug-3	name	Rug, yellow triangles
+rug-4	name	Rug, orange, old and wavy
+rug-5	name	Rug, green modern
+rug-6	name	Rug, blue and orange modern
+rug-7	name	Rug, orange and yellow modern
+rug-8	name	Rug, red with dark border
+rug-9	name	Rug, round, pirate islands
+rug-9	group	Kids
+rug-circle	junk	1
+rug-oval	name	Rug, oval, pink
+rug-rectangle	name	Rug, purple with flowers
+rug-runner	name	Rug, blue runner
+runner	name	Rug, brown runner
+runner-rug	name	Rug, green runner, very long
+runner-rug-dirty	name	Rug, faded runner (dirty)
+runner-rug-2	name	Rug, blue waves runner
+sign-administration	name	Sign, Administration
+sign-administration	stands	Wall
+sign-administration	hangs	1.32
+sign-all-persons-entering	turn	180
+sign-all-persons-entering	name	Sign, all persons entering
+sign-all-persons-entering	stands	Wall
+sign-all-persons-entering	hangs	1
+sign-central-control	name	Sign, Central Control Unit
+sign-central-control	stands	Wall
+sign-central-control	hangs	1.32
+sign-chief-security	name	Sign, Chief Security Officer
+sign-chief-security	stands	Wall
+sign-chief-security	hangs	1.32
+sign-contraband	turn	180
+sign-contraband	name	Sign, contraband
+sign-contraband	stands	Wall
+sign-contraband	hangs	1.1
+sign-drug-test-notice	name	Sign, drug test notice
+sign-drug-test-notice	stands	Wall
+sign-drug-test-notice	hangs	1.1
+sign-exit	name	Exit sign
+sign-exit	stands	Wall
+sign-exit	hangs	2.1
+sign-exit-2-sided	name	Exit sign, two sides, hanging
+sign-exit-2-sided	stands	Ceiling
+sign-exit-broken	name	Exit sign, broken
+sign-exit-broken	stands	Wall
+sign-exit-broken	hangs	2.1
+sign-exit-direction	junk	1
+sign-fire-blanket	name	Sign, fire blanket
+sign-fire-blanket	stands	Wall
+sign-fire-blanket	hangs	0.99
+sign-fire-extinguisher	name	Sign, fire extinguisher
+sign-fire-extinguisher	hangs	1.5
+sign-flat-toilets-mf	name	Sign, toilets, wood
+sign-flat-toilets-mf	stands	Wall
+sign-flat-toilets-mf	hangs	1.31
+sign-guest-hall	name	Sign, visiting rules
+sign-guest-hall	stands	Wall
+sign-guest-hall	hangs	1
+sign-infirmary	name	Sign, Infirmary
+sign-infirmary	stands	Wall
+sign-infirmary	hangs	1.32
+sign-interrogation	name	Sign, Interrogation
+sign-interrogation	stands	Wall
+sign-interrogation	hangs	1.32
+sign-keep-away	turn	180
+sign-keep-away	name	Sign, keep away
+sign-keep-away	stands	Wall
+sign-keep-away	hangs	1.25
+sign-no-contact	name	Sign, no contact during visit
+sign-no-contact	stands	Wall
+sign-no-contact	hangs	1.35
+sign-no-inmates-allowed	turn	180
+sign-no-inmates-allowed	name	Sign, no inmates allowed
+sign-no-inmates-allowed	stands	Wall
+sign-no-inmates-allowed	hangs	1.25
+sign-restricted-area	name	Sign, stop, restricted area
+sign-restricted-area	stands	Wall
+sign-restricted-area	hangs	1.32
+sign-stop-dont-enter	turn	180
+sign-stop-dont-enter	name	Sign, stop, don't enter
+sign-stop-dont-enter	stands	Wall
+sign-stop-dont-enter	hangs	1.25
+sign-wardens	name	Sign, Warden's Office
+sign-wardens	stands	Wall
+sign-wardens	hangs	1.32
+signs-fire-instructions-hose-reel	name	Sign, fire hose instructions
+signs-fire-instructions-hose-reel	stands	Wall
+signs-fire-instructions-hose-reel	hangs	1.2
+small-frame	name	Old photo, person on beach, standing
+small-frame-2	name	Old photo, garden, standing
+small-frame-3	name	Old photo, desert, standing
+small-painting	name	Photo, father and child, standing
+small-painting-2	name	Photo, dark sea, standing
+small-painting-3	name	Picture, red shell, standing
+small-painting-4	name	Picture, blue mussel, standing
+small-painting-5	name	Picture, green shell, standing
+small-painting-6	name	Photo, father and child, large, standing
+small-painting-6	stands	Top
+small-painting-7	name	Photo, boat on a lake, standing
+small-photo-frame-horizontal	name	Photo, forest, standing
+space-rug	name	Rug, round, planets
+space-rug	group	Kids
+sports-rug	name	Rug, Cobras sports team
+square-frame	name	Framed butterfly, orange
+square-frame	hangs	1.22
+square-frame-2	name	Framed butterfly, yellow
+square-frame-2	hangs	1.22
+square-frame-3	name	Framed butterfly, brown
+square-frame-3	hangs	1.22
+square-rug	name	Rug, red zigzag, square
+staff-only-plaque	name	Sign, Staff Only
+staff-only-plaque	hangs	1.6
+standing-smashed-mirror	name	Standing mirror, smashed
+sticker	name	Sticky note, written
+sticker-yellow	name	Sticky note
+stickers-yellow	name	Sticky notes, pad
+straight-cloth	junk	1
+straight-cloth-2	junk	1
+sword	name	Sword, lying
+throw	name	Throw blanket, yellow, draped
+throw	stands	Top
+turn-right-sign	name	Road sign, sharp turn
+turn-right-sign	stands	Wall
+turn-right-sign	hangs	1.2
+urn	name	Urn, green
+vase	name	Vase, cream
+vase-dirty	name	Vase, tall, old
+vase-dirty	stands	Top
+vase-dirty-2	junk	1
+vase-dirty-3	name	Vase with dead flowers, fallen over
+vase-dirty-4	name	Vase with dead flowers
+vase-1-broken	name	Broken vase, shards
+vase-10	name	Vase with mixed flowers
+vase-11	name	Floor vase, cream
+vase-12	name	Vase with purple flowers
+vase-13	name	Vase with white leaves
+vase-14	name	Tall vase with white leaves
+vase-15	name	Vase with poppies and daisies
+vase-15	stands	Top
+vase-16	name	Vase with dead leaves
+vase-17	name	Vase with lavender
+vase-17	stands	Top
+vase-18	name	Vase with red poppies
+vase-1a	name	Floor vase, pink
+vase-1b	name	Floor vase, green
+vase-1b-dirty	name	Vase, tall, green (dirty)
+vase-1b-dirty	stands	Top
+vase-2	name	Vase, grey stripes
+vase-2-broken	junk	1
+vase-2-broken-2	junk	1
+vase-2a	name	Vase, pink, small
+vase-2a-dirty	junk	1
+vase-3	name	Vase, black leaves
+vase-4	name	Vase, yellow
+vase-5	name	Vase, orange triangle
+vase-6	name	Vase, dark blue
+vase-7	name	Vase, brown ring
+vase-8	name	Vase, silver
+vase-9	name	Vase, green twisted
+vertical-blinds	name	Vertical blinds, red, open
+vertical-blinds	stands	Wall
+vertical-blinds	hangs	0.29
+vertical-blinds-closed	name	Vertical blinds, red, closed
+vertical-blinds-closed	stands	Wall
+vertical-blinds-closed	hangs	0.29
+wall-mirror-disc	name	Mirror, round, brass
+wall-mirror-disc	hangs	1.01
+wall-mirror-panels	name	Mirror, seven panels
+wall-mirror-panels	stands	Wall
+wall-mirror-panels	hangs	0.96
+wall-picture	name	Framed photo, football player
+wall-picture	hangs	1.29
+wall-picture-10	name	Framed photo, rider with flag
+wall-picture-10	hangs	1.29
+wall-picture-11	tilt	z -90
+wall-picture-11	name	Framed photo, tree at sunset
+wall-picture-11	hangs	1.3
+wall-picture-12	tilt	z -90
+wall-picture-12	name	Framed photo, dry field
+wall-picture-12	hangs	1.3
+wall-picture-13	tilt	z -90
+wall-picture-13	name	Framed photo, sign by a rock
+wall-picture-13	hangs	1.31
+wall-picture-14	tilt	z -90
+wall-picture-14	name	Framed photo, sun through trees
+wall-picture-14	hangs	1.3
+wall-picture-2	tilt	z -90
+wall-picture-2	name	Framed photo, harbour town
+wall-picture-2	hangs	1.32
+wall-picture-3	tilt	z -90
+wall-picture-3	name	Framed photo, house front
+wall-picture-3	hangs	1.32
+wall-picture-4	tilt	z -90
+wall-picture-4	name	Framed photo, street
+wall-picture-4	hangs	1.3
+wall-picture-5	name	Framed photo, baseball game
+wall-picture-5	hangs	1.34
+wall-picture-6	name	Framed picture, sandwiches
+wall-picture-6	hangs	1.25
+wall-picture-7	name	Framed photo, two musicians
+wall-picture-7	hangs	1.29
+wall-picture-8	name	Framed photo, baseball pitcher
+wall-picture-8	hangs	1.29
+wall-picture-9	name	Framed photo, football tackle
+wall-picture-9	hangs	1.33
+wash-hands-sign	name	Sign, wash your hands
+wash-hands-sign	hangs	1.42
+welcome-mat	name	Doormat, grey
+wood-burner	name	Wood burner with chimney pipe
+wood-burner	group	Building parts
+wood-burner-2	junk	1
+wooden-blinds-narrow-full-open	name	Wooden blinds, narrow, open
+wooden-blinds-narrow-full-open	stands	Wall
+wooden-blinds-narrow-full-open	hangs	1
+wooden-blinds-narrow-half-closed	turn	270
+wooden-blinds-narrow-half-closed	name	Wooden blinds, narrow, half closed
+wooden-blinds-narrow-half-closed	stands	Wall
+wooden-blinds-narrow-half-closed	hangs	1.4
+wooden-blinds-narrow-half-open	turn	270
+wooden-blinds-narrow-half-open	name	Wooden blinds, narrow, half open
+wooden-blinds-narrow-half-open	stands	Wall
+wooden-blinds-narrow-half-open	hangs	1.4
+wooden-blinds-wide-full-open	name	Wooden blinds, wide, open
+wooden-blinds-wide-full-open	stands	Wall
+wooden-blinds-wide-full-open	hangs	1.1
+wooden-blinds-wide-half-closed	name	Wooden blinds, wide, half closed
+wooden-blinds-wide-half-closed	stands	Wall
+wooden-blinds-wide-half-closed	hangs	1.5
+wooden-blinds-wide-half-open	turn	270
+wooden-blinds-wide-half-open	name	Wooden blinds, wide, half open
+wooden-blinds-wide-half-open	stands	Wall
+wooden-blinds-wide-half-open	hangs	1.4
+wooden-elephant	name	Elephant ornament
+wooden-ship	name	Toy sailing boat, white
+wooden-ship	group	Kids
+wooden-ship-2	name	Toy pirate boat
+wooden-ship-2	group	Kids
+wooden-ship-3	name	Toy sailing boat, cream
+wooden-ship-3	group	Kids
+wooden-sword	name	Toy wooden sword
+wooden-sword	group	Kids
+wooden-sword	stands	Top
+workshop-mat	group	Garage
+# Kids
+kidsbox2	name	Toy block, blue
+kidsbox	name	Toy pyramid, purple
+baby-balm	name	Baby balm jar
+baby-changing-station	name	Baby changing mat box
+baby-gate-1-4m	turn	90
+baby-gate-1-4m	name	Baby gate
+baby-monitor-radio	name	Baby monitor
+baby-monitor-signal	name	Baby monitor, base
+baby-pacifier	name	Dummy (pacifier)
+ball-racks	name	Ball rack
+bean-bag-chair	name	Bean bag, yellow
+bean-bag-chair-2	name	Bean bag, red
+bean-bag-chair-3	name	Bean bag, pink
+bear	name	Teddy bear, grey stripes
+bear-magnet	name	Fridge magnet, bear
+bear-magnet	stands	Wall
+bear-magnet	hangs	1.4
+bear-sign	name	Warning sign, bears
+bear-sign	group	Decoration
+bear-sign	stands	Wall
+bear-sign	hangs	1.2
+boat-bed	name	Boat bed for kids
+boat-bed	group	Beds
+book-stack-children	name	Children's books, row
+book-stack-children	group	Books
+bunny	turn	90
+bunny	name	Bunny, soft toy
+canopy-bed	name	Canopy bed, pink
+canopy-bed	group	Beds
+cardboard-spacecraft	junk	1
+cardboard-spaceship	name	Cardboard rocket
+cat-ball-toy	name	Cat ball, green
+cat-ball-toy-2	name	Cat ball on a stand
+cat-string-toy	name	Cat toy on a string
+cat-string-toy-2	junk	1
+cat-string-toy-3	junk	1
+cat-string-toy-4	junk	1
+child-bed	name	Hospital child bed
+child-bed-2	name	Hospital child bed with clothes
+child-wardrobe	name	Child's wardrobe
+childrens-chair	name	Child's chair, blue
+childrens-chair-2	name	Child's chair, pink
+childrens-chair-3	name	Child's chair, yellow
+childrens-table	name	Child's table, white
+childs-desk	name	Child's desk, wood
+childs-desk-chair	tilt	x 90
+childs-desk-chair	turn	180
+childs-desk-chair	name	Child's chair, wood
+childs-desk-chair	stands	Floor
+cozy-coupe	name	Toy car to ride in
+doll-bald-dirty	name	Creepy doll, bald
+doll-bald-dirty	w	0.3265
+doll-bald-dirty	h	0.3780
+doll-bald-dirty	d	0.2553
+doll-bald-dirty	midx	0.0830
+doll-bald-dirty	bottom	-0.0460
+doll-bald-dirty	midz	-0.0088
+doll-bald-dirty-2	junk	1
+doll-bald-broken	name	Creepy doll, broken face
+doll-bald-broken	w	0.4015
+doll-bald-broken	h	0.3729
+doll-bald-broken	d	0.1940
+doll-bald-broken	midx	0.0117
+doll-bald-broken	bottom	-0.0266
+doll-bald-broken	midz	-0.0196
+doll-base-dirty	name	Creepy doll, short hair
+doll-base-dirty	w	0.2944
+doll-base-dirty	h	0.3763
+doll-base-dirty	d	0.2054
+doll-base-dirty	midx	0.0896
+doll-base-dirty	bottom	-0.0465
+doll-base-dirty	midz	-0.0216
+doll-base-dirty-2	junk	1
+doll-base-broken	junk	1
+doll-long-hair-dirty	name	Creepy doll, lying down
+doll-long-hair-dirty	w	0.3530
+doll-long-hair-dirty	h	0.3416
+doll-long-hair-dirty	d	0.2944
+doll-long-hair-dirty	midx	-0.0509
+doll-long-hair-dirty	bottom	-0.0470
+doll-long-hair-dirty	midz	0.0037
+doll-long-hair-dirty-2	turn	90
+doll-long-hair-dirty-2	name	Creepy doll, standing
+doll-room-cloth	junk	1
+doll-short-hair	name	Creepy doll, grey dress
+doll-short-hair	w	0.3941
+doll-short-hair	h	0.2372
+doll-short-hair	d	0.3530
+doll-short-hair	midx	0.0865
+doll-short-hair	bottom	-0.0467
+doll-short-hair	midz	0.0575
+doll-short-hair-dirty	junk	1
+doll-short-hair-dirty-2	name	Creepy doll, blue dress
+doll-short-hair-dirty-2	w	0.2539
+doll-short-hair-dirty-2	h	0.3689
+doll-short-hair-dirty-2	d	0.3276
+doll-short-hair-dirty-2	midx	0.0414
+doll-short-hair-dirty-2	bottom	-0.0442
+doll-short-hair-dirty-2	midz	0.0428
+doll-short-hair-2	name	Creepy doll, purple dress
+doll-short-hair-broken	junk	1
+doll-short-hair-broken-2	junk	1
+duck	name	Wooden duck
+frog-plush	turn	180
+frog-plush	name	Frog, soft toy
+glow-dark-star	name	Glow in the dark star
+kids-ball	name	Beach ball
+kids-boot-left	name	Kid's rain boot, left
+kids-boot-right	name	Kid's rain boot, right
+kids-box	name	Toy block, green
+kids-box-2	name	Toy block, red roof
+kids-box-3	name	Toy block, yellow roof
+kids-box-4	name	Toy block, blue arch
+kids-box-5	name	Toy block, red arch
+kids-box-6	name	Toy pyramid, green
+kids-drawings	junk	1
+kids-drawings-2	junk	1
+kids-flipper-left	name	Kid's flip-flop, left
+kids-flipper-right	tilt	x 180
+kids-flipper-right	name	Kid's flip-flop, right
+kids-height-chart-plane	junk	1
+kids-runner-left	name	Kid's running shoe, left
+kids-runner-right	tilt	x -90
+kids-runner-right	name	Kid's running shoe, right
+kids-sandals-left	name	Kid's sandal, left
+kids-sandals-right	name	Kid's sandal, right
+kids-shampoo	tilt	z 90
+kids-shampoo	name	Kid's shampoo bottle
+kids-shampoo	group	Bathroom
+kids-shower-gel	name	Kid's shower gel
+kids-shower-gel	group	Bathroom
+kids-table-lamp	name	Kid's table lamp, blue stripes
+kids-table-lamp	group	Lamps
+kids-trainers-2-left	name	Kid's trainer, blue, left
+kids-trainers-2-right	tilt	x 90
+kids-trainers-2-right	name	Kid's trainer, blue, right
+kids-trainers-left	name	Kid's trainer, green, left
+kids-trainers-right	name	Kid's trainer, green, right
+kids-wardrobe-blue	name	Kid's wardrobe, blue
+kids-wardrobe-blue	group	Storage
+kids-wardrobe-green	name	Kid's wardrobe, green
+kids-wardrobe-green	group	Storage
+kong-toy	name	Cat toy, purple
+laser-toy	name	Cat laser toy
+magic-wand-toy	name	Toy magic wand
+meep-plushie	turn	135
+meep-plushie	name	Alien soft toy, green
+meep-plushie-orange	turn	135
+meep-plushie-orange	name	Alien soft toy, orange
+model-train-box	name	Model train box, red
+model-train-box-2	name	Model train box, grey
+model-train-fence	junk	1
+moth-baby	turn	270
+moth-baby	name	Moth baby, soft toy
+mouse-toy	name	Toy mouse
+nursery-chair	name	Nursery rocking chair
+nursery-chair	group	Seats
+nursery-chair-footrest	name	Nursery footstool
+nursery-chair-footrest	group	Seats
+nursery-cushion	name	Mushroom cushion
+nursery-lamp	name	Mushroom lamp
+nursery-lamp	group	Lamps
+nursery-mobile	name	Cot mobile
+nursery-rug	name	Cloud rug, white
+parrot-plush	name	Parrot, soft toy
+parrot-plush	stands	Top
+parrot-plush	hangs	0
+pinwheel	junk	1
+pirate-poster	name	Pirate treasure map
+pirate-poster	stands	Wall
+pirate-poster	hangs	1
+princess-wall-art	name	Framed picture, fairy tale sun
+princess-wall-art	hangs	1.25
+princess-wall-art-2	name	Framed picture, fairy
+princess-wall-art-2	hangs	1.11
+princess-wood-panelling	junk	1
+projector-toy	name	Toy projector
+projector-toy-gun-blue	name	Toy gun
+pushchair	turn	180
+puzzle-box-1a	name	Puzzle box, old bridge
+puzzle-box-1b	junk	1
+puzzle-box-1c	name	Puzzle box, city at night
+puzzle-box-1d	name	Puzzle box, sunset
+puzzle-box	junk	1
+puzzle-box-2a	name	Puzzle box, castle
+puzzle-box-2b	name	Puzzle box, blue cave
+puzzle-box-2c	junk	1
+puzzle-box-2d	name	Puzzle box, mountain
+puzzle-box-3a	name	Puzzle box, yellow hills
+puzzle-box-3b	junk	1
+puzzle-box-3c	junk	1
+puzzle-box-3d	name	Puzzle box, pebbles
+puzzle-box-4a	name	Kids' game box, yellow
+puzzle-box-4b	name	Kids' game box, Picture Perfect
+robot-toy	name	Toy robot, red
+rocking-horse	name	Rocking horse, light wood
+rubber-duck-2	junk	1
+shape-box	name	Shape sorter box
+shape-box-shape	junk	1
+shape-box-shape-10	junk	1
+shape-box-shape-11	junk	1
+shape-box-shape-12	junk	1
+shape-box-shape-2	name	Wooden shape, square
+shape-box-shape-3	junk	1
+shape-box-shape-4	name	Wooden shape, green star
+shape-box-shape-5	junk	1
+shape-box-shape-6	name	Wooden shape, hexagon
+shape-box-shape-7	junk	1
+shape-box-shape-8	name	Wooden shape, orange star
+shape-box-shape-9	junk	1
+shark-plush	name	Shark, soft toy
+space-shuttle-toy	name	Toy space shuttle
+spacecat-toy	name	Toy space cat
+toy-box	name	Toy chest, cream cushion
+toy-box-2	name	Toy chest, blue cushion
+toy-box-3	name	Toy chest, pink cushion
+toy-tea-set-butter	name	Toy butter
+toy-tea-set-cake	name	Toy cake slice
+toy-tea-set-cup	name	Toy tea cup
+toy-tea-set-donut	name	Toy donut
+toy-tea-set-fork	name	Toy fork
+toy-tea-set-ice-cream	name	Toy ice cream
+toy-tea-set-knife	name	Toy knife
+toy-tea-set-plate	name	Toy plate
+toy-tea-set-pot	name	Toy sugar pot
+toy-tea-set-pot-2	name	Toy teapot
+toy-tea-set-spoon	name	Toy spoon
+toy-tea-set-waffle	name	Toy waffle
+train-set	name	Toy train track
+yoyo	name	Yo-yo
+# Hobby
+acoustic-guitar	turn	180
+air-brush	name	Airbrush
+arcade-machine	name	Arcade machine, black
+arcade-machine-lair-of-the-living	name	Arcade machine, black and white
+arcade-machine-sidewinders	name	Arcade machine, orange
+art-book-eight	name	Art book, standing
+art-book-eight	group	Books
+art-book-one	name	Art book, Turner
+art-book-one	group	Books
+art-book-seven	name	Art book, abstract
+art-book-seven	group	Books
+art-book-six	name	Art book, painting wildlife, standing
+art-book-six	group	Books
+art-book-stack	name	Art books, small pile
+art-book-stack	group	Books
+art-book-stack-2	name	Art books, high pile
+art-book-stack-2	group	Books
+art-book-stack-3	name	Art books, pile
+art-book-stack-3	group	Books
+art-book-stack-4	name	Art books, row
+art-book-stack-4	group	Books
+backboard-indoor	name	Basketball backboard with frame
+backboard-indoor	hangs	1.3
+baseball-bat	stands	Top
+baseball-cap	name	Baseball cap, blue
+baseball-cap-2	tilt	x 90
+baseball-cap-2	name	Baseball cap, white
+board-game-one	name	Board game box, question marks
+board-game-two	name	Board game box, red
+cat-bed	name	Cat bed, grey
+cat-cushion	name	Cushion with cat scratches
+cat-scratch	name	Cat scratching board
+cat-scratch	stands	Wall
+cat-scratch	hangs	0.1
+cat-shelf	name	Cat shelf for the wall
+cat-shelf	stands	Wall
+cat-shelf	hangs	1.3
+cat-shelf-small	name	Cat shelf for the wall, small
+cat-shelf-small	stands	Wall
+cat-shelf-small	hangs	1.3
+cat-tower	junk	1
+cat-tower-2	name	Cat tower with hammock, small
+cat-tower-3	name	Cat tower with basket and hammock
+cat-tower-4	name	Cat tower with basket
+cat-tower-5	name	Cat tower with hammock
+cat-tower-6	name	Cat tower with steps
+chess-set-chess-board	tilt	x 90
+chess-set-chess-board	name	Chess board
+crystal-ball	name	Stand for a crystal ball
+crystal-ball-2	name	Crystal ball
+dart	name	Dart, red
+dart-board	name	Dartboard in a cabinet
+dart-board	stands	Wall
+dart-board	hangs	1.4
+drumkit	name	Drum kit
+drumkit-pedal	name	Drum pedal
+drumkit-pedal	stands	Floor
+drumkit-stool	name	Drum stool
+drumkit-stool	stands	Floor
+dumbbell-10lbs	name	Dumbbell, hexagon, small
+dumbbell-15lbs	junk	1
+dumbbell-2	name	Dumbbell, round weights
+dumbbell-20lbs	junk	1
+dumbbell-25lbs	name	Dumbbell, hexagon, large
+dumbbell-5lbs	junk	1
+easel-folded	name	Easel, folded
+easel-open	name	Easel
+electric-guitar	turn	180
+electric-guitar	name	Electric guitar, red wood
+electric-guitar-2	name	Electric guitar, sunburst
+exercise-ball	stands	Floor
+fabric-roll	name	Roll of fabric
+fabric-roll-2	junk	1
+fabric-roll-3	junk	1
+fabric-shelf	junk	1
+fabric-table	junk	1
+game-console	name	Game console, black
+game-console-2	name	Game console, retro
+game-console-3	name	Game console, handheld
+gamer-bed	turn	270
+gamer-bed	name	Unmade bed, blue sheets
+gamer-bed	group	Beds
+gamer-desk	name	Corner desk, black
+gamer-desk	group	Tables
+gaming-chair	group	Seats
+gaming-head-phones	name	Headphones, white
+gaming-head-phones	group	Electronics
+gaming-keyboard	name	Keyboard, black
+gaming-keyboard	group	Electronics
+gaming-mat	name	Desk mat, black
+gaming-mat	stands	Top
+gaming-monitor-horizontal	name	Computer monitor, wide
+gaming-monitor-horizontal	group	Electronics
+gaming-monitor-vertical	name	Computer monitor, upright
+gaming-monitor-vertical	group	Electronics
+gaming-mouse	name	Computer mouse, black
+gaming-mouse	group	Electronics
+gaming-pc	name	Computer, black tower
+gaming-pc	group	Electronics
+gaming-poster	name	Game poster, Agony Peak
+gaming-poster	group	Decoration
+gaming-poster	hangs	1.01
+gaming-poster-2	name	Game poster, The Paw
+gaming-poster-2	group	Decoration
+gaming-poster-2	hangs	1.05
+gaming-poster-3	name	Game poster, Zero Evil
+gaming-poster-3	group	Decoration
+gaming-poster-3	hangs	0.97
+gaming-poster-4	name	Game poster, General Warfare
+gaming-poster-4	group	Decoration
+gaming-poster-4	stands	Wall
+gaming-poster-4	hangs	0.97
+gaming-poster-5	name	Game poster, Galactic
+gaming-poster-5	group	Decoration
+gaming-poster-5	hangs	0.96
+gaming-poster-6	name	Game poster, Ult Troopers
+gaming-poster-6	group	Decoration
+gaming-poster-6	stands	Wall
+gaming-poster-6	hangs	0.99
+guitar	tilt	x 7 z 26.5
+guitar	name	Electric guitar, red, lying
+guitar-acoustic	name	Acoustic guitar, light wood
+guitar-amp	name	Guitar speaker cabinet
+guitar-amp-2	name	Guitar amplifier head
+guitar-amp-3	name	Guitar amplifier
+guitar-case	name	Guitar case, standing
+guitar-case-2	name	Guitar case, lying
+gym-mirror	stands	Wall
+gym-mirror	hangs	0.3
+instrument-case	name	Flight case for instruments
+kettle-bell-10lbs	name	Kettlebell, small
+kettle-bell-15lbs	junk	1
+kettle-bell-20lbs	junk	1
+kettle-bell-25lbs	name	Kettlebell
+kettle-bell-30lbs	junk	1
+kettle-bell-40lbs	name	Kettlebell, large
+kettle-bell-base-large	name	Kettlebell tray, large
+kettle-bell-base-small	name	Kettlebell tray, small
+kiri	turn	180
+kiri	name	Car, red
+kiri	group	Garage
+kiri-2	turn	180
+kiri-2	name	Car, white
+kiri-2	group	Garage
+makeup-palette	name	Make-up palette, open
+makeup-palette	group	Bathroom
+makeup-palette-2	name	Make-up palette, colours
+makeup-palette-2	group	Bathroom
+mannequin	turn	270
+mannequin	name	Dressmaker's dummy
+mannequin-cloth	junk	1
+mannequin-with-legs-dirty	junk	1
+mannequin-with-legs-dirty-2	turn	270
+mannequin-with-legs-dirty-2	name	Wooden mannequin, standing
+mannequin-with-legs-dirty-3	junk	1
+mannequin-with-legs-dirty-4	junk	1
+mannequin-with-legs-dirty-5	junk	1
+mannequin-with-legs-dirty-6	turn	180
+mannequin-with-legs-dirty-6	name	Mannequin legs
+mannequin-with-stand	turn	270
+mannequin-with-stand	name	Mannequin on a stand
+mannequin-with-stand-dirty	turn	270
+mannequin-with-stand-dirty	name	Mannequin on a stand, no arms
+mannequin-with-stand-dirty-2	turn	180
+mannequin-with-stand-dirty-2	name	Mannequin in an old dress
+mannequin-with-stand-dirty-3	junk	1
+mannequin-with-stand-damaged	junk	1
+mannequin-with-stand-damaged-2	turn	270
+mannequin-with-stand-damaged-2	name	Mannequin on a stand, no head
+mic	name	Microphone
+mic-2	name	Desk microphone
+mic-stand	name	Microphone stand
+paint-brush	name	Paintbrush, fine
+paint-brush-2	junk	1
+paint-brush-3	junk	1
+paint-brush-4	junk	1
+paint-brush-5	name	Paintbrush, artist's
+paint-brush-6	junk	1
+paint-brush-7	name	Paintbrush, flat
+paint-brush-large	name	Paintbrush, round, large
+paint-brush-small	junk	1
+paint-brush-wide	name	Paintbrush, extra wide
+paint-palette-board	junk	1
+paint-palette-board-2	name	Artist's palette
+paintbrush	name	Paintbrush, for walls
+paintbrush	group	Garage
+paintbrush-large-flat	junk	1
+paintbrush-large-round	junk	1
+paintbrush-medium-flat	junk	1
+paintbrush-medium-round	name	Paintbrush, fine, red
+paintbrush-small-flat	junk	1
+paintbrush-small-round	junk	1
+pedal-board	name	Guitar pedal board, wood
+pedal-board-2	name	Guitar pedal board, black
+pedal-board-2	stands	Floor
+piano	name	Piano with stool
+piano-dirty	name	Piano under a dust sheet
+piano-2	turn	90
+piano-2	name	Grand piano
+playing-card-2-of-diamonds	name	Playing card, diamonds
+playing-card-3-of-clubs	name	Playing card, 3 of clubs
+playing-card-4-of-hearts	name	Playing card, hearts
+playing-card-6-of-diamonds	junk	1
+pool-ball-black-eight	name	Pool ball 8, black
+pool-ball-blue-stripe-ten	name	Pool ball, blue stripe
+pool-ball-brown-seven	name	Pool ball, brown
+pool-ball-brown-stripe-fifteen	junk	1
+pool-ball-green-stripe-six	name	Pool ball, green stripe
+pool-ball-orange-five	name	Pool ball, orange
+pool-ball-orange-stripe-thirteen	junk	1
+pool-ball-purple-four	name	Pool ball 4, purple
+pool-ball-purple-stripe-twelve	junk	1
+pool-ball-red-three	name	Pool ball, red
+pool-ball-white	name	Pool ball 9, yellow stripe
+pool-ball-yellow-one	name	Pool ball 1, yellow
+pool-cue	name	Pool cue, standing
+pool-table-red	name	Pool table, red
+pool-triangle	name	Pool ball triangle
+pull-up-bars	name	Pull-up bars
+punching-bag	stands	Ceiling
+punching-bag-addon	name	Wall bracket for a punching bag
+punching-bag-addon	stands	Wall
+punching-bag-addon	hangs	1.5
+scratch-post	name	Cat scratching post, white
+scratch-post-2	name	Cat scratching post, brown
+sculpt-five	name	Sculpture, torso with raised arms
+sculpt-five	group	Decoration
+sculpt-four	name	Sculpture, seated torso
+sculpt-four	group	Decoration
+sculpt-one	name	Sculpture, dancer, bronze
+sculpt-one	group	Decoration
+sculpt-six	turn	270
+sculpt-six	name	Sculpture, head
+sculpt-six	group	Decoration
+sculpt-three	name	Sculpture, kneeling torso
+sculpt-three	group	Decoration
+sculpt-two	name	Sculpture, couple, bronze
+sculpt-two	group	Decoration
+seamstress-storage	name	Workroom cabinet with shelves
+seamstress-storage	group	Storage
+seamstress-table	name	Sewing room table, corner
+seamstress-table	group	Tables
+sewing-machine	name	Sewing machine, antique
+sewing-machine	stands	Top
+sideboard-cover-fabric	junk	1
+sketchbook-long-messy	junk	1
+sketchbook-messy	junk	1
+sketches	name	Sketches pinned to the wall
+sketches	stands	Wall
+sketches	hangs	0.7
+skittle-ball	name	Skittle ball, blue
+soccer-ball	name	Football (soccer ball)
+spin-bike	name	Exercise bike
+tarot-card	name	Tarot card, The Devil
+tarot-card-2	name	Tarot card, ghost
+tarot-card-3	name	Tarot card, back
+tarot-card-4	name	Tarot card, white figure
+telescope-2	name	Telescope, brass
+telescope-3	name	Spyglass
+thread-spool-base	junk	1
+thread-spool-blue	name	Spool of thread, blue
+thread-spool-blue-2	junk	1
+thread-spool-cyan	name	Spool of thread, cyan
+thread-spool-green	name	Spool of thread, green
+thread-spool-green-dark	junk	1
+thread-spool-grey	junk	1
+thread-spool-navy	junk	1
+thread-spool-orange	name	Spool of thread, orange
+thread-spool-orange-2	junk	1
+thread-spool-pink	name	Spool of thread, pink
+thread-spool-pink-2	junk	1
+thread-spool-purple	junk	1
+thread-spool-red	name	Spool of thread, red
+thread-spool-tan	junk	1
+thread-spool-teal	junk	1
+thread-spool-teal-2	junk	1
+thread-spool-white	junk	1
+thread-spool-yellow	junk	1
+three-seater-fabric-sofa	name	Sofa, green, three seats
+three-seater-fabric-sofa	group	Seats
+typewriter-body	name	Typewriter
+vinyl-cover	name	Record sleeve, yellow
+vinyl-frame	junk	1
+vinyl-frame-full	name	Gold record in frame
+vinyl-frame-full	stands	Wall
+vinyl-frame-full	hangs	1.21
+weight-2	junk	1
+weight-barbell	name	Barbell without weights
+weight-plate	tilt	x 90
+weight-plate	name	Weight plate, blue
+weight-plate-2	tilt	x 90
+weight-plate-2	name	Weight plate, grey
+weight-plate-3	tilt	x 90
+weight-plate-3	name	Weight plate, yellow
+weight-plate-4	name	Weight plate, green
+weightbench	name	Weight bench with barbell
+yarn-basket	name	Wicker basket for yarn
+yoga-mat	name	Gym mat, blue, large
+yoga-mat-rolled	name	Yoga mat, rolled up
+# Garage
+bike	name	Kid's bicycle, pink
+acetylene-cylinder	name	Gas cylinder, black
+acetylene-cylinder-rubber-tube	junk	1
+axe	name	Axe, long
+axe-2	junk	1
+axe-3	junk	1
+bent-nail	junk	1
+bent-nail-2	junk	1
+blue-tape	junk	1
+boarded-planks	turn	270
+boarded-planks	name	Boards nailed over a window
+boarded-planks	stands	Wall
+boarded-planks	hangs	0.9
+boarded-planks-2	turn	270
+boarded-planks-2	name	Boards nailed over a door
+boarded-planks-2	stands	Wall
+boarded-planks-2	hangs	0
+bollard	name	Bollard, yellow
+boys-bicycle	name	Kid's bicycle, yellow
+car	turn	180
+car	name	Car, blue, old
+car-2	turn	270
+car-2	name	Car, green, old
+car-in	turn	180
+car-in	name	Van, white
+car-in-tangle-wood	junk	1
+car-shvan	turn	270
+car-shvan	name	Van, red, old
+cart	name	Laundry cart
+cart-2	name	Laundry cart with bags
+caulk-2	junk	1
+caulk-3	junk	1
+central-cog	name	Cog wheel, very large
+charcoal	name	Bag of charcoal
+clipper-plier-closed	name	Cutting pliers
+coal	name	Lump of coal
+coal-2	junk	1
+coal-3	name	Lump of coal 2
+coal-4	junk	1
+coal-5	junk	1
+cog	name	Cog wheel, brass spokes
+cog-2	name	Cog wheel, copper spokes
+cog-3	name	Cog wheel, grey
+cog-4	junk	1
+cog-5	junk	1
+cog-6	junk	1
+cog-7	name	Cog wheel, large, yellow
+cog-machine-housing	junk	1
+cogs	junk	1
+cylinder	junk	1
+cylinder-2	junk	1
+cylinder-3	junk	1
+dog-rope	name	Dog toy, rope
+dog-rope	group	Kids
+dumpster	name	Dumpster, blue
+dumpster-2	name	Dumpster, green
+extinguisher	name	Sign, fire extinguisher, red
+extinguisher	group	Decoration
+extinguisher	stands	Wall
+extinguisher	hangs	1.38
+fire-alarm	stands	Wall
+fire-alarm	hangs	1.3
+fire-bell	stands	Wall
+fire-bell	hangs	2
+fire-blanket	stands	Wall
+fire-blanket	hangs	1.2
+fire-exit	name	Exit sign, green
+fire-exit	group	Decoration
+fire-exit	stands	Wall
+fire-exit	hangs	2.1
+fire-exit-sign	name	Exit sign, white
+fire-exit-sign	group	Decoration
+fire-exit-sign	stands	Wall
+fire-exit-sign	hangs	2.1
+fire-extinguisher	stands	Floor
+fire-extinguisher-2	name	Fire extinguisher, old
+fire-extinguisher-hang	name	Fire extinguisher, old, for the wall
+fire-extinguisher-hang	stands	Wall
+fire-extinguisher-hang	hangs	0.8
+fire-hose-reel	name	Fire hose with pipe
+garden-tools-holder	name	Board with tool hooks
+garden-tools-holder	stands	Wall
+garden-tools-holder	hangs	0.9
+gas-canister	name	Gas bottle, red
+gas-canister	stands	Floor
+gear-one	junk	1
+gear-one-2	name	Small cog, brass
+gear-three	name	Small cog, steel
+gear-three-2	junk	1
+gear-two	tilt	x 90
+gear-two	name	Small disc wheel, steel
+gear-two-2	junk	1
+half-planks	junk	1
+hammer-2	name	Hammer, yellow grip
+hammer-3	name	Sledgehammer, old
+hand-saw	name	Bow saw, old
+handsaw	name	Hand saw, wooden grip
+hat-hook	name	Coat hooks on a board, long
+hat-hook	group	Storage
+hat-hook	stands	Wall
+hat-hook	hangs	1.6
+hat-hook-2	name	Coat hooks on a board
+hat-hook-2	group	Storage
+hat-hook-2	stands	Wall
+hat-hook-2	hangs	1.6
+hook	junk	1
+hook-2	junk	1
+hooky-tool	junk	1
+hose	name	Garden hose, green
+hose-2	name	Hose, red, hanging
+hose-2	stands	Wall
+hose-2	hangs	0.8
+hose-holder	name	Garden hose holder
+hose-holder	hangs	0.9
+igniter	name	Box of matches
+igniter-2	junk	1
+jigsaw-tool	junk	1
+key-cylinder	junk	1
+ladder	tilt	z 90
+ladder	name	Wooden ladder
+ladder	stands	Wall
+ladder	hangs	0
+ladder-closed	name	Ladder, leaning
+large-chisel	name	Chisel, large
+large-spanner	name	Spanner
+lumber	name	Firewood pile
+lumber-2	name	Firewood pile, large
+lumber-3	junk	1
+lumber-4	name	Firewood, loose heap
+lumber-5	junk	1
+lumber-6	junk	1
+lumber-7	name	Firewood, a few logs
+lumber-8	junk	1
+measuring-tape-dirty	name	Measuring tape
+medium-chisel	junk	1
+medium-chisel-2	name	Chisel
+medium-spanner	junk	1
+metal-nail	junk	1
+paint-2	name	Paint tin, green
+paint-11	tilt	x -12.25 z 180
+paint-11	name	Old photo, tree, very large
+paint-11	group	Decoration
+paint-11	stands	Wall
+paint-11	hangs	0.8
+paint-12	tilt	x -17
+paint-12	name	Old photo, lady in black, large
+paint-12	group	Decoration
+paint-12	stands	Wall
+paint-12	hangs	0.95
+paint-13	junk	1
+paint-14	name	Old photo, large crowd, wide
+paint-14	group	Decoration
+paint-14	hangs	1.11
+paint-15	name	Framed certificate, old
+paint-15	group	Decoration
+paint-15	stands	Wall
+paint-15	hangs	1.21
+paint-3	name	Paint tin, rainbow
+paint-4	junk	1
+paint-5	junk	1
+paint-6	junk	1
+paint-7	name	Paint tin, turquoise
+paint-8	name	Paint tin, white
+paint-9	junk	1
+paint-10	tilt	x -26.5 z 90
+paint-10	name	Old painting, man in white shirt
+paint-10	group	Decoration
+paint-10	stands	Wall
+paint-10	hangs	0.91
+paint-spray-blue	name	Spray paint, blue
+paint-spray-brown	junk	1
+paint-spray-green	name	Spray paint, green
+paint-spray-red	name	Spray paint, red
+paint-spray-yellow	name	Spray paint, yellow
+paint-thinner	name	Paint thinner can
+paint-tin-green	junk	1
+paint-tin-red	name	Paint tin, red
+paint-tin-varnish	name	Paint tin, dark varnish
+paint-tin-white	junk	1
+paint-tin-yellow	name	Paint tin, yellow
+paint-tube	name	Paint tube, green
+paint-tube	group	Hobby
+paint-tube-2	name	Paint tube, red
+paint-tube-2	group	Hobby
+paint-tube-3	name	Paint tube, blue
+paint-tube-3	group	Hobby
+plank	name	Wooden plank
+planks-section	junk	1
+plyboard	turn	270
+plyboard	name	Sheet of plywood
+plyboard	stands	Wall
+plyboard	hangs	0
+prius-car	turn	180
+prius-car	name	Car, white, modern
+propane-cylinder-rubber-tube	junk	1
+propane-tank-small	name	Gas bottle, small
+propane-tank-small	stands	Floor
+rail-road-sign	name	Road sign, railroad crossing
+rail-road-sign	group	Decoration
+rail-road-sign	stands	Wall
+rail-road-sign	hangs	1.2
+red-toolbox	name	Toolbox, red
+road-sign	name	Street name sign on a pole
+road-sign	group	Garden
+roadblock-wood	name	Wooden road block
+rope	name	Coil of rope
+rope-2	junk	1
+saw	name	Hand saw, yellow grip
+screwdriver-cross-mid	name	Screwdriver, yellow, short
+screwdriver-flat-big	name	Screwdriver, yellow, long
+screwdriver-flat-mid	junk	1
+screwdriver-lg-flathead	name	Screwdriver, blue
+screwdriver-lg-phillips	junk	1
+screwdriver-sm-flathead	junk	1
+ship-wheel	name	Ship's wheel
+ship-wheel	group	Decoration
+ship-wheel	stands	Wall
+ship-wheel	hangs	0.9
+small-spanner	junk	1
+speed-bump-sign	name	Road sign, speed bump
+speed-bump-sign	group	Decoration
+speed-bump-sign	hangs	1.2
+speed-limit-sign	name	Road sign, speed limit 80
+speed-limit-sign	group	Decoration
+speed-limit-sign	hangs	1.2
+speed-limit-sign-pole	name	Speed limit sign on a pole
+spray-paint	name	Spray paint, used, open
+spray-paint-2	junk	1
+step-ladder	name	Step stool
+step-ladder	stands	Floor
+stop-sign	name	Road sign, stop
+stop-sign	group	Decoration
+stop-sign	hangs	1.2
+stop-sign-pole	junk	1
+straight-nail	name	Nail
+substation	name	Electricity substation
+tape-closed-dirty	name	Roll of tape
+toolbox	junk	1
+toolbox-dirty	name	Toolbox, blue, old
+toolbox-2	name	Toolbox, red with drawers
+top-loading-machine	name	Washing machine, top loader
+top-loading-machine	group	Electronics
+traffic-bollard	name	Traffic barrel, orange
+trolley	name	Hand truck, blue
+trolley-2	name	Trolley, three shelves
+trolley-3	turn	90
+trolley-3	name	Trolley with drawer, old
+trolley-4	name	Trolley with cupboard, old
+varnish	name	Oil can, white
+varnish-2	junk	1
+varnish-3	name	Oil can, green
+varnish-4	name	Oil can, red
+vice	name	Bench vice
+wall-hook	group	Storage
+wall-hook	stands	Wall
+wall-hook	hangs	1.6
+wheel	name	Car tyre
+wheel-2	junk	1
+wheel-3	name	Car wheel
+wheel-4	junk	1
+white-painted-picket-fence-1m	name	White picket fence, short
+white-painted-picket-fence-1m	group	Garden
+white-painted-picket-fence-2m	name	White picket fence
+white-painted-picket-fence-2m	group	Garden
+white-painted-picket-fence-post	name	White picket fence post
+white-painted-picket-fence-post	group	Garden
+wire-pile	junk	1
+wire-pile-2	junk	1
+wire-pile-3	junk	1
+wire-pile-4	junk	1
+wire-pile-5	junk	1
+wire-pile-6	junk	1
+wire-pile-7	junk	1
+wire-pile-8	junk	1
+wood-plank-large	junk	1
+wood-plank-med	junk	1
+wood-plank-small	name	Small plank
+wood-shavings	stands	Floor
+wooden-roadblock	junk	1
+wrench	junk	1
+wrench-2	name	Spanner, open ends
+# Garden
+0-poplar-plant	name	Young poplar tree, spreading
+0-poplar-plant-2	junk	1
+0-poplar-plant-3	junk	1
+0-poplar-plant-4	name	Young poplar tree, thin
+0-poplar-plant-5	name	Young poplar tree, crooked
+1-poplar	name	Poplar tree, bare, small
+3-poplar	name	Poplar tree, very large
+7-poplar	name	Poplar tree, bare, large
+8-tine-rake	name	Rake
+alocasia-plant	name	Alocasia plant, black pot
+alocasia-plant-2	name	Alocasia plant, white pot, small
+alocasia-plant-3	name	Alocasia plant, pink pot
+alocasia-plant-4	name	Alocasia plant, white pot
+alocasia-plant-5	name	Alocasia plant, black pot, small
+alocasia-plant-6	junk	1
+alocasia-plant-7	name	Alocasia plant, black pot, large
+anthurium-crystallinum-mid	name	Anthurium plant without pot
+balsam	name	Tube of cream, green cap
+balsam	group	Bathroom
+balsam-2	name	Tube of cream, white cap
+balsam-2	group	Bathroom
+barbecue	name	Barbecue on a post
+bird-feeder	name	Bird feeder on a pole
+brad-ford-pear-tree	name	Pear tree
+bush	name	Bush, yellow, large
+bush-2	name	Bush, yellow
+bush-3	name	Bush, bare
+bush-4	junk	1
+bush-green	name	Bush, green and yellow
+bush-green	stands	Floor
+bush-green	hangs	0
+bush-red	name	Bush, red
+cactus	junk	1
+cactus-2	name	Cactus, tall with arms
+cactus-3	name	Cactus, tall
+cane	name	Walking stick, brown
+cane	group	Small things
+cane-2	name	Walking stick, black
+cane-2	group	Small things
+christmas-fern-big	name	Fern, large
+christmas-fern-clump	name	Fern, wide clump
+christmas-fern-clump	stands	Floor
+christmas-fern-clump-2	name	Fern, clump
+christmas-fern-small	name	Fern, small
+christmas-fern-small	stands	Floor
+climbing-vines-a-1-aw	name	Climbing ivy, tall
+climbing-vines-a-1-aw	hangs	0
+climbing-vines-a-2-aw	name	Climbing ivy, wide
+climbing-vines-a-2-aw	stands	Wall
+climbing-vines-a-2-aw	hangs	0
+climbing-vines-b-1-aw	name	Climbing ivy, thin
+climbing-vines-b-1-aw	hangs	0
+climbing-vines-b-aw	name	Climbing ivy, slanting
+climbing-vines-b-aw	hangs	0
+dandelion-1-dead	junk	1
+dwarf-umbrella	name	Umbrella plant without pot
+ext-fence	name	Farm fence
+ext-fence-2	junk	1
+ext-fence-3	junk	1
+ext-fence-4	junk	1
+ext-fence-broken	name	Farm fence, broken
+ext-fence-broken-2	name	Farm fence, broken board
+ext-fence-build	name	Farm fence, falling apart
+ext-fence-build-2	junk	1
+ext-fence-build-3	name	Farm fence with cross board
+ext-fence-build-4	junk	1
+ext-fence-build-5	name	Farm fence with cross board, long
+ext-fence-build-6	junk	1
+ext-fence-build-7	junk	1
+ext-fence-build-8	junk	1
+ext-fence-post	name	Farm fence post
+fallen-branch	name	Fallen branch, thin
+fallen-branch-2	name	Fallen branch, pine needles
+fallen-branch-2	stands	Floor
+fallen-branch-3	name	Fallen branch, brown needles
+fallen-branch-4	name	Fallen branch, green needles
+fallen-branch-5	junk	1
+fallen-branch-6	name	Fallen branch, dead
+fallen-branch-7	junk	1
+fallen-branch-8	junk	1
+fallen-branch-9	junk	1
+falling-vines-large-aw	name	Hanging ivy, very wide
+falling-vines-large-aw	stands	Wall
+falling-vines-large-aw	hangs	0.23
+falling-vines-large-top-thick-aw	name	Hanging ivy, wide with a top
+falling-vines-large-top-thick-aw	stands	Wall
+falling-vines-large-top-thick-aw	hangs	1.03
+falling-vines-mid-aw	name	Hanging ivy, long
+falling-vines-mid-aw	stands	Wall
+falling-vines-mid-aw	hangs	0.96
+falling-vines-mid-top-thick-aw	name	Hanging ivy with a top
+falling-vines-mid-top-thick-aw	stands	Wall
+falling-vines-mid-top-thick-aw	hangs	1.05
+falling-vines-smal-thick-aw	name	Hanging ivy, small
+falling-vines-smal-thick-aw	stands	Wall
+falling-vines-smal-thick-aw	hangs	1.27
+fence	junk	1
+fence-0-5m	name	Wooden railing, 0.5 m
+fence-0-5m	stands	Floor
+fence-1m	name	Wooden railing, 1 m
+fence-1m	stands	Floor
+fence-2	junk	1
+fence-2-corner-inner	name	Security fence, inside corner
+fence-2-corner-outer	name	Security fence, outside corner
+fence-2-default	name	Security fence with barbed wire
+fence-2-gate	name	Security fence with gate
+fence-2-short	turn	90
+fence-2-short	name	Security fence, short
+fence-2m	turn	90
+fence-2m	name	Wooden railing, 2 m
+fence-3	name	Iron fence
+fence-4	name	Iron fence, half open
+fence-5	name	Iron fence, missing bars
+fence-backyard-end	turn	90
+fence-backyard-end	name	Garden fence, white
+fence-dark-backyard-end	turn	90
+fence-dark-backyard-end	name	Garden fence, wood with lattice
+fence-entrance	name	Iron gate, open
+fence-frontyard-end	turn	90
+fence-frontyard-end	name	White picket fence with posts
+fence-interior-low	junk	1
+fence-net-2m	turn	90
+fence-net-2m	name	Wire mesh fence, 2 m
+fence-net-2m-broken	junk	1
+fence-net-2m-broken-2	junk	1
+fence-net-2m-broken-3	name	Wire mesh fence, torn
+fence-net-2m-broken-4	junk	1
+fence-net-2m-broken-5	name	Wire mesh fence with a hole
+fence-net-2m-broken-6	junk	1
+fence-net-4m	name	Wire mesh fence, 4 m
+fence-net-4m-broken	junk	1
+fence-net-broken	name	Roll of wire mesh
+fence-net-broken-2	junk	1
+fence-net-gate	name	Wire mesh gate
+fence-post	name	Garden fence post, white
+fence-post-2	name	Wooden post, thick
+fence-post-3	junk	1
+fence-post-4	junk	1
+fence-section	turn	90
+fence-section	name	Barbed wire fence on posts
+fiddle-leaf-plant	name	Fiddle-leaf fig, tall, orange pot
+fiddle-leaf-plant-2	name	Fiddle-leaf fig, small, orange pot
+fiddle-leaf-plant-3	name	Fiddle-leaf fig, white pot
+fiddle-leaf-plant-3	stands	Floor
+fiddle-leaf-plant-4	junk	1
+fiddle-leaf-plant-5	name	Fiddle-leaf fig, small, black pot
+fiddle-leaf-plant-6	name	Fiddle-leaf fig, tall, black pot
+fiddle-leaf-plant-7	name	Fiddle-leaf fig, tall, white pot
+fiddle-leaf-plant-8	name	Fiddle-leaf fig, black pot
+fiddle-leaf-plant-8	stands	Floor
+fiddle-leaf-plant-9	name	Fiddle-leaf fig, small, white pot
+fire-gate	name	Fireplace screen, open
+fire-gate-2	junk	1
+fire-shovel	name	Fireplace shovel
+flat-rock	junk	1
+flat-rock-2	name	Flat rock, huge
+flat-rock-3	junk	1
+flower-chamomile-1-cross	name	Wild flowers, chamomile
+flower-chamomile-1-cross	stands	Floor
+flower-common-chicory-1-detailed	name	Wild flowers, blue chicory
+flower-common-chicory-1-detailed	stands	Floor
+flower-common-poppy-1-detailed	name	Wild flowers, red poppies
+flower-common-saint-john-s-wort-1	name	Wild flowers, yellow
+flower-common-saint-john-s-wort-1	stands	Floor
+flower-goldenrod-1-detailed	name	Wild flower, goldenrod
+flower-sunroot-1-detailed	name	Wild flower, orange, tall
+flower-vase	name	Green vase with yellow flowers
+flower-vase	group	Decoration
+flower-vase-2	name	Green vase
+flower-vase-2	group	Decoration
+flower-vase-3	name	White vase with pink flowers
+flower-vase-3	group	Decoration
+flower-yellow	name	Wild flower, yellow
+flower-yellow	stands	Floor
+forest-pine-plant	name	Pine tree, small
+forest-pine-plant-2	name	Pine tree, very small
+forest-pine-plant-3	name	Pine tree, small, thin
+forest-pine-plant-3-low	junk	1
+front-corn	name	Row of corn
+front-gate	name	Farm gate with sign
+garden-cutters	name	Garden shears
+garden-gate	name	Garden gate, white
+garden-shed	name	Garden shed, narrow
+garden-slab-2m	name	Paving slab
+garden-slab-2m-2	junk	1
+garden-stone	name	Stepping stone
+garden-trellis-block	junk	1
+gardening-gloves-bent	name	Gardening gloves, hanging over
+gardening-gloves-flat	name	Gardening gloves
+gate	name	Iron gate with arch, very large
+grass	name	Grass, dry tufts
+grass-2	name	Grass, thick dry clump
+grass-3	name	Grass, tall with ears
+grass-4	name	Grass, brown clump
+grass-5	name	Grass, tall thin
+grass-6	name	Grass with white plumes
+grass-7	name	Grass, low patch
+grass-8	name	Grass with ears, green
+grey-willow	name	Willow bush, large
+grey-willow-2	junk	1
+grey-willow-3	name	Willow bush
+hanging-plant	name	Hanging plant, white pot
+hanging-plant-2	name	Hanging plant, white pot, large
+hanging-plant-2	stands	Ceiling
+hanging-plant-3	name	Hanging plant, orange pot
+hanging-vine	name	Hanging vine, two strands
+hanging-vine-2	name	Hanging vine, wide
+kentia-palm	name	Kentia palm without pot
+kentia-palm-2	name	Kentia palm, small, without pot
+kentia-palm-2	stands	Floor
+kentia-palm-3	name	Kentia palm, large, without pot
+large-stick	name	Marshmallows on a stick
+large-stick	group	Camping
+large-stick	stands	Top
+large-stick-2	name	Stick
+large-stick-2	stands	Top
+leaf-pile	name	Pile of leaves, small
+leaf-pile-big	name	Pile of leaves, large
+leaf-pile-big-2	name	Pile of leaves
+left-shoe	junk	1
+left-shoe-2	junk	1
+left-shoe-3	name	Brown boot, left
+left-shoe-3	group	Small things
+left-shoe-4	name	High heel, red, left
+left-shoe-4	group	Small things
+left-shoe-5	name	Black sneaker, left
+left-shoe-5	group	Small things
+left-shoe-6	name	Orange shoe, left
+left-shoe-6	group	Small things
+left-shoe-7	name	Black shoe with stripes, left
+left-shoe-7	group	Small things
+left-shoe-8	junk	1
+left-shoe-9	name	Walking shoe, left
+left-shoe-9	group	Small things
+loblolly-pine	name	Pine tree, large
+loblolly-pine-2	name	Pine tree, large, thin
+loblolly-pine-3	junk	1
+m-rock	name	Rock, pointed
+m-rock	stands	Floor
+m-rock-1-leaves-top	name	Rock with leaves
+maidenhair-fern	stands	Floor
+maidenhair-fern-2	name	Maidenhair fern, small
+maidenhair-fern-2	stands	Floor
+mailbox	name	Mailbox for the wall
+mailbox	stands	Wall
+mailbox	hangs	1.1
+mailbox-2	name	Mailbox on a post, green
+mailbox-3	name	Mailbox on a post, grey
+main-fence-panel	turn	90
+main-fence-panel	name	Concrete fence panel
+main-gate-frame	junk	1
+main-gate-lower	junk	1
+main-gate-upper	junk	1
+maple-bush	name	Young maple tree
+maple-bush-2	junk	1
+maple-bush-3	name	Maple bush, tall
+maple-bush-4	junk	1
+meadow-clover	name	Clover patch
+meadow-daisy	name	Daisy patch
+meadow-dead-grass	junk	1
+meadow-dead-grass-2	name	Dead grass patch
+meadow-dead-grass-3	junk	1
+meadow-plants	name	Weeds, flat patch
+medium-stick	junk	1
+medium-stick-2	junk	1
+mountain-rock-big	name	Boulder, flat, very large
+mountain-rock-big-2	name	Boulder, huge
+mountain-rock-big-3	junk	1
+old-tree	name	Dead tree
+palm-tree-2	name	Palm tree, very large
+palm-tree-3	name	Palm tree, small
+palm-tree-4	junk	1
+palm-tree-5	name	Palm tree, tall and thin
+palm-tree-6	junk	1
+parlour-palm	name	Parlour palm without pot
+parlour-palm-2	name	Parlour palm, large, without pot
+parlour-palm-3	name	Parlour palm, small, without pot
+parlour-palm-3	stands	Floor
+peperomia-mid	name	Peperomia plant without pot
+peperomia-mid-2	junk	1
+peperomia-small	name	Peperomia plant, large, without pot
+peperomia-small	stands	Floor
+peperomia-small	hangs	0
+philodendron	name	Philodendron without pot
+philodendron	stands	Floor
+philodendron-2	name	Philodendron, small, without pot
+philodendron-2	stands	Floor
+philodendron-3	junk	1
+pine	name	Yellow pine tree
+pine-2	junk	1
+pine-3	name	Yellow pine tree, very large
+pine-roots	name	Tree roots
+plant	name	Potted plant, agave
+plant-2	name	Potted plant, fan palm, white pot
+plant-3	name	Potted plant, snake plant, tall
+plant-4	name	Potted plant, broad leaves
+plant-5	name	Potted palm, dead
+plant-6	name	Potted plant, large leaves
+plant-7	name	Potted plant, small bush
+plant-8	name	Potted plant, fern
+plant-9	name	Potted plant, dead stem
+plant-bush	name	Bush, dark green
+plant-bush-2	name	Bush, dark green, tall
+plant-climber-long	name	Climbing plant, very high
+plant-climber-short	name	Climbing plant, high
+plant-drygrass	name	Dry grass
+plant-drygrass	stands	Floor
+plant-drygrass-set	name	Dry grass, a row
+plant-fern	name	Fern, dark green
+plant-flowers-red	name	Bush with purple flowers
+plant-flowers-red-bush	name	Bush with pink flowers
+plant-flowers-white	name	White flowers
+plant-flowers-white	stands	Floor
+plant-flowers-yellow	name	Yellow lupins
+plant-flowers-yellow	stands	Floor
+plant-grass	name	Grass, green patch
+plant-grass-2	name	Grass, dry patch
+plant-heather	name	Heather bush
+plant-hedge-bush	name	Hedge, 3.3 m
+plant-hedge-bush-2	name	Hedge, 3.8 m
+plant-leaf	name	Palm leaf, dry
+plant-leaf	stands	Floor
+plant-leaf-2	junk	1
+plant-leaf-3	junk	1
+plant-lily	name	Lily plant
+plant-perennial	name	Low green plant
+plant-stand	name	Plant stand, high
+plant-stand	group	Tables
+plant-tall-grass	name	Tall grass with blue flowers
+plant-treebush	name	Low round bush
+poplar-leaves	name	Fallen leaves, a few
+poplar-leaves-2	name	Fallen leaves
+poppy-dead	junk	1
+privet-hedge	name	Hedge, 2.3 m
+purple-allium-dead	junk	1
+right-shoe	junk	1
+right-shoe-2	junk	1
+right-shoe-3	name	Brown boot, right
+right-shoe-3	group	Small things
+right-shoe-4	name	High heel, red, right
+right-shoe-4	group	Small things
+right-shoe-5	name	Black sneaker, right
+right-shoe-5	group	Small things
+right-shoe-6	name	Orange shoe, right
+right-shoe-6	group	Small things
+right-shoe-7	name	Black shoe with stripes, right
+right-shoe-7	group	Small things
+right-shoe-8	junk	1
+right-shoe-9	name	Walking shoe, right
+right-shoe-9	group	Small things
+river-stone	junk	1
+river-stone-2	junk	1
+river-stone-3	name	Rock, round
+rock	name	Rock in sand, flat
+rock-1-leaves-top	name	Rock on moss, square
+rock-10	junk	1
+rock-11	junk	1
+rock-12	junk	1
+rock-13	junk	1
+rock-14	junk	1
+rock-15	junk	1
+rock-16	name	Rock in sand, square
+rock-17	junk	1
+rock-18	junk	1
+rock-19	junk	1
+rock-2	junk	1
+rock-2-cut	junk	1
+rock-2-cut-leaves-top	name	Rock, grey, flat
+rock-20	name	Rock, large and round
+rock-21	junk	1
+rock-22	junk	1
+rock-23	junk	1
+rock-24	name	Rock, large and flat
+rock-25	junk	1
+rock-26	junk	1
+rock-27	name	Rock, pointed, large
+rock-28	name	Rock, small
+rock-28	stands	Floor
+rock-29	junk	1
+rock-3	junk	1
+rock-3-leaves-top	junk	1
+rock-4	junk	1
+rock-5	junk	1
+rock-5-cut	junk	1
+rock-5-cut-leaves-top	name	Rock, sloping, large
+rock-6	name	Rock, square
+rock-7	junk	1
+rock-8	name	Rock, high
+rock-9	name	Rock, light, small
+rock-9	stands	Floor
+s-rock	junk	1
+s-rock-1-leaves-top	junk	1
+s-rock-4-leaves-top	junk	1
+short-leaf-pine	name	Bare pine tree, large
+short-leaf-pine-2	name	Bare pine tree, thin
+short-leaf-pine-3	junk	1
+shovel	name	Shovel, leaning
+shovel-2	name	Shovel, round blade
+shrub	name	Round shrub
+side-fence-panel	junk	1
+side-gate	turn	90
+side-gate	name	Metal gate, grey
+small-fence-section	junk	1
+small-stick	junk	1
+small-stick-2	junk	1
+snake-plant-mid	name	Snake plant without pot, large
+snake-plant-small	name	Snake plant without pot
+snowshovel	name	Snow shovel
+southern-lady-fern-big	name	Yellow fern
+southern-lady-fern-clump	name	Yellow fern, wide clump
+southern-lady-fern-clump-2	junk	1
+southern-lady-fern-clump-3	junk	1
+southern-lady-fern-small	junk	1
+spade	junk	1
+spade-2	name	Spade
+spade-2	stands	Floor
+sun-umbrella	name	Parasol with stone foot
+sun-umbrella-2	name	Parasol
+sweedish-ivy-mid	name	Swedish ivy without pot
+sweedish-ivy-small	name	Swedish ivy, small
+terrarium	name	Terrarium with branch
+terrarium	group	Decoration
+terrarium-2	name	Terrarium with plants
+terrarium-2	group	Decoration
+terrarium-3	name	Terrarium, wide
+terrarium-3	group	Decoration
+tree-grate	name	Paving with tree grate
+tree-grate-2	junk	1
+tree-grate-3	junk	1
+tree-medium	name	Tree, green, wide
+tree-medium-2	name	Tree, yellow, wide
+tree-medium-3	name	Tree, yellow, very large
+tree-medium-4	junk	1
+tree-small	name	Small tree with a collar of leaves
+tree-small-2	name	Yellow tree, several trunks
+tree-small-3	name	Yellow tree, narrow
+tree-small-4	junk	1
+tree-stump	name	Tree stump with roots
+tree-stump-1-leaves	name	Fallen log on moss, long
+tree-stump-2-leaves	name	Fallen log on moss
+twig	junk	1
+umbrella	name	Red umbrella
+umbrella	group	Small things
+umbrella-2	junk	1
+white-oak	name	Oak tree, large
+white-oak-2	name	Oak tree, large, thin
+white-oak-3	junk	1
+white-oak-4	junk	1
+wicker-walking-stick-holder	name	Umbrella basket, light wicker
+wicker-walking-stick-holder	group	Storage
+wicker-walking-stick-holder-2	name	Umbrella basket, red-brown
+wicker-walking-stick-holder-2	group	Storage
+wicker-walking-stick-holder-3	name	Umbrella basket, dark
+wicker-walking-stick-holder-3	group	Storage
+wild-ginger-large	name	Wild ginger, ground cover
+wild-ginger-medium	junk	1
+wild-ginger-small	name	Wild ginger, small patch
+wild-ginger-small	stands	Floor
+wild-ginger-small-2	junk	1
+wild-ivy	name	Ivy on the ground
+wild-ivy-2	name	Ivy on the ground, long
+wild-ivy-3	junk	1
+wood-fence-type-2-a-span	name	Rail fence, only the rails
+wood-fence-type-2-b-post	name	Rail fence post
+wood-fence-type-2-b-post-2	junk	1
+wood-fence-type-2-b-span	junk	1
+wood-fence-type-2-b-span-2	junk	1
+wood-fence-type-3-a-span	name	Rail fence, high, only the rails
+wood-fence-type-3-c-span	junk	1
+wood-fence-type-5-b-post	junk	1
+wooden-walking-stick	name	Walking stick, dark wood
+wooden-walking-stick	group	Small things
+# Medical
+anti-allergy	name	Allergy tablets
+anti-allergy-dirty	name	Allergy tablets (dirty)
+aspirin	name	Aspirin bottle
+aspirin-dirty	name	Aspirin bottle (dirty)
+bandage	name	Roll of bandage
+commode	name	Chest of drawers with crest, old
+commode	group	Storage
+commode-2	name	Sideboard, dark wood
+commode-2	group	Storage
+dental-tool	name	Dentist's mirror
+dental-tool-2	junk	1
+dental-tool-3	junk	1
+dental-tool-4	junk	1
+dental-tool-5	name	Dentist's syringe
+dental-tool-6	name	Dentist's hook
+dental-tool-7	junk	1
+first-aid-kit	turn	180
+ibuprofen	name	Ibuprofen box
+ibuprofen-dirty	name	Ibuprofen box (dirty)
+infirmary-bed	name	Hospital bed, head raised
+infirmary-bed-2	name	Hospital bed, flat
+infirmary-curtains-closed	junk	1
+infirmary-curtains-open	junk	1
+jars-and-organs	junk	1
+large-medicine-bottle	name	Medicine bottle, brown
+large-smashed-medicine-bottle	junk	1
+operating-furniture	junk	1
+orange-spill-table	junk	1
+paracetamol	name	Paracetamol box
+paracetamol-dirty	name	Paracetamol box (dirty)
+rubbish-spill	name	Spill, orange
+small-medical-cabinet	turn	270
+small-medical-cabinet	name	Medical cabinet with drawers
+small-smashed-medicine-bottle	junk	1
+syringe	name	Surgical scissors
+syringe-2	name	Syringe, brass
+syringe-3	name	Syringe, metal, three rings
+syringe-4	junk	1
+syringe-5	junk	1
+syringe-6	name	Syringe with T-grip
+vial	name	Glass vial, brown
+vial-2	junk	1
+vial-3	junk	1
+vial-4	junk	1
+water-spill	name	Puddle of water
+water-spill-2	junk	1
+# School
+abacus-position	name	Abacus
+atlas	name	World map in frame
+atlas	stands	Wall
+atlas	hangs	0.88
+banner	name	Basketball team banner, orange
+banner	hangs	0.4
+banner-2	name	Basketball team banner, blue
+banner-2	hangs	0.4
+banner-3	name	Banner, Welcome Back, blue
+banner-3	hangs	1.6
+banner-4	name	Banner, orange, long
+banner-4	hangs	1.6
+basketball-backboard	name	Basketball hoop on a pole
+basketball-backboard-with-grid	name	Basketball hoop, large frame
+basketball-marking	junk	1
+basketball-marking-2	junk	1
+basketball-marking-3	junk	1
+blackboard	name	Blackboard, very wide
+blackboard	stands	Wall
+blackboard	hangs	0.9
+blackboard-small	name	Blackboard
+blackboard-small	hangs	0.9
+chalk	name	Piece of chalk
+chalk-2	junk	1
+chalk-board	junk	1
+chalk-board-2	junk	1
+chalk-board-3	junk	1
+chalk-board-4	junk	1
+chalkboard	name	Small chalkboard, shopping list
+chalkboard-2	name	Pavement sign, cherry pie
+chalkboard-3	name	Pavement sign, waffles
+chalkboard-4	name	Pavement sign, milkshakes
+chalkboard-5	junk	1
+chalkboard-6	name	Pavement sign, coffee
+chalkboard-6	stands	Floor
+chalkboard-7	junk	1
+dart-board-chalk	junk	1
+flag	name	American flag on a pole
+flag	hangs	1.3
+flags-banner	name	Banner with flags of countries
+flags-banner	hangs	1.9
+folded-flag	name	Folded American flag
+globe	name	Globe, large
+globe-2	name	Globe
+lamp-gym-broken	junk	1
+lamp-gym-on	name	Hanging lamp, green, gym
+lamp-gym-on	group	Lamps
+library-banner	name	Library banner, Nonfiction
+library-banner	hangs	0.6
+library-banner-2	junk	1
+library-banner-3	name	Library banner, Fiction
+library-banner-3	stands	Wall
+library-banner-3	hangs	0.6
+library-banner-4	junk	1
+library-banner-5	junk	1
+library-banner-6	junk	1
+library-chair	name	Library chair, wood
+library-chair	group	Seats
+library-ladder	name	Library step stool
+library-ladder	stands	Floor
+library-sign	name	Library sign, hanging
+library-sign	stands	Ceiling
+library-table	name	Library table, square
+library-table	group	Tables
+locker	turn	180
+locker	name	Lockers without doors, grey
+locker-1-lg	name	School lockers, row of 16
+locker-1-sm	name	School lockers, row of 12
+locker-10	turn	180
+locker-10	name	Lockers without doors, rusty
+locker-2	name	Lockers, two doors, grey
+locker-3	turn	180
+locker-3	name	Lockers without doors, cream
+locker-4	turn	180
+locker-4	name	Lockers without doors, green
+locker-5	name	Lockers, four doors, tall
+locker-6	name	Lockers, four doors, open
+locker-7	name	Locker, narrow, no door
+locker-8	name	Locker, narrow, dented
+locker-9	name	Locker, narrow
+notice-board	name	Notice board, empty
+notice-board	stands	Wall
+notice-board	hangs	1.09
+notice-board-2	name	Notice board, a few notes
+notice-board-2	stands	Wall
+notice-board-2	hangs	1
+notice-board-3	name	Notice board, notes and leaflets
+notice-board-3	stands	Wall
+notice-board-3	hangs	1
+notice-board-4	name	Notice board, papers
+notice-board-4	stands	Wall
+notice-board-4	hangs	1
+notice-board-basement	name	Notice board, dark frame, photos
+notice-board-basement	stands	Wall
+notice-board-basement	hangs	1
+notice-board-office	name	Notice board, dark frame, papers
+notice-board-office	stands	Wall
+notice-board-office	hangs	1
+noticeboard	name	Notice board, large, full of notes
+noticeboard	stands	Wall
+noticeboard	hangs	0.9
+pencil-case-filled	name	Pencil holder, brown
+pencil-case-filled-2	name	Pencil holder, red
+pennants	name	Sports pennant, soccer champions
+pennants	hangs	0.6
+pennants-2	name	Sports pennant, all sports award
+pennants-2	hangs	0.6
+pennants-3	junk	1
+pennants-4	name	Sports pennant, basketball champions
+pennants-4	hangs	0.6
+pennants-5	junk	1
+pennants-6	junk	1
+pennants-7	name	Sports pennant, baseball champions
+pennants-7	hangs	0.6
+pennants-8	junk	1
+pool-chalk	name	Pool cue chalk
+pool-chalk	group	Hobby
+rostrum-plank	junk	1
+rostrums	name	Bleachers
+rostrums-broken	name	Bleachers, broken
+scoreboard	stands	Wall
+scoreboard	hangs	0.9
+sports-flag	name	Pennant flag, Cobras
+sports-flag	stands	Wall
+sports-flag	hangs	1.35
+student-desk	name	School desk with chair, wood
+student-desk-2	turn	90
+student-desk-2	name	School chair with writing board
+student-desk-b-plastic-blue	name	School desk with chair, blue
+student-desk-b-plastic-red	name	School desk with chair, red
+student-desk-back	junk	1
+student-desk-broken	junk	1
+student-desk-broken-2	junk	1
+student-desk-broken-3	junk	1
+student-desk-broken-4	junk	1
+student-desk-grid	junk	1
+student-desk-top	junk	1
+teacher-chair	name	Teacher's chair
+teacher-chair	group	Seats
+teacher-table	junk	1
+teacher-table-2	junk	1
+teacher-table-3	name	Teacher's desk
+teacher-tribune	name	Lectern
+team-logo	junk	1
+trophy-case	name	Trophy display case, low
+trophy-case-2	junk	1
+trophy-room	junk	1
+whiteboard	stands	Wall
+whiteboard	hangs	0.9
+# Prison
+belt-barrier	name	Belt barrier with belt
+belt-barrier-pole	name	Belt barrier post
+cell-1-preset-high	name	Prison cell set, bed toilet shelves
+cell-1-preset-low	junk	1
+cell-1-preset-medium	junk	1
+cell-shelves	name	Prison mail shelves, grey
+cell-shelves-2	name	Prison mail shelves, wood
+handcuffs-folded	name	Handcuffs, folded
+keypad	stands	Wall
+keypad	hangs	1.2
+metal-detector	name	Metal detector gate
+# Camping
+beartrap	name	Bear trap
+campfire	name	Campfire, not burning
+campfire-2	junk	1
+camping-games	junk	1
+camping-lamp	name	Camping lantern, blue
+camping-lamp-2	name	Camping lantern, yellow
+camping-stove	name	Camping stove, green
+camping-stove-2	name	Camping stove, grey
+camping-table-2	junk	1
+campsite-sign	name	Campsite gate sign
+canopy-tent	name	Play tent, pink, closed
+canopy-tent	group	Kids
+canopy-tent-2	name	Play tent, pink, open
+canopy-tent-2	group	Kids
+cooler-box	name	Cooler box, red
+cooler-box	stands	Floor
+cooler-box-2	name	Cooler box, black
+cooler-box-2	stands	Floor
+cooler-box-3	name	Cooler box, blue
+cornhole	name	Cornhole game board
+fishing-rod-in-box	name	Box for a fishing rod
+fishing-rod-in-box-2	junk	1
+flask	name	Thermos flask, red
+foldup-table	name	Folding table, white
+hammock	name	Cat hammock for the wall
+hammock	group	Hobby
+hammock	stands	Wall
+hammock	hangs	0.9
+jerry-can	name	Jerry can, red
+jerry-can	stands	Floor
+jerrycan	name	Jerry can, green
+kids-tent	name	Play tent, lighthouse
+kids-tent	group	Kids
+kindling-box	name	Box for kindling
+kindling-box	group	Storage
+kindling-box	stands	Floor
+large-tent	name	Party tent, white
+library-card-catalog	name	Library card cabinet, drawers open
+library-card-catalog	group	Storage
+library-card-catalog-2	name	Library card cabinet, messy
+library-card-catalog-2	group	Storage
+library-card-catalog-3	name	Library card cabinet
+library-card-catalog-3	group	Storage
+log	junk	1
+log-2	name	Burnt log
+log-2	stands	Floor
+log-3	junk	1
+log-4	junk	1
+log-bed	name	Log bed, double
+log-bed	group	Beds
+log-chair	name	Log armchair, red checks
+log-chair	group	Seats
+log-seating	name	Circle of logs to sit on
+log-seating-long	name	Log to sit on
+log-seating-long-2	junk	1
+log-seating-short	name	Log stool
+log-seating-short	stands	Floor
+log-seating-short-2	junk	1
+log-sofa	name	Log sofa, red checks
+log-sofa	group	Seats
+log-table	name	Log coffee table
+log-table	group	Tables
+log-table-cloth	junk	1
+log-table-small	name	Log table, small
+log-table-small	group	Tables
+net-with-side-ropes	name	Hanging net with ropes
+paddle	tilt	z -47
+paddle	name	Canoe paddle
+pink-marshmallow	name	Marshmallow, pink
+poke-stick	name	Skewer with wooden grip
+ring-toss	name	Ring for ring toss
+ring-toss-base	name	Ring toss game
+rolled-windbreaker	junk	1
+rolled-windbreaker-2	name	Rolled-up windbreak
+rolled-windbreaker-3	junk	1
+sleeping-bag	name	Rolled-up sleeping bag, brown
+sleeping-bag-2	name	Sleeping bag, open flat
+sleeping-bag-3	name	Sleeping bag, folded back
+sleeping-mat-flat	name	Sleeping mat, grey
+sleeping-mat-flat-2	name	Sleeping mat, blue
+sleeping-mat-roll	name	Rolled-up sleeping mat, grey
+sleeping-mat-roll-2	name	Rolled-up sleeping mat, silver
+sleeping-mat-roll-2	stands	Floor
+sleeping-roll	name	Sleeping roll, blue, standing
+sleeping-roll-2	name	Sleeping roll, red, lying
+sleeping-roll-3	junk	1
+small-tent	name	Tent, orange
+stake	junk	1
+tent-lit	name	Tent, green, large
+white-marshmallow	name	Marshmallow, white
+windbreaker	name	Windbreak, green stripes, corner
+windbreaker-2	name	Windbreak, blue stripes, long
+windbreaker-3	turn	90
+windbreaker-3	name	Windbreak, orange zigzag
+windbreaker-4	name	Windbreak, green stripes
+# Food
+banana	name	Banana, rotten
+tomato	name	Tomato, mouldy
+apple	name	Apple, old
+banana-2	junk	1
+banana-3	name	Banana, yellow
+banana-4	junk	1
+banana-bunch	name	Bunch of bananas, old
+big-mushroom	name	Mushroom cap, large
+bin-bucket-paint-can	junk	1
+bin-can	name	Metal dustbin, rusty
+bin-can	group	Garden
+bird-cookie-tin	name	Biscuit tin with birds
+biscuit	name	Pink wafer biscuit
+biscuit-2	junk	1
+bottle	name	Beer bottle, brown
+bottle-dirty	junk	1
+bottle-dirty-2	name	Beer bottle, brown (dirty)
+bottle-dirty-3	junk	1
+bottle-2	name	Root beer bottle
+bottle-3	name	Beer bottle, dark green
+bottle-4	name	Drinks can, white and red
+bottle-5	junk	1
+bottle-6	junk	1
+bottle-7	junk	1
+bottle-8	name	Beer bottle, large
+bottle-9	junk	1
+bottle-broken	junk	1
+bottle-broken-dirty	junk	1
+bottle-broken-dirty-2	junk	1
+bottle-broken-dirty-3	junk	1
+bottle-pile-dirty	name	Broken bottle, shards
+bread	name	Loaf of bread
+brown-mushroom	junk	1
+brown-mushroom-2	junk	1
+brown-mushroom-3	junk	1
+brown-mushroom-4	name	Brown mushroom
+brown-mushroom-5	junk	1
+bulk-eggs-closed	name	Box of eggs, closed
+bulk-flour	name	Sack of flour
+bulk-garlic	name	Garlic powder, large jar
+bulk-garlic-and-herbs	name	Garlic and herbs, large jar
+bulk-ketchup	name	Ketchup, large jar
+bulk-mayo	name	Mayonnaise jar
+bulk-mustard	name	Mustard, large jar
+bulk-pepper	name	Pepper, large jar
+bulk-salt	name	Salt, large jar
+bulk-seasoned-salt	name	Seasoned salt, large jar
+bulk-sugar	name	Sack of sugar
+bulk-sugar	stands	Floor
+bulk-water-bottles-box-opened	name	Box of water bottles
+bulk-water-bottles-box-sealed	junk	1
+butter-2	junk	1
+butter-and-cheese	junk	1
+butter-box	name	Box of butter, old
+butter-lid	junk	1
+butter-pot	name	Tub of butter
+butter-stick	junk	1
+butter-tray	name	Butter dish without lid
+butter-tray	group	Kitchen
+butter-tray-lid	name	Butter dish lid
+butter-tray-lid	group	Kitchen
+cake	name	Cake with strawberries
+cake-slice	name	Slice of cake
+cake-stand	name	Cake stand, three layers
+cake-stand	group	Kitchen
+cake-stand-2	name	Cake stand, white
+cake-stand-2	group	Kitchen
+cake-stand-lid	name	Glass dome for a cake
+cake-stand-lid	group	Kitchen
+can	name	Soda can, cherry red
+can-dirty	name	Soda can, rusty
+can-dirty-2	junk	1
+can-dirty-3	junk	1
+can-dirty-4	junk	1
+can-2	name	Soda can, dark
+can-3	name	Drinks can, cream
+can-crumpled	name	Soda can, crushed
+can-crumpled-dirty	name	Soda can, crushed, rusty
+can-crumpled-dirty-2	junk	1
+can-crumpled-dirty-3	junk	1
+can-crumpled-2	junk	1
+canned-food	junk	1
+cheese-slice	name	Cheese wedge
+cheese-slice-2	name	Half a cheese
+chilli	junk	1
+chilli-2	name	Red chilli pepper
+chip	junk	1
+chip-2	junk	1
+chip-3	junk	1
+chip-4	junk	1
+chip-5	junk	1
+chip-6	junk	1
+chips-pile	name	Pile of chips (fries)
+chips-pile-2	junk	1
+choc-doughnut	name	Chocolate doughnut
+cigar-robusto	name	Cigar, red band
+cigar-toro	name	Cigar
+coffee-pot	group	Kitchen
+courgette-2	name	Courgette, old
+cup-cake	name	Cupcake, pink
+cup-cake-2	name	Cupcake, green
+danish-cookie-tin	name	Biscuit tin, blue
+dark-tribute-whisky-bottle	name	Whisky bottle, red cap
+demon-whisky-bottle	name	Bottle with cork, clear
+dired-onion	name	String of onions
+dired-onion	stands	Wall
+dired-onion	hangs	1.3
+donut	name	Doughnut in a box
+donut-box	turn	180
+donut-box	name	Doughnut box
+dried-chilli	name	String of chillies
+dried-chilli	hangs	1.3
+dried-garlic	name	String of garlic
+dried-garlic	hangs	1.3
+dried-garlic-2	junk	1
+dried-mint	name	Bunch of dried mint
+dried-mint	stands	Wall
+dried-mint	hangs	1.3
+dried-mint-2	junk	1
+dried-rosemary	name	Bunch of dried rosemary
+dried-rosemary	stands	Wall
+dried-rosemary	hangs	1.3
+dried-rosemary-2	junk	1
+dried-sausage-string	name	String of sausages
+dried-sausage-string	hangs	1.3
+dried-sausage-string-2	junk	1
+drinking-fountain	group	Bathroom
+drinking-fountain	hangs	0.4
+egg	name	Egg, brown
+egg-2	junk	1
+egg-3	junk	1
+egg-4	name	Egg, white
+egg-4a	junk	1
+egg-4b	junk	1
+egg-5	junk	1
+egg-splat	name	Splattered egg
+egg-timer	group	Kitchen
+energy-drink-close	name	Energy drink can
+energy-drink-open	name	Energy drink can, open
+fallen-apples	junk	1
+food-and-drink	junk	1
+food-can	name	Food can, no label
+food-can-2	junk	1
+food-can-3	name	Baked beans can, blue
+food-can-4	name	Sausages and beans can
+food-can-5	name	Baked beans can, red
+food-can-6	junk	1
+food-can-7	junk	1
+food-can-8	name	Food can, rusty, large
+food-can-9	junk	1
+food-can-crumpled	junk	1
+food-can-crumpled-2	junk	1
+food-can-crumpled-3	junk	1
+food-can-open	name	Food can, rusty, lying open
+food-can-open-2	name	Food can, rusty, open
+fruit-bowl	name	Bowl of fruit
+fruit-bowl-empty	name	Fruit bowl, empty
+fruit-bowl-empty	group	Kitchen
+fruit-punch	name	Fruit punch, large bottle
+gallon-bottle	name	Water jug, white, large
+garlic	junk	1
+garlic-2	name	Garlic bulb
+gas-bottle	name	Gas bottle, white, rusty
+gas-bottle	group	Garage
+gas-bottle	stands	Floor
+glass-bottle	name	Glass jar, green
+glass-bottle	group	Kitchen
+glass-bottle-2	name	Glass bottle, green, round
+glass-bottle-2	group	Decoration
+glass-bottle-3	junk	1
+glass-bottle-4	name	Glass bottle, green, tall
+glass-bottle-4	group	Decoration
+glass-cake-dome	group	Kitchen
+glass-cake-dome-stand	name	Glass cake stand
+glass-cake-dome-stand	group	Kitchen
+glass-cake-dome-stand-2	junk	1
+jar-1da-eggs	name	Jar of pickled eggs
+jar-1db-eggs	junk	1
+jar-2aa-pumpkin	name	Jar of pickled beetroot
+jar-2ac-pumpkin	junk	1
+jar-2ba-carrot	name	Jar of pickled carrots
+jar-2bc-carrot	junk	1
+jar-sugar	name	Sugar jar without lid
+jar-sugar	group	Kitchen
+jar-sugar-lid	junk	1
+juicebox-multipack	name	Juice boxes, pack
+juicebox-single	name	Juice box
+ketchup	name	Ketchup bottle
+lavendar-leaves	junk	1
+maple-syrup	name	Maple syrup, large bottle
+metal-trash-can	name	Metal dustbin
+metal-trash-can	group	Garden
+milk-bottle	name	Milk bottle, old
+milk-cans-and-bottle	junk	1
+mustard	name	Mustard bottle
+noodles-box-empty	name	Noodle box, empty
+noodles-box-fallen-noodles	name	Noodle box, fallen over
+nutty-crackle	name	Box of cereal
+oil-bottle	name	Olive oil bottle
+oil-can	name	Oil can with spout
+oil-can	group	Garage
+onion	junk	1
+onion-2	name	Onion
+ornate-egg	group	Decoration
+ornate-egg-base	name	Stand for ornate egg
+ornate-egg-base	group	Decoration
+paint-can	name	Paint tin, red and grey
+paint-can	group	Garage
+pepper	name	Pepper shaker
+pie-slice	name	Slice of pie
+piecut-cherry	name	Cherry pie, slice taken out
+pizza-box-dark	junk	1
+pizza-box-oil	name	Pizza box
+pizza-box-stack	name	Pizza boxes, empty heap
+pizza-box-stack-2	name	Pizza boxes, heap
+pizza-mouldy-slice	name	Slice of pizza, mouldy
+pizza-mouldy-slice-2	junk	1
+potatoe	junk	1
+protein-shake	name	Protein shaker
+pumpkin	name	Pumpkin, long
+pumpkin-2	name	Pumpkin
+pumpkin-3	name	Pumpkin, large
+pumpkin-4	name	Pumpkin, high
+pumpkin-cut	name	Pumpkin, cut open
+pumpkin-slice	name	Slice of pumpkin
+sage-leaves	junk	1
+salt	name	Salt shaker
+salt-mill	name	Pepper mill, wood
+salt-mill	group	Kitchen
+salt-pile	name	Heap of salt
+salt-shaker	junk	1
+saucer	name	Saucer, cream
+saucer	group	Kitchen
+sharpie-marker	name	Marker pen
+sharpie-marker	group	Small things
+six-fingers-whiskey-bottle-spice-f	name	Whiskey bottle, brown label
+six-fingers-whisky-bottle	name	Whiskey bottle, black label
+six-fingers-whisky-bottle-apple-fl	name	Whiskey bottle, green label
+slush-syrup	name	Slush syrup, large bottle
+small-mushroom	junk	1
+small-mushroom-2	junk	1
+spice-jar-all-purpose	name	Spice jar
+spice-jar-coriander	junk	1
+spice-jar-cumin	junk	1
+spice-jar-paprika	junk	1
+spice-jar-turmeric	junk	1
+spray-bottle	name	Spray bottle, red
+spray-bottle	group	Bathroom
+sugarbowl	name	Sugar bowl with lid
+sugarbowl	group	Kitchen
+syrup	name	Syrup dispenser
+thyme-leaves	junk	1
+tigerbread	name	Loaf of tiger bread
+tigerbread-slice	junk	1
+tigerbread-slice-2	name	Slice of tiger bread
+toast	name	Slice of toast
+tomato-2	name	Tomato, red
+trash-can	name	Waste paper bin, wire, square
+trash-can	group	Storage
+trash-can	stands	Floor
+trash-can-big	name	Rubbish bin, metal, square
+trash-can-big	group	Storage
+trash-can-big	stands	Floor
+trash-can-big-2	junk	1
+trash-can-small	name	Waste paper bin, wire, round
+trash-can-small	group	Storage
+trash-can-small	stands	Floor
+tuna-can-crumpled	junk	1
+tuna-can-open	junk	1
+tuna-can-open-2	name	Tuna can, open
+waffle-stack	name	Stack of waffles
+watering-can	group	Garden
+watering-can-dirty	group	Garden
+whiskey-glass	group	Kitchen
+wine-bottle-bordeaux	name	Wine bottle, white label, lying
+wine-bottle-bordeaux-silver-sword	junk	1
+wine-bottle-bordeaux-vino-od-zeca	name	Wine bottle, black label, lying
+wine-bottle-burgundy	junk	1
+wine-bottle-burgundy-high-priestes	junk	1
+wine-bottle-burgundy-lyonesse	name	Wine bottle, white label
+wine-bottle-burgundy-nine	junk	1
+wine-bottle-hock-bastilla	name	Wine bottle, green, black label
+wine-bottle-hock-emperor	junk	1
+wine-bottle-hock-salieri	name	Wine bottle, green, white label
+wine-bottle-smash	junk	1
+wine-bottle-smash-2	junk	1
+wine-bottle-smash-3	junk	1
+wine-crate-small	name	Wine crate, empty
+wine-crate-small	group	Storage
+wine-crate-small-2	junk	1
+wine-crate-small-no-bedding	junk	1
+wine-glass-one	name	Wine glass, tall
+wine-glass-one	group	Kitchen
+wine-glass-two	name	Wine glass
+wine-glass-two	group	Kitchen
+wine-hiding-spot	junk	1
+wine-rack-style-two	name	Round wine rack, very large
+wine-rack-style-two	group	Storage
+yellow-mushroom	junk	1
+yellow-mushroom-2	name	Yellow mushroom
+yellow-mushroom-3	junk	1
+yellow-mushroom-4	junk	1
+# Books
+billy-tall-bookcase	tilt	z 90
+billy-tall-bookcase	turn	180
+billy-tall-bookcase	name	Bookcase, tall, light wood
+billy-tall-bookcase	group	Storage
+binder	name	Ring binder, blue
+binders	name	Ring binders, pile
+binders-2	name	Ring binders, black and red
+binders-3	name	Ring binders, standing and lying
+binders-4	name	Ring binders, red and blue
+binders-5	junk	1
+blueprint-music-box	name	Blueprint of a music box
+blueprint-music-box-2	junk	1
+boat-bookcase	group	Storage
+book	name	Book, pink
+book-1-mix-ripped	name	Old books, three, worn
+book-1-ripped	name	Book, black with gold
+book-10	junk	1
+book-100	junk	1
+book-101	junk	1
+book-102	junk	1
+book-103	junk	1
+book-104	junk	1
+book-105	junk	1
+book-106	junk	1
+book-107	name	School book, Biology
+book-108	junk	1
+book-109	junk	1
+book-11	name	Book, Final Checkout
+book-110	junk	1
+book-111	junk	1
+book-112	junk	1
+book-113	junk	1
+book-114	junk	1
+book-115	junk	1
+book-116	junk	1
+book-117	junk	1
+book-118	junk	1
+book-119	junk	1
+book-12	junk	1
+book-120	junk	1
+book-121	junk	1
+book-122	junk	1
+book-123	junk	1
+book-124	junk	1
+book-125	junk	1
+book-126	junk	1
+book-127	junk	1
+book-128	name	School book, music
+book-129	junk	1
+book-13	name	Book, black and white cover
+book-130	junk	1
+book-131	junk	1
+book-132	junk	1
+book-133	junk	1
+book-134	junk	1
+book-135	junk	1
+book-136	junk	1
+book-137	junk	1
+book-138	junk	1
+book-139	junk	1
+book-14	name	Book, Tools of a Killer
+book-140	junk	1
+book-141	junk	1
+book-142	junk	1
+book-143	junk	1
+book-144	junk	1
+book-145	junk	1
+book-146	junk	1
+book-147	junk	1
+book-148	junk	1
+book-149	junk	1
+book-15	name	Book, orange sky
+book-150	junk	1
+book-151	junk	1
+book-152	junk	1
+book-153	junk	1
+book-154	junk	1
+book-155	name	Old book, Cicero
+book-156	junk	1
+book-157	junk	1
+book-158	junk	1
+book-159	name	Old book, Fairy Tales
+book-16	name	Book, Glove Up
+book-160	junk	1
+book-17	junk	1
+book-18	name	Old book, dark red
+book-19	name	Old book, red, standing
+book-1a	junk	1
+book-1a-ripped	name	Old book, worn
+book-1b	name	Old book, green
+book-1b-ripped	junk	1
+book-2	junk	1
+book-2-mix-ripped	junk	1
+book-2-ripped	junk	1
+book-20	junk	1
+book-21	name	Book, blue
+book-22	name	Book, red
+book-23	junk	1
+book-24	junk	1
+book-25	junk	1
+book-26	name	Book, Ideas
+book-27	junk	1
+book-28	name	Book, orange
+book-29	name	Book, blue and brown
+book-2a	junk	1
+book-2a-ripped	junk	1
+book-2b-mix-ripped	name	Old books, pile, worn
+book-2b-ripped	junk	1
+book-3	junk	1
+book-3-ripped	junk	1
+book-30	junk	1
+book-31	junk	1
+book-32	junk	1
+book-33	junk	1
+book-34	junk	1
+book-35	junk	1
+book-36	junk	1
+book-37	junk	1
+book-38	junk	1
+book-39	junk	1
+book-3a	junk	1
+book-3b	junk	1
+book-3b-ripped	junk	1
+book-4	name	Book, Universal Untruths
+book-4-ripped	junk	1
+book-40	junk	1
+book-41	junk	1
+book-42	junk	1
+book-43	junk	1
+book-44	junk	1
+book-45	junk	1
+book-46	name	Book, yellow road, standing
+book-47	junk	1
+book-48	name	Book, Money Expert, standing
+book-49	junk	1
+book-4a-ripped	junk	1
+book-4b	junk	1
+book-4b-ripped	junk	1
+book-5	junk	1
+book-50	junk	1
+book-51	junk	1
+book-52	junk	1
+book-53	junk	1
+book-54	name	Book, Statue of Liberty
+book-55	junk	1
+book-56	junk	1
+book-57	junk	1
+book-58	junk	1
+book-59	junk	1
+book-6	name	Children's book, space
+book-6	group	Kids
+book-60	junk	1
+book-61	junk	1
+book-62	junk	1
+book-63	junk	1
+book-64	junk	1
+book-65	junk	1
+book-66	junk	1
+book-67	junk	1
+book-68	junk	1
+book-69	junk	1
+book-7	name	Children's book, Solar System, standing
+book-7	group	Kids
+book-70	junk	1
+book-71	junk	1
+book-72	junk	1
+book-73	junk	1
+book-74	junk	1
+book-75	junk	1
+book-76	junk	1
+book-77	junk	1
+book-78	junk	1
+book-79	junk	1
+book-8	junk	1
+book-80	junk	1
+book-81	junk	1
+book-82	junk	1
+book-83	junk	1
+book-84	junk	1
+book-85	junk	1
+book-86	name	Book, black with gold edge
+book-87	junk	1
+book-88	junk	1
+book-89	junk	1
+book-9	junk	1
+book-90	junk	1
+book-91	junk	1
+book-92	name	School book, light blue
+book-93	junk	1
+book-94	junk	1
+book-95	junk	1
+book-96	junk	1
+book-97	junk	1
+book-98	junk	1
+book-99	junk	1
+book-heap	name	Books in a heap, small
+book-heap-2	name	Books in a heap
+book-heap-3	junk	1
+book-heap-4	junk	1
+book-heap-5	junk	1
+book-open	name	Open book
+book-open-2	junk	1
+book-open-3	junk	1
+book-open-4	junk	1
+book-set	name	Row of books, 0.5 m, dark
+book-set-10	name	Row of books, 0.5 m, leaning
+book-set-11	name	Row of books, 1.9 m
+book-set-11	stands	Top
+book-set-12	junk	1
+book-set-13	junk	1
+book-set-14	junk	1
+book-set-15	name	Row of books, 1.9 m, messy
+book-set-15	stands	Top
+book-set-16	junk	1
+book-set-17	junk	1
+book-set-18	name	Row of books, 0.9 m
+book-set-19	junk	1
+book-set-2	junk	1
+book-set-20	junk	1
+book-set-21	junk	1
+book-set-22	name	Row of books, 0.8 m, messy
+book-set-3	junk	1
+book-set-4	name	Row of books, 0.5 m, green and brown
+book-set-5	name	Row of books, 0.5 m, colours
+book-set-6	junk	1
+book-set-7	junk	1
+book-set-8	junk	1
+book-set-9	junk	1
+book-shelving-double-books	turn	90
+book-shelving-double-books	name	Library bookcase, two sides, full
+book-shelving-double-books	group	Storage
+book-shelving-double-books-2	turn	90
+book-shelving-double-books-2	name	Library bookcase, two sides, half full
+book-shelving-double-books-2	group	Storage
+book-shelving-double-books-3	turn	90
+book-shelving-double-books-3	name	Library bookcase, two sides, messy
+book-shelving-double-books-3	group	Storage
+book-shelving-single	name	Library bookcase, empty
+book-shelving-single	group	Storage
+book-stack	name	Row of modern books
+book-stack-10	name	Pile of books, untidy
+book-stack-11	name	Pile of books, colours
+book-stack-12	junk	1
+book-stack-13	junk	1
+book-stack-14	junk	1
+book-stack-15	name	Pile of books, three
+book-stack-16	name	Pile of large books
+book-stack-17	name	Pile of books, high and crooked
+book-stack-18	junk	1
+book-stack-19	junk	1
+book-stack-1a	junk	1
+book-stack-1b	name	Row of old books, green
+book-stack-2	name	Row of modern books, untidy
+book-stack-2-mixed	name	Pile of old books, red
+book-stack-20	junk	1
+book-stack-21	junk	1
+book-stack-2a	name	Row of old books, red
+book-stack-2b	junk	1
+book-stack-3	name	Modern books, standing and lying
+book-stack-3-mixed	name	Row of old books, black
+book-stack-4	name	Row of modern books, six
+book-stack-4a	junk	1
+book-stack-4b	junk	1
+book-stack-5	junk	1
+book-stack-6	junk	1
+book-stack-7	junk	1
+book-stack-8	junk	1
+book-stack-9	junk	1
+book-stack-a-mixed	name	Pile of old books, two
+book-stack-a-mixed-ripped	junk	1
+bookcase	name	Bookcase, brown, five shelves
+bookcase	group	Storage
+bookcase-dirty	name	Bookcase with doors, old
+bookcase-dirty	group	Storage
+bookcase-dirty-2	name	Bookcase with doors, tall, old
+bookcase-dirty-2	group	Storage
+bookcase-dirty-3	name	Bookcase with doors, tall, door open
+bookcase-dirty-3	group	Storage
+bookcase-dirty-4	junk	1
+bookcase-2	name	Bookcase with doors, red-brown
+bookcase-2	group	Storage
+bookcase-3	name	Bookcase, two columns, small
+bookcase-3	group	Storage
+bookcase-4	name	Bookcase, two columns, large
+bookcase-4	group	Storage
+bookcase-5	junk	1
+bookcase-broken	name	Bookcase, broken shelf
+bookcase-broken	group	Storage
+bookcase-broken-2	name	Bookcase, broken door
+bookcase-broken-2	group	Storage
+bookcase-broken-3	name	Bookcase, broken shelves and doors
+bookcase-broken-3	group	Storage
+bookcase-cupboard	name	Glass cabinet, white, with drawers
+bookcase-cupboard	group	Storage
+bookcase-shelf	junk	1
+bookrow	turn	270
+bookrow	name	Row of children's books
+books	turn	180
+books	name	Row of new books, leaning
+books-10	junk	1
+books-11	turn	180
+books-11	name	Row of new books, long
+books-12	junk	1
+books-13	turn	270
+books-13	name	Row of new books, Liberty
+books-14	junk	1
+books-15	turn	180
+books-15	name	Pile of new books
+books-16	junk	1
+books-17	junk	1
+books-2	turn	180
+books-2	name	Pile of new books, black
+books-3	junk	1
+books-4	junk	1
+books-5	name	Four new books, standing
+books-6	name	Row of new books, colours
+books-7	junk	1
+books-8	junk	1
+books-9	junk	1
+books-heap-combined	name	Books in a heap, large
+books-heap-combined-2	junk	1
+books-set	name	Row of books, 1 m, leaning
+books-set-2	name	Row of books, 0.6 m, leaning
+books-x-10a	name	Row of leather books
+books-x-10a-ripped	name	Row of leather books, worn
+books-x-10b	name	Row of leather books, long
+books-x-3a	name	Pile of leather books
+books-x-3b	junk	1
+books-x-3b-ripped	junk	1
+books-x-3c-ripped	junk	1
+books-x-5a	junk	1
+books-x-5a-ripped	junk	1
+books-x-5b	junk	1
+books-x-7a	junk	1
+books-x-7a-ripped	junk	1
+books-x-7b	name	Row of leather books, high and low
+books-x-7b-ripped	junk	1
+bookshelf	name	Bookcase, orange-brown
+bookshelf	group	Storage
+bookshelf-cloth	junk	1
+brochure	name	Brochure, camping
+brochure-2	name	Brochure, blue
+brochure-3	junk	1
+brochure-4	name	Brochure, forest, large
+brochure-stand	group	Storage
+cardboard-box-a-open-folders	name	Cardboard box with books, high
+cardboard-box-a-open-folders	group	Storage
+cardboard-box-b-open-books	junk	1
+cardboard-box-b-open-books-2	junk	1
+cardboard-box-b-open-books-3	name	Cardboard box with books
+cardboard-box-b-open-books-3	group	Storage
+cook-book	name	Recipe book
+cook-book-2	junk	1
+cook-book-3	junk	1
+cook-book-4	name	Cookbook, orange, standing
+cook-book-5	name	Cookbook, red, standing
+document	name	Document, old
+document-10	name	Document, yellow
+document-11	junk	1
+document-12	name	Document, pink
+document-2	junk	1
+document-3	junk	1
+document-4	junk	1
+document-5	junk	1
+document-6	junk	1
+document-7	junk	1
+document-8	name	Document, white
+document-9	junk	1
+folder	name	Magazine file, yellow, full
+folder-1-empty	junk	1
+folder-2	name	Ring binder, light blue
+folder-2-empty	name	Magazine file, yellow, empty
+folder-3	name	Folder, dark red, lying
+folder-4	name	Folder, dark blue, lying
+folder-5	junk	1
+folder-open	junk	1
+folder-set	name	Row of old folders
+folder-set-2	name	Row of old folders, leaning
+folder-set-3	name	Row of old folders, one on top
+folder-set-4	junk	1
+folder-set-5	junk	1
+folders-row	name	Row of magazine files
+folders-row-2	name	Row of ring binders, bright
+large-map-frame	name	Old map in frame
+large-map-frame	group	Decoration
+large-map-frame	stands	Wall
+large-map-frame	hangs	0.8
+letters	name	Letters and envelopes
+magazine	name	Magazine, living
+magazine-2	junk	1
+magazine-3	name	Magazine, cars
+magazine-4	name	Magazine, plants
+magazine-5	name	Magazine, cooking
+magazine-stack	name	Pile of magazines
+magazine-stack-2	junk	1
+magazine-stack-3	junk	1
+map	name	Poster, old red car
+map	group	Decoration
+map	hangs	1.11
+map-2	name	Poster, red sports car
+map-2	group	Decoration
+map-2	hangs	1.11
+map-3	name	Poster, bear in green
+map-3	group	Decoration
+map-3	hangs	1.11
+map-4	name	Road map, folded open
+map-5	name	World map, curling corner
+map-5	group	Decoration
+map-5	hangs	0.84
+map-plaque	junk	1
+menu	name	Diner menu
+newspapers	name	Pile of old newspapers
+notebook	name	Notebook, purple
+notebook-2	name	Notebook, blue
+notebook-3	junk	1
+notebook-4	name	Notebook, red
+notebook-5	name	Notebook, green
+notebook-6	junk	1
+notebook-7	junk	1
+notebook-8	name	Notebook, black pattern
+notebook-9	junk	1
+notebook-open	name	Notebook, open
+notebook-stack-big	name	Pile of notebooks
+notebook-stack-small	name	Notebooks, two
+notebook-with-hint	name	Planner, open
+notepad	name	Notepad with strap
+notepad-2	name	Notepad with curled page
+notepad-3	name	Exercise book, green
+open-book-cookbook	name	Open cookbook, standing
+open-book-musicbook	turn	180
+open-book-musicbook	name	Open music book, standing
+open-book-witch	name	Open witch's book
+open-book-witch-2	name	Open witch's book, standing
+ouija-book	name	Open book with drawings
+p-book	junk	1
+p-book-10	junk	1
+p-book-11	name	Book, yellow and brown, standing
+p-book-12	name	Old book, brown, thick
+p-book-13	junk	1
+p-book-14	junk	1
+p-book-2	junk	1
+p-book-3	junk	1
+p-book-4	junk	1
+p-book-5	junk	1
+p-book-6	junk	1
+p-book-7	name	Book, green and brown, standing
+p-book-8	junk	1
+p-book-9	junk	1
+paper-stack	name	Pile of papers
+paper-stack-2	junk	1
+paper-stack-3	junk	1
+paper-tablet	name	Clipboard
+tv-unit-bookshelf	junk	1
+# Small things
+card1	name	Greeting card, Get well soon
+book3	group	Books
+book2	name	Children's book: King Frog
+book2	group	Kids
+book1	name	Children's book: Little Ghost
+book1	group	Kids
+boots	name	Brown boots, pair
+card2	name	Greeting card, Sending hugs
+heels	name	Beige pumps, pair
+lowshelf	group	Storage
+orange	name	Orange, mouldy
+orange	group	Food
+shell	name	Sea shell
+shell	group	Decoration
+block1	name	Letter block, G
+block1	group	Kids
+block2	name	Letter block, J
+block2	group	Kids
+horse	name	Toy horse on wheels
+horse	group	Kids
+air-freshener	name	Air freshener, pink
+air-freshener-dirty	name	Air freshener, yellow (dirty)
+american-foodball	name	American football, signed
+american-foodball	group	Hobby
+angry-tiffin	name	Children's book: Tiffin
+angry-tiffin	group	Kids
+animal-cage	name	Animal box, plastic
+animal-cage-2	name	Animal cage, glass
+animal-cage-3	name	Bird cage
+animal-cage-4	name	Animal cage, glass, two floors
+animal-cage-a-lid	junk	1
+animal-cage-a-no-lid	junk	1
+apron	name	Apron, brown, hanging
+apron	stands	Wall
+apron	hangs	0.5
+apron-2	name	Apron, blue, hanging
+apron-2	stands	Wall
+apron-2	hangs	0.5
+ash-pile	name	Heap of ash
+attic-hide-closed	name	Pile of moving boxes
+attic-hide-closed	group	Storage
+ball	name	Ball, red with stripes
+ball	group	Kids
+ball-2	name	Basketball, old
+ball-2	group	Hobby
+ball-3	name	Cat ball, green, open
+ball-3	group	Kids
+ball-4	name	Small ball, orange and green
+ball-4	group	Kids
+ball-5	name	Small ball, pink
+ball-5	group	Kids
+ball-6	junk	1
+base-lader	name	Wooden tower frame, very high
+base-lader	group	Building parts
+bell	junk	1
+bell-2	name	Desk bell
+bird-pic	name	Canvas, bird
+bird-pic	group	Decoration
+bird-pic	stands	Wall
+bird-pic	hangs	1.1
+bleach	name	Bleach bottle
+blue-roll	name	Roll of blue paper
+boots-left	junk	1
+boots-right	junk	1
+breakfast-bar	name	Round bar table with a hole
+breakfast-bar	group	Tables
+briefcase	name	Briefcase, black
+briefcase-2	name	Briefcase, brown
+broken-backrest	junk	1
+broom	name	Broom, small
+broom-2	name	Broom, wide
+brush	name	Hairbrush
+brush	group	Bathroom
+bucket	name	Bucket, dark
+bucket-dirty	name	Bucket, rusty
+bucket-2	junk	1
+bucket-3	name	Bucket, square
+cable-ragged	junk	1
+card	junk	1
+card-2	junk	1
+card-3	name	Greeting card, open
+card-4	junk	1
+chinmey	junk	1
+cleaner-bucket	name	Cleaner's bucket on wheels
+cleaner-bucket	stands	Floor
+cleaner-mop	junk	1
+cleaning-brush	name	Scrubbing brush
+cleaning-notice	name	Caution sign, wet floor
+clipboard-empty	name	Clipboard, empty
+clipboard-filled	name	Clipboard with paper
+clipboard-project-awakening	name	Clipboard with drawing
+clips	name	Paper clips
+clothes-pile-large	name	Clothes on the floor, large
+clothes-pile-large-2	name	Clothes on the floor, grey
+clothes-pile-medium	name	Clothes on the floor
+clothes-pile-small	name	Clothes on the floor, small
+clothes-pile-small	stands	Floor
+coffeecup	name	Paper coffee cup
+coffeecup	group	Food
+compact-pbr-black	name	Car, small, black
+compact-pbr-black	group	Garage
+cooler	name	Cooler box, light blue
+cooler	group	Camping
+cooler	stands	Floor
+cork-board	name	Cork board full of photos
+cork-board	group	Decoration
+cork-board	stands	Wall
+cork-board	hangs	0.96
+crazy-paper-pile	name	Papers all over the floor
+crazy-paper-pile-2	name	Papers on the floor, small heap
+creamer-pitcher	name	Milk jug, cream
+creamer-pitcher	group	Kitchen
+credenza	name	Framed diploma
+credenza	group	Decoration
+credenza	stands	Wall
+credenza	hangs	1.34
+crumpled-cardigan	name	Cardigan, crumpled
+cubicle	name	Toilet cubicle, door and wall
+cubicle	group	Bathroom
+cubicle-2	junk	1
+cubicle-3	junk	1
+cubicle-4	junk	1
+cubicle-5	junk	1
+danger	name	Sign, danger, high voltage
+danger	group	Decoration
+danger	stands	Wall
+danger	hangs	1.38
+dead-man	name	Dummy of a dead man, lying
+dinosaur-tooth	group	Decoration
+disinfectant	name	Cleaning spray, orange
+disinfectant-dirty	name	Cleaning spray, blue (dirty)
+dog-leash	name	Dog leash, blue, hanging
+dog-leash	hangs	1.2
+dog-leash-2	name	Dog leash, red, hanging
+dog-leash-2	hangs	1.2
+dog-leash-3	name	Dog leash, pink, hanging
+dog-leash-3	stands	Wall
+dog-leash-3	hangs	1.2
+dogbed	name	Dog bed
+drain	turn	90
+drain	name	Drain grate, long
+drain	group	Building parts
+dress	name	Dress on a hanger, old
+dress	stands	Wall
+dress	hangs	0.8
+emergency	name	Sign, emergency exit only
+emergency	group	Decoration
+emergency	stands	Wall
+emergency	hangs	1.4
+extra-wooden-panel	junk	1
+fallen-tiles	junk	1
+felt-pen-blue	name	Felt pen, blue
+felt-pen-green	name	Felt pen, green
+felt-pen-pink	name	Felt pen, pink
+felt-pen-red	name	Felt pen, red
+fire-brush	name	Fireplace brush
+fire-poker-stand	name	Stand for fireplace tools
+fire-poker-stand-2	junk	1
+fire-poker-stand-3	junk	1
+fire-pokers	name	Fireplace poker
+folded-cardigan	name	Folded cardigan, red
+folded-cardigan-2	junk	1
+folded-cardigan-3	name	Folded cardigan, cream
+folded-cloths-2	junk	1
+folded-jeans	name	Folded trousers, red
+folded-jeans-2	name	Folded trousers, grey
+folded-shirt	name	Folded shirt, light blue
+folded-shirt-2	junk	1
+folded-shirt-3	name	Folded shirt, white
+front-step	name	Paving, 3 by 2 m
+front-step	group	Garden
+glasses	name	Glasses, open
+glasses-closed	name	Glasses, folded
+glove-2	junk	1
+glove-3	junk	1
+glove-4	name	Rubber gloves, blue, hanging over
+hanging-coat	name	Yellow raincoat, hanging
+hanging-coat	stands	Wall
+hanging-coat	hangs	0.7
+hanging-dog-lead	junk	1
+hat	name	Straw hat
+hat-dirty	name	Straw hat (dirty)
+hat-dirty-2	name	Hat with bow (dirty)
+hat-2	name	Hat, red, hanging
+hat-2	stands	Wall
+hat-2	hangs	1.5
+hearth	name	Hearth stone for a fireplace
+hearth	group	Building parts
+heel-left	junk	1
+heel-right	junk	1
+help-wanted	turn	180
+help-wanted	name	Sign, help wanted
+help-wanted	group	Decoration
+help-wanted	stands	Wall
+help-wanted	hangs	1.34
+hiding-tarp	junk	1
+ironing-board	name	Ironing board, standing upright
+l-arm-piece-dirty	junk	1
+l-forearm-piece-dirty	junk	1
+l-hand-piece-dirty	name	Wooden hand
+laminate-connector	junk	1
+left-boot	name	Cowboy boot, left
+left-boot-2	name	Black rain boot, left
+left-boot-3	name	Black lace-up boot, left
+left-welly	name	Grey wellington boot, left
+left-welly-2	name	Yellow wellington boot, left
+lunchbox	group	Kitchen
+metal-bucket	name	Bucket, metal
+monkey-paw-tag	junk	1
+mop-2	junk	1
+mop-3	name	Mop in a red bucket
+mop-bucket	name	Mop bucket, yellow
+mop-handle	junk	1
+moth	name	Moth, soft toy, pink
+moth	group	Kids
+moth-2	name	Moth, soft toy, purple
+moth-2	group	Kids
+newton-cradle	name	Newton's cradle
+no-smoking	turn	180
+no-smoking	name	Sign, no smoking
+no-smoking	group	Decoration
+no-smoking	stands	Wall
+no-smoking	hangs	1.42
+oar-one	name	Oar
+oar-one	group	Camping
+oar-two	junk	1
+orange-carton	name	Orange juice carton, lying
+orange-carton	group	Food
+outside-post	junk	1
+owl-pic	name	Canvas, owl in the forest
+owl-pic	group	Decoration
+owl-pic	stands	Wall
+owl-pic	hangs	1.1
+page	name	Printed page
+page-2	name	Page with scribbles
+page-3	junk	1
+page-4	junk	1
+paper	name	Sheet of paper, blank
+paper-ball	name	Ball of paper
+paper-ball-2	junk	1
+paper-ball-3	junk	1
+parking-lot-block	name	Parking block, yellow
+parking-lot-block	group	Garage
+peace-lily-mid	name	Peace lily without pot
+peace-lily-mid	group	Garden
+peace-lily-mid	stands	Floor
+peace-lily-small	name	Peace lily, small, without pot
+peace-lily-small	group	Garden
+peace-lily-small	stands	Floor
+pen	name	Pen, brown
+pen-2	name	Pen, black and gold
+pen-3	junk	1
+pen-4	name	Pen, blue
+pen-5	junk	1
+pen-6	junk	1
+pencil	name	Pencil, yellow
+pencil-2	junk	1
+pencil-3	name	Pencil, green
+pencil-4	junk	1
+pencil-5	name	Pencil, red
+pencil-6	junk	1
+pencil-blue	name	Pencil, blue
+pencil-brown	junk	1
+pencil-holder	name	Pencil holder, cardboard
+pencil-red	junk	1
+pig	name	Toy pig
+pig	group	Kids
+plastic-bucket	name	Bucket, red plastic
+pocket-for-papers	name	Magazine file, grey, empty
+pocket-for-papers	group	Books
+porcelain-long-dish	name	Long white dish
+porcelain-long-dish	group	Kitchen
+pouch	name	Leather pouch
+prism	junk	1
+prism-2	junk	1
+right-boot	name	Cowboy boot, right
+right-boot-2	name	Black rain boot, right
+right-boot-3	tilt	x 90
+right-boot-3	turn	90
+right-boot-3	name	Black lace-up boot, right
+right-welly	name	Grey wellington boot, right
+right-welly-2	name	Yellow wellington boot, right
+roll-holder	name	Toilet roll holder
+roll-holder	group	Bathroom
+roll-holder	stands	Wall
+roll-holder	hangs	0.7
+rucksack	name	Backpack, blue
+ruler-dirty	name	Folding ruler
+running-shoes-blue-left	name	Running shoe, blue, left
+running-shoes-blue-right	name	Running shoe, blue, right
+running-shoes-pink-left	name	Running shoe, pink, left
+running-shoes-pink-right	name	Running shoe, pink, right
+scarf	name	Scarf, blue, lying
+scarf	stands	Top
+scarf-2	name	Scarf, green, hanging
+scarf-2	stands	Wall
+scarf-2	hangs	1.1
+shades-closed	name	Window shade, closed
+shades-closed	group	Decoration
+shades-closed	stands	Wall
+shades-closed	hangs	0.51
+shades-halfway	name	Window shade, halfway
+shades-halfway	group	Decoration
+shades-halfway	stands	Wall
+shades-halfway	hangs	1.03
+shards	junk	1
+shears-dirty	junk	1
+sheathe	name	Sword sheath
+shell-2	name	Scallop shell
+shell-2	group	Decoration
+shirt-2-low	name	Shirt, brown, hanging
+shirt-2-low	hangs	1
+shirt-and-socks	junk	1
+shoes	name	Brown leather shoes, pair
+shoes-2	name	Black pumps, pair
+shoes-3	name	Red sneakers, pair
+spilled-dog-food	stands	Floor
+sponge-2	name	Sponge with scourer
+sports-jersey	name	Football shirt in frame, 12
+sports-jersey	group	Decoration
+sports-jersey	stands	Wall
+sports-jersey	hangs	1.03
+sports-jersey-2	name	Football shirt in frame, 35
+sports-jersey-2	group	Decoration
+sports-jersey-2	stands	Wall
+sports-jersey-2	hangs	1.03
+stack	name	Pile of paper, high
+stack-2	name	Pile of paper
+stackable-lid	junk	1
+stackable-lid-dirty	junk	1
+stage	name	Wooden stage, very large
+stage	group	School
+step-1m	junk	1
+steps	junk	1
+sweep	junk	1
+t-shirt-folded-red	name	Folded T-shirt, red
+t-shirt-folded-yellow	name	Folded T-shirt, yellow
+t-shirt-hanging-black	name	T-shirt on hanger, black
+t-shirt-hanging-black	hangs	1
+t-shirt-hanging-green	name	T-shirt on hanger, green
+t-shirt-hanging-green	stands	Wall
+t-shirt-hanging-green	hangs	1
+t-shirt-hanging-pink	name	T-shirt on hanger, pink
+t-shirt-hanging-pink	stands	Wall
+t-shirt-hanging-pink	hangs	1
+t-shirt-hanging-white	name	T-shirt on hanger, white
+t-shirt-hanging-white	stands	Wall
+t-shirt-hanging-white	hangs	1
+tab-grabber	junk	1
+tank-acetylene	name	Gas cylinder, red, old
+tank-acetylene	group	Garage
+tarantula-rigged	tilt	x 59 z 0
+tarantula-rigged	name	Tarantula
+tarp	junk	1
+tower	name	Computer tower, old
+tower	group	Electronics
+trash	name	Waste paper bin, white wire
+trash	group	Storage
+trash	stands	Floor
+trouser-1-low	name	Trousers, blue, hanging
+trouser-1-low	hangs	0.8
+tubes	junk	1
+wall-holder	junk	1
+wall-stand	junk	1
+washing-up-sponge	junk	1
+weapon-mount	junk	1
+weeping-fig	junk	1
+weeping-fig-2	name	Weeping fig, tall, without pot
+weeping-fig-2	group	Garden
+window-cleaner	name	Window cleaner, blue
+window-cleaner-2	name	Window cleaner, green
+womens-boot-left	name	Brown ankle boot, left
+womens-boot-right	name	Brown ankle boot, right
+womens-heel-left	name	Black high heel, left
+womens-heel-right	name	Black high heel, right
+# Building parts
+2-turn-staircase	junk	1
+arch	junk	1
+arch-bar-6-0m	junk	1
+archway-interior	junk	1
+archway-interior-3	junk	1
+archway-interior-2	junk	1
+archway-interior-4	junk	1
+archway-1-6m	junk	1
+archway-1-6m-2	name	Archway, yellow and white, 1.6 m
+archway-1m	junk	1
+archway-2-0m	name	Archway, white, 2 m
+archway-2-0m-2	junk	1
+archway-2-4m	junk	1
+archway-2-4m-2	name	Archway, white, 2.8 m
+archway-bedrooms	junk	1
+archway-dining-room	junk	1
+archway-kitchen	junk	1
+archway-kitchen-hallway	junk	1
+archway-livingroom-hallway	junk	1
+archway-livingroom-hallway-2	junk	1
+attic-stairs	junk	1
+attic-stairwell	junk	1
+attic-stairwell-cupboard	junk	1
+attic-window	name	Round church window
+attic-window	stands	Wall
+attic-window	hangs	0.4
+back-stairs	name	Concrete steps, low
+back-support	junk	1
+back-support-2	junk	1
+backroom-window	name	Window with half-open blind
+backroom-window	stands	Wall
+backroom-window	hangs	0.9
+backroom-window-2	junk	1
+backroom-window-3	name	Window with closed blind
+backroom-window-3	stands	Wall
+backroom-window-3	hangs	0.9
+backsupport-1b	junk	1
+balcony	junk	1
+balcony-railing	junk	1
+balcony-supports	junk	1
+banister-angled-higher	junk	1
+banister-angled-lower	junk	1
+banister-end-post-half-landing	junk	1
+banister-end-post-top-corner	name	Banister post
+banister-end-post-top-of-stairs	junk	1
+banister-landing-long	name	Banister, 6 m
+banister-landing-short	name	Banister, 1.5 m
+basement-beam	junk	1
+basement-stairs	junk	1
+basement-stairs-2	junk	1
+basement-stairs-wall	junk	1
+basement-window	turn	270
+basement-window	name	Basement window, low
+basement-window	stands	Wall
+basement-window	hangs	1.8
+bathroom-window	stands	Wall
+bathroom-window	hangs	0.9
+beam	junk	1
+beam-2	name	Wooden ceiling beam, 2.5 m
+beam-2	stands	Ceiling
+beam-3	junk	1
+blanket-draped-over-railing	junk	1
+blue-trim-clay-plate	name	White plate, blue edge
+blue-trim-clay-plate	group	Kitchen
+blue-trim-clay-plate	stands	Top
+brick-column	junk	1
+brick-trim	junk	1
+broken-tiles	name	Broken tiles, rubble
+broken-tiles-2	junk	1
+broken-tiles-3	junk	1
+cabin-window-frame	junk	1
+cabin-window-frame-2	name	Cabin window
+cabin-window-frame-2	stands	Wall
+cabin-window-frame-2	hangs	0.7
+cabin-window-frame-3	name	Cabin window without glass
+cabin-window-frame-3	stands	Wall
+cabin-window-frame-3	hangs	0.7
+cabin-window-frame-4	junk	1
+cat-stairs	name	Cat steps for the wall
+cat-stairs	group	Hobby
+cat-stairs	stands	Wall
+cat-stairs	hangs	1
+catwalk-stairs	junk	1
+catwalk-stairs-handrail-bottom	junk	1
+catwalk-stairs-handrail-top	junk	1
+catwalk-struts	junk	1
+catwalk-struts-2	junk	1
+catwalk-struts-3	junk	1
+ceiling-vent	name	Vent, white
+ceiling-vent	stands	Wall
+ceiling-vent	hangs	2
+chimney	junk	1
+clothes-rail-short	name	Clothes rail for the wall
+clothes-rail-short	group	Storage
+clothes-rail-short	hangs	1.6
+clothes-railing	name	Clothes rail, standing
+clothes-railing	group	Storage
+column	junk	1
+column-2	junk	1
+column-3	junk	1
+copper-pipe-0-5m	junk	1
+copper-pipe-1-meter	junk	1
+copper-pipe-1m	junk	1
+copper-pipe-2m	name	Copper pipe, 2 m
+copper-pipe-45-joint	junk	1
+copper-pipe-500-mil	junk	1
+copper-pipe-750-mil	junk	1
+copper-pipe-holder	junk	1
+copper-pipe-seal	junk	1
+copper-pipe-t-joint	junk	1
+corridor-divider-lg	junk	1
+corridor-divider-lg-low	junk	1
+corridor-divider-sm	junk	1
+corridor-divider-sm-low	junk	1
+corridor-divider-sm-top-cap	junk	1
+corridor-divider-top-cap	junk	1
+curtain-rail	name	Shower curtain rail, corner
+curtain-rail	group	Bathroom
+curtain-rail	stands	Wall
+curtain-rail	hangs	2.1
+curved-pipes	junk	1
+decking-1m	name	Wooden decking, 2 by 1 m
+decking-2m	name	Wooden decking, 2 by 2 m
+divider-beam	junk	1
+dividers	name	Pair of compasses
+dividers	group	School
+dividers-2	junk	1
+double-window	name	Window, very wide, small panes
+double-window	stands	Wall
+double-window	hangs	0.7
+double-window-broken-2-glass	junk	1
+downstairs-bathroom-sink	name	Washbasin on a cabinet
+downstairs-bathroom-sink	group	Bathroom
+drainpipe-1story	name	Drainpipe
+drainpipe-1story	stands	Wall
+drainpipe-1story	hangs	0
+drainpipe-2story	junk	1
+drainpipe-curved	junk	1
+drainpipe-link	junk	1
+drainpipe-straight	junk	1
+dual-industrial-light-switch	junk	1
+electric-meter	name	Electricity meter with pipe
+electric-meter	stands	Wall
+electric-meter	hangs	0.7
+electrical-box	name	Fuse box, grey, with pipe
+electrical-box	stands	Wall
+electrical-box	hangs	0.9
+electrical-box-2	name	Fuse box, small
+electrical-box-2	stands	Wall
+electrical-box-2	hangs	1.4
+electrical-box-3	junk	1
+electrical-wire	junk	1
+electrical-wire-2	junk	1
+ext-window	turn	270
+ext-window	name	Window, small, four panes
+ext-window	stands	Wall
+ext-window	hangs	0.9
+extendable-window-spounge	name	Window cleaner on a pole
+extendable-window-spounge	group	Small things
+extendable-window-spounge-2	junk	1
+extractor-fan	junk	1
+extractor-unit	name	Fume extractor box
+extractor-unit	group	Garage
+extractor-unit	stands	Top
+extractor-unit-2	name	Glass hob, black
+extractor-unit-2	group	Kitchen
+fairy-lights-switch	junk	1
+farmhouse-curtain-rail	name	Curtain pole, 3.3 m
+farmhouse-curtain-rail	group	Decoration
+farmhouse-curtain-rail	stands	Wall
+farmhouse-curtain-rail	hangs	2.2
+farmhouse-curtain-rail-2	junk	1
+farmhouse-double-window-broken	junk	1
+farmhouse-double-window-newspaper	junk	1
+farmhouse-single-window	name	Farmhouse window
+farmhouse-single-window	stands	Wall
+farmhouse-single-window	hangs	0.7
+fence-column	junk	1
+fence-column-2	name	Stone gate post with ball
+fence-column-2	group	Garden
+fence-dark-backyard-tile	junk	1
+fence-frontyard-tile-right-1x	junk	1
+fence-frontyard-tile-right-2x	junk	1
+fence-pillar	junk	1
+fence-stairs	junk	1
+fire-switch	junk	1
+fireplace	junk	1
+fireplace-2	name	Fireplace, dark wood
+fireplace-gate	name	Fireplace guard, iron
+fireplace-gate	stands	Floor
+fireplace-gate-2	junk	1
+fireplace-gate-3	junk	1
+fireplace-single	name	Fireplace with chimney breast
+floor-loose-tile-one	junk	1
+floor-loose-tile-three	junk	1
+floor-loose-tile-two	junk	1
+foyer-stairs-rug	junk	1
+front-stairs	name	Concrete steps with railing
+front-window	name	Front window, small panes
+front-window	stands	Wall
+front-window	hangs	0.8
+garden-arch	name	Garden arch with ivy
+garden-arch	group	Garden
+garden-decking	junk	1
+generic-ventilation-panel	name	Vent grille, cream
+generic-ventilation-panel	stands	Wall
+generic-ventilation-panel	hangs	0.3
+glass-window-double	junk	1
+glass-window-double-broken	junk	1
+glass-window-single	junk	1
+glass-window-single-broken	junk	1
+glass-window-single-broken-2	junk	1
+guardbooth	junk	1
+guardbooth-2	junk	1
+guardbooth-corner-lg	junk	1
+guardbooth-exterior	name	Guard booth
+guardbooth-exterior	group	Prison
+heated-towel-rail	group	Bathroom
+heated-towel-rail	stands	Wall
+heated-towel-rail	hangs	0.6
+hob-extractor-hood	name	Cooker hood
+hob-extractor-hood	group	Kitchen
+hob-extractor-hood	stands	Wall
+hob-extractor-hood	hangs	1.6
+horizontal-support-2m	junk	1
+house-exterior-pillar	junk	1
+in-stairs-basement	junk	1
+in-stairs-basement-2	junk	1
+inide-tube-and-pipes	junk	1
+inside-windows	junk	1
+jalousie	name	Bamboo blind, broken, half up
+jalousie	group	Decoration
+jalousie	stands	Wall
+jalousie	hangs	0.37
+jalousie-2	name	Bamboo blind
+jalousie-2	group	Decoration
+jalousie-2	stands	Wall
+jalousie-2	hangs	0.69
+jalousie-3	name	Bamboo blind, damaged
+jalousie-3	group	Decoration
+jalousie-3	stands	Wall
+jalousie-3	hangs	0.38
+jalousie-4	junk	1
+jalousie-5	junk	1
+jalousie-6	junk	1
+jalousie-big	name	Slatted blind, white
+jalousie-big	group	Decoration
+jalousie-big	stands	Wall
+jalousie-big	hangs	0.92
+jalousie-piece	junk	1
+jalousie-piece-2	junk	1
+kitchen-extractor	name	Kitchen extractor for the ceiling, long
+kitchen-extractor	group	Kitchen
+kitchen-hallway-stairwell	name	White door in frame (does not open)
+kitchen-hallway-stairwell	stands	Wall
+kitchen-hallway-stairwell	hangs	0
+kitchen-window	name	Kitchen window, small panes
+kitchen-window	stands	Wall
+kitchen-window	hangs	0.9
+large-electricity-box	name	Electricity box, grey
+large-electricity-box	stands	Wall
+large-electricity-box	hangs	1.2
+large-window	name	Window, wide and low
+large-window	stands	Wall
+large-window	hangs	1
+large-window-2	name	Window, wide, four panes
+large-window-2	stands	Wall
+large-window-2	hangs	0.8
+ledge-1-stairs	junk	1
+left-window	junk	1
+light-switch	junk	1
+light-switch-dirty	junk	1
+light-switch-dirty-2	junk	1
+light-switch-2	junk	1
+light-switch-3	junk	1
+main-body-and-supports	junk	1
+metal-beam	junk	1
+metal-pillar	junk	1
+metal-pillar-2	junk	1
+outer-house-vert-beam	junk	1
+outside-end-pillar	junk	1
+outside-end-pillar-2	junk	1
+pergola-fence-1-52m	name	Garden railing, brown, 1.5 m
+pergola-fence-1-52m	group	Garden
+pergola-fence-875mm	junk	1
+pergola-lattice	name	Lattice with climbing plant
+pergola-lattice	group	Garden
+pergola-lattice-2	junk	1
+pergola-lattice-3	junk	1
+pergola-support-no-side-supports	junk	1
+pergola-support-center	name	Pergola post
+pergola-support-center	group	Garden
+pergola-support-corner	junk	1
+pillar	junk	1
+pillar-interior	junk	1
+pillar-interior-2	name	Pillar, red-brown, 3 m
+pillar-interior-3	junk	1
+pillar-interior-4	junk	1
+pillar-interior-5	junk	1
+pillar-2	junk	1
+pillar-2-brick	name	Pillar, brick
+pillar-3	junk	1
+pillar-4	name	Pillar, white and grey, 3.5 m
+pillar-no-trim-interior	name	Pillar, dark wood, 3 m
+pillar-no-trim-interior-2	junk	1
+pillar-no-trim-interior-3	junk	1
+pillar-no-trim-interior-4	junk	1
+pillar-rope	junk	1
+pillar-vertical-3x	junk	1
+pipe	junk	1
+pipe-1-curve	junk	1
+pipe-10	name	Water pipe with red tap, short
+pipe-11	name	Water pipe with red tap, bent
+pipe-2	junk	1
+pipe-3	junk	1
+pipe-4	junk	1
+pipe-5	junk	1
+pipe-6	junk	1
+pipe-7	junk	1
+pipe-8	name	Water pipe with red tap, 2 m
+pipe-9	junk	1
+pipe-bent	junk	1
+pipe-straight	junk	1
+plug-socket	name	Power socket, brass
+plug-socket	stands	Wall
+plug-socket	hangs	0.3
+plug-socket-dirty	junk	1
+porch	junk	1
+porch-2	junk	1
+porch-4x	junk	1
+porch-beam	junk	1
+porch-end-left-4x	junk	1
+porch-end-right-4x	junk	1
+porch-pillar	junk	1
+porch-rail-1x	junk	1
+porch-rail-2x	name	Porch railing, grey wood, 2 m
+porch-rail-2x	group	Garden
+porch-stairs	name	Porch steps, wood
+porch-stool	name	Garden chair, wood
+porch-stool	group	Seats
+porch-table	name	Garden table, wood, small
+porch-table	group	Tables
+power-pole	group	Garden
+radiator	name	Radiator, white
+radiator-dirty	name	Radiator, white (dirty)
+radiator-lg	name	Radiator, old, long
+radiator-mid	turn	270
+radiator-mid	name	Radiator, flat, white
+radiator-sm	name	Radiator, yellow
+rails	junk	1
+rails-1-bridge	junk	1
+rails-1-corner	name	White handrail, corner
+rails-1-sm	junk	1
+rails-2	name	White handrail, 3.5 m
+rails-3-corner-outer	junk	1
+right-window	junk	1
+rope-cutting	junk	1
+rope-cutting-2	junk	1
+single-archway	name	Door frame, white
+single-archway-2	junk	1
+single-window	name	Window, white, small panes
+single-window	stands	Wall
+single-window	hangs	0.9
+smoke-detector	junk	1
+smoke-detector-2	name	Smoke detector
+smoke-detector-2	stands	Ceiling
+smoke-detector-3	junk	1
+smoke-detector-4	junk	1
+socket	name	Power socket, white
+socket	hangs	0.3
+sstaircase	name	Staircase with white banister
+stair-case-handrail-1mts	junk	1
+stair-case-handrail-2mts	name	Handrail, white posts, 2 m
+stair-hanging-tarp-window	junk	1
+staircase-1-5m	junk	1
+staircase-1-5m-2	junk	1
+stairs	junk	1
+stairs-1-5m	junk	1
+stairs-2	junk	1
+stairs-basement	junk	1
+stairs-chest	name	Wooden chest, old
+stairs-chest	group	Storage
+stairs-main	junk	1
+stairs-main-entrance	junk	1
+stairs-upstairs	junk	1
+support-beams-and-outside-stairs	junk	1
+toggle-light-switch	junk	1
+toggle-light-switch-2	junk	1
+toggle-light-switch-single	junk	1
+toggle-light-switch-single-2	junk	1
+top-window	junk	1
+top-window-10	junk	1
+top-window-11	junk	1
+top-window-12	junk	1
+top-window-13	junk	1
+top-window-14	junk	1
+top-window-15	junk	1
+top-window-16	junk	1
+top-window-17	junk	1
+top-window-18	junk	1
+top-window-19	junk	1
+top-window-2	junk	1
+top-window-20	junk	1
+top-window-21	junk	1
+top-window-22	junk	1
+top-window-23	junk	1
+top-window-24	junk	1
+top-window-25	junk	1
+top-window-26	junk	1
+top-window-27	junk	1
+top-window-28	junk	1
+top-window-29	junk	1
+top-window-3	junk	1
+top-window-30	junk	1
+top-window-31	junk	1
+top-window-32	junk	1
+top-window-4	junk	1
+top-window-5	junk	1
+top-window-6	junk	1
+top-window-7	junk	1
+top-window-8	junk	1
+top-window-9	junk	1
+top-window-frame	junk	1
+towel-rail	turn	270
+towel-rail	group	Bathroom
+towel-rail	stands	Wall
+towel-rail	hangs	1.2
+valence-big-window	name	Curtain valance, wide
+valence-big-window	group	Decoration
+valence-big-window	stands	Wall
+valence-big-window	hangs	1.72
+valence-curve-window	name	Curtain valance, curved
+valence-curve-window	group	Decoration
+valence-curve-window	stands	Wall
+valence-curve-window	hangs	1.71
+valence-small-window	name	Curtain valance
+valence-small-window	group	Decoration
+valence-small-window	stands	Wall
+valence-small-window	hangs	1.72
+vent	name	Vent grille, rusty
+vent	stands	Wall
+vent	hangs	0.3
+vent-2	junk	1
+ventilation-system	name	Air duct, 2 m
+ventilation-system	stands	Ceiling
+ventilation-system-2	name	Air duct, end
+ventilation-system-2	stands	Ceiling
+ventilation-system-bracket	junk	1
+ventilation-system-bracket-2	junk	1
+ventilation-system-bracket-support	junk	1
+veranda-exterior-rafter	junk	1
+veranda-fence-end	name	Veranda railing, 2.7 m
+veranda-fence-end	group	Garden
+veranda-fence-entrance	junk	1
+veranda-fence-full-entrance-with-o	junk	1
+veranda-fence-full-length	name	Veranda railing, 4 m
+veranda-fence-full-length	group	Garden
+veranda-fence-steps	junk	1
+veranda-pillar-end	junk	1
+veranda-steps	name	Brick steps
+veranda-vertical-post	junk	1
+wardrobe-railing	junk	1
+window	junk	1
+window-10	junk	1
+window-11	turn	270
+window-11	name	Tall window, boarded up
+window-11	stands	Wall
+window-11	hangs	0.2
+window-12	turn	270
+window-12	name	Tall window, old
+window-12	stands	Wall
+window-12	hangs	0.2
+window-13	turn	270
+window-13	name	Tall window, half boarded up
+window-13	stands	Wall
+window-13	hangs	0.2
+window-14	turn	270
+window-14	name	Tall window, broken glass
+window-14	stands	Wall
+window-14	hangs	0.2
+window-15	turn	270
+window-15	name	Tall window, broken, boarded below
+window-15	stands	Wall
+window-15	hangs	0.2
+window-16	junk	1
+window-17	junk	1
+window-18	junk	1
+window-19	junk	1
+window-2	junk	1
+window-20	junk	1
+window-21	junk	1
+window-22	junk	1
+window-23	junk	1
+window-24	junk	1
+window-25	junk	1
+window-26	junk	1
+window-27	junk	1
+window-28	junk	1
+window-29	junk	1
+window-3	junk	1
+window-4	junk	1
+window-5	junk	1
+window-6	junk	1
+window-7	junk	1
+window-8	junk	1
+window-9	junk	1
+window-bench	name	Window bench, red
+window-bench	group	Seats
+window-blind	turn	270
+window-blind	name	Roller blind, white
+window-blind	group	Decoration
+window-blind	hangs	0.97
+window-frames	junk	1
+window-glass	junk	1
+window-large	name	Window, wide
+window-large	stands	Wall
+window-large	hangs	0.8
+window-medium	name	Window, square
+window-medium	stands	Wall
+window-medium	hangs	0.8
+window-narrow	name	Window with shutters
+window-narrow	stands	Wall
+window-narrow	hangs	0.7
+window-shutters-inverted	turn	270
+window-shutters-inverted	name	Window shutter
+window-shutters-inverted	stands	Wall
+window-shutters-inverted	hangs	0.8
+window-small	name	Window, small
+window-small	stands	Wall
+window-small	hangs	1
+window-small-2	name	Small window with shutters
+window-small-2	stands	Wall
+window-small-2	hangs	1
+window-xl	junk	1
+windows	junk	1
+windows-2	junk	1
+windows-lg	junk	1
+windows-sm	junk	1
+wood-deck	name	Wooden platform
+wood-trim	junk	1
+wooden-corner-strut	junk	1
+wooden-strut	junk	1

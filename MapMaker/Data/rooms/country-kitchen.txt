@@ -1,0 +1,28 @@
+room Country kitchen | group Kitchen | 4.5 x 4.5 | wall cream | floor wood
+refrigerator corner NW
+kitchen-set beside refrigerator right
+cooker-stove beside kitchen-set right
+kitchen-set beside cooker-stove right as c2
+kitchen-set-4 beside c2 right
+kitchen-set-2 beside kitchen-set-4 right
+kitchen-set-3 wall N 1.0 height 1.45
+kitchen-set-3 wall N 2.2 height 1.45
+kitchen-jar on kitchen-set-3 -0.15 0 shelf 2
+kitchen-jar-3 on kitchen-set-3 0.1 0 shelf 2
+plate-2 on kitchen-set-3 0 0 shelf 1
+microwave-oven on c2 0 0.05
+coffee-machine on kitchen-set-2 0 0.05
+teapot on cooker-stove 0.12 0.1
+dining-table-3 at 2.2 1.6 size 0.9
+dining-chair-2 before dining-table-3 back -0.35
+dining-chair-2 before dining-table-3 back 0.35
+dining-chair-2 before dining-table-3 front -0.35
+dining-chair-2 before dining-table-3 front 0.35
+plate-4 on dining-table-3 0.35 -0.25
+plate-4 on dining-table-3 -0.35 0.25
+cup-5 on dining-table-3 0 0.1
+fork-2 on dining-table-3 0.15 -0.25
+plastic-trash-bin corner EN
+wooden-hanger-2 wall E 2.6
+dresser corner ES
+plant on dresser

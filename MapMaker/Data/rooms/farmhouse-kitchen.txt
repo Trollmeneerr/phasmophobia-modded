@@ -1,0 +1,32 @@
+room Farmhouse kitchen | group Kitchen | 5.5 x 5 | wall brick | floor tiles-kitchen
+kitchen-4 corner NW
+oven-2 beside kitchen-4 right
+kitchen-2 beside oven-2 right
+kitchen-sink-2 beside kitchen-2 right
+kitchen-7 beside kitchen-sink-2 right
+kitchen-knife-stand on kitchen-4 0 0.1
+mixing-bowl on kitchen-2 -0.25 0
+bread on kitchen-2 0.2 0
+clay-jug-2 on kitchen-7 0.3 0.1
+jar-2aa-pumpkin on kitchen-7 0 0.15
+jar-2ba-carrot on kitchen-7 -0.15 0.15
+tea-tin on kitchen-7 -0.3 0.1
+dried-garlic wall N 1.9
+dried-sausage-string wall N 5.2
+dried-garlic wall N 4.4
+dresser-2 wall S 1.4
+eight-stacked-plates on dresser-2 -0.6 0 shelf 4
+teapot-2 on dresser-2 0 0 shelf 4
+four-stacked-plates on dresser-2 0.6 0 shelf 4
+pet-plate-tea-room-11 wall E 2.9
+pet-plate-tea-room-15 wall E 3.3
+table-3 at 3.2 2.3
+dining-chair-3 before table-3 N
+dining-chair-3 before table-3 E
+dining-chair-3 before table-3 S
+plate-with-fruit on table-3 0 0
+cup-8 on table-3 0.3 0.1
+stool-2 at 1.0 3.2
+hanging-flower-pot-smaller ceiling 4.9 0.6
+framed-photo-portrait wall E 1.6
+framed-photo-portrait-3 wall E 2.1

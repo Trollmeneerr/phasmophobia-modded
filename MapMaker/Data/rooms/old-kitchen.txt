@@ -1,0 +1,17 @@
+room Old family kitchen | group Kitchen | 6 x 5.5 | wall tiles | floor concrete
+kitchen-counters corner NW
+old-fridge beside kitchen-counters right 0.05
+washing-machine at 2.75 2.28 face S
+bin at 3.25 2.3
+mini-fridge at 3.75 2.2 face S
+round-dining-table at 1.8 1.1 size 0.8
+round-dining-table-chair before round-dining-table back 0.25
+round-dining-table-chair before round-dining-table back -0.25
+round-dining-table-chair-2 before round-dining-table right
+bread-bin on round-dining-table 0.3 0.1
+jug on round-dining-table -0.1 0.1
+cup-3 on round-dining-table -0.3 -0.1
+ironing-board wall E 3.0
+laundry-basket at 5.4 1.6
+wicker-walking-stick-holder corner ES
+big-frame-10 wall E 4.2

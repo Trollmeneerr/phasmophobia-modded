@@ -1,0 +1,42 @@
+house Holiday home | A wooden cabin by the sea
+outside hills
+shell panel
+roof hip terracotta
+room Porch | 4 x 4 | at 7 7 | wall panel | floor wood-porch | ceiling planks-light
+shoe-rack wall E 2.2
+shoes on shoe-rack -0.2 0
+left-welly-2 at 3.6 0.5 face N
+right-welly-2 at 3.4 0.5 face N
+hanging-coat wall E 1.2 height 1.2
+door-mat-2 at 0.8 2.25 turn 90
+glass-float-4 ceiling 0.5 0.5
+life-ring wall S 1.2 height 1.0 size 0.6
+put Cabin living room at 8 11 name Living room
+room Cabin kitchen | 4 x 4 | at 14 11.5 | wall panel | floor wood-porch | ceiling planks-light
+kitchen-large-american-fridge corner SW
+tall-cabinet beside kitchen-large-american-fridge left 0.05
+plate-on-stand on tall-cabinet 0 0 shelf 2
+porcelain-teapot on tall-cabinet 0 0 shelf 3
+cooker-stove beside tall-cabinet left 0.05
+kitchen-set-4 beside cooker-stove left 0.02
+dining-table-6 at 2.1 2.3 size 0.8
+dining-chair-5 before dining-table-6 N -0.4
+dining-chair-5 before dining-table-6 N 0.4
+dining-chair-5 before dining-table-6 E
+jar-3 on dining-table-6 0 0
+porcelain-plate on dining-table-6 -0.4 0.15
+porcelain-mug on dining-table-6 0.4 0.1
+put Guest bedroom at 8 16.5
+hide-wardrobe wall S 2.6
+put Country bathroom at 11.5 16.5 name Bathroom wall panel floor wood
+put Pirate room at 15 15.5 name Children's room
+door 7 9.25
+door 9.5 11
+door 14 14.5
+door 9.25 16.5
+door 12.75 16.5
+door 16 15.5
+closet 12 11
+closet 18 13.5
+closet 18 19.5
+breaker 10.9 8.1

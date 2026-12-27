@@ -1,0 +1,81 @@
+house Abandoned house | Nobody has lived here for years. Who still plays with the dolls?
+outside forest
+shell wood-brown
+roof gable wood
+room Hall | 3 x 6 | at 8 8 | wall paint-blush | floor wood
+runner-rug-dirty at 1.5 3 turn 85 size 0.9
+coat-rack-2 corner SE
+rolled-rug corner NE
+side-table-dirty wall W 1.3
+phone-dirty on side-table-dirty -0.3 0
+vase-dirty on side-table-dirty 0.4 0
+painting-frame-2e-dirty wall W 1.3 height 1.2
+hat-dirty at 2.2 4.2
+bottle-dirty-2 at 0.5 5.4
+framed-photo-landscape-dirty wall N 1.0 height 1.4
+put Abandoned living room at 11 7 name Living room
+put Abandoned kitchen at 17 7.5 name Kitchen
+room Passage | 12 x 2 | at 11 12 | wall plaster-old | floor wood
+runner-rug-dirty at 5.5 1.0 turn 3
+framed-photo-portrait-dirty-3 wall N 3.6
+framed-photo-portrait-dirty-4 wall S 7.0 height 1.4
+framed-photo-portrait-dirty-5 wall S 7.6 height 1.35 turn 0
+cardboard-box-13 corner ES
+newspaper-dirty at 9 1.2 size 0.7
+doll-short-hair-dirty-2 at 5.9 1.7 face S
+put Dirty bedroom at 11 14 name Bedroom
+hide-wardrobe-dirty wall E 1.8
+put Abandoned bathroom at 15.5 14 name Bathroom
+room Doll room | 4 x 4 | at 19 14 | wall paper-old-red | floor wood-old | ceiling plaster-old
+round-large-rug-dirty at 2 1.9 size 0.85
+table-3 at 2 1.9 size 0.8
+doll-bald-dirty on table-3 0 0
+doll-long-hair-dirty-2 at 2 2.8 face S
+doll-short-hair-dirty-2 at 1.0 1.9 face E
+doll-base-dirty at 3.0 1.9 face W
+doll-bald-broken at 0.5 3.3 face SE
+side-cabinet-dirty wall N 2.0
+doll-short-hair-dirty-2 on side-cabinet-dirty -0.35 0
+doll-base-dirty on side-cabinet-dirty 0.35 0
+rocking-chair corner NE turn 20
+shelf-dirty corner SW
+clothes-bag-folded-dirty-2 corner EN
+candle-6 at 1.4 1.1
+candle-7 at 2.7 1.2
+room Sewing room | 5.5 x 5.5 | at 23 10.5 | wall paper-pink | floor wood-dark
+seamstress-table corner NE size 0.75
+sewing-machine on seamstress-table
+mannequin-with-stand-dirty at 0.5 4.9 face SE
+mannequin-with-stand-dirty-2 at 1.3 4.8 face S
+mannequin-with-stand-dirty at 4.9 0.6 face NW
+stool-dirty at 3.7 2.4
+wardrobe-broken-2 wall S 1.6
+fabric-roll at 3.3 0.4
+floor-lamp-8 corner SW
+room Study | 3 x 4 | at 8 14 | wall wood-wainscot | floor wood-dark
+display-cupboard-dirty corner NW
+books-x-7b on display-cupboard-dirty 0 0 shelf 3
+half-cupboard-4 corner NE
+corner-table-dirty wall W 1.4
+typewriter-body on corner-table-dirty
+dining-chair-4 before corner-table-dirty
+crazy-paper-pile at 1.9 1.0 size 0.7
+globe-bar-dirty corner ES
+book-open at 1.6 1.9
+candelabra-base-dirty on corner-table-dirty 0.33 0
+hide-filing-cabinets-2 wall E 1.4
+door 8 11.5
+door 11 11
+door 11 13
+door 9.25 14
+door 16 12
+door 17 8.25
+door 13.5 14
+door 17.75 14
+door 21.25 14
+door 23 12.75
+closet 9 8
+closet 19.5 7.5
+closet 19.75 18
+closet 8 17
+breaker 21.9 8.5

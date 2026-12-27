@@ -1,0 +1,149 @@
+# id | name | level | object name in the scene (as in the file) | foot: pivot (its zero point is at the ground) or box | extra turn so that its front looks south
+# Tanglewood
+street-house-1 | Neighbour house | 4 | Background House 01 Tanglewood | box | 0
+street-house-2 | Neighbour house | 4 | Background House 02 Tanglewood | box | 0
+street-house-3 | Neighbour house | 4 | Background House 03 Tanglewood | box | 0
+street-post-lamp | Street lamp | 4 | BackgroundHouseKit_Streetlight_TAN | box | 0
+street-pole | Power pole with wires | 4 | PowerPole | pivot | 0
+street-tree | Pear tree | 4 | BradFord Pear Tree TGL.4 | pivot | 0
+street-hedge | Privet hedge | 4 | Privet Hedge TFL.22 | pivot | 0
+street-bush | Tall bush | 4 | Plant_Bush | pivot | 0
+street-shrub | Shrub | 4 | Shrub TGL | pivot | 0
+street-mailbox | Mailbox | 4 | Mailbox TGL | box | 0
+street-bin | Wheelie bin | 4 | Wheelie Bin Green | box | 0
+street-fence | Back garden fence | 4 | Fence_Backyard_Tile | box | 90
+street-block | Road block | 4 | Roadblock_Wood | box | 0
+street-far | Trees far away | 4 | Tree_Billboard | box | 90
+# Edgefield
+woods-pine-1 | Loblolly pine | 6 | LoblollyPine EDG | pivot | 0
+woods-pine-2 | Shortleaf pine | 6 | ShortLeaf Pine EDG | pivot | 0
+woods-oak | White oak | 6 | White Oak EDG | pivot | 0
+woods-oak-ivy | White oak with ivy | 6 | White Oak Ivy EDG | pivot | 0
+woods-pine-1-far | Loblolly pine, simple | 6 | Loblolly Pine LOD2 EDG | pivot | 0
+woods-pine-1-mid | Loblolly pine, middle | 6 | Loblolly Pine LOD1 EDG | pivot | 0
+woods-pine-2-far | Shortleaf pine, simple | 6 | ShortLeaf Pine LOD2 EDG | pivot | 0
+woods-oak-far | White oak, simple | 6 | White Oak LOD2 EDG | pivot | 0
+woods-fern | Lady fern | 6 | Southern lady fern | pivot | 0
+woods-fern-2 | Christmas fern | 6 | Christmas Fern | pivot | 0
+woods-bush | Bush | 6 | Bush1 | pivot | 0
+woods-bush-2 | Bush | 6 | Bush2 | pivot | 0
+woods-stump | Tree stump | 6 | Tree Stump | pivot | 0
+woods-rock-1 | Rock | 6 | Rock 05 Cut LOD0 | box | 0
+woods-rock-2 | Rock | 6 | Rock 03 LOD0 | box | 0
+woods-leaves | Heap of leaves | 6 | LeafPileBig02 | box | 0
+woods-far | Forest far away | 6 | Distant Trim Curved 06 EDG | box | 180
+woods-lamp | Street lamp | 6 | BackgroundHouseKit_Streetlight_TAN | box | 0
+woods-fence | Fence panel | 6 | Main Fence Panel 0.1m x 1.8m x 1.9m | box | 0
+woods-block | Road block | 6 | Roadblock_Wood | box | 0
+woods-bin | Wheelie bin | 6 | Wheelie Bin Blue | box | 0
+woods-mailbox | Mailbox | 6 | Mailbox TGL | box | 0
+woods-car | Parked car | 6 | car_riverside88_LOD0 | box | 0
+woods-van | Parked van | 6 | car_shvan92_LOD0 | box | 0
+# Willow
+hills-palm | Palm tree | 12 | PalmTreeA_LOD0 | pivot | 0
+hills-hedge | Garden wall with hedge | 12 | Retaining_Wall_4m | box | 90
+hills-bush | Tall bush | 12 | Plant_Bush | pivot | 0
+hills-tree | Small tree | 12 | TreeSmall_Static | pivot | 0
+hills-treebush | Bush | 12 | Plant_Treebush | pivot | 0
+hills-mountain-1 | Mountains | 12 | mountain_range_mesh_0 | box | 0
+hills-mountain-2 | Mountains | 12 | mountain_range_mesh_1 | box | 0
+hills-mountain-3 | Mountains | 12 | mountain_range_mesh_2 | box | 0
+hills-mountain-4 | Mountains | 12 | mountain_range_mesh_3 | box | 0
+hills-block | Road block | 12 | Roadblock_Wood | box | 0
+hills-far | Trees far away | 12 | Tree_Billboard | box | -53.13
+# Grafton
+farm-corn | Corn | 10 | LOD_1_Corn_2 | box | 90
+farm-corn-far | Corn, simple | 10 | Billboard_Corn | box | 0
+farm-fence | Old fence | 10 | ExtFenceA1 Variant | box | 90
+farm-fence-broken | Broken fence | 10 | ExtFenceBrokenB Variant | box | 90
+farm-windmill | Windmill | 10 | Windmill | box | 0
+farm-tree | Ash tree | 10 | AshTree_LOD0 | pivot | 0
+farm-grass | Dry grass | 10 | Grass 04 Detail | pivot | 0
+farm-grass-2 | Dry grass | 10 | Plant_Grass | pivot | 0
+farm-rock | Rock | 10 | Rock1_5 | box | 0
+farm-far | Trees far away | 10 | TreesBackground | box | 90
+# Camp Woodwind
+camp-pine-1 | Tall pine | 14 | Pine1 | pivot | 0
+camp-pine-3 | Tall pine | 14 | Pine3 | pivot | 0
+camp-pine-4 | Pine | 14 | Pine4 | pivot | 0
+camp-tree | Tree | 14 | Tree_Medium_04 | pivot | 0
+camp-far | Trees far away | 14 | Tree_Billboard | box | 90
+camp-gate | Camp gate sign | 14 | Campsite_Sign | box | 0
+camp-willow | Willow bush | 14 | prefab_grey_willow_04 | pivot | 0
+camp-rock | Rock with leaves | 14 | prefab_Rock_05_cut_leaves_top | pivot | 0
+camp-stump | Fallen stump | 14 | prefab_Tree_Stump_01_Leaves | pivot | 0
+camp-grass | Meadow grass | 14 | Plant_Grass | pivot | 0
+camp-block | Road block | 14 | Roadblock_Wood | box | 0
+# Ridgeview
+suburb-house-1 | House with two floors | 7 | House02Combined | box | 0
+suburb-house-2 | House with two floors | 7 | House03Combined | box | 0
+suburb-house-3 | House with two floors | 7 | House05Combined | box | 0
+suburb-house-4 | House with two floors | 7 | House06Combined | box | 270
+suburb-house-5 | House with two floors, simple | 7 | Background_House_A | box | 0
+suburb-house-6 | House with two floors, simple | 7 | Background_House_B | box | 0
+suburb-lamp | High street lamp | 7 | Lamp_Street_High | box | 0
+suburb-fence | Garden fence | 7 | Fence_Backyard_End | box | 90
+suburb-fence-long | Long garden fence | 7 | Fence_Backyard_18x | box | 90
+suburb-picket | Low garden fence | 7 | Fence_Frontyard_Tile_Right_2x | box | 0
+suburb-tree | Leafy tree | 7 | Tree_Trunk | pivot | 0
+suburb-tree-far | Leafy tree, simple | 7 | Tree_Background | pivot | 0
+suburb-bushes-far | Row of bushes far away | 7 | Background_Bush_6x | box | 90
+suburb-far | Trees far away | 7 | Tree_Billboard | box | 90
+suburb-block | Road block | 7 | Roadblock_Wood | box | 0
+suburb-mailbox | Mailbox | 7 | Mailbox | box | 0
+suburb-umbrella | Sun umbrella | 7 | Sun_Umbrella | box | 0
+suburb-bin | Rubbish bin | 7 | Trash_bin1(Clone) | box | 0
+# Nell's Diner
+desert-cactus-1 | Cactus with arms | 45 | Cactus_1 DIN | box | 0
+desert-cactus-2 | Small cactus | 45 | Cactus_3 DIN | box | 0
+desert-pole | Power pole | 45 | Power_Pole | box | 83
+desert-net | Wire fence | 45 | FenceNet_4m | box | 90
+desert-net-broken | Broken wire fence | 45 | FenceNet_4m_broken | box | 90
+desert-bush | Dry bush | 45 | Bush | box | 0
+desert-rock | Rock | 45 | Rock1_6 | box | 0
+desert-block | Road block | 45 | Wooden_Roadblock DIN | box | 0
+desert-dumpster | Dumpster | 45 | Dumpster_DIN | box | 90
+desert-sign | Nell's neon sign | 45 | Nells Diner Sign | box | 0
+desert-car | Car | 45 | kiri86.1 | box | 0
+# Point Hope
+coast-sea | Sea | 15 | Ocean Plane | box | 0
+coast-cliff-far | Cliffs far away | 15 | Prefab_big_rock_wall_01 | box | 0
+coast-cliff-2 | Cliff | 15 | Prefab_big_rock_wall_02 | box | 0
+coast-cliff-3 | Boulder | 15 | Prefab_big_rock_wall_03 | box | 0
+coast-rock-1 | Rock | 15 | Prefab_mountain_rock_big_01_2 | box | 0
+coast-rock-2 | Big rock | 15 | Prefab_mountain_rock_small_01_3.1 | box | 0
+coast-rock-3 | Flat rock | 15 | Prefab_flat_rock_03 | box | 0
+coast-rock-4 | Flat rock | 15 | Prefab_flat_rock_04 | box | 0
+coast-rocks-far | Rocks far away | 15 | Prefab_mountain_rock_big_02_2 | box | 0
+coast-rock-6 | Big rock | 15 | Prefab_mountain_rock_big_02_7 | box | 0
+coast-rock-7 | Flat rock | 15 | Prefab_flat_rock_01 | box | 0
+coast-pine-1 | Pine | 15 | Forest_pine_plant_01 | box | 0
+coast-pine-3 | Pine | 15 | Forest_pine_plant_03 | box | 0
+coast-pine-1-far | Pine far away | 15 | Forest-Pine-01-Billboard | box | 58
+coast-pine-2-far | Pine far away | 15 | Forest-Pine-03-Billboard | box | 58
+coast-pine-3-far | Pine far away | 15 | Forest-Pine-04.1-Billboard | box | 41
+coast-fence | Wooden fence | 15 | prefab_wood_fence_type_03_A_span | box | 92
+coast-fence-2 | Wooden fence | 15 | prefab_wood_fence_type_02_B_span | box | 87
+coast-post | Fence post | 15 | prefab_wood_fence_type_02_B_post | box | 0
+coast-lamp | Harbour lamp | 15 | Lighthouse-Street-Lamp-1 | box | 0
+coast-bench | Bench | 15 | Outside-Bench | box | 0
+coast-bell | Fog bell | 15 | Lighthouse-Outside-Fog-Bell | box | 0
+coast-block | Road block | 15 | Roadblock_Wood | box | 90
+# Maple Lodge
+lake-water | Lake | 13 | Lake | box | 0
+lake-pier | Jetty | 13 | Pier 1 | box | 0
+lake-canoe | Canoe | 13 | Canoe | box | 0
+lake-lighthouse | Lighthouse | 13 | lighthouse | box | 0
+lake-pine-2 | Tall pine | 13 | Pine2 (5) | pivot | 0
+lake-pine-3 | Tall pine | 13 | Pine3 | pivot | 0
+lake-tree-1 | Tree | 13 | Tree_Small_01 (5) | pivot | 0
+lake-tree-2 | Tree | 13 | Tree_Small_02 (5) | pivot | 0
+lake-tree-3 | Tree | 13 | Tree_Small_03 (5) | pivot | 0
+lake-bush-1 | Maple bush | 13 | prefab_maple_bush_04 | pivot | 0
+lake-bush-2 | Maple bush | 13 | prefab_maple_bush_02 | pivot | 0
+lake-gate | Camp gate sign | 13 | Campsite_Sign | box | 0
+lake-tent | Large tent | 13 | Large Tent | box | 0
+lake-logs | Log to sit on | 13 | Log_Seating_Long_2 | box | 90
+lake-picnic | Picnic bench | 13 | Picnic Bench | box | 0
+lake-far | Trees far away | 13 | Tree_Billboard | box | 90
+lake-block | Road block | 13 | Roadblock_Wood (4) | box | 0

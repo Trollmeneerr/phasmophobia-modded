@@ -1,0 +1,12 @@
+room Country hall | group Hallway | 3 x 5 | wall cream | floor wood
+carpet at 1.5 2.6 turn 90 size 0.8
+hallway-dresser wall W 2.9
+lamp-table on hallway-dresser -0.25 0
+box-small on hallway-dresser 0.2 0
+door-mat-2 at 1.5 0.6
+clothes-basket corner NW
+picture-1-big wall W 2.9
+picture-2-big wall E 2.0
+picture-frame-6 wall E 3.7 height 1.45 size 0.8
+plant-2 corner NE
+t-shirt-hanging-black wall N 1.0

@@ -1,0 +1,81 @@
+house Farmhouse | An old farm with a big kitchen, a pantry and a barn
+outside farm
+shell wood-old
+roof gable wood
+room Boot room | 3 x 4 | at 8 9.5 | wall brick | floor concrete
+coat-rack corner NW
+left-boot at 0.5 0.4 face N
+right-boot at 0.75 0.4 face N
+outside-bench wall S 1.7 size 0.8
+wicker-walking-stick-holder-2 corner NE
+umbrella at 2.7 3.2
+bucket-3 at 0.4 3.0
+hat-2 wall E 2.0
+framed-photo-landscape-6 wall N 1.6
+drawing-frame-1a wall S 1.7
+put Farmhouse kitchen at 11 9 name Kitchen
+hide-old-fridge wall W 1.2
+put Cabin living room at 16.5 8.5 name Living room
+hide-armchair wall S 3.6
+room Passage | 10 x 2 | at 11 14 | wall plaster-old | floor wood
+runner-rug at 5 1 size 0.75
+grandfather-clock wall N 3.1
+framed-photo-portrait-6 wall N 6.6
+framed-photo-portrait-7 wall N 7.0
+framed-photo-portrait-8 wall S 2.0
+drawing-frame-1c wall S 6.4
+side-table-3 wall S 8.0
+vase-10 on side-table-3 0.4 0
+phone-3 on side-table-3 -0.3 0
+put Master bedroom at 8 16
+hide-wardrobe-dirty wall S 1.8
+put Bathroom at 14.5 16 wall green floor wood
+put Guest bedroom at 17.5 16
+put Pirate room at 21 14 name Boy's room
+room Pantry | 2.5 x 2.5 | at 14 6.5 | wall siding-cream | floor tiles-kitchen
+work-shop-shelf-2 wall N 1.95 as s1
+half-cupboard-2 corner ES as s2
+jar-1da-eggs on s1 -0.3 0
+jar-2aa-pumpkin on s1 -0.1 0
+jar-2ba-carrot on s1 0.1 0
+jar-1ca-beans on s1 -0.2 0 shelf 2
+jar-1ca-beans on s1 0.2 0 shelf 2
+pumpkin on s1 0 0 shelf 1
+tea-tin on s2 0 0 shelf 5
+dried-garlic wall W 2.1
+dried-sausage-string wall S 0.8
+crate-4 at 1.2 0.5
+room Barn | 6 x 5.5 | at 8 3.5 | wall wood-old | floor wood-old | ceiling planks-old
+large-crate-one corner SE
+large-crate-one-2 beside large-crate-one right 0.05
+large-crate-one-3 on large-crate-one
+large-crate-one-6 corner WN
+wooden-pallet wall W 2.6
+crate-4 at 4.6 3.4
+large-crate-two-closed at 2.4 3.0 turn 25
+ladder wall S 1.6
+gas-canister at 0.5 3.9
+work-shop-bench wall N 3.4
+hammer on work-shop-bench 0.3 0
+metal-bucket at 1.7 4.9
+wheelbarrow at 3.4 1.6 turn 30
+compost-bag-standing at 5.4 2.2 face W
+pitchfork wall E 2.8
+rope at 2.6 0.9
+bucket-3 at 2.2 0.6
+door 8 11.5
+door 11 11.5
+door 14.75 9
+door 14 7.75
+door 8 4.5
+door 16.5 9.75
+door 17.75 14
+door 12.5 16
+door 16 16
+door 19.25 16
+door 21 14.75
+closet 9.25 13.5
+closet 19 8.5
+closet 14.5 20.25
+closet 23.5 18
+breaker 11 3.6

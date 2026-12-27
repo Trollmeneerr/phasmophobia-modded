@@ -1,0 +1,83 @@
+id	name	group	pack	path	px	py	pz	rx	ry	rz	rw	w	h	d	midx	bottom	midz	front	stands	hangs	views	flags	shelves
+sofa	Corner sofa	Living room		ROOM_GreenHouse_Ground/Static/Sofa								2.55	0.92	2.58	0.00	-0.00	0.00	180	Floor	0	0	c	
+floorlamp	Floor lamp	Living room		ROOM_GreenHouse_Ground/Lighting/Floor Lamp TGL								0.46	1.92	0.46	-0.00	0.00	-0.00	180	Floor	0	1	c	
+tv	Old TV	Living room		ROOM_Props_Building/Props/Row_0B/TV TGL								0.92	0.72	0.62	0.01	0.01	0.15	180	Floor	0	0	c	
+puzzletable	Puzzle table	Living room		ROOM_Props_Building/Props/LargeProps/Puzzle Table TGL								1.88	0.83	0.72	0.01	-0.01	0.01	180	Floor	0	1	c	0.83:-0.94:-0.36:0.94:0.36
+lowshelf	Long low shelf	Living room		ROOM_Props_Building/Props/Row_2								0.51	0.52	4.00	0.25	-0.01	2.00	180	Floor	0	0	c	0.52:-0.26:-2.00:0.26:2.00
+phone	Telephone	Living room		ROOM_Props_Building/Props/Row_0B/Phone TGL								0.23	0.18	0.29	0.00	-0.00	-0.00	180	Top	0	1	c	
+bigframe	Large picture	Living room		ROOM_Props_Building/Props/Row_0B/Big Frame 1 TGL								0.03	0.46	0.56	0.01	-0.23	0.00	180	Wall	1.3	1	c	
+frame	Photo frame	Living room		ROOM_Props_Building/Props/Row_0B/Small Frame 6 TGL								0.13	0.22	0.18	0.00	-0.00	-0.00	180	Top	0	1	c	
+frame2	Photo frame 2	Living room		ROOM_Props_Building/Props/Row_0B/Small Frame 3 TGL								0.13	0.22	0.18	0.00	-0.00	-0.00	180	Top	0	1	c	
+cushion	Square cushion	Living room		ROOM_Props_Building/Props/Row_1B/CushionSquare								0.33	0.11	0.34	0.00	-0.06	0.00	180	Top	0	1	c	
+cushion2	Long cushion	Living room		ROOM_Props_Building/Props/Row_1B/CushionRectangle								0.54	0.16	0.32	0.00	-0.08	0.00	180	Top	0	1	c	
+cushion3	Round cushion	Living room		ROOM_Props_Building/Props/Row_1B/CushionCircle								0.34	0.07	0.34	0.00	-0.04	-0.00	180	Top	0	1	c	
+remote	TV remote	Living room		ROOM_Props_Building/Props/Row_1/Remote TGL								0.20	0.03	0.06	-0.00	-0.00	-0.00	180	Top	0	2	c	
+candle	Candle	Living room		ROOM_Props_Building/Props/Row_0/Candle TGL								0.07	0.09	0.07	0.00	-0.00	-0.00	180	Top	0	1	c	
+fan	Desk fan	Living room		ROOM_Props_Building/Props/Row_0/Desk Fan TGL								0.24	0.53	0.31	0.00	-0.00	-0.00	180	Top	0	1	c	
+cab1	Narrow counter	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 1 WIL								0.21	0.91	0.48	0.00	-0.46	0.00	180	Floor	0	0	c	0.91:-0.10:-0.24:0.10:0.24
+cab2	Small counter	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 2 WIL								0.41	0.92	0.48	-0.00	-0.46	-0.00	180	Floor	0	2	c	0.92:-0.20:-0.24:0.20:0.24
+cab3	Small open counter	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 3 WIL								0.41	0.92	0.48	0.00	-0.46	0.00	180	Floor	0	0	c	0.92:-0.20:-0.24:0.20:0.24
+cab4	Counter	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 4 WIL								0.61	0.92	0.48	-0.00	-0.46	0.00	180	Floor	0	2	c	0.92:-0.30:-0.24:0.30:0.24
+cab5	Counter 2	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 5 WIL								0.61	0.92	0.48	-0.00	-0.46	-0.00	180	Floor	0	2	c	0.92:-0.30:-0.24:0.30:0.24
+sink	Kitchen sink	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Sink WIL								1.21	0.92	0.48	0.00	-0.46	0.00	180	Floor	0	2	c	0.92:-0.60:-0.24:0.60:0.24
+wall6	Wall cabinet	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 6 WIL								0.61	0.78	0.30	0.00	-0.39	0.00	180	Wall	1.45	2	c	
+wall7	Small wall cabinet	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 7 WIL								0.41	0.77	0.30	0.00	-0.39	0.00	180	Wall	1.45	2	c	
+wall8	Wall cabinet 2	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 8 WIL								0.61	0.78	0.30	0.00	-0.39	0.00	180	Wall	1.45	2	c	
+wall9	Narrow wall cabinet	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 9 WIL								0.31	0.77	0.30	-0.00	-0.39	0.00	180	Wall	1.45	2	c	
+tall10	Tall narrow cabinet	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 10 WIL								0.43	2.19	0.48	0.00	-1.09	-0.00	180	Floor	0	4	c	
+tall11	Tall cabinet	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 11 WIL								0.63	2.19	0.48	0.00	-1.09	-0.00	180	Floor	0	4	c	
+tall12	Tall cabinet 2	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 12 WIL								0.63	2.19	0.48	-0.00	-1.15	0.00	180	Floor	0	4	c	
+tall13	Tall cabinet 3	Kitchen		ROOM_Props_Building/Willow_Props/Kitchen Cabinet 13 WIL								0.63	2.19	0.48	-0.00	-1.09	0.00	180	Floor	0	4	c	
+toaster	Toaster	Kitchen		ROOM_Props_Building/Props/Row_1B/Toaster								0.26	0.19	0.25	0.00	-0.09	0.00	180	Top	0	1	c	
+sugar	Bag of sugar	Kitchen		ROOM_Props_Building/Props/Row_0B/BagSugar								0.10	0.16	0.13	0.00	-0.09	0.00	180	Top	0	0	c	
+flour	Bag of flour	Kitchen		ROOM_Props_Building/Props/Row_0B/BagFlour								0.08	0.19	0.14	0.00	-0.10	0.00	180	Top	0	0	c	
+glove	Oven glove	Kitchen		ROOM_Props_Building/Props/Row_0B/OvenGlove								0.16	0.03	0.25	0.01	-0.02	0.02	180	Top	0	1	c	
+baguette	Baguette	Kitchen		ROOM_Props_Building/Props/Row_1/Baguette								0.43	0.05	0.08	0.03	-0.03	0.00	180	Top	0	1	c	
+banana	Banana	Kitchen		ROOM_Props_Building/Props/Row_1/Banana								0.18	0.04	0.13	0.00	-0.02	0.04	180	Top	0	1	c	
+orange	Orange	Kitchen		ROOM_Props_Building/Props/Row_1/Orange								0.09	0.09	0.09	-0.00	-0.04	-0.00	180	Top	0	1	c	
+tomato	Tomato	Kitchen		ROOM_Props_Building/Props/Row_1/TomatoA								0.09	0.08	0.09	-0.00	-0.04	0.00	180	Top	0	1	c	
+courgette	Courgette	Kitchen		ROOM_Props_Building/Props/Row_1/CourgetteA								0.18	0.06	0.06	0.00	-0.03	0.00	180	Top	0	1	c	
+rockinghorse	Rocking horse	Kids		ROOM_Props_Building/Props/Row_1B/Rocking Horse TGL								0.32	0.58	0.86	0.00	-0.00	-0.00	180	Floor	0	1	c	
+dollhouse	Doll's house	Kids		ROOM_Props_Building/Props/Row_0B/Doll House TGL								0.82	0.75	0.37	0.01	-0.01	-0.00	180	Floor	0	2	c	
+largebear	Giant bear	Kids		ROOM_Props_Building/Props/LargeProps/LargeBear								1.22	0.89	1.21	-0.16	-0.02	-0.13	180	Floor	0	0	c	
+teddy	Teddy bear	Kids		ROOM_Props_Building/Props/Row_0B/TeddyBear								0.26	0.34	0.29	0.05	-0.04	0.01	180	Top	0	2	c	
+horse	Toy horse	Kids		ROOM_Props_Building/Props/Row_0B/Horse TGL								0.24	0.21	0.14	0.01	-0.00	-0.00	180	Top	0	1	c	
+moobox	Moo box	Kids		ROOM_Props_Building/Props/Row_0B/Moo Box TGL								0.06	0.06	0.06	0.00	-0.00	-0.00	180	Top	0	1	c	
+puzzlebox	Puzzle box	Kids		ROOM_Props_Building/Props/Row_1/Puzzle Box TGL								0.30	0.06	0.30	0.00	-0.00	-0.00	180	Top	0	0	c	
+kidsbox	Toy box	Kids		ROOM_Props_Building/Props/Row_1/KidsBoxG								0.15	0.10	0.15	0.00	-0.00	-0.00	180	Top	0	1	c	
+kidsbox2	Small toy box	Kids		ROOM_Props_Building/Props/Row_1/KidsBoxA								0.10	0.10	0.10	0.00	-0.00	-0.00	180	Top	0	1	c	
+block1	Toy block	Kids		ROOM_Props_Building/Props/Row_0B/Block1 TGL								0.04	0.04	0.04	0.00	-0.00	-0.00	180	Top	0	1	c	
+block2	Toy block 2	Kids		ROOM_Props_Building/Props/Row_0B/Block2 TGL								0.04	0.04	0.04	0.00	-0.00	-0.00	180	Top	0	1	c	
+book1	Book: Little Ghost	Kids		ROOM_Props_Building/Props/Row_0/Little Ghost TGL								0.22	0.01	0.28	0.00	-0.00	-0.00	180	Top	0	1	c	
+book2	Book: King Frog	Kids		ROOM_Props_Building/Props/Row_0/King Frog TGL								0.22	0.01	0.28	0.00	-0.00	-0.00	180	Top	0	1	c	
+book3	Book: Fairytales	Kids		ROOM_Props_Building/Props/Row_0/Fairytales TGL								0.23	0.03	0.15	0.00	-0.00	-0.00	180	Top	0	1	c	
+dogtoy	Dog toy	Kids		ROOM_Props_Building/Props/Row_0/DogToy								0.32	0.05	0.14	-0.00	-0.02	0.00	180	Top	0	2	c	
+tennis	Tennis ball	Kids		ROOM_Props_Building/Props/Row_0/TennisBall								0.07	0.07	0.07	-0.00	-0.04	-0.00	180	Top	0	1	c	
+bike	Bicycle	Hobby & garage		ROOM_Props_Building/Props/LargeProps/Nancy Bike TGL								1.18	0.82	0.87	0.01	-0.01	-0.00	180	Floor	0	1	c	
+treadmill	Treadmill	Hobby & garage		ROOM_Props_Building/Willow_Props/Treadmill WIL								0.80	1.40	1.80	0.00	-0.70	0.00	180	Floor	0	1	c	
+rowing	Rowing machine	Hobby & garage		ROOM_Props_Building/Willow_Props/Rowing Machine WIL								2.10	0.85	0.61	-0.03	-0.02	-0.00	180	Floor	0	1	c	
+yogamat	Yoga mat	Hobby & garage		ROOM_Props_Building/Willow_Props/Yoga Mat WIL								0.90	0.03	2.33	0.00	-0.01	-0.00	180	Floor	0	0	c	
+dumbbell	Dumbbell	Hobby & garage		ROOM_Props_Building/Props/Row_0/Dumbell TGL								0.16	0.16	0.45	0.00	-0.07	-0.00	180	Top	0	5	c	
+weight	Weight plate	Hobby & garage		ROOM_Props_Building/Props/Row_1/Weight2 TGL								0.21	0.04	0.21	0.00	-0.00	-0.00	180	Top	0	1	c	
+artdesk	Artist's desk	Hobby & garage		ROOM_GreenHouse_1stFloor/Artist Desk Tilted WIL								0.63	0.92	1.40	-0.01	-0.00	0.00	180	Floor	0	0	c	
+lawnmower	Lawnmower	Hobby & garage		ROOM_Props_Building/Props/LargeProps/Lawnmower TGL								0.63	1.07	1.33	0.01	-0.01	-0.28	180	Floor	0	1	c	
+bbq	Barbecue	Hobby & garage		ROOM_Props_Building/Props/LargeProps/BBQ TGL								1.56	1.14	0.77	0.01	-0.01	-0.01	180	Floor	0	2	c	
+heater	Water heater	Hobby & garage		ROOM_Props_Building/Props/LargeProps/WaterHeater								0.60	1.94	0.65	0.01	-0.03	-0.00	180	Floor	0	0	c	
+vacuum	Vacuum cleaner	Hobby & garage		ROOM_Props_Building/Props/LargeProps/Vacuum TGL								0.37	1.15	0.40	0.02	-0.00	0.10	180	Floor	0	1	c	
+vacuum2	Vacuum with hose	Hobby & garage		ROOM_Props_Building/Willow_Props/Vacuum WIL								0.98	1.60	1.03	0.04	-0.01	-0.07	180	Floor	0	1	c	
+drill	Drill	Hobby & garage		ROOM_Props_Building/Props/Row_1B/Drill								0.25	0.27	0.07	-0.05	-0.15	0.00	180	Top	0	1	c	
+sander	Sander	Hobby & garage		ROOM_Props_Building/Props/Row_1B/ElectricSander								0.13	0.23	0.29	-0.00	-0.16	0.07	180	Top	0	1	c	
+jigsaw	Jigsaw	Hobby & garage		ROOM_Props_Building/Props/Row_1B/JigsawTool								0.22	0.28	0.09	-0.07	-0.16	0.00	180	Top	0	1	c	
+paint	Paint stripper	Hobby & garage		ROOM_Props_Building/Props/Row_0/Paint Stripper TGL 1								0.09	0.19	0.07	0.00	-0.00	-0.00	180	Top	0	1	c	
+caulk	Caulk	Hobby & garage		ROOM_Props_Building/Props/Row_0/Caulk TGL								0.05	0.29	0.05	0.00	-0.00	-0.00	180	Top	0	1	c	
+gnome	Garden gnome	Small things		ROOM_Props_Building/Props/Row_0/Gnome								0.23	0.32	0.22	0.00	-0.06	-0.00	180	Top	0	1	c	
+boots	Boots	Small things		ROOM_Props_Building/Props/Row_1/Boots								0.32	0.15	0.28	-0.04	-0.00	0.03	180	Top	0	2	c	
+heels	Heels	Small things		ROOM_Props_Building/Props/Row_1/Heels								0.29	0.09	0.24	0.00	-0.00	-0.00	180	Top	0	2	c	
+slipper	Slipper	Small things		ROOM_Props_Building/Props/Row_1B/SlipperL TGL								0.14	0.10	0.27	0.00	-0.00	-0.00	180	Top	0	1	c	
+shell	Shell	Small things		ROOM_Props_Building/Props/Row_0/Shell TGL								0.15	0.10	0.08	0.00	-0.00	-0.00	180	Top	0	1	c	
+pinecone	Pine cone	Small things		ROOM_Props_Building/Props/Row_0/Pinecone TGL								0.07	0.08	0.07	0.00	-0.00	-0.00	180	Top	0	1	c	
+paintpot	Paint pot	Small things		ROOM_Props_Building/Props/Row_0/Small Paint Pot TGL 01 Red								0.04	0.10	0.03	0.00	-0.00	-0.00	180	Top	0	1	c	
+card1	Birthday card	Small things		ROOM_Props_Building/Props/Row_1B/Card3 TGL								0.13	0.21	0.15	0.00	0.02	-0.00	180	Top	0	1	c	
+card2	Card	Small things		ROOM_Props_Building/Props/Row_1B/Card4 TGL								0.10	0.15	0.15	0.00	-0.01	-0.00	180	Top	0	1	c	
+lighthouse	Lighthouse photo	Small things		ROOM_Props_Building/Props/Row_1/Lighthouse-Entry-House-Small-Photo-Frame								0.09	0.19	0.12	-0.01	-0.00	-0.00	180	Top	0	1	c	
+swatter	Fly swatter	Small things		ROOM_Props_Building/Props/Row_0B/FlySwatter TGL								0.40	0.01	0.28	0.00	-0.01	0.00	180	Top	0	1	c	

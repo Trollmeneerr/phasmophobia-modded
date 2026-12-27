@@ -1,0 +1,23 @@
+room Cabin living room | group Living | 6 x 5.5 | wall panel | floor wood
+living-room-rug-2 at 2.8 2.9
+three-seater-fabric-sofa wall W 3.0
+cushion-tan on three-seater -0.7 0
+cushion-red on three-seater 0.7 0
+coffee-table-7 before three-seater gap 0.45
+books-set-2 on coffee-table-7 0.3 0
+porcelain-mug on coffee-table-7 -0.3 0.1
+leather-armchair-red at 3.9 4.3 face SW
+floor-lamp-9 corner WN
+wood-burner corner NE size 0.84
+small-dresser wall E 2.2
+tv-6 on small-dresser size 0.8
+grandfather-clock-2 wall N 2.0
+boat-bookcase wall S 4.8
+kallax-unit wall E 1.0
+glass-float on kallax-unit 0 0 shelf 3
+books-set-2 on kallax-unit -0.17 0 shelf 2
+wicker-blanket-chest corner SW
+life-ring wall S 3.4 height 1.0 size 0.9
+medium-painting-2 wall W 2.4
+medium-painting-2 wall W 3.6 as p2
+curtains-12 wall N 3.2

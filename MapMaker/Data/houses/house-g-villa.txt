@@ -1,0 +1,99 @@
+house Villa | Fourteen grand rooms with a game room, a gym and a winter garden
+outside hills
+shell render-white
+roof hip terracotta
+put Grand hall at 8 9
+put Grand living room at 14 8 name Living room
+put Grand dining room at 22 8.5 name Dining room
+put Modern kitchen at 29 9 name Kitchen
+hide-tray-trolley wall E 2.0
+room Gallery | 16 x 2 | at 14 14 | wall wood-wainscot | floor wood-dark
+runner-rug at 4.2 1 size 0.8
+runner-rug at 10.8 1 size 0.8
+painting-frame-1f wall S 2.5 height 1.3
+painting-frame-2d wall S 7.5 height 1.2 size 0.8
+painting-frame-2e wall S 11.5 height 1.2 size 0.8
+vase-1b corner NW
+put Master bedroom at 14 16
+hide-wardrobe wall S 1.8
+put Modern bathroom at 20.5 16 name Bathroom
+put Modern bedroom at 24.5 16 name Guest bedroom
+hide-wardrobe-white wall E 1.8
+put Teenager's room at 30 14
+room Study | 5 x 5 | at 8 14 | wall wood-wainscot | floor wood-dark
+rectangle-large-rug-2 at 2.5 2.3 turn 90 size 0.8
+extended-writing-desk at 2.5 3.0 face S
+arm-chair before extended-writing-desk back size 0.9
+bankers-lamp on extended-writing-desk -0.7 0
+typewriter-body on extended-writing-desk 0.2 0
+phone-3 on extended-writing-desk 0.75 0
+book-open on extended-writing-desk -0.25 -0.1
+display-cupboard wall N 1.0 as d1
+display-cupboard wall N 4.0 as d2
+books-x-10a on d1 0 0 shelf 4
+books-x-7b on d1 0 0 shelf 5
+books-x-10b on d2 0 0 shelf 4
+books-x-3a on d2 0 0 shelf 6
+painting-frame-2c wall N 2.5 height 1.1 size 0.8
+globe-bar corner SE
+shelf-5 wall W 2.4 height 1.3
+books-x-3a on shelf-5 0 0
+hide-filing-cabinets wall S 2.0
+room Game room | 6 x 5.5 | at 8 3.5 | wall paint-teal | floor carpet-dark
+pool-table-red at 3.0 2.6 face S
+pool-ball-white on pool-table-red 0.5 0
+pool-triangle on pool-table-red -0.5 0
+arcade-machine corner SW
+arcade-machine beside arcade-machine left 0.1 as a2
+dart-board wall S 4.2 height 1.35
+old-sofa wall E 1.6 turn 0
+picture-frame-wall wall W 3.4
+sports-jersey wall E 4.0
+pool-cue corner SE
+wine-crate-small at 5.6 3.0
+put Hobby room at 14 3.5 name Gym
+hide-locker wall S 3.6
+put Small toilet at 19 6 turn 180 name Toilet
+room Winter garden | 7 x 4 | at 22 4.5 | wall brick-white | floor slabs-patio
+weeping-fig-2 corner SE size 0.9
+kentia-palm-m-pot corner SW
+parlour-palm-m-pot wall S 2.0
+philodendron-l-pot wall S 5.0
+deck-chair at 2.4 2.1 face NE
+deck-chair at 4.6 2.1 face NW
+garden-furniture-table at 3.5 1.7
+clay-jug at 3.5 1.0
+snake-plant-mid corner EN size 0.9
+hanging-flower-pot-large ceiling 1.2 0.7
+hanging-flower-pot ceiling 3.5 0.6
+room Laundry | 3 x 3 | at 29 6 | wall paint-ice | floor concrete
+washing-machine-3 corner SW
+washing-machine-2 beside washing-machine-3 left 0.05
+laundry-basket-2 corner ES
+clothes-drying-rack wall W 2.2
+closet-shelf-single wall E 1.9 size 0.9
+towel-folded on closet-shelf-single -0.3 0 shelf 3
+towel-folded-2 on closet-shelf-single 0.1 0 shelf 3
+towel-folded-3 on closet-shelf-single 0 0 shelf 4
+door 8 11.25
+door 14 10
+door 9 14
+door 11 9
+door 18.25 14
+door 22 11.25
+door 27.25 14
+door 29 11.25
+door 25.5 8.5
+door 30.75 9
+door 17.25 8
+door 19.75 8
+door 17.5 16
+door 22.25 16
+door 25.75 16
+door 30 15
+closet 8 7.5
+closet 16 3.5
+closet 35 12
+closet 20.5 20.5
+closet 8 16.5
+breaker 31.9 6.9

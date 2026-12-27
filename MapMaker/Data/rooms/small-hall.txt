@@ -1,0 +1,10 @@
+room Small hall | group Hallway | 2 x 3 | wall white | floor wood
+door-mat at 1.0 0.6
+hat-hook wall W 0.95 height 1.76
+coatrack-coat-3 wall W 1.1 height 0.5
+side-table-2 wall W 2.2
+house-phone on side-table-2 0.3 0
+alarm-clock on side-table-2 -0.3 0
+running-shoes-blue-left at 0.35 0.9 face E
+running-shoes-blue-right at 0.35 0.75 face E
+picture-frames-17 wall E 1.7

@@ -1,0 +1,23 @@
+room Dining room | group Dining | 4.5 x 4 | wall cream | floor carpet
+rug-oval at 2.2 1.8 size 1.1
+round-dining-table at 2.2 1.8
+round-dining-table-chair before round-dining-table back -0.45
+round-dining-table-chair before round-dining-table back 0.45
+round-dining-table-chair before round-dining-table front -0.45
+round-dining-table-chair before round-dining-table front 0.45
+round-dining-table-chair-2 before round-dining-table left
+round-dining-table-chair-2 before round-dining-table right
+rect-placemat on round-dining-table -0.45 -0.3
+rect-placemat on round-dining-table 0.45 0.3
+plate on round-dining-table -0.45 -0.3
+plate on round-dining-table 0.45 0.3
+table-vase on round-dining-table 0 0
+sideboard wall N 2.2
+desk-lamp on sideboard -0.65 0
+porcelain-long-dish on sideboard 0.1 0
+wine-bottle-hock-salieri on sideboard 0.7 0
+mirror above sideboard -0.1
+kentia-palm-s-pot corner SW
+coat-stand corner NE
+big-frame-3 wall W 2.0
+big-frame-13 wall S 1.0

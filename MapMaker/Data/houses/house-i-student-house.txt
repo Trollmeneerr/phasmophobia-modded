@@ -1,0 +1,74 @@
+house Student house | Four students, one kitchen, one shower. Nobody ever cleans
+outside woodroad
+shell brick-old
+roof hip slates
+room Corridor | 14 x 2 | at 8 11 | wall paint-grey | floor carpet
+runner at 4 1
+runner at 9.5 1
+band-poster-3 wall S 7.4
+band-poster-5 wall N 11.8
+boys-bicycle wall S 9.8
+picture-frame-wall-4 wall N 4.3
+cardboard-box-7 at 13.6 0.4
+pizza-box-oil at 13.6 1.5
+hide-moving-boxes wall N 1.6
+put Kitchen at 8 7 turn 180
+hide-tray-trolley wall E 1.2
+put Small sitting room at 12.5 7 turn 180 name Living room
+room Tidy student | 4 x 4 | at 16.5 7 | wall cream | floor wood
+rug-3 at 2.0 2.4 size 0.7
+single-bed corner SW
+bedside-table beside single-bed left 0.05
+office-desk wall E 1.4
+office-chair before office-desk
+pc on office-desk 0 0.1
+keyboard-2 on office-desk 0 -0.2
+desk-lamp-2 on office-desk 0.6 0.1
+shelf-unit wall E 3.0 size 0.9
+binders on shelf-unit -0.3 0 shelf 2
+book-stack-3-mixed on shelf-unit 0.2 0 shelf 3
+notebook on office-desk -0.5 0
+wardrobe corner WN size 0.95
+picture-frames-16 wall S 1.8
+put Teenager's room at 8 13 name Gamer
+put Shower room at 12.5 13
+put Small toilet at 15 13 name Toilet
+room Musician | 4.5 x 4 | at 16.5 13 | wall paint-teal | floor carpet-dark
+drumkit corner NE size 0.9
+guitar-amp wall E 1.4
+electric-guitar wall E 0.6
+acoustic-guitar wall S 2.95 size 0.95
+keyboard wall S 1.0
+double-bed-2 corner WN size 0.95
+speaker at 3.75 0.6 face NW size 0.8
+band-poster-7 wall N 0.8
+band-poster-11 wall N 1.6
+band-poster-9 wall E 2.0
+clothes-pile-small at 2.6 1.4
+mic-stand at 2.7 2.0
+room Artist | 5 x 5.5 | at 22 9 | wall brick-white | floor wood
+drop-cloth at 3.95 1.15 size 0.65
+easel-open at 4.0 1.0 face NW
+art-stool at 3.9 3.4
+artist-desk-flat wall E 3.3
+paint-palette-board-2 on artist-desk-flat 0.3 0
+sketchbook on artist-desk-flat -0.3 0
+bed-2 corner NW size 0.9
+shelf-unit-2 wall S 1.3 size 0.9
+sculpt-one on shelf-unit-2 -0.7 0
+sculpt-three on shelf-unit-2 0.6 0
+picture-frame-wall-2 wall W 1.0
+door 8 12
+door 10.5 11
+door 15.25 11
+door 19.25 11
+door 11.5 13
+door 13.75 13
+door 15.75 13
+door 18.75 13
+door 22 12
+closet 8 9.25
+closet 8 14.75
+closet 18.75 7
+closet 25.3 14.5
+breaker 20 12.9

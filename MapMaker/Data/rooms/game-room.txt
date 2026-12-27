@@ -1,0 +1,25 @@
+room Game room | group Hobby | 7 x 6 | wall green | floor carpet-dark
+pool-table-red at 3.4 3.1
+pool-ball-white on pool-table-red -0.5 0
+pool-triangle on pool-table-red 0.7 0
+pool-ball-black-eight on pool-table-red 0.3 0.2
+pool-ball-red-three on pool-table-red 0 -0.3
+pool-ball-yellow-one on pool-table-red -0.2 0.3
+lamp ceiling 2.8 3.1
+lamp ceiling 4 3.1
+dart-board wall W 3.2 height 1.4
+arcade-machine wall N 1
+arcade-machine-lair-of-the-living beside arcade-machine right 0.1
+arcade-machine-sidewinders beside arcade-machine-lair-of-the-living right 0.1
+jukebox wall N 4.4
+vending-machine wall N 6
+sports-flag wall E 4.4
+picture-frame-wall wall E 2
+picture-frame-wall-3 wall E 3
+pool-cue wall W 4.6
+pool-cue wall W 4.8
+breakroom-table at 6 1.2
+breakroom-chair before breakroom-table N
+breakroom-chair before breakroom-table W
+playing-card-2-of-diamonds on breakroom-table 0.1 0.1
+playing-card-3-of-clubs on breakroom-table -0.1 0

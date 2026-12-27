@@ -1,0 +1,16 @@
+room Camp cabin | group Camping | 5 x 5 | wall panel | floor wood-porch | ceiling planks-light
+long-rug at 2.4 1.7 size 0.8
+log-bed corner NW
+bedside-table-6 beside log-bed right 0.05
+camping-lamp-2 on bedside-table-6
+pillow-2 on log-bed 0.4 0.5
+commode wall E 3.7
+old-mirror wall E 3.7 height 1.2
+log-chair corner SW
+sleeping-roll-2 wall E 2.3
+cooler-box corner SE
+axe at 3.4 0.3
+square-frame-3 wall E 1.2
+bear-sign wall S 0.9 height 1.5
+paddle wall W 2.6 height 1.8
+lamp ceiling 2.6 2

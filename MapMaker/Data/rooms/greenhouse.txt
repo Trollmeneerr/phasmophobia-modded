@@ -1,0 +1,30 @@
+room Greenhouse | group Garden | 7 x 5.5 | wall white | floor slabs-stone
+table at 3.5 2.6 face E as mid
+philodendron on mid -0.6 0
+maidenhair-fern on mid 0 0
+plant-flowers-yellow on mid 0.6 0
+table wall N 2.5 as t1
+alocasia-plant-7 on t1 -0.7 0 as pot1
+parlour-palm-3 on t1 -0.2 0
+philodendron-2 on t1 0.2 0
+peperomia-mid on t1 0.65 0
+table wall N 4.8 as t2
+kentia-palm-2 on t2 -0.6 0
+vase-12 on t2 -0.1 0
+garden-cutters on t2 0.45 -0.1
+hand-rake on t2 0.5 0.15
+gardening-gloves-flat on t2 0.85 0.1
+fiddle-leaf-plant-7 at 0.9 4.3
+parlour-palm-m-pot wall E 1.6
+philodendron-l-pot corner ES
+plant-flowers-red wall W 2.2
+watering-can-dirty at 1.6 1.2
+hoe wall W 0.6
+hanging-flower-pot-large ceiling 1.9 3.5
+hanging-flower-pot-large-2 ceiling 5 3.4
+hanging-plant ceiling 3.5 1
+stackable-box-2-lid wall S 1.4
+bucket-3 at 2.4 0.5
+deck-chair at 5.4 1.6 face NW
+kentia-palm-m-pot corner EN
+climbing-vines-b-aw wall W 4 height 0.4

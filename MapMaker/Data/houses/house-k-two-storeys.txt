@@ -1,0 +1,41 @@
+house House with an upstairs | Living downstairs, sleeping upstairs
+outside street
+shell siding-cream
+roof gable shingles
+room Hall | 4 x 8 | at 8 8.5 | wall cream | floor wood
+coat-rack corner NW
+side-table-3 wall W 5.2
+phone-3 on side-table-3 0 0
+framed-photo-landscape-6 wall W 3.4
+put Living room at 12 8.5
+hide-armchair wall E 1.4
+put Kitchen at 12 13.5
+put Pantry at 8 16.5
+put Utility room at 16.5 13.5 turn 90
+put Storage room at 8 4.5
+hide-moving-boxes wall S 2.0
+stairs straight 11.05 12.6 N
+floor 1
+room Landing | 4 x 8 | at 8 8.5 | wall cream | floor wood
+runner-rug at 1.1 3.6 turn 90 size 0.75
+framed-photo-portrait-6 wall W 2.4
+framed-photo-portrait-7 wall W 2.9
+hide-locker wall N 3.2
+put Bedroom at 12 8.5
+hide-wardrobe wall E 2.0
+put Kids' room at 12 13
+hide-spacecraft wall W 1
+put Bathroom at 8 16.5
+put Single bedroom at 8 5 turn 180
+floor ground
+door 8 10
+door 12 9.65
+door 12 15.6
+door 9.05 16.5
+door 16.5 15
+door 10.75 8.5
+floor 1
+door 12 9.6
+door 12 15.2
+door 9.4 16.5
+door 9.2 8.5

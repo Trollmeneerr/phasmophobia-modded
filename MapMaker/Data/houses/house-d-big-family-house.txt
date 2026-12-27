@@ -1,0 +1,55 @@
+house Big family house | Twelve rooms for parents with three children, and a garage
+outside street
+shell siding-white
+roof gable shingles
+room Hall | 3 x 5 | at 8 9 | wall paint-beige | floor wood
+door-mat at 0.8 2.5 turn 90
+coat-stand wall N 2.25
+side-table wall E 0.8
+house-phone on side-table 0.3 0
+table-lamp-style-3 on side-table -0.25 0
+picture-frames-10 above side-table 0
+wheelie-bin-blue corner NW size 0.8
+running-shoes-pink-left at 0.3 1.5 face E
+running-shoes-pink-right at 0.3 1.35 face E
+room Passage | 16 x 2 | at 11 12 | wall paint-grey | floor wood
+rug-runner at 4 1
+rug-runner at 9.5 1
+big-frame-2 wall N 7.4
+big-frame-3 wall S 7.0
+picture-frames-17 wall S 12.2
+back-pack-girl at 11.4 1.7 face S
+kids-boot-left at 0.4 1.75 face S
+kids-boot-right at 0.6 1.72 face S
+put Modern living room at 11 6.5 name Living room wall cream floor carpet
+put Modern kitchen at 18 7 name Kitchen
+hide-tray-trolley wall W 3.0
+put Modern dining room at 18 2.5 name Dining room
+put Garage at 8 14
+put Kids' room at 14 14 turn 90
+hide-spacecraft wall N 1.0
+put Old bathroom at 18 14 name Bathroom
+put Princess room at 21.5 14
+hide-wardrobe-white wall N 1.8
+put Bedroom at 24 7.5 turn 180 name Parents' bedroom
+hide-wardrobe wall W 2.6
+put Nursery at 27 12 turn 180
+put Small toilet at 8 7 turn 180 name Toilet
+door 8 11.5
+door 8.75 9
+passage 11 13
+door 9.5 14
+door 11 11.25
+door 12.5 12
+door 18 8.75
+door 21.75 7
+door 25.75 12
+door 15.5 14
+door 19.5 14
+door 22.5 14
+door 27 13
+closet 18 5
+closet 12.5 6.5
+closet 28.5 9.5
+closet 30.5 13.75
+breaker 12.75 18.9

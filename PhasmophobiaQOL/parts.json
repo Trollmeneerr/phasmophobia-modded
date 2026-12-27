@@ -1,0 +1,7 @@
+[
+  { "id": "GhostBookOrderMod", "name": "Ghost Book Order", "about": "Journal ghosts in release order (on) or from A to Z (off). F4 switches too", "on": true },
+  { "id": "NavMeshFixer", "name": "Ghost Walking Fix", "about": "Stops ghosts getting stuck on event maps", "on": true },
+  { "id": "PrestigeButtonHider", "name": "Prestige Button Hider", "about": "Hides the prestige buttons. Switch it off when you want to prestige", "on": true },
+  { "id": "RealisticSound", "name": "Realistic Sound", "about": "Walls make sounds softer and duller, only for you", "on": false },
+  { "id": "CameraScreens", "name": "Faster Cameras", "about": "Photo and video cameras cost less: a smaller picture and fewer pictures per second on their screens", "on": true }
+]

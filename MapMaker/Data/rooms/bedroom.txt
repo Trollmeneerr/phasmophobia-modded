@@ -1,0 +1,18 @@
+room Bedroom | group Bedroom | 4.5 x 4.5 | wall offwhite | floor carpet
+rug-oval at 2.2 2.2 size 0.9
+double-bed wall N 2.2
+bedside-table beside double-bed left 0.05 as b1
+bedside-table beside double-bed right 0.05 as b2
+desk-lamp on b1 0 0.08 size 0.8
+desk-lamp on b2 -0.05 0.05 size 0.8
+chest-of-drawers wall S 1.5
+jewellery-box on chest-of-drawers -0.4 0
+frame on chest-of-drawers 0.1 0
+kentia-palm-s-pot on chest-of-drawers 0.5 0
+mirror wall S 1.5 height 1.25
+big-frame-3 above double-bed -0.35
+big-frame-2 above double-bed 0.3
+armchair corner SE turn 0
+slipper at 3.3 2.2 face E
+suitcase at 0.5 1.7 face E
+laundry-basket corner WS

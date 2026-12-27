@@ -1,0 +1,16 @@
+room Laundry room | group Utility | 4 x 3.5 | wall paint-ice | floor tiles-beige
+washer-machine wall N 0.8
+dryer-machine beside washer-machine right 0.03
+kitchen-set-4 beside dryer-machine right 0.03
+kitchen-set beside kitchen-set-4 right
+laundry-basket on dryer-machine
+clothes-iron on kitchen-set
+clothes-drying-rack wall W 1.4
+clothes-basket corner EN
+garage-shelf wall E 1.7
+garage-box on garage-shelf 0 0 shelf 2
+garage-box-3 on garage-shelf 0 0 shelf 3
+box-2 on garage-shelf 0 0 shelf 1 turn 90
+vacuum corner SE
+picture-1-big wall W 2.6
+lamp ceiling 2 1.7

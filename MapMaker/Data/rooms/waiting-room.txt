@@ -1,0 +1,16 @@
+room Waiting room | group Medical | 6 x 5 | wall plaster-green | floor lino-green | ceiling office
+bench-2 wall W 2.2
+bench wall N 1.9
+bench wall N 4.2
+table-10 at 3 2.4
+menu on table-10 0.3 0.1
+notepad-2 on table-10 0 -0.3 turn 40
+newspapers on table-10 -0.3 0.1
+watercooler corner NE
+vending-machine wall E 2.9
+plant-5 corner WS
+notice-board-3 wall N 3.1 height 1.3
+sign-infirmary wall W 4.4 height 1.6
+garbage-bin corner SE
+lamp-4 ceiling 3 2.5
+wheelchair at 4.6 1.2 face N turn -20

@@ -1,0 +1,50 @@
+house Bungalow | A bright white house, everything along one passage
+outside hills
+shell render-white
+roof hip terracotta
+put Country hall at 8 9 name Hall
+put Country living room at 11 9 name Living room
+put Country kitchen at 17 9.5 turn 180 name Kitchen
+hide-tray-trolley wall W 2.8
+room Passage | 14.5 x 2 | at 8 14 | wall paint-beige | floor wood
+rug-runner at 5.5 1
+rug-runner at 10 1
+picture-1-big wall S 4.8
+picture-2-big wall N 7.3
+picture-1-big wall N 12.5
+plant-2 corner ES
+clothes-basket corner EN
+suitcase-2 wall N 0.5
+put Country bedroom at 8 16 name Bedroom
+hide-wardrobe-white wall N 0.6
+put Country bathroom at 13 16 name Bathroom
+put Single bedroom at 16.5 16 name Guest room wall offwhite floor wood
+put Utility room at 19.5 16
+hide-locker wall W 1.6
+room Sun room | 4.5 x 4.5 | at 21.5 9.5 | wall white | floor wood
+porch-table at 2.9 3.5
+porch-stool before porch-table W
+porch-stool before porch-table E
+telescope at 3.8 0.7 face SE
+plant-3 corner NE
+plant-4 corner NW
+plant-2 corner SW
+plant corner SE
+bird-pic wall N 2.9
+big-frame-10 wall S 1.6
+big-frame-4 wall S 2.2
+door 8 10.25
+door 11 10
+door 9.75 14
+passage 15.75 14
+door 17 10.5
+door 19.5 14
+door 10 16
+door 14.75 16
+door 18 16
+door 21.25 16
+closet 8 18.75
+door 21.5 12
+closet 26 11.75
+closet 22.5 16.75
+breaker 21.25 18.9

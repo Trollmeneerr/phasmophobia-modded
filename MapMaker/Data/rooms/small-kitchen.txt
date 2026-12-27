@@ -1,0 +1,15 @@
+room Small kitchen | group Kitchen | 3 x 2.5 | wall tiles | floor concrete
+kitchen-cabinet-9 corner NW
+cab4 beside kitchen-cabinet-9 right
+sink beside cab4 right
+cab1 beside sink right
+wall6 above cab4
+wall6 wall N 2.5 height 1.45 as w2
+hob on cab4
+toaster on cab1
+moka-pot on cab4 0 0
+plate-stack on sink -0.45 0
+washing-machine-3 corner ES
+cat-bowl-food at 0.4 1.0
+clock wall W 1.2
+philodendron-l-pot corner SW size 0.7

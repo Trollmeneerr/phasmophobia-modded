@@ -1,0 +1,17 @@
+room Home gym | group Hobby | 6 x 5 | wall brick | floor concrete
+treadmill wall N 1
+rowing wall N 3
+spin-bike corner NE
+gym-rack wall W 1.8
+gym-bench at 2.6 1.8 face W
+weight-plate at 1.9 0.5 height 0
+dumbbell-rack wall E 2.6
+dumbbell-10lbs on dumbbell-rack -0.2 0
+dumbbell-10lbs on dumbbell-rack 0.1 0
+yoga-mat at 3.4 3.2
+exercise-ball corner SE
+gym-mirror wall W 3.6 height 0.5
+gym-mirror wall W 4.3 height 0.5
+picture-frame-wall wall E 1.4
+clock wall S 1.5
+lamp ceiling 3 2.5

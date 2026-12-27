@@ -1,0 +1,11 @@
+room Corridor | group Hallway | 2 x 7 | wall paint-grey | floor carpet-orange
+rug-runner at 1.0 3.6 turn 90
+side-table wall W 2.0
+table-lamp-style on side-table -0.3 0
+book-stack-3-mixed on side-table 0.25 0
+picture-frames-2 wall W 3.6
+picture-frames-8 wall W 4.2
+picture-frames-6 wall W 4.8
+picture-frames-13 wall E 1.8
+picture-frames-5 wall E 5.4
+fiddle-leaf-plant corner NW

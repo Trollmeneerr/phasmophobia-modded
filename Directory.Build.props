@@ -1,0 +1,14 @@
+<Project>
+  <!-- The one place that says where the modded game is. Build against another copy with: dotnet build -p:MelonDir=<folder> -->
+  <PropertyGroup>
+    <MelonDir Condition="'$(MelonDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Phasmophobia Modded\MelonLoader</MelonDir>
+    <!-- The code every mod uses for its log, on/off switch, keys and settings. In a mod: <Compile Include="$(SharedDir)*.cs" LinkBase="Shared" /> -->
+    <SharedDir>$(MSBuildThisFileDirectory)Shared\</SharedDir>
+    <!-- The mods that everybody can download don't name folders on the PC that built them. -->
+    <PublicMods>;PrivateServer;ModManager;OfflineBypass;CustomGhosts;CustomCassettes;PhasmophobiaQOL;GhostHuntingSong;MapMaker;SmootherMultiplayer;</PublicMods>
+    <DebugType Condition="$(PublicMods.Contains(';$(MSBuildProjectName);'))">none</DebugType>
+    <!-- No commit number in the DLLs: every mod would count as changed after each commit. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,21 @@
+room Operating theatre | group Medical | 7 x 6 | wall tiles | floor tiles-grimy
+embalming-table at 3.5 3
+operating-lamp ceiling 3.5 3 size 0.65
+trolley-3 at 3.1 4.2
+syringe-2 on trolley-3 0 0
+rusty-scissors on trolley-3 -0.4 0
+small-medical-cabinet corner WN
+jar-1-filled on small-medical-cabinet
+small-medical-cabinet beside small-medical-cabinet left 0.05
+hand-saw on small-medical-cabinet 0 0 turn 90
+metal-table-7 wall N 2.7
+metal-table-4 beside metal-table-7 right
+tray-3 on metal-table-4 -0.2 0
+butcher-knife on metal-table-4 0.3 0
+screen-8 at 5.3 4.7
+bed-9 wall S 1.2
+wheelchair at 6.2 1.6 face W
+picture-frame-8 wall W 2.9
+picture-frame-11 wall W 1.9
+picture-frame-10 wall E 3.2
+lamp ceiling 1.7 1.8

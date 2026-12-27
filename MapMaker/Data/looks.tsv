@@ -1,0 +1,119 @@
+kind	id	name	group	pack	material	scale	tag	rgb
+wall	offwhite	Off white	Paint		Painted Wall A - WIL OffWhite	0.5		E1D8D1
+wall	cream	Cream	Paint		Painted Wall A - TGL UV0	0.5		D8CBB7
+wall	white	White	Paint		Painted Wall A - EDG Off White	0.5		DCD2CC
+wall	green	Dark green	Paint		Painted Wall A - WIL Dark Green B	0.5		5D8789
+wall	brick	Brick	Brick and stone		Exposed Brick Wall WIL UV0	0.5		A16D50
+wall	panel	Wood panels	Wood		Wood Panel WIL	0.5		9A734E
+wall	tiles	Bathroom tiles, green	Tiles		Tiled Shower Wall - WIL	0.5		284E3D
+wall	paint-ice	Cool white	Paint	Edgefield_Street_House	Painted Wall A - EDG	0.5		D8D8D9
+wall	paint-grey	Pale grey	Paint	Edgefield_Street_House	Painted Wall A - EDG Pale Grey	0.5		CCC6C8
+wall	paint-beige	Beige	Paint	Nells_Diner	Hallway Walls	0.5		B4AE9A
+wall	paint-yellow	Yellow	Paint	Edgefield_Street_House	Painted Wall A - EDG Yellow	0.5		D5C290
+wall	paint-blush	Blush	Paint	Tanglewood_Street_House	Painted Wall A - TGL UV0 Pink	0.5		CBB8B4
+wall	paint-pink	Pink	Paint	Edgefield_Street_House	Painted Wall A - EDG Pink	0.5		C7ADB6
+wall	paint-red	Brick red	Paint	Edgefield_Street_House	Painted Wall A - EDG Red	0.5		A65F59
+wall	paint-dark-red	Diner red	Paint	Nells_Diner	Painted Wall A	0.5		913C3C
+wall	paint-turquoise	Turquoise	Paint	Edgefield_Street_House	Painted Wall A - EDG Turquoise	0.5		98C9C0
+wall	paint-teal	Dark teal	Paint	Edgefield_Street_House	Painted Wall A - EDG Dark Teal	0.5		647C7D
+wall	paint-blue	Dark blue	Paint	Edgefield_Street_House	Painted Wall A - EDG Dark Blue	0.5		6E798D
+wall	paint-office	White and grey	Paint	Prison	Wall_Painted_Office	0.25		949697
+wall	paper-green	Green wallpaper	Wallpaper	Bleasdale_Farmhouse	Bleasdale-Wallpaper-B	0.5		637967
+wall	paper-pink	Pink wallpaper	Wallpaper	Bleasdale_Farmhouse	Bleasdale-Wallpaper-D	0.5		8E5F6B
+wall	paper-red	Dark red wallpaper	Wallpaper	Bleasdale_Farmhouse	Wallpaper F	0.5		3C1B17
+wall	paper-old-green	Old wallpaper, green	Wallpaper	Grafton_Farmhouse	Wallpaper	1		625F53
+wall	paper-old-red	Old wallpaper, brown	Wallpaper	Grafton_Farmhouse	Wallpaper Red	1		5A4D43
+wall	wood-wainscot	Dark wood, panelled	Wood	Bleasdale_Farmhouse	Bleasdale-Wainscoting-A	0.4		3B1D10
+wall	wood-wainscot-old	Old wood, panelled	Wood	Grafton_Farmhouse	Grafton Wainscoting A	0.4		4D4037
+wall	wood-dark	Dark planks	Wood	Bleasdale_Farmhouse	Attic Wall A	0.5		322119
+wall	wood-brown	Brown planks	Wood	Grafton_Farmhouse	Attic Gable Wall A	0.5		4B3C30
+wall	wood-old	Old planks	Wood	Grafton_Farmhouse	Gable Attic Celling A	0.5		624E3D
+wall	brick-white	White brick	Brick and stone	Tanglewood_Street_House	Basement Bricks UV0	0.5		E9E9E9
+wall	brick-old	Old brick	Brick and stone	Edgefield_Street_House	OldBasementBrick	0.5		77665A
+wall	brick-red	Red brick	Brick and stone	Ridgeview_Road_House	Wall_Brick	0.333		7C594E
+wall	stone-grey	Grey stone	Brick and stone	Ridgeview_Road_House	In_Wall_Basement	0.55		74726A
+wall	tiles-small	Small white tiles	Tiles	Nells_Diner	Bathroom Wall	0.5		BAB8B7
+wall	tiles-rusty	White tiles, rusty	Tiles	Prison	Tiles_Wall	0.286		B7B4AF
+wall	tiles-yellow	School tiles, yellow	Tiles	Brownstone_High_School	WallWithTiles_mtl	0.245		7E6C4F
+wall	tiles-blue	School tiles, blue	Tiles	Brownstone_High_School	WallWithTiles_04_mtl	0.245		5D7680
+wall	tiles-red	School tiles, red	Tiles	Brownstone_High_School	WallWithTiles_02_mtl	0.245		937974
+wall	plaster-white	White plaster	Plaster and concrete	Prison	Plaster_White_01	0.15		D9D8D3
+wall	plaster-old	Old plaster	Plaster and concrete	Grafton_Farmhouse	World Space Plaster	0.5		9D9784
+wall	plaster-ochre	Stained plaster, ochre	Plaster and concrete	Brownstone_High_School	Wall02_mtl	0.25		8A7D65
+wall	plaster-grey	Stained plaster, grey	Plaster and concrete	Brownstone_High_School	Wall03_mtl	0.245		A7A195
+wall	plaster-crumbling	Crumbling plaster	Plaster and concrete	Prison	Plaster_White_02	0.295		D4CFC6
+wall	plaster-bare	Bare plaster	Plaster and concrete	Grafton_Farmhouse	Grafton Wallpaper Plaster	0.5		7D6E60
+wall	plaster-green	White and green, peeling	Plaster and concrete	Prison	Plaster_Painted_Green	0.285		B6BCB7
+wall	concrete	Concrete	Plaster and concrete	Prison	Concrete_01	0.143		ABACA4
+wall	concrete-dark	Dark concrete	Plaster and concrete	Prison	Concrete_02	0.26		6A6968
+wall	concrete-panels	Concrete panels	Plaster and concrete	Ridgeview_Road_House	In_Wall_Basement_B	0.667		96938C
+wall	concrete-stripe	Concrete, yellow stripes	Plaster and concrete	Prison	Concrete_01_Stripe	0.305		ABA690
+wall	siding-white	White siding	Outside	Tanglewood_Street_House	M_BackgroundHouses_Walls_TAN	0.5		F6F6F6
+wall	siding-beige	Beige siding	Outside	Ridgeview_Road_House	Wall_HouseWoodPlank	0.33		AEA59A
+wall	siding-worn	White siding, worn	Outside	Ridgeview_Road_House	Wall_HouseWoodPlank_White	0.35		BFBCB8
+wall	siding-cream	Cream boards	Outside	Bleasdale_Farmhouse	Wooden Cladding A	0.25		CDCDC0
+wall	render-white	White render	Outside	Willow_Street_House	Exterior Wall	0.5		F8F7F7
+wall	render-weathered	Weathered concrete	Outside	Prison	Walls_Exterior	0.153		87847F
+floor	wood	Wooden floor	Wood		Hardwood Floor	0.5	Wood	BA8A5C
+floor	concrete	Concrete	Concrete		ConcreteFloor	0.5	Concrete	6C6C6C
+floor	carpet	Carpet	Carpet		Carpet	0.5	Carpet	A4957F
+floor	wood-parquet	Parquet	Wood	Prison	Floor_Wood	0.2	Wood	8B6641
+floor	wood-gym	Sports hall floor	Wood	Brownstone_High_School	ParquetGym_mtl	0.245	Wood	9F764C
+floor	wood-light	Light wood	Wood	Ridgeview_Road_House	Fam_Floor_C	0.333	Wood	AB8D6C
+floor	wood-dark	Dark wood	Wood	Bleasdale_Farmhouse	Wooden Floor Planks A	0.5	Wood	332621
+floor	wood-attic	Attic planks	Wood	Bleasdale_Farmhouse	Attic Floor A	0.5	OldWood	261C18
+floor	wood-old	Old planks	Wood	Grafton_Farmhouse	Grafton Floor	0.5	Wood	372F26
+floor	wood-porch	Porch planks	Wood	Ridgeview_Road_House	Floor_PorchPlanks	0.5	Wood	786349
+floor	tiles-kitchen	Diamond tiles, brown	Tiles	Bleasdale_Farmhouse	Kitchen Tiles B	0.5	Concrete	68594E
+floor	tiles-brown	Small tiles, brown	Tiles	Nells_Diner	Kitchen Floor	0.5	Concrete	5B4037
+floor	tiles-checker	Checkered tiles, worn	Tiles	Grafton_Farmhouse	Bathroom Floor	0.508	Concrete	8B776C
+floor	tiles-marble	White marble tiles	Tiles	Prison	Floor_Tiles_03	0.143	Concrete	E2E1E0
+floor	tiles-blue	Blue stone tiles	Tiles	Prison	Floor_Tiles_02	0.143	Concrete	9D9E9D
+floor	tiles-grey	Grey stone tiles	Tiles	Prison	Floor_Tiles_01	0.148	Concrete	84837C
+floor	tiles-antislip	Ribbed tiles	Tiles	Prison	Floor_Tiles_Antiskid	0.143	Concrete	83807A
+floor	tiles-beige	Beige tiles	Tiles	Ridgeview_Road_House	In_Floor_Tiles	0.025	Concrete	998C7D
+floor	mosaic-brown	Mosaic, brown	Tiles	Brownstone_High_School	FloorMosaic_mtl	0.25	Concrete	766C5F
+floor	mosaic-red	Mosaic, red	Tiles	Brownstone_High_School	FloorMosaic_02_mtl	0.25	Concrete	8D7D75
+floor	mosaic-blue	Mosaic, blue	Tiles	Brownstone_High_School	FloorMosaic_03_mtl	0.25	Concrete	747776
+floor	tiles-grimy	Grimy tiles	Tiles	Sunny_Meadows	Asylum-2-Floor-Ceiling	0.153	Concrete	6F6960
+floor	lino-cross	Lino, crosses	Lino	Edgefield_Street_House	Floor Tiles	0.5	Vinyl	D0BDB2
+floor	lino-retro	Lino, brown pattern	Lino	Tanglewood_Street_House	LinoA	0.5	Vinyl	8F7850
+floor	lino-red	Lino, red	Lino	Nells_Diner	Dining Area Floor A	0.5	Vinyl	AA392A
+floor	lino-green	Lino, green	Lino	Prison	Floor_Linoleum_01	0.143	Vinyl	6B7361
+floor	carpet-light	Light carpet	Carpet	Edgefield_Street_House	Carpet 1	0.5	Carpet	B4AC9E
+floor	carpet-orange	Terracotta carpet	Carpet	Edgefield_Street_House	Carpet 2	0.5	Carpet	A46F55
+floor	carpet-purple	Grey-purple carpet	Carpet	Edgefield_Street_House	Carpet 3	0.5	Carpet	7B7C84
+floor	carpet-dark	Dark brown carpet	Carpet	Nells_Diner	Old Carpet A	0.5	Carpet	392A26
+floor	carpet-woven	Woven carpet	Carpet	Prison	Floor_Carpet	0.143	Carpet	A39482
+floor	concrete-smooth	Smooth concrete	Concrete	Ridgeview_Road_House	In_Floor_Garage	0.667	Concrete	878580
+floor	concrete-brown	Rough concrete	Concrete	Edgefield_Street_House	ConcreteWIL	0.5	Concrete	888074
+floor	concrete-dark	Dark concrete	Concrete	Tanglewood_Street_House	Concrete Floor A	0.5	Concrete	565552
+floor	grass	Grass	Outside	Ridgeview_Road_House	Floor_Grass	0.41	Grass	50562B
+floor	slabs-stone	Large flagstones	Outside	Bleasdale_Farmhouse	Bleasdale Exterior Tiles A	0.3	Concrete	62594E
+floor	slabs-patio	Patio tiles	Outside	Tanglewood_Street_House	Tanglewood Patio A	0.36	Concrete	7B7772
+floor	slabs-concrete	Concrete slabs	Outside	Ridgeview_Road_House	Floor_ConcretePlates	0.51	Concrete	7C776F
+floor	slabs-paving	Paving stones	Outside	Prison	Floor_Concrete_Tiles	0.143	Concrete	878683
+floor	gravel-paving	Fine gravel	Outside	Willow_Street_House	Garden Slab	0.36	Gravel	9C968A
+ceiling	plaster	White plaster	Ceiling		FlatenPopcornCellingA	0.5		E9E8E6
+ceiling	plaster-cream	Cream plaster	Ceiling	Tanglewood_Street_House	PopcornCellingA	0.5		CFCBC1
+ceiling	plaster-rough	Rough brown plaster	Ceiling	Edgefield_Street_House	BasementCelling	0.5		B69B7A
+ceiling	plaster-old	Old plaster	Ceiling	Grafton_Farmhouse	World Space Plaster	0.5		9D9784
+ceiling	office	Office tiles	Ceiling	Nells_Diner	Floating Ceiling	0.5		D0CFCD
+ceiling	school	School tiles, stained	Ceiling	Brownstone_High_School	CeilingTiles_mtl	0.25		A09F95
+ceiling	planks-light	Light planks	Ceiling	Ridgeview_Road_House	Roof_UnderPlanks	0.5		BCB099
+ceiling	planks-old	Old planks	Ceiling	Grafton_Farmhouse	Gable Attic Celling A	0.5		624E3D
+ceiling	concrete	Dark concrete	Ceiling	Prison	Concrete_02	0.26		6A6968
+roof	shingles	Blue-grey shingles	Roof	Tanglewood_Street_House	M_BackgroundHouses_Roof_TAN	0.488		97A7B0
+roof	slates	Grey slates	Roof	Edgefield_Street_House	Roof_HouseRoof	0.47		83827E
+roof	dark	Dark tiles	Roof	Bleasdale_Farmhouse	Roof Tiles A	0.5		3F403B
+roof	wood	Old wooden shingles	Roof	Grafton_Farmhouse	Gable Roof_A	0.5		4B4138
+roof	terracotta	Terracotta tiles	Roof	Willow_Street_House	RoofTilesTerracotta WIL	0.35		A56A49
+land	lawn	Lawn	Land	Tanglewood_Street_House	Grass World Space	0.5	Grass	4A4A32
+land	street	Street	Land	Tanglewood_Street_House	Concrete World Space 1	0.5	Concrete	4A4A32
+land	woods	Forest floor	Land	Edgefield_Street_House	EDG_Terrain	0.5	Grass	4A4A32
+land	asphalt	Asphalt	Land	Edgefield_Street_House	EDG_Road	0.5	Concrete	4A4A32
+land	dry	Dry grass	Land	Willow_Street_House	GrassSand World Space WIL	0.5	Grass	4A4A32
+land	hillroad	Road in the hills	Land	Willow_Street_House	Road World Space WIL	0.5	Concrete	4A4A32
+land	field	Farm soil	Land	Grafton_Farmhouse	Grafton Terrain	0.5	Grass	4A4A32
+land	sand	Desert sand	Land	Nells_Diner	Diner Terrain (Sandy)	0.5	Grass	4A4A32
+land	highway	Desert road	Land	Nells_Diner	Diner Road And Car Park	0.5	Concrete	4A4A32

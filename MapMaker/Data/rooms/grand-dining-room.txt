@@ -1,0 +1,22 @@
+room Grand dining room | group Dining | 7 x 5.5 | wall paper-red | floor wood-dark
+rectangle-large-rug-3 at 3.4 2.5 size 1.05
+dining-table-5 at 3.4 2.5
+candelabra on dining-table-5 -0.8 0
+candelabra on dining-table-5 0.8 0
+vase-10 on dining-table-5 0 0
+silver-tray on dining-table-5 0.3 -0.3
+side-cabinet-wide wall N 3.4
+teapot-2 on side-cabinet-wide -0.8 0
+fourteen-stacked-plates on side-cabinet-wide -0.4 0
+cake-stand on side-cabinet-wide 0.1 0
+ornamental-bowl on side-cabinet-wide 0.8 0
+painting-frame-2c wall N 3.4 height 1.45 size 0.6
+display-cupboard corner NW
+display-cupboard corner NE as d2
+eight-stacked-plates on d2 0 0 shelf 5
+sugarbowl on d2 0 0 shelf 4
+vase-1b corner SW
+vase-1b corner SE
+painting-frame-1a wall E 2.6 height 0.9 size 0.9
+drawing-frame-1c wall W 2.2
+drawing-frame-1d wall W 3.0

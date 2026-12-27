@@ -1,0 +1,20 @@
+room Dirty bedroom | group Bedroom | 4.5 x 4 | wall paper-old-red | floor wood-old | ceiling plaster-old
+single-bed-no-sheets corner NW
+single-mattresses-dirty on single-bed-no-sheets
+farmhouse-cushion-dirty at 1.7 2.7
+bedside-table-dirty beside single-bed-no-sheets right 0.1
+table-lamp-4 on bedside-table-dirty 0 0
+wardrobe-dirty-2 wall W 0.9
+clothes-bag-folded-dirty-2 wall W 1.8
+stool-dirty at 2.4 1.0 turn 20
+bottle-dirty-2 on stool-dirty
+bottle-dirty-2 at 2.0 0.7
+bottle-dirty-2 at 2.8 0.8
+food-can-open-2 at 1.8 1.4
+can-dirty at 2.9 1.6
+newspaper-dirty at 1.6 1.7
+dress wall N 2.3
+curtain-3 wall N 3.0
+mirror-frame-dirty wall S 3.0 height 1.1 size 0.8
+rolled-rug corner SE
+doll-short-hair-dirty-2 at 3.8 0.7 face NW

@@ -1,0 +1,17 @@
+room Country bedroom | group Bedroom | 5 x 4.5 | wall cream | floor wood
+rug-4 at 2.6 2.0
+bed wall N 2.6
+bedside-table-3 beside bed left 0.05 as b1
+bedside-table-3 beside bed right 0.05 as b2
+lamp-table on b1
+alarm-clock-2 on b2
+pouf-big before bed gap 0.05
+wardrobe-2 corner WS size 0.95
+dresser wall E 1.6
+dvd-set on dresser -0.25 0
+plant-2 on dresser 0.25 0
+toilet-table wall S 3.4
+picture-2-big above bed 0
+picture-frame-5 wall E 1.6 height 1.45 size 0.8
+t-shirt-folded-red on pouf-big 0.3 0
+clothes-basket corner EN

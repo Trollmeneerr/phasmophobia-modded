@@ -1,0 +1,18 @@
+room Restroom | group Diner | 4.5 x 4 | wall tiles-small | floor tiles-brown | ceiling office
+restroom-toilet wall N 0.8
+restroom-toilet wall N 1.9
+toilet-paper-dispenser-2 wall N 1.35
+urinal wall N 3
+urinal wall N 3.7
+sink-2 wall W 1.2
+sink-2 wall W 2
+mirror-4 wall W 1.2 height 1.3
+mirror-4 wall W 2 height 1.3
+paper-towel-dispenser wall S 1.2 height 1.2
+soap-dispenser-2 wall W 1.6
+dryer-2 wall E 1.6
+wash-hands-sign wall S 0.6 height 1.6
+cleaning-notice at 3.6 2.4
+bin-2 corner SE
+toilet-clutter-3 at 1.8 1.8
+lamp-4 ceiling 2.2 2

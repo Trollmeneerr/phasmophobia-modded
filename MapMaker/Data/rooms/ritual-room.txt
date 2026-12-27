@@ -1,0 +1,28 @@
+room Ritual room | group Other | 6 x 6 | wall wood-dark | floor wood-old | ceiling planks-old
+round-large-rug at 3 3 size 0.8
+candle-10 at 3 4.5
+candle-9 at 4.4 3.5
+candle-10 at 3.9 1.8
+candle-9 at 2.1 1.8
+candle-10 at 1.6 3.5
+extended-writing-desk wall N 3
+crystal-ball on extended-writing-desk 0 0.1
+tarot-card on extended-writing-desk -0.3 -0.2
+tarot-card-2 on extended-writing-desk -0.15 -0.2 turn 8
+tarot-card-3 on extended-writing-desk 0 -0.2
+ouija-book on extended-writing-desk 0.45 -0.1
+candelabra on extended-writing-desk -0.75 0.1
+old-mask wall N 4.4 height 1.5
+painting-frame-2c wall N 3 height 1 size 0.9
+half-cupboard-4 corner NW
+urn on half-cupboard-4 0 0 shelf 2
+candelabra-2 corner NE
+grandfather-clock corner WS
+arm-chair-green-dirty at 4.9 2.8 face W
+corner-table-dirty wall W 3
+head-bust on corner-table-dirty -0.2 0
+candle-7 on corner-table-dirty 0.1 0
+newspapers at 5.4 0.6
+notebook-open at 5 0.7
+framed-photo-portrait-dirty wall E 2
+framed-photo-portrait-10 wall W 2.2

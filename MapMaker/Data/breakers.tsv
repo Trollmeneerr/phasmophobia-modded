@@ -1,0 +1,4 @@
+id	name	group	pack	path	px	py	pz	rx	ry	rz	rw	w	h	d	midx	bottom	midz	front	stands	hangs	views	flags	shelves
+breaker-usual	Usual	Fuse boxes		---SYSTEMS---/House Fuse box/House fuse box	9.55	1.2289	8.334	0.000000	1.000000	0.000000	-0.000000	0.5103	0.8287	0.1254	0.017	-0.4575	0.0261	180	Wall	0	0		
+breaker-asylum	Asylum	Fuse boxes	Sunny_Meadows	---SYSTEMS---/_Fuse box and Spawns/Asylum Fuse box/Fuse_Box	25.6541	-0.3007	5.9689	0.000000	1.000000	0.000000	0.000000	0.7739	1.3095	0.1097	0	-0.6548	0	180	Wall	0	0		
+breaker-board	School and prison	Fuse boxes	Prison	---SYSTEMS---/Fuse Box/Distribution_Board_LOD0	-6.98	1.973	31.2586	-0.000000	1.000000	-0.000000	-0.000000	1.8435	2.4348	0.2417	0.0718	-0.164	-0.0975	180	Wall	0	0		

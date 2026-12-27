@@ -1,0 +1,27 @@
+room Modern kitchen | group Kitchen | 6 x 5 | wall paint-turquoise | floor lino-cross
+fridge corner NW
+kitchen-cabinet-4 beside fridge right
+oven beside kitchen-cabinet-4 right
+kitchen-cabinet-6 beside oven right
+kitchen-sink beside kitchen-cabinet-6 right
+kitchen-cabinet-5 beside kitchen-sink right
+wall-cabinet-2 wall N 1.38 height 1.5
+wall-cabinet-2 wall N 2.7 height 1.5
+wall-cabinet-2 wall N 4.5 height 1.5
+air-fryer on kitchen-cabinet-6 0 0.05
+knife-block-2 on kitchen-cabinet-4 -0.1 0.1
+wooden-spatula-one on kitchen-cabinet-4 0.1 -0.1
+coffee-maker on kitchen-cabinet-5 -0.12 0.05
+toaster-2 on kitchen-cabinet-5 0.15 0.05
+kitchen-island at 2.9 2.2
+fruit-bowl on kitchen-island 0.2 0.2
+wine-glass-two on kitchen-island -0.3 -0.2
+soy-sauce on kitchen-island -0.3 0.2
+bar-seat before kitchen-island front -0.3
+bar-seat before kitchen-island front 0.3
+bar-seat before kitchen-island right 0
+bathroom-bin corner EN
+fiddle-leaf-plant corner SE
+picture-frames-12 wall W 2.6
+picture-frames-3 wall E 2.4
+door-mat at 4.8 0.6

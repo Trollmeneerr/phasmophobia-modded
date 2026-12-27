@@ -1,0 +1,32 @@
+room Repair shop | group Garage | 10 x 8 | wall brick-white | floor concrete-dark
+car at 2.8 4 face S
+car-in at 5.6 4 face S
+tools-chest wall S 7.6
+toolbox-2 on tools-chest
+work-shop-bench wall N 1.4
+vice on work-shop-bench 0.6 0
+work-shop-shelf beside work-shop-bench right 0.1
+varnish on work-shop-shelf -0.6 0
+varnish-3 on work-shop-shelf -0.3 0
+varnish-4 on work-shop-shelf 0 0
+paint-tin-varnish on work-shop-shelf 0.45 0
+tool-cabinet-blue wall N 5
+tool-cabinet-blue beside tool-cabinet-blue right 0.05
+garage-shelves wall N 7.6
+box-5 on garage-shelves 0 0 shelf 2
+wheel corner EN
+wheel beside wheel right 0.05
+wheel-3 beside wheel right 0.05
+wheel-3 beside wheel-3 right 0.05
+barrel wall E 1.4
+barrel beside barrel right 0.05
+acetylene-cylinder wall W 6
+propane-tank-small wall W 5.6
+trolley wall W 4.9
+fire-extinguisher wall W 1
+garden-tools-holder wall W 1.9 height 0.9
+picture-2 wall N 5.4 height 1.6
+stop-sign wall E 4.4
+picture wall N 8.6
+fluorescent-light ceiling 3 4
+fluorescent-light ceiling 7.4 4

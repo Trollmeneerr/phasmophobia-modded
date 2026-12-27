@@ -1,0 +1,17 @@
+room Hobby room | group Hobby | 5 x 4.5 | wall brick | floor concrete
+sports-rug at 2.6 2.2 size 0.9
+treadmill corner NW
+gym-bench at 2.6 2.4 face S
+weight-barbell at 2.6 3.2
+dumbbell-rack wall N 2.0
+dumbbell-10lbs on dumbbell-rack 0.1 0
+kettle-bell-25lbs at 1.2 2.6
+kettle-bell-40lbs at 1.4 2.2
+exercise-ball corner NE
+yogamat at 4.2 2.9
+spin-bike wall W 1.4
+easel-open corner SE
+art-stool at 4.2 1.1
+picture-frame-wall wall N 3.2
+clock wall E 2.4
+water-bottle at 3.2 2.0

@@ -1,0 +1,31 @@
+house House with a basement | Somebody should have a look at the boiler
+outside woodroad
+shell brick
+roof hip slates
+room Hall | 5 x 6.5 | at 8 9 | wall paint-blush | floor wood
+coat-rack corner SW
+framed-photo-landscape-6 wall E 5.0
+put Country living room at 13 9
+put Country kitchen at 13 14
+hide-tray-trolley wall W 3
+put Country bedroom at 8 15.5
+hide-wardrobe wall E 3
+put Country bathroom at 8 6 turn 180
+floor basement
+room Cellar | 5 x 6.5 | at 8 9 | wall brick | floor concrete
+large-crate-two-closed corner NW
+bucket-3 at 0.5 1.4
+put Boiler room at 13 9 turn 180
+hide-locker wall S 1.4
+put Wine cellar at 13 14
+hide-old-fridge wall E 1
+stairs turn 11.1 12 N mirror
+floor ground
+door 8 10
+door 13 10
+door 9.45 15.5
+door 9.2 9
+door 13 14.75
+floor basement
+door 13 10.15
+door 15 14

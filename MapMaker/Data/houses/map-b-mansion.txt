@@ -1,0 +1,123 @@
+house Haunted mansion | A grand house in a ring round its library; the east side was given up long ago
+outside forest
+shell brick-old
+roof hip slates
+put Mansion hall at 9 8 name Grand hall
+put Library at 19 8.5
+hide-filing-cabinets-2 wall S 2.0
+put Study at 21 15.5
+hide-locker-rusty wall S 1.4
+room Dining hall | 8 x 6 | at 11 15 | wall paper-red | floor wood-dark
+rectangle-large-rug-3 at 4 3
+dining-table-5 at 4 3
+candelabra on dining-table-5 -0.8 0
+candelabra on dining-table-5 0.8 0
+vase-10 on dining-table-5 0 0
+dresser-2 wall N 3.5
+vase-11 corner NW
+vase-1b corner NE
+side-cabinet wall W 3.4
+small-clock on side-cabinet
+painting-frame-2g wall W 3.4
+painting-frame-1b wall E 4
+framed-photo-landscape-7 wall S 5.6
+framed-photo-landscape-4 wall S 6.4
+corner-table-2 wall S 6
+desk-lamp-3 on corner-table-2
+room Old kitchen | 5 x 6 | at 14 21 | wall plaster-old | floor tiles-checker
+kitchen-7 wall W 4.9
+kitchen-sink-2 beside kitchen-7 left
+kitchen-2 beside kitchen-sink-2 left
+oven-2 beside kitchen-2 left 0.03
+clay-jug-3 on kitchen-2
+old-fridge-dirty corner NE
+dried-garlic wall N 1.2
+dried-chilli wall N 1.6
+dried-sausage-string wall N 2.0
+framed-photo-landscape-3 wall N 2.8
+table-1a at 3 3.4 face E
+stool-2 before table-1a N
+stool-2 before table-1a S
+bowl-2 on table-1a 0.3 0
+creamer-pitcher on table-1a 0 0.1
+candle-6 on table-1a -0.4 0
+bucket-3 at 4.6 0.5
+lamp ceiling 2.6 3
+hide-old-fridge wall E 1.4
+room Washroom | 3 x 5 | at 11 21 | wall tiles | floor wood
+bath-4 corner NW
+bathroom-sink-5 wall E 3.2
+mirror-frame-2 wall E 3.2 height 1.3 size 0.7
+towel-hanger wall W 1.8
+bath-mat-3 at 1.4 2.2 size 0.6
+stool-3 at 2.6 4.6
+towel-5 on stool-3
+soap-pink on bathroom-sink-5 0.35 0
+lamp ceiling 1.5 2.5
+room Servants' passage | 2 x 12 | at 19 15.5 | wall plaster-old | floor wood
+runner-rug-dirty at 1 6 face E
+framed-photo-portrait-2 wall E 3.2
+framed-photo-portrait-5 wall E 4 height 1.4
+framed-photo-portrait-10 wall W 5
+framed-photo-portrait-11 wall W 5.8
+coat-rack corner WN
+room Dark corridor | 2 x 14 | at 28 8.5 | wall plaster-bare | floor slabs-stone | ceiling planks-old
+runner-rug-dirty at 1 6 face E
+corner-table-dirty wall E 7
+table-lamp-5 on corner-table-dirty
+framed-photo-portrait-dirty wall E 8
+framed-photo-portrait-dirty-3 wall W 2.6
+painting-frame-1f-dirty wall W 9
+painting-frame-2e-dirty wall E 5.6
+rolled-rug corner EN
+grandfather-clock wall W 7
+put Doll room at 30 17.5 turn 90
+put Forsaken living room at 30 10.5 turn 90
+put Ritual room at 22 20 name Seance room
+room Master bedroom | 6 x 6 | at 9 2 | wall paper-red | floor wood
+round-large-rug at 3.2 2.8 size 0.75
+bed-7 wall W 3.2 size 1.1
+bedside-table-5 wall W 4.4
+desk-lamp-3 on bedside-table-5
+bedside-table-dirty wall W 2
+candle-3 on bedside-table-dirty
+wardrobe-3 wall S 2.6
+wardrobe-4 beside wardrobe-3 left 0.02
+dressing-table-2 wall E 3.4
+stool-3 before dressing-table-2 gap 0.1
+arm-chair-b-leather corner SE turn -20
+framed-photo-portrait-9 wall E 4.6
+framed-photo-portrait-6 wall S 4.4
+room Cellar | 4 x 5 | at 15 3 | wall brick | floor concrete
+crate-4 corner SW
+pack-2 corner SE
+pack-5 beside pack-2 right 0.1
+lumber-2 wall E 2.4
+gas-canister at 3.4 4.3
+bucket-3 at 3.3 3.8
+chest at 1.8 0.6
+broom-2 wall W 2
+lamp ceiling 2 2.5
+door 9 11.5
+door 12.4 15
+door 19 10.1
+door 13 8
+door 15.65 8
+door 24.9 15.5
+door 24.7 20
+door 28 21.2
+door 28 13.2
+door 30 12.3
+door 30 19.2
+door 19 17
+door 21 16.9
+door 19 23.4
+door 16.8 21
+door 12 21
+breaker 18.9 6.7
+closet 9 9.4
+closet 23 8.5
+closet 11 16.1
+closet 32.4 10.5
+closet 26.6 26
+closet 20 27.5

@@ -1,0 +1,17 @@
+room Visiting room | group Prison | 7 x 5 | wall paint-office | floor tiles-grey | ceiling concrete
+table-8 at 3.0 2.4
+chair-5 before table-8 N
+chair-5 before table-8 S
+table-8 at 5.2 2.4
+chair-5 before table-8 N -0.4
+chair-5 before table-8 N 0.4
+chair-5 before table-8 S
+phone on table-8
+sign-no-contact wall N 3.5 height 1.5
+sign-guest-hall wall N 1.6 height 1.1
+bench-2 wall N 5.2
+vending-machine wall W 2.6
+vending-machine-2 beside vending-machine left
+sign-restricted-area wall E 2.5 height 1.6
+speaker-2 wall S 1.2 height 2
+garbage-bin corner SW

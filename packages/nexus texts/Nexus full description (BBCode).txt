@@ -1,0 +1,83 @@
+[center][size=6][b]Phasmophobia Modded[/b][/size]
+[size=4]Your own maps, new ghosts and your own server, in one package[/size][/center]
+
+Unzip, drag the files into your game folder and start the launcher. Play alone, or with your friends on a server you run yourselves. The normal game stays one button away.
+
+Version 0.9.1-beta, for Phasmophobia [b]0.21.1.0[/b]. It is a beta: expect some bugs.
+
+[b][color=#F6B610]Warning:[/color][/b] Ghost Hunting Song makes the lights [b]flash[/b] during hunts. If you're sensitive to flashing lights, set [b]Lights during a hunt[/b] to [b]Calm[/b] or [b]Off[/b] before you play (Mod Manager > Settings).
+
+
+[size=5][b]What's in it[/b][/size]
+[list]
+[*][b]Map Maker:[/b] build your own house with rooms, doors, windows and furniture from the game's own maps, then hunt ghosts in it
+[*][b]Custom Ghosts:[/b] three new ghost types (Hundun, Jibakurei and Dybbuk), each with its own evidence and journal page
+[*][b]Custom Cassettes:[/b] your own songs on tapes, on maps with a cassette player
+[*][b]Ghost Hunting Song:[/b] the ghost plays a song while it hunts, and the lights move with it
+[*][b]Phasmophobia QOL:[/b] Ghost Book Order, Ghost Walking Fix, Prestige Button Hider, Realistic Sound and Faster Cameras
+[*][b]Smoother Multiplayer:[/b] less work for your PC when you play with others
+[*][b]Private Server[/b], [b]Mod Manager[/b] and [b]Offline Bypass:[/b] play on your own server, switch mods on and off in your journal, and keep modded games off the official servers
+[/list]
+No songs are included: put your own .mp3 files in [i]UserData/CustomCassettes[/i].
+
+
+[size=5][b]Included maps[/b][/size]
+[list]
+[*][b]OliveTown StreetHouse[/b]
+[*][b]Maxstreet House[/b]
+[/list]
+These two are fully handmade by me.
+
+[b]Please note:[/b] the other ready-made maps are made with AI and are kind of bad. Start with my two.
+
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*]Phasmophobia on Steam, version 0.21.1.0. A game update can break the mods
+[*][url=https://aka.ms/dotnet/6.0/dotnet-runtime-win-x64.exe].NET 6 runtime[/url]
+[*]MelonLoader 0.7.2 is already in the download
+[/list]
+
+[size=5][b]Installation[/b][/size]
+[list=1]
+[*]Close the game
+[*]Unzip the download
+[*]In Steam, right-click Phasmophobia > Manage > Browse local files
+[*]Drag everything from the zip into that folder (the one with Phasmophobia.exe)
+[*]Start [b]Phasmophobia Modded.exe[/b] and click [b]Play[/b]
+[/list]
+The first start is slow (several minutes) and needs internet, because MelonLoader prepares its files.
+
+[size=5][b]The launcher[/b][/size]
+[list]
+[*]The server address at the top. Leave it empty to play alone
+[*]A switch for each mod
+[*]Themes: Phasmophobia, Blender and Blue
+[*]Updates: paste the update address that I give you under Settings, then use [b]Update[/b]
+[*][b]Play without mods:[/b] starts the normal game
+[/list]
+
+[size=5][b]Official online games[/b][/size]
+While the mods are on, the game [b]can't reach the official servers[/b], also when you start it from Steam. To play official games again, click [b]Play without mods[/b] in the launcher.
+
+The mods use their own save. It starts as a copy of yours, and after that the two stay separate.
+
+
+[size=5][b]How to play with friends[/b][/size]
+[list=1]
+[*]One of you hosts a server. Download [b]Phasmophobia Modded Server[/b] (separate file, Windows and Linux) and follow the short guide in it
+[*]The server window shows the address. For friends outside your home, open TCP and UDP port 16311 in your router and give them your public address
+[*]Everyone installs the same version of this package, on the same game version, and switches the same mods on
+[*]Everyone types the same server address in the launcher and clicks [b]Play[/b]
+[*]In the game, click [b]Multiplayer[/b]. One player creates a lobby and the others join it
+[/list]
+There is no password: anyone who has the address can join and upload maps, so only share it with people you trust. Every player needs to own the game on Steam. Voice chat on your own server is new; if you can't hear each other, use a Discord call.
+
+
+[size=5][b]Removing it[/b][/size]
+In the game folder, delete [i]version.dll[/i] (or [i]version.dll.off[/i]), [i]Phasmophobia Modded.exe[/i], [i]Manual.html[/i], [i]README - Phasmophobia Modded.txt[/i], [i]game-version.txt[/i] and the folders [i]MelonLoader[/i], [i]Mods[/i], [i]Plugins[/i] and [i]UserLibs[/i]. [i]UserData[/i] has your maps and [i]ModdedSave[/i] your modded progress: keep or delete those yourself.
+
+[size=5][b]Found a problem?[/b][/size]
+Post it in the comments with your [i]MelonLoader/Latest.log[/i] file and what you were doing. The log can show your server address and player name, so look through it first.
+
+Mods aren't supported by the developers of the game. Using them is at your own risk.

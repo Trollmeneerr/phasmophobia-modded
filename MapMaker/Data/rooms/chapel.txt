@@ -1,0 +1,26 @@
+room Chapel | group Other | 8 x 10 | wall panel | floor wood-dark
+runner-rug at 4 4.8 face E size 0.9
+chapel-crucifix wall N 4 size 0.65
+church-pew at 2 6.6 face N size 0.8 as p1
+church-pew at 6 6.6 face N size 0.8
+church-pew at 2 5 face N size 0.8
+church-pew at 6 5 face N size 0.8
+church-pew at 2 3.4 face N size 0.8
+church-pew at 6 3.4 face N size 0.8
+teacher-tribune at 5.6 8.4
+ouija-book on teacher-tribune
+candelabra-2 at 2.4 9.2
+candelabra-2 at 5.6 9.4
+candle-10 at 2.9 9.3
+candle-11 at 3.05 9.1
+candle-12 at 5.1 9.2
+candle-13 at 4.95 9.35
+candle-9 at 3.1 8.8
+picture-frame-9 wall W 7.6
+poster-5 wall S 6.4
+side-cabinet corner EN
+candelabra on side-cabinet 0.25 0
+bowl-2 on side-cabinet -0.42 0
+book-159 at 6.3 2.4
+lamp ceiling 4 7
+lamp ceiling 4 3

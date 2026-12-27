@@ -1,0 +1,17 @@
+room Country living room | group Living | 6 x 5 | wall white | floor wood
+carpet at 2.9 2.7
+sofa-2 wall S 3.0
+coffee-table-3 before sofa-2 gap 0.4
+magazine-3 on coffee-table-3 0.1 0
+cup-4 on coffee-table-3 -0.2 0.1
+armchair-4 at 5.2 2.8 face W
+fireplace-single wall N 3.0 size 0.9
+picture-1-big wall N 1.2 height 1.55
+picture-2-big wall N 4.7
+hallway-dresser wall W 2.4
+lamp-table on hallway-dresser -0.25 0
+photo-frame on hallway-dresser 0.2 0
+floor-lamp-2 corner SE
+plant-2 corner NE
+piano corner NW
+picture-collage wall W 3.8 height 1.5

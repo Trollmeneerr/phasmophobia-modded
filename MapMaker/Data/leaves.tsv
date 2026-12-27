@@ -1,0 +1,239 @@
+id	kind	hinge	part	px	py	pz	x0	y0	z0	x1	y1	z1
+kitchen-cabinet-3	lend-door	w	Door 1 EDG	-0.299	0.487	-0.268	-0.301	0.124	-0.317	0.281	0.85	-0.266
+hallway-dresser	lend-drawer		Drawer_C	-0	0.639	-0.224	-0.399	0.553	-0.237	0.399	0.725	0.176
+stackable-box-3-lid	lid		Stackable Lid 1	-0	0.376	-0	-0.241	0.352	-0.397	0.241	0.4	0.397
+stackable-box-3-lid-2	lid		Stackable Lid 1	0	0.282	0	-0.338	0.264	-0.205	0.338	0.3	0.205
+kitchen-counters	works		Cupboard-b-L	-1.338	0.11	0.641	-1.338	0.11	0.641	-1.294	0.88	0.821
+kitchen-counters	works		Cupboard-a-L	-1.338	0.11	-0.749	-1.338	0.11	-0.749	-1.294	0.73	-0.469
+kitchen-counters	works		Cupboard-c-R	-1.338	0.11	0.231	-1.339	0.11	-0.109	-1.295	0.73	0.231
+kitchen-counters	works		Cupboard-c-L	-1.338	0.11	-0.459	-1.339	0.11	-0.459	-1.294	0.73	-0.119
+kitchen-counters	works		Cupboard-a-L	-1.148	0.11	0.822	-1.148	0.11	0.778	-0.868	0.73	0.822
+kitchen-counters	works		Cupboard-d-R	-0.668	0.11	0.823	-0.848	0.11	0.779	-0.668	0.73	0.823
+kitchen-counters	works		Cupboard-a-L	-0.648	0.11	0.822	-0.648	0.11	0.778	-0.302	0.73	0.822
+kitchen-counters	works		Cupboard-a-L	0.648	0.11	0.822	0.648	0.11	0.778	0.928	0.73	0.822
+kitchen-counters	works		Cupboard-a-R	1.232	0.11	0.822	0.952	0.11	0.778	1.232	0.73	0.823
+kitchen-counters	works		Cupboard-b-L	1.242	0.11	0.822	1.242	0.11	0.778	1.422	0.88	0.822
+kitchen-counters	works		Cupboard-a-L	1.422	0.11	0.632	1.378	0.11	0.352	1.422	0.73	0.632
+kitchen-counters	works		Cupboard-d-R	1.423	0.11	0.152	1.379	0.11	0.152	1.423	0.73	0.332
+kitchen-counters	works		Cupboard-a-L	1.422	0.11	-0.268	1.379	0.11	-0.548	1.423	0.73	-0.268
+kitchen-counters	works		Cupboard-b-L	1.423	0.11	-0.558	1.378	0.11	-0.738	1.423	0.88	-0.558
+kitchen-counters	works		Cupboard-a-L	1.233	0.11	-0.738	0.953	0.11	-0.738	1.233	0.73	-0.694
+kitchen-counters	works		Cupboard-a-L	0.933	0.11	-0.738	0.653	0.11	-0.738	0.933	0.73	-0.694
+kitchen-counters	works		Cupboard-a-R	0.353	0.11	-0.739	0.353	0.11	-0.739	0.633	0.73	-0.695
+cabinet-2-cupboards-0-5m	works		Cupboard-a-L	0.24	0.11	0.967	-0.04	0.11	0.967	0.24	0.73	1.011
+cabinet-2-cupboards-0-5m	works		Cupboard-d-R	-0.24	0.11	0.967	-0.24	0.11	0.966	-0.06	0.73	1.011
+cabinet-3-cupboards-sink-1-0m	works		Cupboard-a-L	0.494	0.11	0.991	0.213	0.11	0.991	0.493	0.73	1.035
+cabinet-3-cupboards-sink-1-0m	works		Cupboard-c-R	-0.486	0.11	0.991	-0.486	0.11	0.99	-0.146	0.73	1.034
+cabinet-3-cupboards-sink-1-0m	works		Cupboard-c-L	0.204	0.11	0.991	-0.136	0.11	0.99	0.204	0.73	1.035
+mini-fridge	works		Door	0.237	0.297	-0.258	-0.26	0.036	-0.297	0.26	0.557	-0.123
+old-fridge	works		FridgeDoor2	0.26	0	-0.301	-0.278	0.046	-0.322	0.282	1.455	-0.155
+old-fridge	works		FridgeDoor1	0.26	0	-0.301	-0.278	1.095	-0.322	0.282	1.455	-0.256
+toilet	works		Lid	0	0.427	0.187	-0.161	0.421	-0.222	0.161	0.464	0.192
+bake-oven-2	works		OvenDoor	0.384	1.467	-0.694	-0.433	1.296	-0.758	0.401	1.643	-0.678
+bake-oven-2	works		OvenDoor	0.384	0.579	-0.694	-0.433	0.407	-0.758	0.401	0.755	-0.678
+bake-oven	works		OvenDoor	0.384	1.467	-0.694	-0.433	1.296	-0.758	0.401	1.643	-0.678
+washing-machine-4	works		Washer_Door	0.48	1.38	-0.723	-0.436	0.938	-0.739	0.492	1.821	-0.666
+trolley-4	drawer		Drawer	0.002	0.817	0.234	-0.304	0.756	-0.219	0.309	0.878	0.272
+trolley-4	drawer		Drawer	0.002	0.68	0.234	-0.304	0.618	-0.219	0.309	0.741	0.272
+trolley-4	drawer		Drawer	0.002	0.536	0.234	-0.304	0.475	-0.219	0.309	0.597	0.272
+trolley-4	drawer		Drawer	0.002	0.398	0.234	-0.304	0.337	-0.219	0.309	0.46	0.272
+trolley-3	drawer		Drawer	-0.405	0.778	0.277	-0.595	0.71	-0.254	-0.214	0.846	0.28
+dog-crate	works		Dog Crate Door A LOD0	0.33	0.37	0.257	0.321	0.094	-0.241	0.354	0.638	0.266
+dog-crate	works		Dog Crate Door B LOD0	-0.26	0.37	-0.527	-0.268	0.094	-0.553	0.239	0.639	-0.519
+storage-trunk	lid		TrunkLid	0	0.564	0.32	-0.507	0.466	-0.318	0.508	0.64	0.326
+stackable-box-2-lid-dirty	lid		Stackable Lid 1	0	0.376	0	-0.241	0.352	-0.397	0.241	0.4	0.397
+stackable-box-2-lid-dirty-2	lid		Stackable Lid 1	0	0.472	0	-0.499	0.442	-0.302	0.499	0.503	0.302
+stackable-box-1-lid	lid		Stackable Lid 1	0	0.312	0	-0.33	0.292	-0.2	0.33	0.332	0.2
+stackable-box-1-lid-dirty	lid		Stackable Lid 1	0	0.376	0	-0.241	0.352	-0.397	0.241	0.4	0.397
+stackable-box-1-lid-dirty-2	lid		Stackable Lid 1	0	0.376	0	-0.397	0.352	-0.241	0.397	0.4	0.241
+stackable-box-3-lid-dirty	lid		Stackable Lid 1	0	0.376	0	-0.241	0.352	-0.397	0.241	0.4	0.397
+kitchen-cabinet-6	drawer		Drawer 1 EDG	-0.01	0.659	-0.088	-0.3	0.586	-0.317	0.28	0.728	0.141
+kitchen-cabinet-6	drawer		Drawer 1 EDG	-0.01	0.783	-0.088	-0.3	0.71	-0.317	0.28	0.852	0.141
+kitchen-cabinet-6	drawer		Drawer 1 EDG	-0.01	0.535	-0.088	-0.3	0.462	-0.317	0.28	0.604	0.141
+kitchen-cabinet-6	drawer		Drawer 2 EDG	-0.01	0.284	-0.088	-0.3	0.124	-0.317	0.28	0.481	0.141
+kitchen-cabinet-4	works		Door 2 EDG	-0.299	0.487	-0.268	-0.301	0.124	-0.317	0.281	0.73	-0.266
+kitchen-cabinet-4	drawer		Drawer 1 EDG	-0.009	0.784	-0.088	-0.299	0.711	-0.317	0.281	0.853	0.14
+kitchen-cabinet-5	works		Door 2 EDG	-0.299	0.487	-0.268	-0.301	0.124	-0.317	0.281	0.73	-0.266
+kitchen-cabinet-5	drawer		Drawer 1 EDG	-0.009	0.784	-0.088	-0.299	0.711	-0.317	0.281	0.853	0.14
+kitchen-cabinet-3	works		Door 1 EDG	-0.299	0.487	-0.268	-0.301	0.124	-0.317	0.281	0.85	-0.266
+kitchen-cabinet	door	w	Door 1 EDG	-0.299	0.487	-0.268	-0.301	0.124	-0.317	0.281	0.85	-0.266
+wall-cabinet-3	works		Door 3 EDG	-0.272	0.55	-0.122	-0.272	0.02	-0.171	0.275	1.08	-0.12
+wall-cabinet-2	works		Door 4 EDG	-0.301	0.346	-0.08	-0.301	0.02	-0.129	0.283	0.672	-0.078
+wall-cabinet	door	w	Door 3 EDG	-0.353	0.55	-0.122	-0.354	0.02	-0.171	0.23	1.08	-0.12
+wall-cabinet-5	works		Door 3 EDG	0.21	0.55	-0.079	0.209	0.02	-0.128	0.794	1.08	-0.077
+desk	drawer		Drawer_L_mesh	-0.525	0.608	-0.34	-0.687	0.528	-0.343	-0.363	0.689	0.162
+desk	drawer		Drawer_L_mesh001	0.525	0.608	-0.34	0.363	0.528	-0.343	0.687	0.689	0.162
+toilet-table	works		Drawer	-0	0.676	-0.205	-0.319	0.628	-0.225	0.319	0.723	0.166
+dresser	works		DrawerA	0	0.602	-0.247	-0.373	0.513	-0.25	0.373	0.69	0.209
+dresser	works		DrawerB	0	0.404	-0.247	-0.373	0.315	-0.25	0.373	0.492	0.209
+dresser	works		DrawerC	0	0.206	-0.247	-0.373	0.084	-0.25	0.373	0.294	0.209
+dining-cupboard	works		DoorUp_L	-0.677	1.306	-0.187	-0.638	0.831	-0.161	-0.038	1.783	-0.156
+dining-cupboard	works		DoorUp_R	0.677	1.306	-0.187	0.037	0.831	-0.161	0.637	1.783	-0.156
+hallway-dresser	works		Drawer_A	-0.206	0.84	-0.216	-0.399	0.754	-0.23	-0.013	0.926	0.184
+hallway-dresser	works		Drawer_B	0.206	0.84	-0.216	0.013	0.754	-0.23	0.398	0.926	0.184
+hallway-dresser	works		Drawer_C	-0	0.639	-0.224	-0.399	0.553	-0.237	0.399	0.725	0.176
+kitchen-set-4	door	w	Door_L	-0.287	0.48	-0.247	-0.295	0.115	-0.283	-0.001	0.845	-0.236
+kitchen-set-4	door	e	Door_R	0.287	0.48	-0.247	0.001	0.115	-0.283	0.295	0.845	-0.236
+kitchen-set-2	works		Door	0.187	0.48	-0.247	-0.195	0.115	-0.283	0.195	0.845	-0.236
+kitchen-set	works		Door_L	-0.287	0.48	-0.247	-0.295	0.115	-0.283	-0.001	0.845	-0.236
+kitchen-set	works		Door_R	0.287	0.48	-0.247	0.001	0.115	-0.283	0.295	0.845	-0.236
+kitchen-set-5	works		Door_L	-0.287	0.35	-0.137	-0.295	0.005	-0.172	-0.001	0.695	-0.125
+kitchen-set-5	works		Door_R	0.287	0.35	-0.137	0.001	0.005	-0.172	0.295	0.695	-0.125
+bathroom-sink-3	works		Door_L	-0.412	0.1	-0.2	-0.061	0.064	-0.296	0.058	0.552	-0.185
+archive-drawers	drawer		DrawerA	0	0.691	0.031	-0.2	0.682	-0.231	0.2	0.982	0.206
+archive-drawers	drawer		DrawerB	0	0.389	0.031	-0.2	0.38	-0.231	0.2	0.68	0.206
+archive-drawers	drawer		DrawerC	-0	0.087	0.031	-0.2	0.078	-0.231	0.2	0.378	0.206
+dressing-table-2	drawer		DrawerL	-0.391	0.631	-0.024	-0.515	0.523	-0.248	-0.266	0.738	0.2
+dressing-table-2	drawer		DrawerR	0.391	0.631	-0.024	0.266	0.523	-0.248	0.515	0.738	0.2
+dressing-table-2	drawer		Middle_draw	-0.002	0.683	-0.136	-0.247	0.628	-0.248	0.243	0.738	0.2
+bookcase-2	door	w	BookcaseDoorL	-0.446	-0	-0.178	-0.446	0.199	-0.211	-0	0.9	-0.156
+bookcase-2	door	e	BookcaseDoorR	0.446	-0	-0.178	0	0.199	-0.211	0.446	0.9	-0.156
+wardrobe-table	drawer		Drawer1	-0	0.544	-0.243	-0.539	0.456	-0.422	0.539	0.699	-0.065
+wardrobe-table	drawer		Drawer2	0	0.342	-0.243	-0.538	0.187	-0.422	0.538	0.43	-0.065
+display-cupboard	works		Display Cabinet Door Glass L	-0.468	1.003	-0.179	-0.468	0.956	-0.206	0	1.949	-0.161
+display-cupboard	works		Display Cabinet Door Glass R	0.468	1	-0.179	0	0.956	-0.206	0.468	1.95	-0.161
+display-cupboard	works		Display Cabinet Door L	-0.468	-0	-0.179	-0.468	0.132	-0.206	-0	0.756	-0.161
+display-cupboard	works		Display Cabinet Door R	0.468	-0	-0.179	0	0.132	-0.206	0.468	0.756	-0.161
+display-cupboard	drawer		Drawer	-0.419	0.643	-0.161	-0.467	0.756	-0.211	0.468	0.931	0.146
+display-cupboard-dirty-2	door	e	Display Cabinet Door Glass R	0.538	1.151	0.03	0	1.1	-0.002	0.538	2.243	0.05
+display-cupboard-dirty-2	drawer		Drawer	-0.482	0.74	0.05	-0.537	0.869	-0.007	0.539	1.071	0.403
+display-cupboard-dirty-2	door	w	Display Cabinet Door L	-0.538	-0	0.03	-0.538	0.152	-0.002	-0	0.869	0.05
+dresser-2	works		DresserDoor_L	-1.069	0	-0.198	-1.069	0.195	-0.232	-0.573	0.929	-0.175
+dresser-2	works		DresserDoor_CL	-0.497	0	-0.198	-0.497	0.195	-0.232	-0.001	0.929	-0.175
+dresser-2	works		DresserDoor_CR	0.497	-0.002	-0.198	0.001	0.193	-0.232	0.497	0.927	-0.175
+dresser-2	works		DresserDoor_R	1.068	-0.001	-0.197	0.572	0.193	-0.232	1.068	0.928	-0.174
+dresser-dirty	works		DresserDoor_R	1.128	-0.002	-0.208	0.604	0.204	-0.245	1.128	0.98	-0.184
+half-cupboard-3	works		Display Cabinet Door Glass L	-0.234	1.003	-0.267	-0.234	0.956	-0.294	0.234	1.949	-0.249
+half-cupboard-3	works		Display Cabinet Door L	-0.234	0	-0.267	-0.234	0.133	-0.294	0.234	0.756	-0.249
+half-cupboard-3	drawer		Drawer_LOD0	0	0.847	-0.016	-0.234	0.759	-0.301	0.234	0.935	0.269
+half-cupboard	works		Display Cabinet Door Glass L	-0.234	1.003	-0.267	-0.234	0.956	-0.294	0.234	1.949	-0.249
+half-cupboard	works		Display Cabinet Door L	-0.234	0	-0.267	-0.234	0.133	-0.294	0.234	0.756	-0.249
+half-cupboard	drawer		Drawer_LOD0	0	0.847	-0.016	-0.234	0.759	-0.301	0.234	0.935	0.269
+half-cupboard-2	works		Display Cabinet Door Glass L	-0.234	1.003	-0.267	-0.234	0.956	-0.294	0.234	1.949	-0.249
+half-cupboard-2	works		Display Cabinet Door L	-0.234	0	-0.267	-0.234	0.133	-0.294	0.234	0.756	-0.249
+half-cupboard-2	drawer		Drawer_LOD0	0	0.847	-0.016	-0.234	0.759	-0.301	0.234	0.935	0.269
+wardrobe-4	door	e	WardrobeDoor	0.356	1.112	-0.365	-0.356	0.167	-0.428	0.356	2.057	-0.365
+stackable-box-1-lid-2	lid		Stackable Lid 1	0	0.376	0	-0.241	0.352	-0.352	0.241	0.4	0.352
+side-cabinet-wide-dirty-2	door	w	Door1	-1.125	0.501	-0.216	-1.129	0.1	-0.248	-0.582	0.901	-0.2
+side-cabinet-wide-dirty	door	w	Door1	-1.125	0.501	-0.216	-1.129	0.1	-0.248	-0.582	0.901	-0.2
+side-cabinet-wide-dirty	door	w	Door1	0.041	0.501	-0.216	0.036	0.1	-0.248	0.583	0.901	-0.2
+side-cabinet-wide-dirty	door	e	Door2	1.125	0.501	-0.216	0.582	0.1	-0.248	1.129	0.901	-0.2
+side-cabinet-wide-dirty	door	e	Door2	-0.04	0.501	-0.216	-0.583	0.1	-0.248	-0.036	0.901	-0.2
+side-cabinet-wide-dirty-3	door	w	Door1	-1.125	0.501	-0.216	-1.129	0.1	-0.248	-0.582	0.901	-0.2
+side-cabinet-wide-dirty-3	door	e	Door2	1.125	0.501	-0.216	0.582	0.1	-0.248	1.129	0.901	-0.2
+side-cabinet-wide-dirty-3	door	e	Door2	-0.04	0.501	-0.216	-0.583	0.1	-0.248	-0.036	0.901	-0.2
+side-cabinet-wide	door	w	Door1	0.041	0.501	-0.216	0.036	0.1	-0.248	0.583	0.901	-0.2
+side-cabinet-wide	door	e	Door1	1.125	0.501	-0.216	0.582	0.1	-0.248	1.129	0.901	-0.2
+side-cabinet-wide	door	e	Door2	-0.04	0.501	-0.216	-0.582	0.1	-0.248	-0.036	0.901	-0.2
+side-cabinet-wide	door	w	Door2	-1.125	0.501	-0.216	-1.129	0.1	-0.248	-0.582	0.901	-0.2
+kitchen-5	drawer		Drawer	0	0.763	0.003	-0.19	0.686	-0.274	0.19	0.84	0.28
+kitchen-5	door	e	Kitchen Unit Door Small	0.191	0.408	-0.242	-0.189	0.12	-0.275	0.194	0.696	-0.238
+kitchen-7	works		Kitchen Unit Door R	0.494	0.48	-0.242	0.203	0.12	-0.275	0.497	0.84	-0.238
+kitchen-7	works		Kitchen Unit Door L	-0.089	0.48	-0.242	-0.092	0.12	-0.275	0.202	0.84	-0.238
+kitchen-3	door	e	Kitchen Unit Door Large	0.192	0.48	-0.242	-0.189	0.12	-0.275	0.195	0.84	-0.238
+kitchen-4	works		Kitchen Unit Door R	0.291	0.48	-0.242	0	0.12	-0.275	0.294	0.84	-0.238
+kitchen-4	works		Kitchen Unit Door L	-0.292	0.48	-0.242	-0.295	0.12	-0.275	-0.001	0.84	-0.238
+kitchen-2	works		Kitchen Unit Door R	0.485	0.48	-0.242	0.194	0.12	-0.275	0.488	0.84	-0.238
+kitchen-2	works		Kitchen Unit Door L	-0.098	0.48	-0.242	-0.101	0.12	-0.275	0.193	0.84	-0.238
+kitchen-2	drawer		Drawer	-0.3	0.763	0.003	-0.49	0.686	-0.274	-0.11	0.84	0.28
+kitchen-2	door	e	Kitchen Unit Door Small	-0.105	0.408	-0.242	-0.485	0.12	-0.275	-0.102	0.696	-0.238
+kitchen-sink-2	door	e	Door1	0.493	0.48	-0.242	0.202	0.12	-0.275	0.496	0.84	-0.238
+kitchen-sink-2	door	w	Door2	-0.09	0.48	-0.242	-0.093	0.12	-0.275	0.201	0.84	-0.238
+kitchen-sink-2	door	e	Door3	-0.101	0.48	-0.242	-0.482	0.12	-0.275	-0.098	0.84	-0.238
+kitchen-8	works		Short Kitchen Unit Door R	0.292	0.298	-0.255	0.001	0.01	-0.287	0.295	0.586	-0.251
+kitchen-8	works		Short Kitchen Unit Door L	-0.291	0.298	-0.255	-0.294	0.01	-0.287	-0	0.586	-0.251
+old-fridge-dirty	works		FridgeDoor2	0.174	0	-0.054	0.062	0.046	-0.565	0.371	1.455	-0.033
+old-fridge-dirty	works		FridgeDoor1	0.174	0	-0.054	0.14	1.095	-0.579	0.324	1.455	-0.032
+bathroom-sink-5	door	w	Door1	-0.448	0.42	-0.249	-0.469	0.084	-0.29	0	0.756	-0.229
+bathroom-sink-5	door	e	Door2	0.482	0.42	-0.249	0	0.084	-0.29	0.469	0.756	-0.229
+bookcase-dirty	door	w	BookcaseDoorL	-0.388	-0	-0.142	-0.388	0.159	-0.169	-0	0.719	-0.125
+bookcase-dirty	door	e	BookcaseDoorR	0.388	-0	-0.142	0	0.159	-0.169	0.388	0.719	-0.125
+bookcase-dirty-3	door	w	BookcaseDoorL	-0.446	-0	-0.152	-0.446	0.199	-0.185	-0	0.9	-0.13
+bookcase-dirty-3	door	e	BookcaseDoorR	0.446	-0	-0.152	0.003	0.199	-0.255	0.446	0.9	-0.131
+bookcase-dirty-2	door	w	BookcaseDoorL	-0.446	-0	-0.175	-0.446	0.199	-0.208	-0	0.9	-0.153
+bookcase-dirty-2	door	e	BookcaseDoorR	0.446	-0	-0.175	-0	0.199	-0.233	0.446	0.9	-0.154
+display-cupboard-dirty-6	works		Display Cabinet Door Glass R	0.363	1	-0.017	-0.105	0.956	-0.045	0.365	1.951	0.001
+display-cupboard-dirty-6	works		Display Cabinet Door L	-0.573	-0	-0.017	-0.573	0.132	-0.045	-0.105	0.756	0.001
+display-cupboard-dirty-6	works		Display Cabinet Door R	0.363	-0	-0.017	0.333	0.132	-0.391	0.655	0.765	-0.01
+display-cupboard-dirty-6	drawer		Drawer	-0.524	0.643	0.001	-0.572	0.756	-0.086	0.363	0.931	0.27
+display-cupboard-dirty-8	works		Display Cabinet Door L	-0.468	-0	-0.051	-0.468	0.132	-0.078	-0	0.756	-0.033
+display-cupboard-dirty-8	door	w	Display Cabinet Door Glass L	-0.468	1.003	-0.051	-0.468	0.956	-0.078	0	1.949	-0.033
+dresser-dirty-2	door	e	DresserDoor_CR	0.506	-0.002	-0.062	0.002	0.196	-0.097	0.506	0.942	-0.039
+dresser-dirty-2	door	e	DresserDoor_R	1.085	-0.002	-0.062	0.581	0.197	-0.097	1.085	0.943	-0.039
+half-cupboard-4	drawer		Drawer_LOD0	0	0.847	-0.014	-0.221	0.759	-0.278	0.221	0.935	0.249
+side-cabinet-wide-dirty-5	door	w	Door1	0.031	0.386	-0.166	0.028	0.077	-0.191	0.449	0.694	-0.154
+side-cabinet-wide-dirty-5	door	e	Door2	0.866	0.386	-0.166	0.449	0.077	-0.191	0.869	0.694	-0.154
+bathroom-wall-unit	door	w	Door	-0.306	0.304	0.028	-0.309	0	-0.031	0.309	0.607	0.032
+file-cabinet-3	drawer		fc2_drawer1	0	0.305	0.081	-0.17	0.318	-0.245	0.17	0.611	0.177
+file-cabinet-3	drawer		fc2_drawer2	0	-0	0.081	-0.17	0.013	-0.245	0.17	0.306	0.177
+file-cabinet-2	drawer		fc1_drawer1	-0	1.15	-0.002	-0.17	1.003	-0.313	0.17	1.296	0.309
+file-cabinet-2	drawer		fc1_drawer2	-0	0.85	-0.002	-0.17	0.704	-0.313	0.17	0.997	0.309
+file-cabinet-2	drawer		fc1_drawer3	-0	0.552	-0.002	-0.17	0.405	-0.313	0.17	0.698	0.309
+file-cabinet-2	drawer		fc1_drawer4	-0	0.247	-0.002	-0.17	0.1	-0.313	0.17	0.393	0.309
+toilet-cabin-openable	works		ToiletCabinDoor	-0.449	-0	-0.975	-0.455	0.3	-1.098	0.561	2	-0.943
+stackable-box-2-lid	lid		Stackable Lid 1	0	0.329	0	-0.211	0.308	-0.348	0.211	0.351	0.348
+stackable-box-2-lid-2	lid		Stackable Lid 1	0	0.376	0	-0.397	0.352	-0.241	0.397	0.4	0.241
+dressing-room-cabinet	works		DressingRoomCabinetDoor	0.188	0.363	-0.138	-0.186	0.074	-0.14	0.19	0.7	-0.113
+dressing-room-cabinet	works		DressingRoomCabinetDoor	0.188	1.691	-0.138	-0.186	1.401	-0.14	0.19	2.028	-0.113
+kitchen-cabinet-8	works		Door5 WIL	-0.299	0.401	-0.102	-0.301	0.017	-0.148	0.301	0.784	-0.101
+kitchen-cabinet-9	works		Door10 WIL	-0.299	1.797	-0.192	-0.301	1.414	-0.238	0.301	2.18	-0.19
+kitchen-cabinet-9	works		Door2 WIL	-0.299	0.487	-0.194	-0.301	0.104	-0.239	0.301	0.87	-0.192
+bedside-table-7	drawer		Draw	0.001	0.532	-0.243	-0.19	0.451	-0.226	0.191	0.613	0.146
+bedside-table-8	drawer		Lighthouse-Bedroom-One-Bedside-Table-Draw-One	-0	0.53	-0.212	-0.15	0.46	-0.212	0.15	0.6	0.182
+bedside-table-8	drawer		Lighthouse-Bedroom-One-Bedside-Table-Draw-Two	-0	0.388	-0.212	-0.15	0.318	-0.212	0.15	0.458	0.182
+small-table	drawer		Lighthouse_Bedroom_One_Bedside_Table_Draw_One	0	0.585	-0.219	-0.169	0.53	-0.219	0.169	0.641	0.194
+small-table-2	drawer		Lighthouse_Bedroom_One_Bedside_Table_Draw_One	-0	0.585	-0.217	-0.169	0.53	-0.217	0.169	0.641	0.197
+chest-of-drawers-4	drawer		Lighthouse-Bedroom-Two-Chest-Of-Draw-Bottom	-0	0.181	-0.242	-0.352	0.011	-0.242	0.352	0.347	0.239
+chest-of-drawers-4	drawer		Lighthouse-Bedroom-Two-Chest-Of-Draw-Middle	0	0.45	-0.246	-0.352	0.358	-0.246	0.352	0.539	0.235
+chest-of-drawers-4	drawer		Lighthouse-Bedroom-Two-Chest-Of-Draw-Top	0	0.638	-0.246	-0.352	0.545	-0.246	0.352	0.726	0.235
+tall-cabinet	works		Bottom Left Door	-0.422	0.186	-0.233	-0.422	0.186	-0.258	0	0.987	-0.231
+tall-cabinet	works		Bottom Right Door	0.422	0.186	-0.233	0	0.186	-0.258	0.422	0.986	-0.231
+tall-cabinet	works		Top Left Door	-0.422	1.01	-0.086	-0.422	1.01	-0.119	0	1.944	-0.086
+tall-cabinet	works		Top Right Door	0.422	1.01	-0.086	0	1.01	-0.119	0.422	1.944	-0.086
+large-crate-two-closed	lid		Lighthouse-Lantern-Room-Large-Crate-Two-Lid	-0	0.288	0.17	-0.293	0.284	-0.175	0.292	0.322	0.175
+tall-china-cabinet	door	w	Tall-China-Cabinet-Door	-0.139	0.558	-0.1	-0.14	0.224	-0.112	0.139	0.853	-0.089
+large-wardrobe	door	w	Lighthouse-Bedroom-One-Large-Wardrobe-Left-Door	-0.755	0.488	-0.275	-0.762	0.488	-0.292	-0.258	1.876	-0.259
+large-wardrobe	drawer		Lighthouse-Bedroom-One-Large-Wardrobe-Left-Draw	-0.386	0.244	-0.295	-0.747	0.109	-0.294	-0	0.378	0.208
+large-wardrobe	door	e	Lighthouse-Bedroom-One-Large-Wardrobe-Middle-Door	0.24	0.488	-0.274	-0.257	0.488	-0.292	0.247	1.876	-0.259
+large-wardrobe	door	e	Lighthouse-Bedroom-One-Large-Wardrobe-Right-Door	0.755	0.488	-0.275	0.258	0.488	-0.292	0.762	1.876	-0.259
+large-wardrobe	drawer		Lighthouse-Bedroom-One-Large-Wardrobe-Right-Draw	0.386	0.244	-0.295	0	0.109	-0.295	0.747	0.378	0.207
+wicker-blanket-chest	lid		Lighthouse-Large-Wicker-Blanket-Chest-Lid	0	0.456	0.24	-0.475	0.455	-0.241	0.475	0.485	0.241
+large-crate-one	lid		Lighthouse-Lantern-Room-Large-Crate-One-Lid	-0	0.516	0	-0.35	0.504	-0.382	0.35	0.532	0.382
+large-crate-one-2	lid		Lighthouse-Lantern-Room-Large-Crate-One-Lid	-0	0.516	-0	-0.35	0.504	-0.382	0.35	0.532	0.382
+large-crate-one-3	lid		Lighthouse-Lantern-Room-Large-Crate-One-Lid	-0	0.535	0	-0.363	0.523	-0.396	0.363	0.552	0.396
+large-crate-one-4	lid		Lighthouse-Lantern-Room-Large-Crate-One-Lid	-0	0.737	-0	-0.5	0.72	-0.545	0.5	0.76	0.545
+liquor-cabinet	works		Liqour Bottom left door	-0.391	0.072	-0.255	-0.391	0.072	-0.272	0	0.848	-0.243
+liquor-cabinet	works		Liquor bottom right door	0.391	0.072	-0.255	-0	0.072	-0.271	0.391	0.848	-0.243
+liquor-cabinet	works		Liquor top left door	-0.391	1.458	-0.077	-0.391	1.458	-0.089	0	1.889	-0.063
+liquor-cabinet	works		Liquor top right door	0.391	1.458	-0.077	-0	1.458	-0.089	0.391	1.889	-0.063
+drinks-fridge	door	e	Door	0.364	1.139	-0.35	-0.391	0.327	-0.425	0.39	1.952	-0.326
+fridge-2	works		FridgeDoor2	0.26	-0	-0.301	-0.278	0.046	-0.322	0.282	1.455	-0.155
+fridge-2	works		FridgeDoor1	0.26	-0	-0.301	-0.278	1.095	-0.322	0.282	1.455	-0.256
+kitchen-13	works		Kitchen Unit Door R	0.485	0.48	-0.242	0.194	0.12	-0.275	0.488	0.84	-0.238
+kitchen-13	works		Kitchen Unit Door L	-0.098	0.48	-0.242	-0.101	0.12	-0.275	0.193	0.84	-0.238
+kitchen-13	drawer		Drawer	-0.3	0.763	0.003	-0.49	0.686	-0.274	-0.11	0.84	0.28
+kitchen-13	door	e	Kitchen Unit Door Small	-0.105	0.408	-0.242	-0.485	0.12	-0.275	-0.102	0.696	-0.238
+kitchen-sink-3	door	e	Door1	0.493	0.48	-0.242	0.202	0.12	-0.275	0.496	0.84	-0.238
+kitchen-sink-3	door	w	Door2	-0.09	0.48	-0.242	-0.093	0.12	-0.275	0.201	0.84	-0.238
+kitchen-sink-3	door	e	Door3	-0.101	0.48	-0.242	-0.482	0.12	-0.275	-0.098	0.84	-0.238
+kitchen-17	door	e	Short Kitchen Unit Door R	0.292	0.298	-0.191	0.001	0.01	-0.216	0.295	0.586	-0.188
+kitchen-17	door	w	Short Kitchen Unit Door L	-0.291	0.298	-0.191	-0.294	0.01	-0.216	-0	0.586	-0.188
+kitchen-wall-cabinet-closed	door	w	KitchenWallCabinet_LeftDoor_DIN	-0.367	0.064	-0.191	-0.37	0.064	-0.198	-0.001	0.801	-0.169
+kitchen-wall-cabinet-closed	door	e	KitchenWallCabinet_RightDoor_DIN	0.367	0.064	-0.191	0.001	0.064	-0.198	0.37	0.801	-0.169
+dumpster	lid		Lid1	-0.399	0.945	0.451	-0.798	0.746	-0.452	0	0.962	0.468
+dumpster	lid		Lid2	0.399	0.945	0.451	-0	0.746	-0.452	0.798	0.962	0.468
+cab4	works		Door2	0.3	0.488	0.194	-0.305	0.104	0.192	0.306	0.879	0.239
+cab5	works		Door3 WIL	0.3	0.427	0.194	-0.305	0.104	0.192	0.304	0.759	0.239
+cab2	works		Door1	0.2	0.427	0.194	-0.205	0.104	0.192	0.204	0.756	0.239
+wall6	works		Door4 WIL	0.2	0.385	0.102	-0.205	0.002	0.1	0.205	0.774	0.149
+wall7	works		Door4 WIL	0.2	0.384	0.102	-0.206	0.001	0.1	0.205	0.773	0.148
+wall8	works		Door5 WIL	0.3	0.384	0.103	-0.305	0.001	0.101	0.305	0.775	0.149
+wall9	works		Door6 WIL	0.15	0.384	0.102	-0.155	0	0.1	0.156	0.771	0.149
+tall11	works		Door9 WIL	0.306	1.526	0.193	-0.303	0.871	0.19	0.316	2.189	0.24
+tall11	works		Door2 WIL	0.291	0.488	0.195	-0.314	0.104	0.193	0.297	0.879	0.24
+tall12	works		Door10 WIL	0.31	1.797	0.191	-0.295	1.414	0.189	0.316	2.189	0.238
+tall12	works		Door2 WIL	0.291	0.487	0.196	-0.314	0.104	0.194	0.297	0.879	0.241
+tall10	works		Door6 WIL	0.206	1.526	0.193	-0.203	0.871	0.19	0.216	2.186	0.24
+tall10	works		Door8 WIL	0.191	0.488	0.195	-0.214	0.104	0.193	0.197	0.876	0.24
+tall13	works		Door11 WIL	0.313	2.034	0.191	-0.289	1.888	0.189	0.316	2.189	0.236
+tall13	works		Door2 WIL	0.291	0.488	0.195	-0.314	0.104	0.193	0.296	0.879	0.24

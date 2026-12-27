@@ -1,0 +1,5 @@
+room Prison cell | group Prison | 4 x 5 | wall paint-office | floor tiles-grey | ceiling concrete
+cell-1-preset-high wall N
+p-book-12 at 3.6 2.2
+food-tray-empty at 0.6 1.4
+lamp-4 ceiling 2 1.5

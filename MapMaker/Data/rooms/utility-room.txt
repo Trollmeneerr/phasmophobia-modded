@@ -1,0 +1,14 @@
+room Utility room | group Utility | 3 x 3 | wall paint-blush | floor concrete
+heater corner NW
+washing-machine beside heater right 0.1
+work-shop-shelf-2 corner NE
+washing-detergent on work-shop-shelf-2 0.25 0
+bleach on work-shop-shelf-2 -0.2 0
+window-cleaner on work-shop-shelf-2 0 0
+cardboard-box-2 on work-shop-shelf-2 0 0 shelf 1
+laundry-basket at 1.6 0.4
+ironing-board wall E 1.5
+vacuum2 corner SW size 0.8
+metal-bucket at 0.4 1.6
+broom wall N 1.75
+drill on work-shop-shelf-2 0 0 shelf 2

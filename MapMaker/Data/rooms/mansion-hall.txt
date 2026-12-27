@@ -1,0 +1,25 @@
+room Mansion hall | group Hallway | 10 x 7 | wall wood-wainscot | floor wood-dark
+rectangle-large-rug-3 at 5 3.4 face E
+table-3 at 5 3.4
+vase-15 on table-3
+fireplace-2 wall N 5
+painting-frame-1f wall N 5 height 1.4
+candelabra on table-3 0.35 0.2
+grandfather-clock wall N 2.4
+side-table-3 wall N 7.4
+vase-17 on side-table-3 -0.4 0
+small-clock on side-table-3 0.3 0
+mirror-frame-2 wall N 7.4 height 1.1
+hanger corner SW
+sofa-3 wall E 4.6
+painting-frame-2a wall E 4.6 height 1.4
+arm-chair-2 wall W 5.3
+arm-chair at 6.6 2 face NW
+vase-1a corner NE
+vase-1b corner NW
+painting-frame-2d wall W 5.3
+framed-photo-portrait-3 wall S 7.8
+framed-photo-portrait-8 wall S 8.3
+framed-photo-portrait-9 wall S 7.3
+floor-lamp-4 wall E 3.1
+piano-2 at 8.4 1.2 face W

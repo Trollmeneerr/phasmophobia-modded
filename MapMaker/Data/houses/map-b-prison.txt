@@ -1,0 +1,102 @@
+house Prison block | Six cells on one corridor, with the canteen, the guards and the showers behind it
+outside farm
+shell plaster-bare
+roof flat
+room Gate hall | 5 x 6 | at 8 8.5 | wall paint-office | floor tiles-grey | ceiling concrete
+metal-detector at 3.6 3 face W size 0.88
+belt-barrier at 3.6 4.2 face N
+desk-3 wall N 3.6
+pc-complete on desk-3 -0.4 0
+clipboard-filled on desk-3 0.4 0
+chair-4 before desk-3
+chair-5 wall W 4.4
+chair-5 wall W 5.2
+locker-5 wall S 3.7
+sign-contraband wall W 1 height 1.2
+sign-guest-hall wall E 5 height 1.2
+sign-restricted-area wall E 4.3 height 1.7
+speaker-2 wall W 1.8 height 2
+lamp-4 ceiling 2 2.4
+lamp-4 ceiling 2 4.6
+hide-bins wall W 1.6
+room Cell block | 14 x 4 | at 13 9.5 | wall paint-office | floor tiles-grey | ceiling concrete
+table-9 at 7 2 size 0.8
+food-tray-empty on table-9 0.4 0.2
+cup-9 on table-9 -0.2 0.2
+chair-1-open at 4.9 0.6 face N
+trashbin wall S 3.9
+fire-hose-reel wall N 3.8
+mop-bucket at 11.4 0.8
+radiator-lg wall S 7.9
+fire-alarm wall N 8 height 1.4
+bench wall N 11.5 size 0.8
+lamp-4 ceiling 2.5 2
+lamp-4 ceiling 7 2
+lamp-4 ceiling 11.5 2
+put Prison cell at 13 13.5
+put Prison cell at 17 13.5
+put Prison cell at 21 13.5
+put Prison cell at 13 4.5 turn 180
+put Prison cell at 17 4.5 turn 180
+put Prison cell at 21 4.5 turn 180
+put Guard room at 25 5.5 turn 180
+hide-bins wall N 2.4
+put Prison canteen at 27 9.5
+hide-old-fridge wall E 1.8
+room North passage | 2 x 4 | at 25 13.5 | wall paint-beige | floor concrete
+trolley-2 wall W 2.4
+food-tray-empty on trolley-2
+fire-blanket wall E 2 height 1.2
+sign-keep-away wall W 3.4 height 1.4
+lamp-4 ceiling 1 2 turn 90
+room Exercise room | 7 x 5 | at 25 17.5 | wall paint-office | floor tiles-grey | ceiling concrete
+weightbench at 4.4 3.2
+pull-up-bars wall N 1.2
+bench-3 wall S 4.6
+locker-5 wall W 2.6
+radiator-sm wall N 3.4
+bin-2 corner NE
+number-plate-texas wall E 3.2
+lamp-4 ceiling 2.4 2.5
+lamp-4 ceiling 5 2.5
+room Shower room | 5 x 4 | at 32 17.5 | wall tiles-small | floor tiles-blue
+showertap wall E 1
+showertap wall E 2
+showertap wall E 3
+drain at 3.7 2 face E size 0.7
+toilet-sink wall N 0.7
+toilet-sink wall N 1.5
+toilet-mirror-2 wall N 0.7 height 1.35
+toilet-mirror-3 wall N 1.5 height 1.35
+bench-3 at 2.4 2 face E size 0.7
+soap-4 at 4.2 1.4
+cleaning-notice at 1.2 2.6
+garbage-bin corner SW
+lamp-4 ceiling 2.4 2
+put Visiting room at 8 14.5 turn 90
+hide-filing-cabinets-2 wall E 4.6
+put Small office at 8 4.5 turn 180 name Warden's office
+hide-locker-rusty wall N 3.2
+door 8 11.5
+passage 13 11.5
+door 15 13.5
+door 19 13.5
+door 23 13.5
+door 15 9.5
+door 19 9.5
+door 23 9.5
+door 26 9.5
+passage 27 11.5
+door 29 9.5
+door 26 13.5
+door 26 17.5
+door 32 19.3
+door 35.8 17.5
+door 9.2 14.5
+door 10 8.5
+breaker 29.9 7
+closet 8 18.2
+closet 29.6 22.5
+closet 35.5 9.5
+closet 8 6.4
+closet 34.8 21.5

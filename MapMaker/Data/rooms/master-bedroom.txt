@@ -1,0 +1,19 @@
+room Master bedroom | group Bedroom | 6.5 x 5.5 | wall paper-red | floor carpet
+round-large-rug at 3.2 2.6 size 0.8
+master-bed wall N 3.2
+bedside-table-5 beside master-bed left 0.1 as b1
+bedside-table-5 beside master-bed right 0.1 as b2
+bankers-lamp on b1
+vase-17 on b2
+wardrobe-3 wall W 3.4
+wardrobe-4 beside wardrobe-3 left
+dressing-table-2 wall E 1.8
+stool-3 before dressing-table-2 gap 0.02
+ottoman before master-bed gap 0.1
+book-open on ottoman 0.2 0
+arm-chair corner SW
+globe-bar corner SE
+painting-frame-1b wall S 3.6 height 1.3
+framed-photo-portrait-2 wall E 3.2
+framed-photo-portrait-4 wall E 3.7
+folded-cardigan-3 at 5.6 3.6

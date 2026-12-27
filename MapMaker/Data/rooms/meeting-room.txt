@@ -1,0 +1,25 @@
+room Meeting room | group Work | 6 x 4.5 | wall paint-office | floor carpet-woven | ceiling office
+table-7 at 2.1 2.25 as t1
+table-7 beside t1 right as t2
+chair-5 before t1 N -0.45
+chair-5 before t1 N 0.45
+chair-5 before t2 N -0.45
+chair-5 before t2 N 0.45
+chair-5 before t1 S -0.45
+chair-5 before t1 S 0.45
+chair-5 before t2 S -0.45 turn 25
+chair-5 before t2 S 0.45
+clipboard-filled on t1 -0.4 -0.2
+document-12 on t1 0.45 0.2
+document-8 on t2 0.4 -0.2
+cup-9 on t2 -0.3 0.2
+cup-9 on t1 0 0.15
+whiteboard wall E 2.25 height 0.9
+shelf-16 corner NE
+folders-row on shelf-16 shelf 2
+folders-row-2 on shelf-16 shelf 3
+water-cooler corner NW
+plant-5 corner SE
+garbage-bin corner SW
+lamp-4 ceiling 1.9 2.25
+lamp-4 ceiling 4 2.25

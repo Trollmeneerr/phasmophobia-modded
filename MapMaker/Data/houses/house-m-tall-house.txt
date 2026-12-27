@@ -1,0 +1,74 @@
+house Tall old house | From the cellar to the attic, and something walks on every floor
+outside forest
+shell wood-old
+roof gable slates
+room Entrance hall | 8 x 8 | at 8 9 | wall paper-old-green | floor wood-old | ceiling plaster-old
+grandfather-clock wall W 1.9
+coat-rack corner SE
+side-table-3 wall S 5.0
+phone-3 on side-table-3 -0.2 0
+vase-10 on side-table-3 0.3 0
+drawing-frame-1a wall S 3.4
+framed-photo-portrait-7 wall W 7.2
+put Abandoned living room at 16 9 name Living room
+hide-folding-screen wall W 3.8
+put Abandoned kitchen at 8 17 name Kitchen
+hide-tray-trolley wall W 2.6
+put Country dining room at 13 17 name Dining room wall paper-old-red
+stairs half 14.25 13 N
+floor 1
+room Landing | 8 x 8 | at 8 9 | wall paper-old-red | floor wood-old | ceiling plaster-old
+framed-photo-portrait-8 wall W 1.5
+framed-photo-portrait-6 wall S 2.0
+framed-photo-portrait-7 wall S 2.6
+runner-rug at 4.4 1.2
+put Doll room at 16 9
+hide-moving-boxes wall S 2.6
+put Dirty bedroom at 8 17
+hide-wardrobe-dirty wall E 1.8
+put Abandoned bathroom at 13 17
+stairs half 10 13 N
+floor 2
+room Attic landing | 8 x 8 | at 8 9 | wall plaster-bare | floor wood-old | ceiling planks-old
+crate-4 corner SW
+large-crate-one corner NW
+large-crate-one-3 on large-crate-one
+large-crate-two-closed at 5.6 6.8 turn 20
+crate-4 at 6.8 4.6
+ladder wall N 3.4
+metal-bucket at 4.6 2.6
+rope at 5.0 4.2
+hide-moving-boxes wall E 6.0
+room Attic | 5 x 5 | at 16 9 | wall plaster-bare | floor wood-old | ceiling planks-old
+large-crate-one corner NE
+crate-4 at 3.6 3.6 turn 15
+bucket-3 at 0.6 4.4
+hide-wardrobe-dirty wall S 3.0
+floor basement
+room Cellar | 8 x 8 | at 8 9 | wall brick | floor concrete
+large-crate-two-closed corner SE
+work-shop-bench wall N 5.4
+hammer on work-shop-bench 0.3 0
+work-shop-shelf-2 wall E 6.0
+wooden-pallet wall S 2.0
+large-crate-one corner NW
+large-crate-one-3 on large-crate-one
+gas-canister at 6.9 0.6
+metal-bucket at 4.6 3.0
+compost-bag-standing at 7.4 4.6 face W
+ladder wall S 4.4
+put Storage room at 16 9 wall brick turn 180
+stairs half 10 13 N
+floor ground
+door 8 10
+door 16 10
+door 12 17
+door 14 17
+floor 1
+door 16 10.5
+door 11.5 17
+door 14.75 17
+floor 2
+door 16 10
+floor basement
+door 16 10.5

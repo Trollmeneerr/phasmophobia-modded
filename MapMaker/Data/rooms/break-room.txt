@@ -1,0 +1,22 @@
+room Break room | group Work | 5 x 4.5 | wall paint-office | floor lino-green | ceiling office
+breakroom-table at 2.9 2.4
+breakroom-chair before breakroom-table N
+breakroom-chair before breakroom-table E
+breakroom-chair before breakroom-table W turn 20
+breakroom-chair before breakroom-table S
+cup-9 on breakroom-table 0.25 0.1
+choc-doughnut on breakroom-table -0.1 -0.2
+notepad-2 on breakroom-table -0.15 0.2
+kitchen-13 wall N 0.75
+kitchen-sink-3 beside kitchen-13 right
+kitchen-13 beside kitchen-sink-3 right
+kitchen-17 wall N 0.6 height 1.45
+coffee-machine-3 on kitchen-13
+cup-stack on kitchen-sink-3 -0.4 0.1
+napkin-dispenser on kitchen-sink-3 0.4 0.1
+fridge-2 beside kitchen-13 right 0.03
+vending-machine-2 wall W 2.7
+water-cooler beside vending-machine-2 left 0.1
+notice-board-4 wall E 2.6 height 1.1
+bin-2 corner SE
+lamp-4 ceiling 2.6 2.4

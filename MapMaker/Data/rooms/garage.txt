@@ -1,0 +1,22 @@
+room Garage | group Garage | 6 x 5 | wall concrete-panels | floor concrete-smooth
+garage-workbench-2 wall N 2.4
+hammer-2 on garage-workbench-2 0.2 0
+paint-2 on garage-workbench-2 0.7 0
+garage-shelf corner WN
+box-mid on garage-shelf 0 0 shelf 3
+bin-empty-blue on garage-shelf -0.3 0 shelf 4
+paint-3 on garage-shelf 0.3 0 shelf 4
+box-big on garage-shelf 0.2 0 shelf 1
+tools-chest wall N 4.4
+toolbox-2 on tools-chest
+trolley at 5.0 1.0
+lawnmower corner SW
+bike wall W 2.4
+barrel corner NE
+axe wall E 3.0
+picture-2 wall E 2.2
+picture wall W 3.6
+box-3 at 3.4 0.6
+box-2 on box-3
+cardboard-box-10 at 4.2 0.5
+stool at 2.6 3.1

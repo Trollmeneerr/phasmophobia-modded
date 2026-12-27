@@ -1,0 +1,20 @@
+room Boiler room | group Utility | 6 x 5 | wall brick | floor concrete
+boiler wall N 2 size 0.8
+coal at 3.9 3.9
+coal-3 at 4.1 3.7
+coal-3 at 4.2 3.95
+coal at 3.85 3.65
+plastic-bucket at 3.7 3.2
+heater corner EN
+pipe-11 wall E 3.6 height 0.9
+danger wall E 0.9 height 1.4
+workshop-drawers-2 corner ES
+drill on workshop-drawers-2
+metal-shelf wall W 1.1
+caulk on metal-shelf -0.3 0
+cooking-oil on metal-shelf 0 0
+cardboard-box-a-open-2 on metal-shelf 0 0 shelf 2
+pipe-8 wall W 3 height 1.6
+bin-can wall S 2.3
+mop-bucket at 1.4 2.2
+lamp ceiling 4 2

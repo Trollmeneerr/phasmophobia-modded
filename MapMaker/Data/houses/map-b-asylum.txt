@@ -1,0 +1,99 @@
+house Asylum wing | Wards, cells and a chapel round two long corridors, and a loop past the nursery
+outside woodroad
+shell brick-old
+roof hip slates
+room Entrance hall | 6 x 6 | at 8 8.5 | wall wood-wainscot | floor wood-dark
+desk-3 at 3.6 4 face N
+office-chair-2 before desk-3
+telephone-2 on desk-3 0.6 0.1
+folder-4 on desk-3 -0.4 0
+bell-2 on desk-3 0.2 -0.35
+file-cabinet-5 wall N 2.4
+file-cabinet-6 beside file-cabinet-5 right
+church-pew wall S 3.4 size 0.8
+poster-5 wall S 2.6
+poster-6 wall S 4.2
+chair-10 wall E 4.5
+newspapers at 1.4 0.5
+lamp ceiling 3 2.6
+hide-armchair wall N 1.4
+room West corridor | 2.5 x 16 | at 14 3.5 | wall paint-beige | floor concrete
+bench-6 wall E 6.8
+trolley-4 wall W 13
+bed-14 wall S 1.2
+poster-8 wall W 9.6
+picture-frame-11 wall E 6.8
+extinguisher wall W 5.4 height 1.5
+lamp ceiling 1.25 4
+lamp ceiling 1.25 10
+put Old ward at 16.5 5 wall green
+put Chapel at 16.5 11.5 turn 90
+room East corridor | 2 x 14.5 | at 26.5 5 | wall paint-beige | floor concrete
+bench-6 wall W 10.4
+cart wall W 5.6
+wheelchair at 1.4 12.3 face S
+picture-frame-9 wall W 9
+poster-7 wall E 12.4
+lamp ceiling 1 3
+lamp ceiling 1 9.5
+put Isolation cell at 28.5 5 turn 90
+put Isolation cell at 28.5 9 turn 90
+put Isolation cell at 28.5 13 turn 90
+put Operating theatre at 8 1.5 turn 270
+hide-screens wall E 3.4
+put Boiler room at 9 14.5 turn 270
+hide-mattresses wall N 2.8
+room Bath hall | 5 x 5 | at 14 19.5 | wall tiles-small | floor tiles-blue
+bath-4 wall N 1.2
+bath-5 wall N 3.2
+metal-table-2 wall W 1.2
+towel-21 on metal-table-2
+drain at 2.4 1.6 face E size 0.7
+plastic-bucket at 4.6 4.4
+lamp ceiling 2.5 2.5
+room Nursery | 4.5 x 5 | at 19 19.5 | wall cream | floor wood
+child-bed wall N 0.8
+child-bed-2 wall N 2.2
+child-bed wall N 3.6
+armchair-5 corner SW
+round-small-rug at 2.3 1.9 size 0.7
+yoyo at 2.2 1.5
+wardrobe-6 wall S 3.4 size 0.95
+lamp ceiling 2.2 2.4
+room Doctor's room | 5 x 5 | at 23.5 19.5 | wall plaster-green | floor lino-green | ceiling office
+desk-3 at 2.8 2.9 face N
+office-chair-2 before desk-3
+ouija-book on desk-3 -0.3 0
+lamp-desk-4 on desk-3 0.7 0.2
+folder-4 on desk-3 0.4 -0.1
+bookcase-4 wall N 0.8
+bookcase-4 beside bookcase-4 right
+picture-frame-8 wall E 2
+picture-frame-9 wall E 3
+picture-frame-10 wall E 4
+globe-2 at 4.5 2.6
+books-heap-combined at 0.9 3.2
+file-cabinet-5 wall W 0.7
+lamp ceiling 2.5 2.4
+hide-locker-rusty wall E 1.4
+door 8 11.5
+passage 14 10.3
+door 14 6.5
+door 14 18.8
+door 16.5 8.2
+passage 16.5 15.5
+door 26.5 8.2
+door 26.5 18.3
+door 28.5 7
+door 28.5 11
+door 28.5 15
+door 15.2 19.5
+door 19 21.5
+door 23.5 21.5
+door 27.5 19.5
+breaker 9.1 18.7
+closet 8 9.4
+closet 8 13.6
+closet 14 22.4
+closet 27.5 24.5
+closet 33 7

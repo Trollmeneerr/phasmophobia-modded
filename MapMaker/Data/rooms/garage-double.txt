@@ -1,0 +1,25 @@
+room Double garage | group Garage | 8 x 7 | wall brick-white | floor concrete-dark
+car-in at 2 3.3 face S
+work-shop-shelf wall N 4.4
+paint-7 on work-shop-shelf -0.6 0
+paint-3 on work-shop-shelf -0.3 0
+paint-thinner on work-shop-shelf 0.1 0
+toolbox-2 on work-shop-shelf 0 0 shelf 1
+tools-chest corner SE
+garage-shelf wall E 5.6
+garage-box on garage-shelf 0 0 shelf 3
+garage-box-2 on garage-shelf 0 0 shelf 4
+box-3 on garage-shelf 0 0 shelf 1 turn 90
+garage-shelf beside garage-shelf right 0.05
+box-4 on garage-shelf 0 0 shelf 2 turn 90
+box-open on garage-shelf 0 0 shelf 4
+trash-bin wall E 3.2
+trolley wall S 5.2
+barrel corner NE
+crate-2 wall N 2.9
+hose-holder wall S 6.4
+picture-2 wall N 5 height 1.6
+picture wall N 6 height 1.5
+fluorescent-light ceiling 2 3.4
+fluorescent-light ceiling 5.6 3.4
+lawnmower at 5.2 1.6 face W

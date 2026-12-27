@@ -1,0 +1,27 @@
+house Terraced house | Long and narrow, with the rooms one behind the other
+outside woodroad
+shell brick
+roof gable slates
+put Hallway at 8 9
+put Living room at 10.5 9
+put Dining room at 16.5 9
+put Old family kitchen at 21 7 turn 90 name Kitchen
+hide-tray-trolley wall S 4.0
+put Corridor at 10.5 14 turn 270
+put Bedroom at 10.5 16
+hide-wardrobe wall E 2.0
+put Bathroom at 15 16 turn 90
+put Kids' room at 17.5 13
+hide-wardrobe-white wall E 1.6
+door 8 10.25
+door 10.5 10.25
+door 12.5 14
+door 16.5 10.5
+door 21 9.75
+door 13.25 16
+door 15.75 16
+door 17.5 15
+closet 10.5 18.25
+closet 18.5 9
+closet 22.75 7
+breaker 9.25 14.9

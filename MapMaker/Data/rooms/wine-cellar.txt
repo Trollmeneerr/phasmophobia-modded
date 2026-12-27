@@ -1,0 +1,13 @@
+room Wine cellar | group Utility | 6 x 5 | wall brick | floor concrete
+wine-rack-style-two at 4.3 3.4 size 0.8
+large-crate-one corner NW
+large-crate-one-2 beside large-crate-one right 0.1
+large-crate-one-3 on large-crate-one
+wine-bottle-bordeaux on large-crate-one-2 0.2 0.1
+large-crate-two-closed wall N 2.8
+large-crate-one-4 corner WS
+large-wooden-trunk-with-clasps wall S 3.6
+bedroom-small-table wall W 2.6
+glass-bottle-2 on bedroom-small-table -0.1 0
+candle-8 on bedroom-small-table 0.1 0.05
+lamp ceiling 2 2.4

@@ -1,0 +1,15 @@
+room Small sitting room | group Living | 4 x 4 | wall paint-yellow | floor carpet-orange
+rug-2 at 2.0 2.0 size 0.75
+velvet-sofa wall N 1.9
+cushion-5 on velvet-sofa 0.65 0
+coffee-table-2 before velvet-sofa gap 0.4
+remote-2 on coffee-table-2 0.2 0
+wine-glass-two on coffee-table-2 -0.2 0
+armchair-2 at 3.4 1.6 face W
+side-board-narrow wall S 2.6
+tv-2 on side-board-narrow
+floor-lamp corner NE
+picture-frames-3 above velvet-sofa 0
+picture-frames-15 wall S 1.2
+picture-frames-9 wall W 2.9
+fiddle-leaf-plant corner SE size 0.9

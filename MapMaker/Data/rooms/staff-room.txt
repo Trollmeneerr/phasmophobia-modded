@@ -1,0 +1,22 @@
+room Staff room | group School | 6 x 5 | wall plaster-ochre | floor carpet | ceiling school
+library-table at 4.2 2.4
+library-chair before library-table N
+library-chair before library-table S turn 15
+library-chair before library-table E
+library-chair before library-table W
+notebook-stack-big on library-table 0.3 0.3
+folder-3 on library-table -0.3 -0.2
+pencil-holder on library-table 0 0.1
+old-sofa wall W 2.6
+coffee-table-2 before old-sofa gap 0.5
+book-86 on coffee-table-2 0.2 0
+cell-shelves-2 wall N 1.1
+notebook-stack-big on cell-shelves-2
+archive-drawers wall N 2.2
+drinking-fountain wall N 3.2
+bookcase-3 wall N 4.4
+bookcase-3 beside bookcase-3 right
+notice-board-office wall E 2.6 height 1.1
+clock-5 wall W 2.6 height 1.7
+trash-can-small corner SE
+telephone-2 on archive-drawers

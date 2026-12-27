@@ -1,0 +1,55 @@
+house Small hospital | A clean clinic by day: reception, ward and operating theatre round one long corridor
+outside hills
+shell render-white
+roof flat
+put Reception at 8 9 wall white floor concrete
+room Hospital corridor | 15 x 3 | at 15 10 | wall plaster-green | floor lino-green | ceiling office
+bench wall N 10.6
+wheelchair at 1.2 0.7 face E
+trolley-2 wall S 10.9
+sign-infirmary wall N 5 height 1.6
+sign-restricted-area wall N 14 height 1.6
+fire-exit wall N 1.2 height 2.1
+garbage-bin wall S 5.8
+poster-5 wall S 6.5
+lamp-4 ceiling 2.5 1.5
+lamp-4 ceiling 7.5 1.5
+lamp-4 ceiling 12.5 1.5
+put Hospital ward at 15 13
+put Operating theatre at 23 13
+hide-screens wall S 3.4
+put Treatment room at 15 5 turn 180
+hide-locker-cream wall S 2.0
+put Waiting room at 20.5 5 turn 180
+put Morgue at 26.5 4.5 turn 180
+put Boiler room at 30 10 turn 90
+put Small office at 11 14 name Doctor's office floor concrete
+hide-filing-cabinets wall S 0.8
+room Toilet | 3 x 4 | at 8 14 | wall tiles-small | floor tiles-blue
+toilet-9 wall N 0.9
+toilet-paper-dispenser-2 wall N 1.5
+toilet-sink wall W 2
+toilet-mirror-2 wall W 2 height 1.3
+soap-dispenser-3 wall W 1.4 height 1.2
+garbage-bin corner NE
+lamp-4 ceiling 1.5 2
+put Archive at 8 4 turn 180
+hide-filing-cabinets-2 wall N 2.8
+door 8 12
+passage 15 11.9
+door 19 13
+door 28 13
+door 18.3 10
+passage 23.5 10
+door 27.4 10
+door 30 11.4
+door 32.6 10
+door 9.6 14
+door 13.8 14
+door 15 14.9
+door 9.5 9
+breaker 34 15.9
+closet 30 18.3
+closet 13 7.6
+closet 33.5 9.1
+closet 8 10.7

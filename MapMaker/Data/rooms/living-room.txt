@@ -1,0 +1,22 @@
+room Living room | group Living | 6 x 5 | wall paint-grey | floor carpet
+rug-oval at 4.45 2.9 size 0.8
+l-sofa corner NE
+coffee-table at 4.0 3.1
+magazine on coffee-table 0.25 0
+remote-2 on coffee-table -0.2 0.1
+cup-2 on coffee-table 0 -0.15
+armchair at 1.7 3.8 face SE
+sideboard wall S 4.2
+tv-2 on sideboard -0.15 0
+remote-3 on sideboard 0.55 0
+frame on sideboard -0.8 0
+floorlamp corner SW
+cupboard wall W 2.8 size 0.95
+book-stack-3 on cupboard -0.6 0 shelf 4
+book-stack-4 on cupboard -0.4 0 shelf 3
+radio on cupboard 0.4 0 shelf 3
+vase on cupboard 0.5 0 shelf 2
+book-stack-2 on cupboard -0.5 0 shelf 2
+weeping-fig-s-pot corner SE
+big-frame-2 wall N 3.6
+big-frame-16 wall N 4.8

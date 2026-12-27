@@ -1,0 +1,105 @@
+house Camp lodge | A log lodge with a big stove, a mess hall, three guest cabins and a boat shed
+outside camp
+shell panel
+roof gable slates
+room Porch | 3 x 12 | at 8 5.5 | wall panel | floor wood-porch | ceiling planks-light
+log-seating-long wall E 3.2
+camping-chair at 0.9 8.2 face E
+camping-chair at 0.9 9.4 face E
+cooler-box-3 wall W 7.4
+windbreaker corner SW
+door-mat-3 at 0.8 6 face W
+bear-sign wall E 3.2 height 1.4
+barrel-2 wall W 11.4
+lamp ceiling 1.5 3
+lamp ceiling 1.5 8.5
+put Lodge lounge at 11 8
+put Mess hall at 11 15
+room Cabin corridor | 2 x 16 | at 20 5.5 | wall panel | floor wood-porch | ceiling planks-light
+long-rug at 1 6 face E size 0.8
+long-rug at 1 11 face E size 0.8
+square-frame wall W 5.4
+square-frame-2 wall W 6.2
+paint-14 wall W 8.4
+old-mirror wall E 1
+plant-6 corner NW size 0.7
+lamp ceiling 1 4
+lamp ceiling 1 11
+hide-wardrobe wall E 2.4
+put Camp cabin at 22 8 turn 90
+hide-wardrobe-white wall S 1.2
+put Camp cabin at 22 13 turn 90
+put Camp cabin at 22 18 turn 90
+room Ranger's office | 5 x 5 | at 11 3 | wall panel | floor wood-porch | ceiling planks-light
+table-5 at 2.6 3.1 face N
+chair-3 before table-5
+telephone on table-5 -0.5 0
+lamp-desk-2 on table-5 0.6 0.1
+notepad-3 on table-5 0.1 -0.1
+notebook-stack-small on table-5 0.3 -0.2
+large-map-frame wall S 2.4 height 0.9
+cupboard-old-2 wall W 0.9
+brochure-stand corner SE
+staff-only-plaque wall N 4.2 height 1.5
+commode wall N 1.6
+alpinist-radio on commode
+clock-3 corner NE
+square-rug at 2.4 1.6 size 0.7
+trash-can-big at 3.9 0.4
+lamp ceiling 2.5 2.4
+hide-filing-cabinets wall S 1.8
+room Wash house | 4 x 5 | at 16 3 | wall tiles | floor tiles-beige
+sink-3 wall S 1
+sink-3 wall S 2
+toilet-mirror wall S 1
+toilet-mirror wall S 2
+toilet-6 wall S 3.3
+bath-3 wall N 1.4
+cosmetics-4 at 0.4 2.2
+towel-13 wall W 1.8
+towel-14 at 3.6 2.4
+mop-3 corner EN
+cleaner-bucket at 2.9 2
+lamp ceiling 2 2.4
+room Boat shed | 7 x 5 | at 22 3 | wall panel | floor wood-porch | ceiling planks-light
+canoe at 3.4 0.9
+paddle wall W 1.5 height 1.7
+crate wall N 5
+barrel-3 wall N 2.6
+barrel-4 beside barrel-3 right 0.05
+cooler-box-2 at 4.6 2.4
+sleeping-roll at 2 4.4
+sleeping-roll-2 at 1.3 4.5
+paddle wall W 1.5 height 1.2
+log-table-small wall E 1.4
+camping-lamp-2 on log-table-small
+fire-extinguisher-2 corner WS
+lamp ceiling 3.4 2.6
+room Wood store | 3 x 4 | at 8 17.5 | wall panel | floor wood-porch | ceiling planks-light
+lumber-4 wall N 0.9
+lumber-7 wall N 2.2
+cleaner-bucket at 0.4 1
+mop-3 corner WS
+barrel-4 wall W 2.4
+lamp ceiling 1.5 2
+door 8 11.5
+passage 11 13.2
+door 12.2 15
+door 11 16.4
+door 20 9.1
+door 20 17.6
+door 22 10.4
+door 22 15.4
+door 22 20.4
+door 11 7.2
+door 16 5.2
+door 20 6.3
+door 22 6.7
+door 9.7 17.5
+door 11 19.6
+breaker 8.1 20.8
+closet 8 8.6
+closet 27 9.4
+closet 27 19.4
+closet 16.3 21
+closet 29 7

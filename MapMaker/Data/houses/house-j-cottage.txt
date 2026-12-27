@@ -1,0 +1,64 @@
+house Old lady's cottage | Flowers, doilies and far too many pictures of cats
+outside forest
+shell brick
+roof gable slates
+put Hallway at 8 8
+room Parlour | 5.5 x 5 | at 10.5 8 | wall wood-wainscot | floor wood-dark
+rug-oval at 3.2 2.9 size 0.7
+sofa-3 wall E 3.6
+farmhouse-cushion-red-2 on sofa-3 -0.6 0
+farmhouse-cushion-green on sofa-3 0.6 0
+coffee-table before sofa-3 gap 0.4
+doily-tablecloth on coffee-table
+teapot-2 on coffee-table 0 0
+teacup-2 on coffee-table 0.25 0.1
+cake-stand on coffee-table -0.35 0
+armchair corner WN
+fireplace-2 wall S 3.0
+painting-frame-2b wall S 3.0 height 1.45 size 0.8
+yarn-basket at 0.4 3.5
+pet-plate-tea-room-3 wall W 1 height 1.5
+pet-plate-tea-room-6 wall W 3.0 height 1.4
+pet-plate-tea-room-9 wall W 3.4 height 1.55
+pet-plate-tea-room-12 wall W 3.8 height 1.4
+display-cupboard corner SW
+teapot-2 on display-cupboard 0 0 shelf 4
+floor-lamp-4 corner SE
+put Old family kitchen at 16 8 name Kitchen wall cream
+hide-old-fridge wall E 4.0
+room Bedroom | 4.5 x 4 | at 11 13 | wall offwhite | floor carpet
+rug-oval at 2.2 1.6 size 0.75
+single-bed-2 wall N 1.5
+bedside-table beside single-bed-2 right 0.1
+desk-lamp on bedside-table size 0.8
+wardrobe-3 wall W 2.95
+dressing-table-2 wall E 2.6
+stool-3 before dressing-table-2 gap 0.02
+rocking-chair corner SE size 0.85
+jewellery-box on dressing-table-2 -0.4 0
+big-frame-6 wall N 2.6 height 1.4
+framed-photo-portrait-2 wall E 3.5
+hide-wardrobe-dirty wall S 3.0
+put Bathroom at 8 14 name Bathroom
+room Conservatory | 5 x 5 | at 22 8 | wall brick-white | floor slabs-patio
+parlour-palm-l-pot corner NE
+weeping-fig-m-pot corner NW
+kentia-palm-s-pot corner ES
+rocking-chair at 3.7 3.6 face SW
+table-3 at 2.2 3.6 size 0.7
+vase-18 on table-3 0 0
+round-dining-table-chair before table-3 W
+maidenhair-fern-l-pot wall N 2.0
+philodendron-m-pot wall N 2.6
+hanging-flower-pot-large ceiling 1.2 4.2
+door 8 9.5
+door 10.5 9.25
+door 9.5 14
+door 12.75 13
+door 11 14.75
+door 16 9.25
+door 22 9.75
+closet 8 12.75
+closet 18 8
+closet 14.5 17
+breaker 12.25 8.1

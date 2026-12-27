@@ -1,0 +1,26 @@
+room Workshop | group Hobby | 6 x 5 | wall brick-white | floor concrete-dark
+work-shop-bench wall N 1.4
+vice on work-shop-bench -0.7 -0.1
+hammer on work-shop-bench 0.1 -0.1
+medium-chisel-2 on work-shop-bench 0.4 0
+work-shop-shelf wall N 3.6
+paint-tin-varnish on work-shop-shelf -0.6 0
+paint-tin-yellow on work-shop-shelf 0.2 0
+varnish on work-shop-shelf 0.6 0
+varnish-3 on work-shop-shelf 0 0 shelf 1
+tool-cabinet-blue corner EN
+red-toolbox on tool-cabinet-blue
+workshop-drawers beside tool-cabinet-blue right 0.05
+workbench-stool-base at 1.6 3.4
+work-shop-shelf-3 at 3.2 2.1
+jigsaw on work-shop-shelf-3 0.2 0.1
+sander on work-shop-shelf-3 -0.2 0
+spirit-level on work-shop-shelf-3 0 -0.3
+acetylene-cylinder corner WS
+propane-tank-small wall W 1
+step-ladder wall W 2.4
+garden-tools-holder wall W 3.4 height 0.9
+picture wall E 1.6
+wheelie-bin-green wall S 2.2
+fluorescent-light ceiling 3 2.4
+cardboard-box-a-open at 3.4 0.5

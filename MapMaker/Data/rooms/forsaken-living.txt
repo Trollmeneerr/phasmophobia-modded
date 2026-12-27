@@ -1,0 +1,18 @@
+room Forsaken living room | group Other | 7 x 6 | wall plaster-bare | floor wood-old | ceiling plaster-old
+rectangle-large-rug-dirty at 3.4 2.6
+large-sofa-dirty at 3.4 1.6 face N turn -8
+arm-chair-b-broken at 5 2.6 face W
+coffee-table-6 at 3.4 3
+dresser-dirty-2 wall W 3
+display-cupboard-broken wall N 1.4
+piano-dirty wall N 4.7
+painting-frame-2c-dirty wall N 2.9 height 1.4
+painting-frame-2b-dirty wall W 5
+floor-lamp-7 corner SW
+floor-lamp-5 at 1.4 1.6
+glass-pile-3 at 1.9 4.4
+phone-dirty on coffee-table-6 0.4 0
+bankers-lamp-dirty on coffee-table-6 -0.4 0
+curtain-5 wall E 4
+rolled-rug-4-flat wall S 5.5
+doll-bald-broken at 6.3 2.6 face W

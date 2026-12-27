@@ -1,0 +1,19 @@
+house Small flat | Four small rooms and a hall for one person: quick to search
+outside street
+shell siding-white
+roof hip shingles
+put Small hall at 8 10
+hide-locker-green wall E 0.8
+put Modern living room at 10 7.5 name Living room
+put Small kitchen at 10 13
+put Shower room at 14.5 13
+put Modern bedroom at 17 8.5 name Bedroom
+hide-wardrobe wall E 1.6
+door 8 11
+door 10 12.25
+door 11.25 13
+door 15.75 13
+door 17 9.75
+closet 22 11.75
+closet 11.5 7.5
+breaker 9.25 12.9

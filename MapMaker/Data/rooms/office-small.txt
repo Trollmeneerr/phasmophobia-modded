@@ -1,0 +1,16 @@
+room Small office | group Work | 4 x 4 | wall paint-office | floor carpet-woven | ceiling office
+desk-3 at 2.2 2.3 face N
+chair-4 before desk-3
+chair-1-open before desk-3 back -0.4 gap 0.15
+pc-complete on desk-3 -0.35 0.05
+clipboard-filled on desk-3 0.45 -0.15
+folders-row on desk-3 0.6 0.2
+shelf-9-full wall N 2.0 size 0.94
+file-cabinet-2 beside shelf-9-full left 0.05
+file-cabinet-2 beside file-cabinet-2 left
+printer on file-cabinet-2
+radiator-sm wall W 2.4
+noticeboard wall W 2.4 height 1.2
+watercooler corner EN
+garbage-bin corner WS
+lamp-4 ceiling 2 2

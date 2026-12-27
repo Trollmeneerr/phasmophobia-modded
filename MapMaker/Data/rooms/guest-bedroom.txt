@@ -1,0 +1,14 @@
+room Guest bedroom | group Bedroom | 3.5 x 3.5 | wall panel | floor wood
+fur-rug at 1.8 1.4 size 0.9
+single-bed-3 corner NW
+bedside-table-7 beside single-bed-3 right 0.05
+desk-lamp-4 on bedside-table-7
+chest-of-drawers-4 wall N 2.8
+small-clock-2 on chest-of-drawers-4 -0.15 0
+flower-vase on chest-of-drawers-4 0.15 0
+dining-chair-5 corner SW
+bed-cushion on single-bed-3 0 -0.2
+medium-painting-2 above chest-of-drawers-4
+medium-painting-2 above single-bed-3 as p2
+wicker-blanket-chest wall E 1.6
+books-set-2 on wicker-blanket-chest

@@ -1,0 +1,54 @@
+id	what	field	value
+cab1	its real front looks north at angle 0, not south	front	0
+cab2	its real front looks north at angle 0, not south	front	0
+cab3	its real front looks north at angle 0, not south	front	0
+cab4	its real front looks north at angle 0, not south	front	0
+cab5	its real front looks north at angle 0, not south	front	0
+sink	its real front looks north at angle 0, not south	front	0
+wall6	its real front looks north at angle 0, not south	front	0
+wall7	its real front looks north at angle 0, not south	front	0
+wall8	its real front looks north at angle 0, not south	front	0
+wall9	its real front looks north at angle 0, not south	front	0
+tall10	its real front looks north at angle 0, not south	front	0
+tall11	its real front looks north at angle 0, not south	front	0
+tall12	its real front looks north at angle 0, not south	front	0
+tall13	its real front looks north at angle 0, not south	front	0
+heater	its real front looks north at angle 0, not south	front	0
+vacuum	its real front looks north at angle 0, not south	front	0
+lawnmower	its real front looks north at angle 0, not south	front	0
+caulk	its real front looks north at angle 0, not south	front	0
+rockinghorse	its real front looks north at angle 0, not south	front	0
+dollhouse	its real front looks north at angle 0, not south	front	0
+slipper	its real front looks north at angle 0, not south	front	0
+vacuum2	its real front looks west at angle 0, not south	front	270
+artdesk	its real front looks west at angle 0, not south	front	270
+sander	its real front looks west at angle 0, not south	front	270
+sugar	its real front looks west at angle 0, not south	front	270
+flour	its real front looks west at angle 0, not south	front	270
+card1	its real front looks west at angle 0, not south	front	270
+card2	its real front looks west at angle 0, not south	front	270
+boots	its real front looks west at angle 0, not south	front	270
+heels	its real front looks west at angle 0, not south	front	270
+lowshelf	its real front looks west at angle 0, not south	front	270
+remote	its real front looks west at angle 0, not south	front	270
+teddy	its real front looks east at angle 0, not south	front	90
+phone	its real front looks east at angle 0, not south	front	90
+bigframe	its real front looks east at angle 0, not south	front	90
+frame	its real front looks east at angle 0, not south	front	90
+frame2	its real front looks east at angle 0, not south	front	90
+lighthouse	its real front looks east at angle 0, not south	front	90
+fan	its real front looks east at angle 0, not south	front	90
+gnome	its real front looks east at angle 0, not south	front	90
+paintpot	its real front looks east at angle 0, not south	front	90
+book1	its real front looks east at angle 0, not south	front	90
+book2	its real front looks east at angle 0, not south	front	90
+sink	size from the vertices is a bit different (sink: with its tap)	w h d	1.21 1.06 0.48
+largebear	size from the vertices is a bit different (sink: with its tap)	w h d	0.96 0.87 0.93
+teddy	size from the vertices is a bit different (sink: with its tap)	w h d	0.24 0.33 0.26
+swatter	size from the vertices is a bit different (sink: with its tap)	w h d	0.37 0.01 0.24
+heater	size from the vertices is a bit different (sink: with its tap)	w h d	0.57 1.93 0.65
+rowing	size from the vertices is a bit different (sink: with its tap)	w h d	2.08 0.84 0.61
+kidsbox	is a purple pyramid, not a box	name	Toy pyramid
+kidsbox2	is a plain blue block	name	Blue toy block
+tomato	mouldy, as in the game: fine		
+bigframe	only a frame with glass, without a picture in it	name	Empty picture frame

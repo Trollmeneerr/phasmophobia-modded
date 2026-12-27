@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>disable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<RootNamespace>PrivateServer</RootNamespace>
+		<AssemblyName>PrivateServer</AssemblyName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="$(SharedDir)PackVersion.cs;$(SharedDir)ModLog.cs;$(SharedDir)ManagerLink.cs" LinkBase="Shared" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="$(MelonDir)\net6\MelonLoader.dll" Private="false" />
+		<Reference Include="$(MelonDir)\net6\0Harmony.dll" Private="false" />
+		<Reference Include="$(MelonDir)\net6\Il2CppInterop.Runtime.dll" Private="false" />
+		<Reference Include="$(MelonDir)\net6\Il2CppInterop.Common.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Il2Cppmscorlib.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppSystem.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Il2CppPhoton*.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Assembly-CSharp.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Unity.Services.Vivox.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\Unity.TextMeshPro.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.AudioModule.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.CoreModule.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.UI.dll" Private="false" />
+		<Reference Include="$(MelonDir)\Il2CppAssemblies\UnityEngine.UnityWebRequestModule.dll" Private="false" />
+	</ItemGroup>
+
+	<Target Name="AliasInteropServices" BeforeTargets="CoreCompile">
+		<ItemGroup>
+			<ReferencePathWithRefAssemblies Condition="'%(Filename)' == 'System.Runtime.InteropServices'">
+				<Aliases>global,interop</Aliases>
+			</ReferencePathWithRefAssemblies>
+		</ItemGroup>
+	</Target>
+</Project>
