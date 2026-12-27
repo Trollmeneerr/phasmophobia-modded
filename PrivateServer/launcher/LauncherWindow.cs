@@ -965,7 +965,15 @@ internal sealed class LauncherWindow
         int dark = 1, header = _look.Colours["Surface"], caption = (header & 0xFF) << 16 | header & 0xFF00 | header >> 16; // blue-green-red
         DwmSetWindowAttribute(handle, 20, ref dark, 4);
         DwmSetWindowAttribute(handle, 35, ref caption, 4);
+        var noIcon = new TitleBarOptions { Flags = 2, Mask = 2 }; // no icon in the title bar; the taskbar keeps it
+        SetWindowThemeAttribute(handle, 1, ref noIcon, 8);
     }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct TitleBarOptions { public uint Flags, Mask; }
+
+    [DllImport("uxtheme.dll")]
+    private static extern int SetWindowThemeAttribute(IntPtr window, int kind, ref TitleBarOptions options, uint size);
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
