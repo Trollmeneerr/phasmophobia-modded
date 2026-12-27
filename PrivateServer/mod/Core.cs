@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MelonLoader;
 using MelonLoader.Utils;
+using PrivateServer.Secure;
 using PrivateServer.Voice;
 using UnityEngine;
 
@@ -22,6 +23,15 @@ namespace PrivateServer
         public string Host { get; init; }
         public int Port { get; init; }
         public string Name => $"{Host}:{Port}";
+
+        /// <summary>The key of the password, in hex, for the header X-Server-Key. Map Maker reads this by its name.</summary>
+        public string Key { get; init; }
+
+        public ServerTrust Trust { get; init; }
+        public SecureRelay Relay { get; init; }
+
+        /// <summary>Whether this certificate is that of the server. Map Maker calls this by its name.</summary>
+        public bool Accepts(byte[] certificate) => Trust.Accepts(certificate);
     }
 
     /// <summary>
@@ -66,10 +76,10 @@ namespace PrivateServer
             ModLog.Start(LoggerInstance);
             _step = "reading the settings";
             Settings = Settings.Load();
-            if (Settings.Host != "") Active = new ServerEntry { Host = Settings.Host, Port = Settings.Port };
 
             _step = "blocking the official servers";
-            NetworkGuard.Install(Active?.Host);
+            NetworkGuard.Install(Settings.Host == "" ? null : Settings.Host);
+            if (Settings.Host != "") Active = Connect();
             _step = "making the separate save";
             SeparateSave.Prepare();
             _step = "sending the game to the private server";
@@ -80,6 +90,24 @@ namespace PrivateServer
             if (Active != null) ModLog.Msg($"Private server: {Active.Name}. Everything else is blocked.");
             else if (Settings.Problem != null) ModLog.Error($"{Settings.Problem}. Every connection is blocked. Set the server in Mod Manager > Settings > Server address, then restart.");
             else ModLog.Msg("No private server set, so every connection is blocked. Set one in Mod Manager > Settings > Server address, then restart.");
+        }
+
+        private static ServerEntry Connect()
+        {
+            Settings settings = Settings;
+            string address = settings.Address;
+            byte[] key = Invite.KeyOf(settings.Password);
+            var trust = new ServerTrust(settings.Code, code => settings.Remember(address, code));
+            return new ServerEntry
+            {
+                Host = settings.Host, Port = settings.Port, Key = Convert.ToHexString(key), Trust = trust,
+                Relay = new SecureRelay(settings.Host, settings.Port, key, trust, (problem, details) =>
+                {
+                    // On a thread of the relay.
+                    if (problem == RelayProblem.None) ModLog.Msg("Connected to the private server through TLS.");
+                    else ModLog.Error($"{ServerSetting.Explain(problem)}{(details == "" ? "" : $" ({details})")}");
+                })
+            };
         }
 
         /// <summary>Voice is an extra: without it, the game goes on. A separate method, so a missing part of the game ends up here.</summary>

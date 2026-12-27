@@ -5,11 +5,12 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using MelonLoader;
 using MelonLoader.Utils;
+using PrivateServer.Secure;
 
 namespace PrivateServer
 {
     /// <summary>
-    /// UserData/PrivateServer.json: only the server, as exampledomain.com:port. Edit it by hand or in Mod Manager >
+    /// UserData/PrivateServer.json: the server as exampledomain.com:port, its password, and the code of its certificate. Edit it by hand or in Mod Manager >
     /// Settings > Server address. Empty means no private server: every connection is blocked.
     /// </summary>
     public sealed class Settings
@@ -18,6 +19,10 @@ namespace PrivateServer
         private static string FilePath => Path.Combine(MelonEnvironment.UserDataDirectory, "PrivateServer.json");
 
         public string Server { get; set; } = "";
+        public string Password { get; set; } = "";
+
+        /// <summary>From the invite, or remembered from the first connection. See Secure/ServerTrust.cs.</summary>
+        public string Code { get; set; } = "";
 
         /// <summary>Servers of the game itself. Allowing one of these as "private server" would undo the block.</summary>
         private static readonly string[] Official =
@@ -47,6 +52,12 @@ namespace PrivateServer
                 return new Settings { Problem = "The settings file PrivateServer.json can't be read" };
             }
             settings.Server = (settings.Server ?? "").Trim();
+            (settings.Password, settings.Code) = ((settings.Password ?? "").Trim(), (settings.Code ?? "").Trim());
+            if (settings.Server.Contains('#')) // a whole invite, put in the file by hand
+            {
+                string wrong = settings.SetServer(settings.Server);
+                if (wrong != null) return new Settings { Server = settings.Server, Problem = $"The saved server address can't be used: {wrong}" };
+            }
             string error = settings.Server == "" ? null : CheckAddress(settings.Server, out _, out _);
             if (error != null) settings.Problem = $"The saved server address can't be used: {error}";
             try
@@ -63,12 +74,32 @@ namespace PrivateServer
         public void Save() =>
             File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
 
-        /// <summary>Sets the server from "host" or "host:port". Returns an error to show, or null.</summary>
+        /// <summary>Remembers the code of the server's certificate. On any thread.</summary>
+        public void Remember(string address, string code)
+        {
+            lock (this)
+            {
+                if (Address != address) return; // the player chose another server in the meantime
+                Code = code;
+                try { Save(); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    ModLog.Error($"The server's code can't be saved, so it isn't remembered after this session: {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Sets the server from "host", "host:port" or an invite. The password and code stay when only the same address is given.
+        /// Returns an error to show, or null.
+        /// </summary>
         public string SetServer(string text)
         {
-            text = (text ?? "").Trim();
+            string wrong = Invite.Read(text, out text, out string password, out string code);
+            if (wrong != null) return wrong;
             if (text.Contains("://")) text = text[(text.IndexOf("://", StringComparison.Ordinal) + 3)..];
             text = text.TrimEnd('/');
+            string before = Address;
             if (text == "") Server = "";
             else
             {
@@ -76,6 +107,9 @@ namespace PrivateServer
                 if (error != null) return error;
                 Server = $"{host}:{port}";
             }
+            bool same = Address == before;
+            if (password != "" || !same) Password = password;
+            if (code != "" || !same) Code = code;
             Problem = null;
             return null;
         }

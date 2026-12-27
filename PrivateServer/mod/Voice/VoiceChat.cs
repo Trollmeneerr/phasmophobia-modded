@@ -21,7 +21,7 @@ namespace PrivateServer.Voice
     /// </summary>
     internal static class VoiceChat
     {
-        private const byte EventCode = 152, Version = 1;
+        private const byte EventCode = 152, Version = 2;
         private const float SlowEvery = 0.5f;
         private const int AskEvery = 3000, AskTimes = 4, DeviceEvery = 2000;
 
@@ -170,13 +170,13 @@ namespace PrivateServer.Voice
             try
             {
                 byte[] data = message.CustomData?.TryCast<Il2CppStructArray<byte>>();
-                if (data is not { Length: 17 } || data[0] != Version)
+                if (data is not { Length: 1 + 16 + VoiceSeal.KeySize } || data[0] != Version)
                 {
                     ModLog.Error("Voice: the server's voice chat is a version this mod doesn't know.");
                     _asked = AskTimes + 1;
                     return;
                 }
-                _link = new VoiceLink(Core.Active.Host, Core.Active.Port, data.AsSpan(1).ToArray(), Heard, line => Log.Enqueue($"Voice: {line}."));
+                _link = new VoiceLink(Core.Active.Host, Core.Active.Port, Core.Active.Relay.Port, data.AsSpan(1, 16).ToArray(), data.AsSpan(17).ToArray(), Heard, line => Log.Enqueue($"Voice: {line}."));
             }
             catch (Exception ex)
             {

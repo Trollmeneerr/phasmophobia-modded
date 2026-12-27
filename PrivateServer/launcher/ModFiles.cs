@@ -99,7 +99,7 @@ internal sealed class Toggles
     }
 }
 
-/// <summary>UserData/PrivateServer.json. The rules for an address are those of PrivateServer/mod/Settings.cs.</summary>
+/// <summary>UserData/PrivateServer.json. The rules for an address are those of PrivateServer/mod/Settings.cs and Secure/Invite.cs.</summary>
 internal sealed class ServerAddress
 {
     public const int DefaultPort = 16311;
@@ -112,18 +112,43 @@ internal sealed class ServerAddress
 
     public ServerAddress(string modded) { _file = Path.Combine(modded, @"UserData\PrivateServer.json"); }
 
-    public string Read()
+    /// <summary>Only the address, so the password is never on the screen.</summary>
+    public string Read() { return Value("Server").Split('#')[0].Trim(); }
+
+    public bool HasPassword { get { return Kept("Password") != ""; } }
+
+    private string Value(string name)
     {
         if (!File.Exists(_file)) return "";
         var all = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(File.ReadAllText(_file));
         object value;
-        return all != null && all.TryGetValue("Server", out value) ? ((value as string) ?? "").Trim() : "";
+        return all != null && all.TryGetValue(name, out value) ? ((value as string) ?? "").Trim() : "";
     }
 
-    /// <summary>Saves "host" or "host:port"; empty is allowed. Returns what is wrong with it, or null.</summary>
+    private string Kept(string name)
+    {
+        try { return Value(name); }
+        catch (Exception) { return ""; } // a damaged file is replaced
+    }
+
+    /// <summary>
+    /// Saves an invite (host:port#password.code), "host" or "host:port"; empty is allowed. With only the same address the password
+    /// and the code stay. Returns what is wrong with it, or null.
+    /// </summary>
     public string Save(string text)
     {
         text = (text ?? "").Trim();
+        string password = "", code = "";
+        int split = text.IndexOf('#');
+        if (split >= 0)
+        {
+            Match secret = Regex.Match(text.Substring(split + 1).Trim(), "^([A-Za-z0-9_-]{8,64})?(?:\\.([a-km-np-z2-9]{20}))?$");
+            if (!secret.Success) return "the part after the # isn't right; copy the whole invite again";
+            password = secret.Groups[1].Value;
+            code = secret.Groups[2].Value;
+            text = text.Substring(0, split).Trim();
+            if (text == "") return "the address is missing; copy the whole invite again";
+        }
         if (text.Contains("://")) text = text.Substring(text.IndexOf("://", StringComparison.Ordinal) + 3);
         text = text.TrimEnd('/');
         if (text != "")
@@ -134,7 +159,13 @@ internal sealed class ServerAddress
             if (error != null) return error;
             text = host + ":" + port;
         }
-        ModFiles.WriteText(_file, "{\r\n  \"Server\": " + new JavaScriptSerializer().Serialize(text) + "\r\n}");
+        if (text != "" && text == Kept("Server"))
+        {
+            if (password == "") password = Kept("Password");
+            if (code == "") code = Kept("Code");
+        }
+        var json = new JavaScriptSerializer();
+        ModFiles.WriteText(_file, "{\r\n  \"Server\": " + json.Serialize(text) + ",\r\n  \"Password\": " + json.Serialize(password) + ",\r\n  \"Code\": " + json.Serialize(code) + "\r\n}");
         return null;
     }
 

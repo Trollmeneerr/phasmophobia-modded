@@ -353,7 +353,7 @@ internal sealed class LauncherWindow
         var box = Get<TextBox>("ServerBox");
         try { box.Text = _server.Read(); }
         catch (Exception) { box.Text = ""; }
-        Hint("ServerHint", "The address of a private server, from the person who runs it, like exampledomain.com:16311. Empty means you play alone.", "Muted");
+        Hint("ServerHint", "Paste the whole invite from the person who runs the server, like exampledomain.com:16311#password.code. Empty means you play alone." + (_server.HasPassword ? " A password is saved." : ""), "Muted");
         box.Focus();
         box.SelectAll();
     }

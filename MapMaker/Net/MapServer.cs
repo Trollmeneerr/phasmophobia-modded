@@ -30,6 +30,7 @@ namespace MapMaker.Net
         private readonly Uri _root;
         private readonly TimeSpan _patience;
         private readonly Lazy<HttpClient> _client;
+        private readonly Func<byte[], bool> _accepts;
         private string _trouble;
 
         public string Name { get; }
@@ -39,16 +40,24 @@ namespace MapMaker.Net
 
         /// <param name="name">address:port</param>
         /// <param name="key">64 hex: what this player's maps are known by. Only sent along to add or remove a map.</param>
+        /// <param name="serverKey">What the server knows its password by; null when it isn't known.</param>
+        /// <param name="accepts">Whether a certificate is that of the server; null with a Private Server mod from before 0.9.2, which can't tell.</param>
         /// <param name="handler">For tests: instead of the network.</param>
         /// <param name="patience">How long one question may take in all; 20 seconds when left out.</param>
-        public MapServer(string name, string key, HttpMessageHandler handler = null, TimeSpan? patience = null)
+        public MapServer(string name, string key, HttpMessageHandler handler = null, TimeSpan? patience = null, string serverKey = null, Func<byte[], bool> accepts = null)
         {
             int colon = name?.LastIndexOf(':') ?? -1;
             if (colon <= 0 || !ushort.TryParse(name[(colon + 1)..], out ushort port) || port == 0 || Uri.CheckHostName(name[..colon]) == UriHostNameType.Unknown
                 || !Uri.TryCreate($"https://{name}/", UriKind.Absolute, out _root)) throw new ArgumentException("This isn't the address of a server");
             _key = HashOf(key) ?? throw new ArgumentException("This isn't a key");
             (Name, _host, _patience) = (name, name[..colon], patience ?? TimeSpan.FromSeconds(20));
-            _client = new Lazy<HttpClient>(() => new HttpClient(handler ?? Network()) { Timeout = Timeout.InfiniteTimeSpan }); // the time is kept in Ask, with the reading of the answer
+            _accepts = accepts;
+            _client = new Lazy<HttpClient>(() =>
+            {
+                var client = new HttpClient(handler ?? Network()) { Timeout = Timeout.InfiniteTimeSpan }; // the time is kept in Ask, with the reading of the answer
+                if (serverKey != null) client.DefaultRequestHeaders.Add("X-Server-Key", serverKey);
+                return client;
+            });
         }
 
         public void Dispose() { if (_client.IsValueCreated) _client.Value.Dispose(); }
@@ -60,13 +69,14 @@ namespace MapMaker.Net
             UseProxy = false, AllowAutoRedirect = false, UseCookies = false, ActivityHeadersPropagator = null,
             MaxConnectionsPerServer = 3, ConnectTimeout = ConnectTime, PooledConnectionIdleTimeout = TimeSpan.FromSeconds(15),
             MaxResponseHeadersLength = 16, MaxResponseDrainSize = 0,
-            // The server makes its own certificate, which nobody vouches for. Only for this host, and only in this client.
+            // The server makes its own certificate, which nobody vouches for: the Private Server mod knows which one it is.
             SslOptions = new SslClientAuthenticationOptions { RemoteCertificateValidationCallback = IsServer },
             ConnectCallback = Connect
         };
 
         private bool IsServer(object connection, X509Certificate certificate, X509Chain chain, SslPolicyErrors errors) =>
-            certificate != null && connection is SslStream to && string.Equals(to.TargetHostName, _root.IdnHost, StringComparison.OrdinalIgnoreCase);
+            certificate != null && connection is SslStream to && string.Equals(to.TargetHostName, _root.IdnHost, StringComparison.OrdinalIgnoreCase)
+            && (_accepts == null || _accepts(certificate.GetRawCertData()));
 
         /// <summary>
         /// The Private Server mod only lets through the addresses that it saw an ordinary lookup of its server give; of the kind .NET

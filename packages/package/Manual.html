@@ -38,7 +38,7 @@
 
 <h2>The launcher</h2>
 <ul>
-  <li><b>Server</b>, at the top: the server you play on. Click <b>Change</b>, type the address and click <b>Save</b>. Leave it empty to play alone.</li>
+  <li><b>Server</b>, at the top: the server you play on. Click <b>Change</b>, paste the invite you got and click <b>Save</b>. Leave it empty to play alone.</li>
   <li><b>Mods</b>: switch each mod on or off. Some are always on.</li>
   <li><b>Settings</b> &rarr; <b>Theme</b>: Phasmophobia, Blender or Blue.</li>
   <li><b>Settings</b> &rarr; <b>Updates</b>: empty at first. Paste the update address that the mod maker gives you and click <b>Save</b>. Without it everything works, you just get no updates.</li>
@@ -50,11 +50,11 @@
 <h2>Play with friends</h2>
 <ol>
   <li>Somebody needs a server. That is a separate download, <b>Phasmophobia Modded Server</b>, for Windows and Linux, with a short guide. You can also use a friend's server.</li>
-  <li>Everyone needs the <b>same game version</b>, the <b>same mods</b> and the <b>same server address</b>. Everyone needs to own the game on Steam.</li>
-  <li>Start the launcher, set the server address and click <b>Play</b>.</li>
+  <li>Everyone needs the <b>same game version</b>, the <b>same mods</b> and an <b>invite for the same server</b>. Everyone needs to own the game on Steam.</li>
+  <li>Start the launcher, paste the invite next to <b>Server</b> and click <b>Play</b>.</li>
   <li>The main menu says <b>PHASMOPHOBIA (Modded)</b>. <b>(Modded, no server)</b> means no server address is set.</li>
   <li>Click <b>Multiplayer</b>. One player creates a lobby, the others join it from the list or with the lobby code.</li>
-  <li>Voice chat on your own server is new. If you can't hear each other, use a Discord call.</li>
+  <li>Voice chat works in the game and is encrypted. It is new, so if you can't hear each other, use a Discord call.</li>
 </ol>
 <p>The mods have their <b>own save</b>. It starts as a copy of yours, and after that the two stay separate.</p>
 <!--/setup:drop-->
@@ -73,9 +73,9 @@
 <ol>
   <li>Keep Steam open and start <b>Phasmophobia Modded</b> from Steam or your desktop. A window opens that shows if there are updates; click <b>Play</b>. A black window with text opens too. That's normal, leave it open.</li>
   <li>Check that the main menu says <b>PHASMOPHOBIA (Modded)</b>. <b>(Modded, no server)</b> means the next step isn't done yet.</li>
-  <li>The first time only: in the window before the game starts, click <b>Change</b> next to <b>Server</b>, type the address you got from us (like <code>exampledomain.com:16311</code>) and click <b>Save</b>. In the game it is in your journal under <b>Pause Menu</b> &rarr; <b>Mod Manager</b> &rarr; <b>Settings</b> &rarr; <b>Server address</b>, with its <b>Status</b> under it.</li>
+  <li>The first time only: in the window before the game starts, click <b>Change</b> next to <b>Server</b>, paste the whole invite you got from us (like <code>exampledomain.com:16311#password.code</code>) and click <b>Save</b>. In the game it is in your journal under <b>Pause Menu</b> &rarr; <b>Mod Manager</b> &rarr; <b>Settings</b> &rarr; <b>Server address</b>, with its <b>Status</b> under it.</li>
   <li>Click <b>Multiplayer</b>. One player creates a lobby, the others join it from the list or with the lobby code.</li>
-  <li>Join a Discord call. In-game voice chat doesn't work here.</li>
+  <li>Voice chat works in the game. It is new, so if you can't hear each other, use a Discord call.</li>
 </ol>
 <p>Everyone needs the same game version and the same mods.</p>
 <!--/setup:installer-->
@@ -163,7 +163,7 @@
   <li><b>"Your Phasmophobia version is different"</b> or <b>"isn't checked with these mods":</b> check in Steam that Phasmophobia has no update waiting. If the message stays, the game was updated and the mods weren't yet: wait for an update in the window before the game. The normal game still works<!--setup:drop-->: click <b>Play without mods</b><!--/setup:drop-->.</li>
   <li><b>"Private server mode failed":</b> the mod couldn't block the official servers, so it closed the game to keep your account safe. After a game update, look for an update in the window before the game. Otherwise start it again.</li>
   <li><b>The game doesn't open, or a .NET message appears:</b> install <a href="https://aka.ms/dotnet/6.0/dotnet-runtime-win-x64.exe">Microsoft's .NET 6 runtime</a> and try again.</li>
-  <li><b>You can't connect:</b> look at the <b>Status</b> of Private Server under <b>Mod Manager</b> &rarr; <b>Settings</b>. <b>Not set</b>, <b>Not usable</b> or <b>Server not found</b>: check the address for typos, then restart. <b>Steam check failed</b>: start Steam, log in and restart the game. <b>Set, not connected</b>: the server may be off, so ask the person who <!--setup:installer-->sent you this<!--/setup:installer--><!--setup:drop-->runs it<!--/setup:drop-->.</li>
+  <li><b>You can't connect:</b> look at the <b>Status</b> of Private Server under <b>Mod Manager</b> &rarr; <b>Settings</b>. <b>Not set</b>, <b>Not usable</b> or <b>Server not found</b>: check the address for typos, then restart. <b>Steam check failed</b>: start Steam, log in and restart the game. <b>Wrong password</b>: paste the whole invite again, then restart. <b>Blocked: another server</b>: ask the owner if the server is new; if not, somebody may be posing as it. <b>The server needs an update</b>: tell its owner. <b>Set, not connected</b>: the server may be off, so ask the person who <!--setup:installer-->sent you this<!--/setup:installer--><!--setup:drop-->runs it<!--/setup:drop-->.</li>
 <!--setup:drop-->
   <li><b>The launcher doesn't find the game:</b> the files must be in the same folder as <code>Phasmophobia.exe</code>, not in a folder inside it.</li>
 <!--/setup:drop-->

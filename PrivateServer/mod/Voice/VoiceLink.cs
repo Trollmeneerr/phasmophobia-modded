@@ -8,26 +8,31 @@ using System.Threading;
 namespace PrivateServer.Voice
 {
     /// <summary>
-    /// The voice connection to the private server for one room: UDP, or TCP when UDP doesn't get through. It has its own
-    /// thread, so a slow frame in the game never delays a packet. The packets are described in the server's VoiceRelay.cs.
+    /// The voice connection to the private server for one room: UDP, or TCP through the secure relay when UDP doesn't get through. It has its own
+    /// thread, so a slow frame in the game never delays a packet. Every packet is encrypted. The
+    /// packets are described in the server's VoiceRelay.cs.
     /// </summary>
     public sealed class VoiceLink : IDisposable
     {
         public delegate void Heard(int actor, int channel, ushort sequence, ReadOnlySpan<byte> sound);
 
-        private const byte Hello = 1, HelloReply = 2, Sound = 3, FirstTcpByte = 0xFC;
-        private const int VoiceHead = 4, RelayHead = 8, LengthHead = 2, MaxPacket = RelayHead + VoiceFormat.MaxSound;
+        private const byte FirstTcpByte = 0xFC;
+        private const int TokenSize = 16, StampSize = 4, LengthHead = 2;
+        private const int VoiceHead = 3, RelayHead = 7; // of the secret part: channel, sequence and, from the server, the player
+        private const int HelloSize = 1 + TokenSize + StampSize + VoiceSeal.Extra, MaxPacket = 1 + RelayHead + VoiceFormat.MaxSound + VoiceSeal.Extra;
         private const int HelloEvery = 5000, HelloRetry = 300, UdpTries = 7, SilentAfter = 16000, RetryAfter = 5000;
 
         private readonly string _host;
-        private readonly int _port;
+        private readonly int _port, _relayPort;
+        private readonly VoiceSeal _seal;
         private readonly Heard _heard;
         private readonly Action<string> _say;
         private readonly bool _udpAllowed;
         private readonly Stopwatch _clock = Stopwatch.StartNew();
         private readonly ManualResetEventSlim _stop = new();
-        private readonly byte[] _hello = new byte[LengthHead + 21];
-        private readonly byte[] _out = new byte[LengthHead + VoiceHead + VoiceFormat.MaxSound];
+        private readonly byte[] _hello = new byte[LengthHead + HelloSize];
+        private readonly byte[] _out = new byte[LengthHead + 1 + VoiceHead + VoiceFormat.MaxSound + VoiceSeal.Extra];
+        private readonly byte[] _plain = new byte[VoiceHead + VoiceFormat.MaxSound];
         private readonly object _sending = new();
         private Socket _socket;
         private bool _tcp, _known;
@@ -42,14 +47,17 @@ namespace PrivateServer.Voice
         public int RoundTrip { get; private set; }
 
         /// <param name="token">16 bytes from the server, only good for this player in this room.</param>
+        /// <param name="key">32 bytes from the server, only for this player's voice in this room.</param>
+        /// <param name="relayPort">The secure relay on this PC, for TCP.</param>
         /// <param name="heard">Called on the voice thread for every packet of another player.</param>
         /// <param name="say">Called on the voice thread when the connection changes.</param>
-        public VoiceLink(string host, int port, byte[] token, Heard heard, Action<string> say, bool udpAllowed = true)
+        public VoiceLink(string host, int port, int relayPort, byte[] token, byte[] key, Heard heard, Action<string> say, bool udpAllowed = true)
         {
-            (_host, _port, _heard, _say, _udpAllowed) = (host, port, heard, say, udpAllowed);
-            BinaryPrimitives.WriteUInt16LittleEndian(_hello, 21);
-            _hello[LengthHead] = Hello;
-            token.AsSpan(0, 16).CopyTo(_hello.AsSpan(LengthHead + 1));
+            (_host, _port, _relayPort, _heard, _say, _udpAllowed) = (host, port, relayPort, heard, say, udpAllowed);
+            _seal = new VoiceSeal(key);
+            BinaryPrimitives.WriteUInt16LittleEndian(_hello, HelloSize);
+            _hello[LengthHead] = VoiceSeal.Hello;
+            token.AsSpan(0, TokenSize).CopyTo(_hello.AsSpan(LengthHead + 1));
             new Thread(Run) { IsBackground = true, Name = "Voice connection" }.Start();
         }
 
@@ -59,12 +67,15 @@ namespace PrivateServer.Voice
             if (!_connected || sound.Length > VoiceFormat.MaxSound) return;
             lock (_sending)
             {
-                BinaryPrimitives.WriteUInt16LittleEndian(_out, (ushort)(VoiceHead + sound.Length));
-                _out[LengthHead] = Sound;
-                _out[LengthHead + 1] = (byte)channel;
-                BinaryPrimitives.WriteUInt16LittleEndian(_out.AsSpan(LengthHead + 2), _sequence++);
-                sound.CopyTo(_out.AsSpan(LengthHead + VoiceHead));
-                Transmit(_out.AsSpan(0, LengthHead + VoiceHead + sound.Length));
+                if (_socket == null) return;
+                _plain[0] = (byte)channel;
+                BinaryPrimitives.WriteUInt16LittleEndian(_plain.AsSpan(1), _sequence++);
+                sound.CopyTo(_plain.AsSpan(VoiceHead));
+                int size = 1 + VoiceHead + sound.Length + VoiceSeal.Extra;
+                BinaryPrimitives.WriteUInt16LittleEndian(_out, (ushort)size);
+                _out[LengthHead] = VoiceSeal.Voice;
+                _seal.Close(_out.AsSpan(LengthHead, size), 1, _plain.AsSpan(0, VoiceHead + sound.Length));
+                Transmit(_out.AsSpan(0, LengthHead + size));
             }
         }
 
@@ -88,7 +99,9 @@ namespace PrivateServer.Voice
             _nextHello = now + (_connected ? HelloEvery : HelloRetry);
             lock (_sending)
             {
-                BinaryPrimitives.WriteUInt32LittleEndian(_hello.AsSpan(LengthHead + 17), (uint)now);
+                Span<byte> stamp = stackalloc byte[StampSize];
+                BinaryPrimitives.WriteUInt32LittleEndian(stamp, (uint)now);
+                _seal.Close(_hello.AsSpan(LengthHead), 1 + TokenSize, stamp);
                 Transmit(_hello);
             }
         }
@@ -125,18 +138,18 @@ namespace PrivateServer.Voice
         /// <summary>Connects and stays until the server stops answering.</summary>
         private void Use(bool tcp)
         {
-            IPAddress[] addresses = IPAddress.TryParse(_host, out IPAddress number) ? new[] { number } : Dns.GetHostAddresses(_host);
             Socket socket = null;
             try
             {
                 if (tcp)
                 {
                     socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true, SendTimeout = 1000 };
-                    socket.Connect(addresses, _port);
+                    socket.Connect(IPAddress.Loopback, _relayPort);
                     socket.Send(stackalloc byte[] { FirstTcpByte });
                 }
                 else
                 {
+                    IPAddress[] addresses = IPAddress.TryParse(_host, out IPAddress number) ? new[] { number } : Dns.GetHostAddresses(_host);
                     socket = new Socket(addresses[0].AddressFamily, SocketType.Dgram, ProtocolType.Udp);
                     // Windows otherwise reports an unreachable port as an error on this socket.
                     if (OperatingSystem.IsWindows()) socket.IOControl(unchecked((int)0x9800000C), new byte[4], null);
@@ -195,19 +208,25 @@ namespace PrivateServer.Voice
 
         private void Take(ReadOnlySpan<byte> packet, string way)
         {
-            if (packet.Length == 5 && packet[0] == HelloReply)
+            Span<byte> secret = stackalloc byte[RelayHead + VoiceFormat.MaxSound];
+            int size = packet.Length - 1 - VoiceSeal.Extra;
+            if (size < StampSize || size > secret.Length || packet[0] is not (VoiceSeal.HelloReply or VoiceSeal.Relayed)) return;
+            secret = secret[..size];
+            if (!_seal.Open(packet, 1, secret)) return; // changed on the way, or here before
+            if (packet[0] == VoiceSeal.HelloReply)
             {
+                if (size != StampSize) return;
                 _lastReply = _clock.ElapsedMilliseconds;
-                RoundTrip = (int)((uint)_lastReply - BinaryPrimitives.ReadUInt32LittleEndian(packet[1..]));
+                RoundTrip = (int)((uint)_lastReply - BinaryPrimitives.ReadUInt32LittleEndian(secret));
                 if (_connected) return;
                 _connected = true;
                 _nextHello = _lastReply + HelloEvery;
                 _say($"voice {(_known ? "is back" : "connected")} over {way}, {RoundTrip} ms to the server and back");
                 _known = true;
             }
-            else if (packet.Length is >= RelayHead and <= MaxPacket && packet[0] == Sound && packet[1] <= 1)
+            else if (size >= RelayHead && secret[0] <= 1)
             {
-                _heard(BinaryPrimitives.ReadInt32LittleEndian(packet[4..]), packet[1], BinaryPrimitives.ReadUInt16LittleEndian(packet[2..]), packet[RelayHead..]);
+                _heard(BinaryPrimitives.ReadInt32LittleEndian(secret[3..]), secret[0], BinaryPrimitives.ReadUInt16LittleEndian(secret[1..]), secret[RelayHead..]);
             }
         }
 

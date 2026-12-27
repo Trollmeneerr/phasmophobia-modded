@@ -3,7 +3,7 @@
 
 Unzip, drag the files into your game folder and start the launcher. Play alone, or with your friends on a server you run yourselves. The normal game stays one button away.
 
-Version 0.9.1-beta, for Phasmophobia [b]0.21.1.0[/b]. It is a beta: expect some bugs.
+Version 0.9.2-beta, for Phasmophobia [b]0.21.1.0[/b]. It is a beta: expect some bugs.
 
 [b][color=#F6B610]Warning:[/color][/b] Ghost Hunting Song makes the lights [b]flash[/b] during hunts. If you're sensitive to flashing lights, set [b]Lights during a hunt[/b] to [b]Calm[/b] or [b]Off[/b] before you play (Mod Manager > Settings).
 
@@ -66,12 +66,12 @@ The mods use their own save. It starts as a copy of yours, and after that the tw
 [size=5][b]How to play with friends[/b][/size]
 [list=1]
 [*]One of you hosts a server. Download [b]Phasmophobia Modded Server[/b] (separate file, Windows and Linux) and follow the short guide in it
-[*]The server window shows the address. For friends outside your home, open TCP and UDP port 16311 in your router and give them your public address
+[*]The server window shows an invite to send to your friends, with the password in it. For friends outside your home, open TCP and UDP port 16311 in your router
 [*]Everyone installs the same version of this package, on the same game version, and switches the same mods on
-[*]Everyone types the same server address in the launcher and clicks [b]Play[/b]
+[*]Everyone pastes the invite in the launcher and clicks [b]Play[/b]
 [*]In the game, click [b]Multiplayer[/b]. One player creates a lobby and the others join it
 [/list]
-There is no password: anyone who has the address can join and upload maps, so only share it with people you trust. Every player needs to own the game on Steam. Voice chat on your own server is new; if you can't hear each other, use a Discord call.
+Anyone who has the invite can join and upload maps, so only share it with people you trust. The connection and voice chat are encrypted. Every player needs to own the game on Steam. Voice chat on your own server is new; if you can't hear each other, use a Discord call.
 
 
 [size=5][b]Removing it[/b][/size]

@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using HarmonyLib;
 using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppExitGames.Client.Photon;
 using Il2CppPhoton.Pun;
 using Il2CppPhoton.Realtime;
@@ -10,7 +11,7 @@ using UnityEngine.Networking;
 
 namespace PrivateServer
 {
-    /// <summary>Sends every Photon connection to the private server over TCP.</summary>
+    /// <summary>Sends every Photon connection to the private server, through the secure relay on this PC.</summary>
     [HarmonyPatch(typeof(PhotonPeer), nameof(PhotonPeer.Connect), typeof(string), typeof(string), typeof(string),
         typeof(Il2CppSystem.Object), typeof(Il2CppSystem.Object))]
     internal static class PhotonConnectPatch
@@ -40,9 +41,9 @@ namespace PrivateServer
                 : __0.StartsWith("private-game.", StringComparison.Ordinal) ? "game" : "name";
             ModLog.Msg($"Photon {role}: {server.Name}");
 
-            __0 = server.Name;
+            __0 = $"127.0.0.1:{server.Relay.Port}";
             __1 = null;
-            __2 = "private-" + role; // sent unencrypted, so never put anything secret here
+            __2 = "private-" + role;
             __3 = null;
             __4 = null;
             __instance.TransportProtocol = ConnectionProtocol.Tcp;
@@ -83,6 +84,7 @@ namespace PrivateServer
                 ModLog.Msg($"{__instance.method} {url.Host}{url.AbsolutePath}");
                 __instance.url = $"https://{server.Name}/{url.Host}{url.PathAndQuery}";
                 __instance.certificateHandler = ServerCertificate.Create();
+                __instance.SetRequestHeader("X-Server-Key", server.Key);
             }
             catch (Exception ex)
             {
@@ -94,7 +96,7 @@ namespace PrivateServer
 
     /// <summary>
     /// The server makes its own certificate, which Windows doesn't know. Requests this mod sends to the chosen server
-    /// accept it; every other certificate check in the game is left alone.
+    /// accept only the certificate that belongs to it; every other certificate check in the game is left alone.
     /// </summary>
     [HarmonyPatch(typeof(CertificateHandler), nameof(CertificateHandler.ValidateCertificateNative))]
     internal static class ServerCertificate
@@ -114,10 +116,23 @@ namespace PrivateServer
             return handler;
         }
 
-        private static bool Prefix(CertificateHandler __instance, ref bool __result)
+        private static bool Trusted(Il2CppStructArray<byte> certificate)
+        {
+            try
+            {
+                return certificate != null && Core.Active is { } server && server.Accepts(certificate);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error($"The server's certificate can't be checked, so it is refused: {ex.Message}");
+                return false;
+            }
+        }
+
+        private static bool Prefix(CertificateHandler __instance, Il2CppStructArray<byte> __0, ref bool __result)
         {
             if (!Ours.ContainsKey(__instance.Pointer)) return true;
-            __result = true;
+            __result = Trusted(__0);
             return false;
         }
     }

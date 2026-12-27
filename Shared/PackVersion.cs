@@ -6,6 +6,6 @@ namespace ModShared
     /// </summary>
     internal static class PackVersion
     {
-        public const string Number = "0.9.1-beta";
+        public const string Number = "0.9.2-beta";
     }
 }

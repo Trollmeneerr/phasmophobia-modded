@@ -20,7 +20,7 @@ With mods on, the game can't reach the official servers, also from Steam.
 Click "Play without mods" in the launcher to play them again.
 
 WITH FRIENDS
-Same game version, same mods, same server address (top of the launcher).
+Same game version, same mods, same server invite (top of the launcher).
 Your own server is a separate download. Manual.html has more.
 
 REMOVE

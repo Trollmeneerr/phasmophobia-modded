@@ -46,7 +46,7 @@ The mods have their own save. It starts as a copy of yours, and after that the t
 
 1. One of you hosts a server, with the separate download [Phasmophobia Modded Server](https://github.com/Trollmeneerr/phasmophobia-modded-server/releases).
 2. Everyone installs the same version of the mods, on the same game version.
-3. Everyone clicks **Change** next to **Server** in the launcher, types the server's address and clicks **Save**.
+3. Everyone clicks **Change** next to **Server** in the launcher, pastes the invite from the host and clicks **Save**. The password is in it.
 4. Click **Play**, then **Multiplayer** in the game. One player creates a lobby and the others join.
 
 Everyone has to own the game on Steam.
@@ -64,7 +64,8 @@ Do you know someone who shares updates online? Put their address in the launcher
 | The game doesn't open, or a .NET message appears | Install the [.NET 6 runtime](https://aka.ms/dotnet/6.0/dotnet-runtime-win-x64.exe) |
 | "Your Phasmophobia version is different" | The game was updated and the mods weren't yet. Wait for a new version, and use **Play without mods** until then |
 | The launcher doesn't find the game | All files must be next to `Phasmophobia.exe`, not in a folder inside it |
-| Can't connect to the server | Check the address, and ask the host if the server is on |
+| Can't connect to the server | Paste the whole invite again, and ask the host if the server is on. **Status** in Mod Manager > Settings says what is wrong |
+| "Another server" | Ask the host if the server was reinstalled. If not, somebody may be posing as it, so don't connect |
 
 Something else? Look in `Manual.html`, which is in the zip.
 
