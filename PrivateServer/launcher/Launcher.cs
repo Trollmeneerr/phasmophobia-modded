@@ -8,7 +8,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Phasmophobia Modded launcher (unofficial fan mod)")]
 [assembly: System.Reflection.AssemblyProduct("Phasmophobia Modded (unofficial)")]
-[assembly: System.Reflection.AssemblyVersion("2.5.0.0")] // only for updates: a new launcher needs a higher one
+[assembly: System.Reflection.AssemblyVersion("2.5.1.0")] // only for updates: a new launcher needs a higher one
 [assembly: System.Reflection.AssemblyInformationalVersion(ModShared.PackVersion.Number)] // what players see
 
 /// <summary>

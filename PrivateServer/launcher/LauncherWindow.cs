@@ -119,7 +119,6 @@ internal sealed class LauncherWindow
         Row.Paint = Colour;
         Paint(Look.Read(modded));
         Get<TextBlock>("Version").Text = ModShared.PackVersion.Number;
-        Get<Image>("Logo").Source = Picture("logo.png");
         _window.Icon = Picture("logo.png");
         _play = Get<Button>("Play");
         _update = Get<Button>("Update");
