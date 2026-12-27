@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks a finished map file without the game, and finds furniture: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\Data\*.cs" LinkBase="Data" />
+    <EmbeddedResource Include="..\..\Data\*.tsv" LogicalName="MapMaker.%(Filename).tsv" />
+    <EmbeddedResource Include="..\..\Data\topview.bin" LogicalName="MapMaker.topview.bin" />
+  </ItemGroup>
+</Project>

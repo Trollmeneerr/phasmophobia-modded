@@ -2,7 +2,7 @@
 
 Build your own maps, hunt new ghosts, and play with friends on your own server. All mods come in one package with a launcher.
 
-**[Download](../../releases)** · **[Install](#install)** · **[Play with friends](#play-with-friends)** · **[Problems](#problems)** · **[Remove](#remove)**
+**[Download](../../releases)** · **[Install](#install)** · **[Play with friends](#play-with-friends)** · **[Make maps with AI](#make-maps-with-ai)** · **[Problems](#problems)** · **[Remove](#remove)**
 
 For Phasmophobia **0.21.1.0** on Steam. This is a beta, so expect some bugs.
 
@@ -76,6 +76,15 @@ Close the game. In the game folder, delete:
 - the folders `MelonLoader`, `Mods`, `Plugins` and `UserLibs`
 
 `UserData` has your maps and songs, and `ModdedSave` has your modded progress. Keep or delete those yourself.
+
+## Make maps with AI
+
+[MAPMAKER.md](MAPMAKER.md) is a guide for AI agents, such as Claude Code. With it, an agent can create example maps for Phasmophobia: it researches real houses online, designs the rooms, furnishes them, and checks the result.
+
+1. Install the [.NET SDK](https://dotnet.microsoft.com/download) and download this repository.
+2. Open the folder in your AI agent and ask, for example: *"Read MAPMAKER.md and make a 1970s family house with three bedrooms."*
+3. Close the game and put the finished `.json` file in `UserData/MapMaker/maps` in your game folder.
+4. Start the game and open the map in Map Maker. Walk through it and change what you don't like.
 
 ## Build it yourself
 

@@ -26,9 +26,10 @@ packages/PackageMaker.ini
 /packages/package/Phasmophobia Modded Setup/
 /packages/replaced/
 /packages/server/
-# Only on this PC: tests and notes
+# Only on this PC: tests and notes, but not the guide for making maps
 *.md
 !/README.md
+!/MAPMAKER.md
 *.Tests/
 /PrivateServer/launcher/tests/
 /MapMaker/Tools/packs/findtest.cs.txt
