@@ -1,6 +1,7 @@
-# Phasmophobia Modded
+# Phasmophobia Mods
 
-Build your own maps, hunt new ghosts, and play with friends on your own server. All mods come in one package with a launcher.
+Build your own maps, hunt new ghosts, and play with friends, **with custom server support**: host your own with
+[Phasmophobia Custom Server](https://github.com/Trollmeneerr/Phasmophobia-Custom-Server). All mods come in one package with a launcher.
 
 **[Download](../../releases)** · **[Install](#install)** · **[Play with friends](#play-with-friends)** · **[Make maps with AI](#make-maps-with-ai)** · **[Problems](#problems)** · **[Remove](#remove)**
 
@@ -44,7 +45,7 @@ The mods have their own save. It starts as a copy of yours, and after that the t
 
 ## Play with friends
 
-1. One of you hosts a server, with the separate download [Phasmophobia Modded Server](https://github.com/Trollmeneerr/phasmophobia-modded-server/releases).
+1. One of you hosts a server, with the separate download [Phasmophobia Custom Server](https://github.com/Trollmeneerr/Phasmophobia-Custom-Server/releases). Its page has a [list of versions that work together](https://github.com/Trollmeneerr/Phasmophobia-Custom-Server#compatibility).
 2. Everyone installs the same version of the mods, on the same game version.
 3. Everyone clicks **Change** next to **Server** in the launcher, pastes the invite from the host and clicks **Save**. The password is in it.
 4. Click **Play**, then **Multiplayer** in the game. One player creates a lobby and the others join.
