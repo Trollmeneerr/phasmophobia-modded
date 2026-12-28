@@ -27,6 +27,7 @@
     <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.AI.Navigation.dll" Private="false" />
     <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.InputSystem.dll" Private="false" />
     <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.RenderPipelines.Core.Runtime.dll" Private="false" />
+    <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll" Private="false" />
     <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
     <Reference Include="$(MelonDir)/Il2CppAssemblies/Unity.TextMeshPro.dll" Private="false" />
     <Reference Include="$(MelonDir)/Il2CppAssemblies/UnityEngine.AIModule.dll" Private="false" />

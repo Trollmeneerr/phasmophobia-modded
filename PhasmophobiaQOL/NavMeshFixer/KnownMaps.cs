@@ -31,9 +31,6 @@ namespace NavMeshFixer
             public bool UpToDate { get; }
             public bool Outdated => Missing || (!UpToDate && DifferentPercent > OutdatedPercent);
             public string Map => Scene[..Scene.LastIndexOf(' ')];
-            public string Season => Scene[(Scene.LastIndexOf(' ') + 1)..];
-
-            public string Finding => Missing ? "no navmesh at all" : $"{DifferentPercent:0.#}% different";
         }
 
         public static readonly IReadOnlyList<Variant> All = new[]

@@ -20,7 +20,7 @@ namespace MapMaker.Build
 
         private readonly Transform _house;
         private readonly List<GameObject> _forWalking = new();
-        private int _boxed, _boxes, _own, _nothing, _small, _walls, _opened, _things;
+        private int _boxed, _boxes, _own, _nothing, _small, _walls, _opened, _things, _through;
 
         private static int _firm, _loose; // colliders of small working things that stop equipment, and that don't
 
@@ -61,6 +61,14 @@ namespace MapMaker.Build
         public void Fit(GameObject copy, Asset asset, ItemData item, bool indoors, bool keep, bool inDoorway, bool rests, List<(float x, float y, float z)> places = null)
         {
             if (copy.GetComponent<Prop>() != null) return; // can be picked up
+            if (Handling.Goes(item))
+            {
+                GoThrough(copy);
+                _through++;
+                return;
+            }
+            // Nobody worked out boxes for what is loose in the game; when it stays here, it is one.
+            if (Handling.IsMadeFixed(item)) asset = asset with { Boxes = new[] { Data.Solid.Whole(asset.Width, asset.Height, asset.Depth) } };
             var size = new Vector3(asset.Width, asset.Height, asset.Depth) * item.Size;
             SolidBox[] boxes = asset.Boxes;
             // What can be used in the game (a lamp, a door, a drawer) is found by its colliders.
@@ -162,6 +170,23 @@ namespace MapMaker.Build
             }
         }
 
+        /// <summary>
+        /// Everything goes through it. What works is found by its colliders when somebody clicks it, so those stay, on a layer the ghost
+        /// sees through, and leave out all layers; those of decoration go.
+        /// </summary>
+        public static void GoThrough(GameObject copy)
+        {
+            const int props = 21;
+            if (copy.GetComponentInChildren<PhotonView>(true) == null) { Clear(copy, false); return; }
+            foreach (Collider hard in copy.GetComponentsInChildren<Collider>(true))
+            {
+                if (hard.isTrigger) continue;
+                if (StopsPlayers(hard.gameObject.layer)) hard.gameObject.layer = props;
+                hard.excludeLayers = ~0;
+                hard.layerOverridePriority = 1; // goes before what the other one says
+            }
+        }
+
         private static bool StopsPlayers(int layer) => layer is 0 or 12 or 13 or 14 or 17 or 20 or 25 or 26 or 28;
 
         private static void Clear(GameObject copy, bool keepGround)
@@ -212,6 +237,7 @@ namespace MapMaker.Build
             foreach (GameObject box in _forWalking) Object.DestroyImmediate(box);
             Core.Log($"CHECK      simple boxes: {_boxed} pieces of furniture have {_boxes}, {_own} keep the game's own ({_opened} of them were one block and are open now, for what is in them), {_nothing} can be walked over, {_small} are small enough to walk past, {_walls} invisible walls; {_forWalking.Count} places the ghost walks around");
             if (_walls > 0) Core.Log($"CHECK {(_things == 0 ? "OK " : "BAD")} invisible walls: {_walls}, {_things} of them stop things too");
+            if (_through > 0) Core.Log($"CHECK      things that can be walked through: {_through}");
             if (_firm + _loose > 0) Core.Log($"CHECK {(_loose == 0 ? "OK " : "BAD")} small things stop equipment: {_firm} colliders do, {_loose} don't");
             _forWalking.Clear();
         }

@@ -1,0 +1,12 @@
+{
+  "format": 7,
+  "name": "Behind a shower curtain",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a shower curtain", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.6, 2, 1.4]},
+    {"asset": "tray-and-frame", "x": 0, "z": 0.2, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "farmhouse-curtains-9", "x": 0, "z": -0.58, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "laundry-basket-2", "x": -0.95, "z": 0.1, "y": 0.03, "angle": 20, "hide": 1, "only": "blocked"},
+    {"asset": "laundry-basket-2", "x": 0.95, "z": 0.1, "y": 0.03, "angle": 345, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.115, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.6, 2, 1.17]}
+  ]
+}

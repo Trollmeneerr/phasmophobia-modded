@@ -21,6 +21,13 @@ behind a kitchen trolley > trolley; furniture; kitchen, restaurant; metal
 behind rubbish bins > bin; container; garden, street; plastic
 behind barrels > barrel; container; garage, basement; metal
 behind rolled sleeping bags > sleeping bag; camping; campsite; fabric
+behind (fallen bookcases|a broken bookcase) > bookcase; furniture; library, classroom; wood
+behind a broken display cupboard > display cabinet; furniture; dining room, living room; wood
+behind a closet door and a plant > folding screen; furniture; living room, bedroom; wood
+behind cooler boxes > cool box; camping; campsite, garage; plastic
+behind a hospital stretcher > stretcher; medical; hospital; metal
+behind a hospital screen > folding screen; medical; hospital; fabric
+behind a trolley with rubbish bags > trolley; medical; hospital, basement; metal
 
 ## Seats
 .*sofa > sofa; furniture; living room; fabric
@@ -597,7 +604,7 @@ fallen leaves|pile of leaves > leaves; nature; garden; -
 .*flowers?.*|daisy patch|yellow lupins|wild ginger > flower; nature; garden; -
 .* > plant; nature; living room, office; -
 
-## Outside
+## Environment
 heap of leaves > leaves; nature; garden; -
 .*(fence|garden wall).* > fence; outdoor; garden; wood
 street lamp > street light; lighting; street; metal

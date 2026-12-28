@@ -71,14 +71,15 @@ namespace MapMaker.Editor
         }
 
         /// <summary>A rectangle was drawn as a part of a room.</summary>
-        private void JoinDrawn()
+        /// <param name="another">Ctrl was held: the next one belongs to the same room.</param>
+        private void JoinDrawn(bool another)
         {
             if (_drawFor == 0) return;
             RoomData main = Map.Rooms.FirstOrDefault(r => r.Id == _drawFor), drawn = SelectedRoom;
-            (_drawFor, _tool) = (0, Tool.Select);
+            if (!another) (_drawFor, _tool) = (0, Tool.Select);
             if (main == null || drawn == null || drawn == main) return;
             if (Shape.CantJoin(Map, main, drawn) == null) Shape.Join(Map, main, drawn);
-            else Say($"It doesn't touch \"{main.Name}\" over at least {Shape.LeastShared:0} m, so it is a room of its own", true);
+            else Say($"It doesn't touch \"{main.Name}\" over at least {Shape.LeastShared:0.#} m, so it is a room of its own", true);
         }
 
         // ── Passages and missing walls ──────────────────────────────────────────
@@ -163,9 +164,9 @@ namespace MapMaker.Editor
 
         // ── Mirroring ───────────────────────────────────────────────────────────
 
-        private static bool CanMirror(ItemData item) => Catalog.Get(item.Asset)?.Hides != true;
+        private static bool CanMirror(ItemData item) => Mirroring.CanMirror(item);
 
-        /// <summary>Left and right change places: of furniture, or of the side on which a door hangs.</summary>
+        /// <summary>Left and right change places: of a room, of furniture, or of the side on which a door hangs.</summary>
         private void MirrorIt()
         {
             if (_piece != null) TakePiece();
@@ -179,7 +180,13 @@ namespace MapMaker.Editor
                 Say(part.Mirror ? "Its hinge is on the other side now" : "Its hinge is on the usual side again");
                 return;
             }
-            if (SelectedItem == null) { Say("Click furniture or a door first; then M mirrors it", true); return; }
+            if (SelectedRoom is { } room)
+            {
+                if (!Mirroring.Room(Map, room)) { Say("It would be in the room beside it then", true); return; }
+                Done();
+                return;
+            }
+            if (SelectedItem == null) { Say("Click a room, furniture or a door first; then M mirrors it", true); return; }
             if (Chosen().Any(o => !CanMirror(o))) { Say("Hiding places can't be mirrored: the game needs them as they are", true); return; }
             ChangeItem((item, _) =>
             {
@@ -187,6 +194,15 @@ namespace MapMaker.Editor
                 item.Mirror = !item.Mirror;
                 item.Angle = Placing.Facing(item, looks);
             }, o => _also.Contains(o.Id) || o.Hide != 0 && (o.Hide == _selected || _also.Contains(o.Hide)));
+        }
+
+        private void MirrorHouse()
+        {
+            StopTyping();
+            Cancel();
+            Mirroring.House(Map);
+            Done();
+            Say("The house is mirrored. Its front stays where it was.");
         }
 
         /// <summary>The same for what hangs on the mouse.</summary>

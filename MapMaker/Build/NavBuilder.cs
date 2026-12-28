@@ -42,8 +42,8 @@ namespace MapMaker.Build
             Surface(house, "Ghost navmesh", GhostAgent, 0, GhostLayers, 0.05f);
             foreach (ItemData item in map.Items)
             {
-                // The bone may not lie where players hide, or in what comes when the game blocks that.
-                if (!Hideout.Is(item) && (item.Only == HideState.Always || item.Y > Solid.OverHead)) continue;
+                // The bone may not lie where players hide, or in what comes when the game blocks that, or unseen in something without colliders.
+                if (!(Handling.Goes(item) && item.Y < OffTheFloor) && !Hideout.Is(item) && (item.Only == HideState.Always || item.Y > Solid.OverHead)) continue;
                 var (w, _, d) = Layout.SizeOf(item);
                 var place = new GameObject("No bone");
                 place.transform.SetParent(above.transform, false);

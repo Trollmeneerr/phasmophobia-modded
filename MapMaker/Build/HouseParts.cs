@@ -28,12 +28,14 @@ namespace MapMaker.Build
         private readonly Dictionary<string, GameObject> _windows = new();
 
         public Cloner Cloner { get; }
+        public MadeLoose MadeLoose { get; }
 
         /// <param name="breaker">For the editor, which shows a copy; a match moves the breaker itself.</param>
         public HouseParts(Level level, LooseThings loose, Cloner cloner, Transform breaker = null)
         {
             (_level, _inside, _truckArea, _loose, Cloner, _breaker) = (level, level.Inside, level.TruckArea, loose, cloner, breaker);
             _lighting = Level.Need(_inside, "ROOM_Props_Building/Lighting");
+            MadeLoose = new MadeLoose(cloner, loose);
         }
 
         /// <summary>The ground under everything, with room for a basement: over that it is only as thin as a floor, and where stairs come up it is open.</summary>
@@ -71,7 +73,7 @@ namespace MapMaker.Build
             var root = new GameObject("Stairs");
             root.transform.SetParent(parent, false);
             root.transform.position = new Vector3(item.X, Layout.BaseOf(item.Floor), item.Z);
-            Look wood = LookOf(BlockKind.Floor, "wood", item.Tint), wall = LookOf(BlockKind.Wall, look.Wall, look.WallTint);
+            Look wood = LookOf(BlockKind.Floor, "wood", item.Tint), wall = LookOf(BlockKind.Wall, look.Wall, look.WallTint, look.WallSize);
             GameObject real = item.Asset == Data.Stairs.Straight ? RealStairs(item) : null;
             if (real != null) real.transform.SetParent(root.transform, true);
             else Outside.Draw("Stairs steps", root.transform, model.Steps, wood);
@@ -138,14 +140,15 @@ namespace MapMaker.Build
 
         public GameObject Block(Transform parent, Block b)
         {
-            return Boxes.Add(parent, b.Kind.ToString(), new Vector3(b.X0, b.Y0, b.Z0), new Vector3(b.X1, b.Y1, b.Z1), LookOf(b.Kind, b.Look, b.Tint));
+            return Boxes.Add(parent, b.Kind.ToString(), new Vector3(b.X0, b.Y0, b.Z0), new Vector3(b.X1, b.Y1, b.Z1), LookOf(b.Kind, b.Look, b.Tint, b.Size), Layout.BaseOf(b.Floor));
         }
 
         /// <param name="tint">A colour over it, or nothing.</param>
-        private Look LookOf(BlockKind kind, string id, string tint)
+        /// <param name="size">How big its pattern is; 1 is as in the game.</param>
+        public Look LookOf(BlockKind kind, string id, string tint, float size = 1f)
         {
             Look look = LookOf(kind, id);
-            return tint == null ? look : new Look { Material = Tints.Of(look.Material, tint), Layer = look.Layer, Tag = look.Tag, PerMetre = look.PerMetre };
+            return tint == null && size == 1f ? look : new Look { Material = Tints.Of(Tints.Sized(look.Material, size), tint), Layer = look.Layer, Tag = look.Tag, PerMetre = look.PerMetre, Size = size };
         }
 
         /// <summary>A wall, floor or ceiling by its id in looks.tsv, ready for <see cref="Boxes.Add"/>. While it isn't here yet from its map, or can't come, the usual one.</summary>
@@ -310,6 +313,12 @@ namespace MapMaker.Build
         /// <returns>Null when this version of the game doesn't have it, or when it couldn't be fetched from its map.</returns>
         public GameObject Item(ItemData item, bool works = false)
         {
+            GameObject copy = Bare(item, works);
+            return works && copy != null && Handling.IsMadeLoose(item) ? MadeLoose.Hang(item, copy) : copy;
+        }
+
+        private GameObject Bare(ItemData item, bool works)
+        {
             Asset asset = Catalog.Get(item.Asset);
             if (asset == null) return null;
             var to = new Vector3(item.X, item.Y + Layout.BaseOf(item.Floor), item.Z);
@@ -319,7 +328,7 @@ namespace MapMaker.Build
                 GameObject piece = asset.Pack != "" ? World.Packs.Get(asset) : OwnPiece(asset);
                 if (piece == null) return null;
                 Quaternion upright = asset.Upright is { } u ? new Quaternion(u.X, u.Y, u.Z, u.W) : piece.transform.rotation;
-                bool still = !works && Works.Get(asset.Id) != null;
+                bool still = !works && Works.Get(asset.Id) != null || Handling.IsMadeFixed(item);
                 if (!still && piece.GetComponent<Prop>() != null) to.y += Fall;
                 if (asset.Group == Catalog.OutsideGroup && item.Y == 0f) to.y += Surroundings.GroundTop; // with its roots in the ground
                 GameObject copy = Cloner.Place(piece, asset.Id, upright, middle, to, item.Angle, item.Size, still, item.Mirror, item.Tint);
@@ -328,8 +337,9 @@ namespace MapMaker.Build
             }
             Transform original = _loose.Find(asset.Path);
             if (original == null) return null;
-            if (asset.Views > 0 && asset.Hangs == 0f) to.y += Fall;
-            return Cloner.Copy(original.gameObject, original.position + Cloner.Straight(original) * middle, to, item.Angle, null, item.Size, item.Mirror, item.Tint);
+            bool stays = Handling.IsMadeFixed(item);
+            if (asset.Views > 0 && asset.Hangs == 0f && !stays) to.y += Fall;
+            return Cloner.Copy(original.gameObject, original.position + Cloner.Straight(original) * middle, to, item.Angle, null, item.Size, item.Mirror, item.Tint, stays);
         }
 
         /// <summary>From another map, or one of Test_Level's that is found by its place. The others are the first 82, whose path starts in the house, and which keep all their scripts.</summary>

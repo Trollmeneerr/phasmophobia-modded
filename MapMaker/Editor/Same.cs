@@ -93,11 +93,12 @@ namespace MapMaker.Editor
         private void LinePart(Ui ui, float x, ref float y, float w)
         {
             float top = y;
-            bool Half(int n, string text, string tip, bool enabled = true) => ui.Button(x + n % 2 * (w + 6f) / 2f, top + n / 2 * 34f, (w - 6f) / 2f, 30f, text, false, enabled, Align.Middle, 0, 13, null, tip) && _act == Act.None;
-            if (Half(0, "In one line", "Beside each other, as the first one you chose")) PutInLine(LineUp.Row, 2);
-            else if (Half(1, "Same space", "As much space between all of them; the outer two stay", _also.Count > 1)) PutInLine(LineUp.Spread, 3);
-            else if (Half(2, "Same height", "As high as the first one you chose")) PutInLine(LineUp.Height, 2);
-            else if (Half(3, "Same way", "They look the way the first one does")) PutInLine(LineUp.Look, 2);
+            bool Half(int row, int n, int of, string text, string tip, bool enabled = true) { float bw = (w - (of - 1) * 6f) / of; return ui.Button(x + n * (bw + 6f), top + row * 34f, bw, 30f, text, false, enabled, Align.Middle, 0, 13, null, tip) && _act == Act.None; }
+            if (Half(0, 0, 2, "In one line", "Beside each other, as the first one you chose")) PutInLine(LineUp.Row, 2);
+            else if (Half(0, 1, 2, "Push together", "Against each other, without a gap; the first one you chose stays")) PutInLine(Kitchen.PushTogether, 2);
+            else if (Half(1, 0, 3, "Same space", "As much space between all of them; the outer two stay", _also.Count > 1)) PutInLine(LineUp.Spread, 3);
+            else if (Half(1, 1, 3, "Same height", "As high as the first one you chose")) PutInLine(LineUp.Height, 2);
+            else if (Half(1, 2, 3, "Same way", "They look the way the first one does")) PutInLine(LineUp.Look, 2);
             y += 72f;
         }
 
@@ -130,7 +131,8 @@ namespace MapMaker.Editor
             {
                 LookData look = hit.Kind == HitKind.Floor ? Looks.Ground(room.Ground) : Looks.Wall(room.WallOn(SideOf(room, hit)));
                 PaintWith(look);
-                Say($"{look.Name}: click other rooms to give them this {(hit.Kind == HitKind.Floor ? "floor" : "wall")}. Shift+click: only one wall");
+                (_paintColour, _paintTint) = (true, hit.Kind == HitKind.Floor ? room.GroundTint : room.WallTintOn(SideOf(room, hit)));
+                Say($"{look.Name}: click other rooms to give them this {(hit.Kind == HitKind.Floor ? "floor" : "wall")}. Shift+click: {(_oneWall ? "the whole room" : "only one wall")}");
             }
             else Say("Point at a thing, a wall or a floor", true);
         }
@@ -138,6 +140,14 @@ namespace MapMaker.Editor
         /// <summary>The side of the room that was hit, also when it is seen from outside: 0 north, 1 east, 2 south, 3 west.</summary>
         private static int SideOf(RoomData room, in Hit hit)
         {
+            // Which way that wall looks says it, also near a corner; but not of the end of a wall, beside a door.
+            if (hit.Normal.Y == 0f)
+            {
+                bool inside = room.Contains(hit.At.X + hit.Normal.X * 0.15f, hit.At.Z + hit.Normal.Z * 0.15f);
+                float x = inside ? -hit.Normal.X : hit.Normal.X, z = inside ? -hit.Normal.Z : hit.Normal.Z;
+                int side = MathF.Abs(x) > MathF.Abs(z) ? x > 0f ? 1 : 3 : z > 0f ? 0 : 2;
+                if (MathF.Abs((side % 2 == 1 ? hit.At.X : hit.At.Z) - OwnWalls.LineOf(room, side).line) < 0.2f) return side;
+            }
             float[] away = { MathF.Abs(room.North - hit.At.Z), MathF.Abs(room.East - hit.At.X), MathF.Abs(hit.At.Z - room.Z), MathF.Abs(hit.At.X - room.X) };
             return Array.IndexOf(away, away.Min());
         }

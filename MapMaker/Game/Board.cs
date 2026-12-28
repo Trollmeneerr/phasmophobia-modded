@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using HarmonyLib;
 using Il2Cpp;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppPhoton.Pun;
 using Il2CppTMPro;
 using MapMaker.Data;
@@ -11,7 +13,6 @@ using MapMaker.Editor;
 using MapMaker.Net;
 using MapMaker.World;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 using Loading = Il2Cpp.LoadingAsyncManager.ObjectNPrivateSealedIEnumerator1ObjectIEnumeratorIDisposableInObLoMaObObUnique;
 using Object = UnityEngine.Object;
@@ -19,20 +20,19 @@ using Object = UnityEngine.Object;
 namespace MapMaker.Game
 {
     /// <summary>
-    /// The pin "Custom maps" on the board with contracts, alone and with others. The pin is one the game already has on
-    /// every PC, so the game counts the votes for it by its own rules; which custom map it stands for is voted for in the
-    /// list behind it (<see cref="MapTable"/>). When it is chosen, Start waits until every player has the map. Then the game
+    /// The custom maps on the board with contracts, alone and with others. For the game they are one pin that it already has on
+    /// every PC, so it counts the votes by its own rules; that pin isn't seen. Which custom map it stands for is voted for on
+    /// a page of the board (<see cref="MapTable"/>), behind the button "Custom maps". When it is chosen, Start waits until every player has the map. Then the game
     /// opens its own loading page as for every contract, and that page waits until the furniture is there on every PC.
-    /// Without the pin (after an update of the game) the editor's Play button still works. More: Tools/HOW-BOARD.md
+    /// Without the pin (after an update of the game) the editor's Test button still works. More: Tools/HOW-BOARD.md
     /// </summary>
     internal static class Board
     {
         private const float Often = 0.1f, HalfSecond = 0.5f, LoadingLook = 0.1f, VoteTime = 2.5f, StartTime = 20f, AnswerTime = 0.5f, MostWait = 300f;
         private const float FurnitureShare = 0.8f; // of the percentage on the loading page
         private const int CardSize = 256;
-        private const string Custom = "Custom maps", PictureName = "MapMaker picture";
-        private static readonly Vector2 Spot = new(-0.0134f, -0.0025f); // chosen by the user: under Ridgeview, a little over its edge
-        private const float Smaller = 0.9f; // to fit above Asylum
+        private const string Custom = "Custom maps", Back = "Back";
+        private const float LoadingShape = 1.697f; // width by height of both pictures on the game's loading page
 
         private static GameAccess.Room _room;
         private static MapTable _table;
@@ -41,23 +41,24 @@ namespace MapMaker.Game
         private static ServerMaps _online; // null without a private server
 #endif
         private static readonly LobbyShelf Shelf = new();
-        private static readonly MapBoard List = new();
 
         private static Contract _pin;
-        private static GameObject _shadow, _blocker;
+        private static Page _page;
         private static Map _map;
         private static bool _noPin, _starting, _shown, _voted;
         private static float _nextLook, _nextStep, _votedAt, _startedAt;
 
-        private static MapBoard.View _view;
-        private static int _seen = -1;
-        private static readonly DrawList Screenful = new(); // used again for every picture
-        private static DrawList _screen;
+        private static int _seen = -1, _counted = -1;
+        private static string _status = "";
+        private static bool _lobby; // the first page of the lobby is on the screen
         private static readonly List<Object> Made = new(); // textures and sprites, until the menu comes back
-        private static readonly HashSet<string> NoPicture = new();
+        private static readonly HashSet<string> NoPicture = new(), Wanted = new(); // Wanted: cards on the screen without a picture
+        private const int MostAsked = 20;
+        private static readonly Dictionary<string, int> Asked = new(); // how often a cover wasn't there yet
+        private static (Map map, Sprite large, Sprite small) _lent; // a contract of the game that shows the pictures of a test
         private static string _paints, _loadingOf;
         private static Task<MapImage> _painting, _loadingPicture;
-        private static LoadingAsyncManager _page;
+        private static LoadingAsyncManager _loading;
         private static string _about;
 
         private enum Gate { Open, Waiting, GivenUp }
@@ -72,7 +73,10 @@ namespace MapMaker.Game
             Leave();
             foreach (Object old in Made) if (old != null) Object.Destroy(old);
             Made.Clear();
-            (_pin, _map, _shadow, _page, _noPin, _shown, _nextLook) = (null, null, null, null, false, false, 0f);
+            if (_lent.map != null) (_lent.map.loadingSpriteLarge, _lent.map.loadingSpriteSmall) = (_lent.large, _lent.small);
+            _lent = default;
+            _page?.Destroy();
+            (_pin, _map, _page, _loading, _noPin, _shown, _lobby, _nextLook) = (null, null, null, null, false, false, false, 0f);
             (_gate, _share) = (Gate.Open, 0f);
         }
 
@@ -103,24 +107,16 @@ namespace MapMaker.Game
                 _nextLook = now + HalfSecond;
                 Look();
             }
-            _screen = null;
             if (_table == null) return;
             if (now >= _nextStep)
             {
                 _nextStep = now + Often;
                 Step(now);
             }
-            if (_blocker != null && _blocker.activeSelf != List.IsOpen) _blocker.SetActive(List.IsOpen);
-            if (_view == null || _starting || !List.IsOpen) return;
-            float scale = Screen.height / 1080f;
-            _screen = Screenful;
-            _screen.Ops.Clear();
-            List.Frame(_screen, EditorWindow.ReadInput(scale, false), Screen.width / scale, _view);
+            _page.Update();
         }
 
-        public static void Draw() { if (_screen != null) EditorWindow.Paint(_screen); }
-
-        /// <summary>Twice a second: the pin, and whether there is a room to share maps in.</summary>
+        /// <summary>Twice a second: the pin and its page, and whether there is a room to share maps in.</summary>
         private static void Look()
         {
             bool on = Core.Playing == null && GameAccess.MayPlayTogether && ModToggles.ModToggleHelper.IsEnabled(Core.ModId, true);
@@ -132,10 +128,13 @@ namespace MapMaker.Game
             }
             if (_pin == null && !_noPin)
                 try { Place(); }
-                catch (Exception ex) { (_noPin, _pin) = (true, null); Core.Fail("CHECK BAD the pin for custom maps couldn't be made; the editor's Play button still works: " + ex); }
+                catch (Exception ex) { (_noPin, _pin) = (true, null); Core.Fail("CHECK BAD the pin for custom maps couldn't be made; the editor's Test button still works: " + ex); }
             if (_pin == null) return;
             if (!_shown || !_pin.gameObject.activeSelf) Show(true); // the game puts it away once more while the board gets ready
             if (_table == null) Enter();
+            bool lobby = GameAccess.LobbyShown;
+            if (_page.IsOpen && (!_page.OnScreen || lobby && !_lobby)) ShowPage(false); // the player went away from the board
+            _lobby = lobby;
             _room.Look();
             KeepVote();
             TellNews();
@@ -145,7 +144,7 @@ namespace MapMaker.Game
         {
             _shown = on;
             _pin.gameObject.SetActive(on);
-            if (_shadow != null) _shadow.SetActive(on);
+            _page?.Offer(on);
         }
 
         private static void Enter()
@@ -161,10 +160,7 @@ namespace MapMaker.Game
             _table = new MapTable(_room, Shelf, Core.Version, new System.Random(), new IMapSource[] { _own }) { Tell = Say, Compared = Compared };
 #endif
             _room.Received = (from, message) => _table?.Receive(Time.realtimeSinceStartup, from, message);
-            List.PictureOf = id => World.Pictures.HasMap(id) ? id : null;
-            List.Vote = (hash, on) => { _table.Vote(hash, on); KeepVote(); };
-            List.Stop = () => _table.Cancel("The host stopped the start of the custom map");
-            (_view, _seen, _voted, _votedAt, _starting) = (null, -1, false, 0f, false);
+            (_seen, _counted, _status, _voted, _votedAt, _starting) = (-1, -1, "", false, 0f, false);
 #if !OFFLINE
             _online?.Open();
 #endif
@@ -199,8 +195,7 @@ namespace MapMaker.Game
         /// <summary>The room is gone, or a match without a custom map begins.</summary>
         private static void Leave()
         {
-            List.Close();
-            if (_blocker != null) Object.Destroy(_blocker);
+            ShowPage(false);
             Shelf.Stop();
             TellNews();
 #if !OFFLINE
@@ -208,7 +203,8 @@ namespace MapMaker.Game
 #endif
             _room?.Dispose();
             World.Pictures.ForgetMaps();
-            (_table, _room, _view, _screen, _blocker, _painting, _loadingPicture, _loadingOf, _starting) = (null, null, null, null, null, null, null, null, false);
+            ServerPhotos.Forget();
+            (_table, _room, _painting, _loadingPicture, _loadingOf, _starting) = (null, null, null, null, null, false);
         }
 
         private static void Say(string text)
@@ -224,23 +220,91 @@ namespace MapMaker.Game
             // The game answers with LoadScene on all PCs; without that nobody should keep waiting.
             if (_starting && now > _startedAt + StartTime) { _starting = false; _table.Cancel("The game didn't start the match"); }
             if (_table.Chosen is { } chosen && chosen.Hash != _loadingOf)
+            {
+                ServerPhotos.Want(chosen.Hash);
                 (_loadingOf, _loadingPicture) = (chosen.Hash, Task.Run(() => Ready(PublishedPictures.Read(chosen.Map, EditorWorld.Published.Folder)?.Find(p => p.Floor == 0) ?? MapPicture.Draw(chosen.Map, 0))));
+            }
             if (_table.Open()) { Launch(now); return; }
             Paint();
-            if (!List.IsOpen) { _view = null; return; } // nobody looks at it
+            if (_table.Version != _counted) Count();
+            if (!_page.IsOpen) return; // nobody looks at it
 #if !OFFLINE
             string online = _online?.State;
 #else
             string online = null;
 #endif
-            if (_view == null || _table.Version != _seen)
+            if (_table.Version != _seen)
             {
-                _seen = _table.Version;
-                _view = new MapBoard.View(_table.Cards(), _table.Status, _table.Obstacle(), _table.IsHost, _room.Players.Count, _own.Damaged) { Server = online };
-                return;
+                (_seen, _status) = (_table.Version, _table.Status);
+                List<MapTable.Card> cards = _table.Cards();
+                var entries = new List<BoardCards.Entry>(cards.Count);
+                foreach (MapTable.Card card in cards) entries.Add(EntryOf(card));
+                _page.Set(entries, online != null);
             }
             string problem = _table.Obstacle(); // this also changes by itself as time goes by
-            if (problem != _view.Problem || _own.Damaged != _view.Damaged || online != _view.Server) _view = _view with { Problem = problem, Damaged = _own.Damaged, Server = online };
+            if (_status != "") _page.Say(_status, _table.IsHost);
+            else if (problem != null) _page.Say(problem, false);
+            else if (_own.Damaged > 0) _page.Say(_own.Damaged == 1 ? "One of your published maps can't be read. Publish it again." : "Some of your published maps can't be read. Publish them again.", false);
+            else _page.Say(online ?? "", false);
+        }
+
+        private static BoardCards.Entry EntryOf(MapTable.Card card)
+        {
+            MapOffer map = card.Offer;
+            string hash = map.Hash;
+            bool mine = card.Mine;
+            string under = card.Votes > 0 ? $"{card.Votes} {(card.Votes == 1 ? "vote" : "votes")}{(mine ? ", also yours" : "")}"
+                : card.Map == null ? $"Getting it: {card.Percent}%"
+                : string.IsNullOrEmpty(map.Maker) ? $"{map.Rooms} {(map.Rooms == 1 ? "room" : "rooms")}" : "By " + map.Maker;
+            return new BoardCards.Entry(hash, map.Name, under, () => CoverOf(hash, map.Name), mine, () => Vote(hash, !mine)) { Hover = () => ShowRooms(map) };
+        }
+
+        /// <summary>The votes changed: the rooms and floors at the top are those of the map with the most, as with the game's own.</summary>
+        private static void Count()
+        {
+            _counted = _table.Version;
+            MapTable.Card most = null;
+            foreach (MapTable.Card card in _table.Cards())
+            {
+                if (card.Votes > 0) ServerPhotos.Want(card.Offer.Hash);
+                if (most == null || card.Votes > most.Votes) most = card;
+            }
+            if (most != null && (_page.IsOpen || most.Votes > 0)) ShowRooms(most.Offer);
+        }
+
+        /// <summary>The game writes them itself, from the map that our pin has.</summary>
+        private static void ShowRooms(MapOffer map)
+        {
+            (_map.totalRooms, _map.totalFloors) = (map.Rooms, map.Floors);
+            if (_page.IsOpen) GameAccess.PointAt(_pin);
+        }
+
+        private static void Vote(string hash, bool on)
+        {
+            if (_table == null || _starting || _table.Status != "") return;
+            _table.Vote(hash, on);
+            KeepVote();
+            _nextStep = 0f;
+        }
+
+        /// <summary>The player's own cover, only for a map that this player published; else a drawn one, which is made when it isn't there yet.</summary>
+        private static Texture2D CoverOf(string hash, string name)
+        {
+            if (_own.Get(hash) != null)
+            {
+                Texture2D cover = Photos.Get(name, MapPhoto.Cover);
+                if (cover != null) return cover;
+                // They are read one at a time, so it may only be waiting for its turn; not for ever, as it may be damaged.
+                if (MapPhotos.Has(EditorWorld.Maps, name, MapPhoto.Cover) && (Asked[hash] = Asked.GetValueOrDefault(hash) + 1) < MostAsked) return null;
+            }
+            else if (ServerPhotos.Has(hash, MapPhoto.Cover))
+            {
+                Texture2D cover = ServerPhotos.Get(hash, MapPhoto.Cover);
+                if (cover != null || (Asked[hash] = Asked.GetValueOrDefault(hash) + 1) < MostAsked) return cover;
+            }
+            if (World.Pictures.HasMap(hash)) return World.Pictures.Get(hash);
+            if (!NoPicture.Contains(hash)) Wanted.Add(hash);
+            return null;
         }
 
         /// <summary>Pictures for the cards, one after the other on another thread: read when this player published the map, drawn once when it came from somebody else.</summary>
@@ -253,11 +317,11 @@ namespace MapMaker.Game
                 catch (Exception ex) { NoPicture.Add(_paints); Core.Fail("A picture of a map couldn't be made: " + (ex.InnerException ?? ex).Message); }
                 _painting = null;
             }
-            if (!List.IsOpen || _view == null) return;
-            foreach (MapTable.Card card in List.Near)
+            if (!_page.IsOpen || Wanted.Count == 0) return;
+            foreach (MapTable.Card card in _table.Cards())
             {
                 string hash = card.Offer.Hash;
-                if (card.Map == null || World.Pictures.HasMap(hash) || NoPicture.Contains(hash)) continue;
+                if (card.Map == null || !Wanted.Remove(hash) || World.Pictures.HasMap(hash)) continue;
                 MapData map = card.Map;
                 bool mine = _own.Get(hash) != null;
                 (_paints, _painting) = (hash, Task.Run(() => Ready(mine ? PublishedPictures.ReadCard(map, EditorWorld.Published.Folder) ?? throw new InvalidOperationException($"publish \"{map.Name}\" again to get one")
@@ -291,52 +355,11 @@ namespace MapMaker.Game
             GameAccess.SetMap(pin, _map);
             GameAccess.Unlock(pin);
 
-            RectTransform at = pin.GetComponent<RectTransform>(), other = example.GetComponent<RectTransform>();
-            at.localScale = other.localScale * Smaller;
-            at.anchoredPosition3D = new Vector3(Spot.x, Spot.y, 0f);
-            at.localRotation = Quaternion.Euler(0f, 0f, 2f);
-            Transform shadow = at.parent.Find("UI Shadow");
-            if (shadow != null)
-            {
-                _shadow = Object.Instantiate(shadow.gameObject, at.parent);
-                _shadow.name = "MapMaker shadow";
-                RectTransform dark = _shadow.GetComponent<RectTransform>();
-                dark.anchoredPosition3D = new Vector3(Spot.x + 0.0002f, Spot.y - 0.0004f, 0f);
-                dark.localRotation = at.localRotation;
-                dark.localScale *= Smaller;
-                _shadow.transform.SetAsLastSibling();
-            }
-            at.SetAsLastSibling(); // over the other pins, on its own shadow; the game finds pins by its list, not by this order
-
-            // A photo with a white edge, as the other pins.
-            Image paper = pin.GetComponent<Image>();
-            (paper.sprite, paper.color) = (null, Color.white);
-            if (pin.levelNameText != null) pin.levelNameText.text = Custom;
-
-            Button button = pin.voteButton;
-            button.onClick.RemoveAllListeners(); // the game's own is a vote
-            button.onClick.AddListener((UnityAction)Open);
-            button.interactable = true;
-            _pin = pin;
-            PutPicture();
-        }
-
-        private static void PutPicture()
-        {
-            try
-            {
-                Texture2D house = World.Pictures.Lasting("house." + Presets.First) ?? throw new InvalidOperationException("no picture of a house");
-                Sprite photo = Photo(house);
-                var inner = new GameObject(PictureName) { layer = _pin.gameObject.layer };
-                RectTransform area = inner.AddComponent<RectTransform>();
-                area.SetParent(_pin.transform, false);
-                area.SetAsFirstSibling();
-                area.sizeDelta = new Vector2(0.0298f, 0.0290f);
-                area.anchoredPosition = new Vector2(0f, 0.0038f);
-                Image image = inner.AddComponent<Image>();
-                (image.sprite, image.raycastTarget, image.preserveAspect) = (photo, false, false);
-            }
-            catch (Exception ex) { Core.Fail("The pin for custom maps has no picture: " + (ex.InnerException ?? ex).Message); }
+            // The pin itself isn't seen or clicked, but it stays switched on: the game counts the votes for it.
+            Page page = new(pin, () => ShowPage(!_page.IsOpen), () => _table?.Cancel("The host stopped the start of the custom map"));
+            pin.voteButton.onClick.RemoveAllListeners(); // the game's own is a vote
+            (_pin, _page) = (pin, page);
+            page.Offer(_shown);
         }
 
         private static Sprite Photo(Texture2D texture)
@@ -353,25 +376,14 @@ namespace MapMaker.Game
             return made;
         }
 
-        /// <summary>The pin was clicked.</summary>
-        private static void Open()
+        /// <summary>The contracts of the game, or the custom maps in their place.</summary>
+        private static void ShowPage(bool maps)
         {
-            if (_table == null) return;
-            if (_blocker == null)
-            {
-                // Takes the clicks away from what is behind the list.
-                _blocker = new GameObject("MapMaker blocker") { layer = 5 };
-                Canvas canvas = _blocker.AddComponent<Canvas>();
-                (canvas.renderMode, canvas.sortingOrder) = (RenderMode.ScreenSpaceOverlay, 30000);
-                _blocker.AddComponent<GraphicRaycaster>();
-                var area = new GameObject("Area") { layer = 5 };
-                RectTransform all = area.AddComponent<RectTransform>();
-                all.SetParent(_blocker.transform, false);
-                (all.anchorMin, all.anchorMax, all.sizeDelta) = (Vector2.zero, Vector2.one, Vector2.zero);
-                area.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.01f); // what can't be seen at all isn't clicked
-            }
-            List.Open();
-            _nextStep = 0f; // what it shows is made in the next step
+            if (maps && _table == null || _page == null || _page.IsOpen == maps) return;
+            _page.Open(maps);
+            Wanted.Clear();
+            Asked.Clear();
+            (_seen, _counted, _nextStep) = (-1, -1, 0f); // what it shows is made in the next step
         }
 
         // ── Votes ───────────────────────────────────────────────────────────────
@@ -395,6 +407,8 @@ namespace MapMaker.Game
         private static bool StartPressed()
         {
             if (_starting) return true;
+            // Also when the player presses Start: a test of the editor never costs items.
+            if (Core.Playing != null && Core.Together == null && GameAccess.IsSolo) TestRules.KeepItems(); else TestRules.Back();
             var chosen = GameAccess.Chosen;
             if (_pin == null || Core.Playing != null || chosen == null || !chosen.Contains(_pin)) return true;
 #if OFFLINE
@@ -420,7 +434,7 @@ namespace MapMaker.Game
         private static void Launch(float now)
         {
             (_starting, _startedAt) = (true, now);
-            List.Close();
+            ShowPage(false);
             Only(GameAccess.Chosen, _pin);
             Core.Log($"Everybody has \"{_table.Chosen.Map.Name}\"; starting");
             GameAccess.Server.StartGame();
@@ -436,13 +450,14 @@ namespace MapMaker.Game
             {
                 if (own) Core.Fail("CHECK BAD the host starts a custom map that this PC hasn't agreed to; the game's own test level is loaded");
                 Leave();
+                if (!own && contract != null && Core.Playing is { } tested) Lend(GameAccess.MapOf(contract), tested.Name);
                 return;
             }
             MapData map = pack.Map;
             MapOffer offer = OwnMaps.OfferOf(pack);
             (_map.mapName, _map.totalRooms, _map.totalFloors) = (map.Name, offer.Rooms, offer.Floors);
             _about = $"{offer.Rooms} rooms, {offer.Floors} floor(s){(offer.Maker == "" ? "" : ", made by " + offer.Maker)}. A house made with the Map Maker.";
-            _page = Resources.FindObjectsOfTypeAll<LoadingAsyncManager>().FirstOrDefault(p => p.gameObject.scene.IsValid());
+            _loading = Resources.FindObjectsOfTypeAll<LoadingAsyncManager>().FirstOrDefault(p => p.gameObject.scene.IsValid());
             try
             {
                 if (_loadingOf != pack.Hash || !_loadingPicture.Wait(2000)) throw new TimeoutException("it isn't ready");
@@ -450,15 +465,51 @@ namespace MapMaker.Game
                 (_map.loadingSpriteLarge, _map.loadingSpriteSmall) = (photo, photo);
             }
             catch (Exception ex) { Core.Fail("The loading screen shows another house: " + (ex.InnerException ?? ex).Message); }
-            List.Close();
+            string mine = _own.Get(pack.Hash) != null ? map.Name : null;
+            LoadingPictures(_map, kind => (mine != null ? OwnFile(mine, kind) : null) ?? ServerPhotos.Bytes(pack.Hash, kind));
+            ShowPage(false);
 #if !OFFLINE
             _online?.Stop(); // everybody has the map
 #endif
-            if (_blocker != null) _blocker.SetActive(false);
-            (_view, _screen, _starting) = (null, null, false);
+            _starting = false;
             _done = _table.Percent;
             _share = _done >= 100f ? 0f : FurnitureShare; // nothing to get: the page only counts the level
             (_gate, _heldSince, _agreedAt, _nextLook, _nextRoom) = (Gate.Waiting, Time.realtimeSinceStartup, 0f, 0f, 0f);
+        }
+
+        /// <summary>A test of the editor is loaded as one of the game's own contracts, which gets its pictures back in the menu.</summary>
+        private static void Lend(Map map, string name)
+        {
+            if (map == null) return;
+            if (_lent.map == null) _lent = (map, map.loadingSpriteLarge, map.loadingSpriteSmall);
+            LoadingPictures(map, kind => OwnFile(name, kind));
+        }
+
+        private static byte[] OwnFile(string name, MapPhoto kind) =>
+            !string.IsNullOrEmpty(name) && MapPhotos.Has(EditorWorld.Maps, name, kind) ? File.ReadAllBytes(MapPhotos.PathOf(EditorWorld.Maps, name, kind)) : null;
+
+        /// <summary>The pictures that the maker took for the loading page; without one that place stays as it is.</summary>
+        private static void LoadingPictures(Map map, Func<MapPhoto, byte[]> file)
+        {
+            Sprite large = LoadingPicture(file, MapPhoto.Loading), small = LoadingPicture(file, MapPhoto.Support);
+            if (large != null) map.loadingSpriteLarge = large;
+            if (small != null) map.loadingSpriteSmall = small;
+            if (large != null || small != null) Core.Log($"CHECK OK  the loading page has the maker's own {(large == null ? "small picture" : small == null ? "large picture" : "pictures")}");
+        }
+
+        /// <summary>Read for the loading page alone, so nothing else takes it away while it is shown.</summary>
+        private static Sprite LoadingPicture(Func<MapPhoto, byte[]> file, MapPhoto kind)
+        {
+            try
+            {
+                if (file(kind) is not { } jpg) return null;
+                Texture2D texture = Keep(new Texture2D(2, 2, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp });
+                if (!ImageConversion.LoadImage(texture, new Il2CppStructArray<byte>(jpg), true)) throw new InvalidDataException("the engine can't read it");
+                // The page stretches a picture to its place, so what is too much is cut off.
+                float wide = Mathf.Min(texture.width, texture.height * LoadingShape), high = Mathf.Min(texture.height, texture.width / LoadingShape);
+                return Keep(Sprite.Create(texture, new Rect((texture.width - wide) / 2f, (texture.height - high) / 2f, wide, high), new Vector2(0.5f, 0.5f), 100f));
+            }
+            catch (Exception ex) { Core.Fail($"CHECK BAD the maker's picture {kind} isn't on the loading page: {ex.Message}"); return null; }
         }
 
         /// <summary>Ten times a second while the game's loading page waits for the furniture.</summary>
@@ -501,9 +552,9 @@ namespace MapMaker.Game
         /// <summary>The loading screen takes its text from the game's own list, so it is put there afterwards.</summary>
         private static void Describe()
         {
-            if (_page == null || _page.mapNameText == null || _page.mapDescriptionText == null || _page.mapNameText.text != _map.mapName) return;
-            _page.mapDescriptionText.text = _about;
-            _page = null;
+            if (_loading == null || _loading.mapNameText == null || _loading.mapDescriptionText == null || _loading.mapNameText.text != _map.mapName) return;
+            _loading.mapDescriptionText.text = _about;
+            _loading = null;
         }
 
         // ── In the match ────────────────────────────────────────────────────────
@@ -531,7 +582,129 @@ namespace MapMaker.Game
         {
             if (same) { Core.Log("CHECK OK  " + text); return; }
             Core.Fail("CHECK BAD " + text);
-            EditorWindow.Tell("Not everybody has the same house. The log says more.");
+            EditorWindow.Tell("Not everybody has the same house.");
+        }
+
+        // ── The page ────────────────────────────────────────────────────────────
+
+        /// <summary>The button beside the event selector, and the custom maps that hang on the same board in the place of the game's own.</summary>
+        private sealed class Page
+        {
+            // Between the event selector's row and the edge of the board; measured in the game's scene.
+            private const float Row = 0.0527f, RowHigh = 0.0086f;
+            private static readonly Vector2 Centre = new(0f, -0.0157f), Size = new(0.218f, 0.1246f);
+
+            private readonly Transform _canvas;
+            private readonly Canvas _screen;
+            private readonly CanvasGroup _whole;
+            private readonly GameObject _button, _strip, _stop;
+            private readonly Action<string> _name;
+            private readonly Action<string> _tell;
+            private readonly BoardCards _cards;
+            private readonly List<(CanvasGroup group, float alpha, bool clicks, bool works)> _away = new();
+            private readonly List<Renderer> _pins = new(); // the 3D pins aren't hidden by a CanvasGroup
+            private string _said = "";
+
+            public bool IsOpen { get; private set; }
+            public bool OnScreen => _screen != null && _screen.isActiveAndEnabled && (_whole == null || _whole.alpha > 0.01f);
+
+            public Page(Contract pin, Action turn, Action stop)
+            {
+                _canvas = pin.transform.parent.parent;
+                (_screen, _whole) = (_canvas.GetComponent<Canvas>(), _canvas.GetComponent<CanvasGroup>());
+                Hide(Group(pin.gameObject));
+                foreach (Renderer part in pin.GetComponentsInChildren<Renderer>(true)) part.forceRenderingOff = true;
+
+                BoardCards.Tapes tapes = BoardCards.Tapes.Find();
+                TMP_FontAsset font = tapes.Font ?? pin.levelNameText?.font;
+                _cards = new BoardCards(_canvas, "MapMaker maps", Centre, Size, 6, 3, font, null);
+                // In one row with the event selector, white on black like the title.
+                (_button, _name) = BoardCards.TextButton(_canvas, "MapMaker button", new Vector2(-0.058f, Row), new Vector2(0.040f, RowHigh), Custom, font, tapes.Black, turn, true);
+                (_strip, _tell) = BoardCards.TextButton(_canvas, "MapMaker line", new Vector2(0.029f, Row), new Vector2(0.124f, RowHigh), "", font, tapes.Black, null, true);
+                _strip.GetComponent<Button>().enabled = false; // only a text
+                (_stop, _) = BoardCards.TextButton(_canvas, "MapMaker stop", new Vector2(0.102f, Row), new Vector2(0.018f, RowHigh), "Stop", font, tapes.Black, stop, true);
+                foreach (GameObject part in new[] { _button, _strip, _stop }) part.SetActive(false);
+                CursorOnTop();
+            }
+
+            /// <summary>The button is there only when custom maps can be played.</summary>
+            public void Offer(bool on) { if (_button != null) _button.SetActive(on); }
+
+            public void Open(bool on)
+            {
+                IsOpen = on;
+                if (_button == null) return; // the level is gone
+                PutBack();
+                if (on) { PutAway("Map Selection"); PutAway("Quick Map Selection"); }
+                _cards.Shown = on;
+                _name(on ? Back : Custom);
+                if (!on) Say("", false);
+            }
+
+            private void CursorOnTop()
+            {
+                Transform cursor = _canvas.Find("Gamepad Cursor");
+                if (cursor != null) cursor.SetAsLastSibling();
+            }
+
+            /// <summary>It stays switched on, because the game's scripts go on with it.</summary>
+            private void PutAway(string name)
+            {
+                Transform part = _canvas.Find(name);
+                if (part == null) { Core.Warn($"CHECK BAD \"{name}\" isn't on the board"); return; }
+                CanvasGroup group = Group(part.gameObject);
+                _away.Add((group, group.alpha, group.blocksRaycasts, group.interactable));
+                Hide(group);
+                foreach (Renderer pin in part.GetComponentsInChildren<Renderer>(true))
+                    if (!pin.forceRenderingOff) { pin.forceRenderingOff = true; _pins.Add(pin); }
+            }
+
+            private void PutBack()
+            {
+                foreach (var (group, alpha, clicks, works) in _away)
+                    if (group != null) (group.alpha, group.blocksRaycasts, group.interactable) = (alpha, clicks, works);
+                foreach (Renderer pin in _pins) if (pin != null) pin.forceRenderingOff = false;
+                _away.Clear();
+                _pins.Clear();
+            }
+
+            public void Set(List<BoardCards.Entry> entries, bool server)
+            {
+#if OFFLINE
+                _cards.Empty = "There are no published maps yet. Open one of yours in the Map Editor on the main menu and choose Publish.";
+#else
+                _cards.Empty = (server ? "There are no maps here or on the server yet." : "There are no published maps yet.") + " Open one of yours in the Map Editor on the main menu and choose Publish.";
+#endif
+                _cards.Set(entries);
+            }
+
+            /// <summary>The line beside the button; empty: it isn't there.</summary>
+            public void Say(string text, bool stop)
+            {
+                if (_stop.activeSelf != stop) _stop.SetActive(stop);
+                if (_said == text) return;
+                _said = text;
+                _tell(text);
+                _strip.SetActive(text != "");
+            }
+
+            /// <summary>Every frame.</summary>
+            public void Update() { if (IsOpen) _cards.Update(); }
+
+            public void Destroy()
+            {
+                IsOpen = false;
+                _cards.Destroy();
+                foreach (GameObject made in new[] { _button, _strip, _stop }) if (made != null) Object.Destroy(made);
+            }
+
+            private static CanvasGroup Group(GameObject on)
+            {
+                CanvasGroup group = on.GetComponent<CanvasGroup>();
+                return group != null ? group : on.AddComponent<CanvasGroup>();
+            }
+
+            private static void Hide(CanvasGroup group) => (group.alpha, group.blocksRaycasts, group.interactable) = (0f, false, false);
         }
 
         // ── The game's own steps ────────────────────────────────────────────────
@@ -545,7 +718,7 @@ namespace MapMaker.Game
             private static bool Toggle(Contract __instance)
             {
                 if (_pin == null || __instance.Pointer != _pin.Pointer) return true;
-                Open();
+                ShowPage(true);
                 return false;
             }
 
@@ -561,6 +734,7 @@ namespace MapMaker.Game
             [HarmonyPatch(typeof(ServerManager), nameof(ServerManager.LoadScene)), HarmonyPrefix]
             private static void Load(int __0)
             {
+                Lobby.Loads();
                 try { MatchLoads(__0); }
                 catch (Exception ex) { Core.Fail("CHECK BAD the custom map for the match: " + ex); }
             }

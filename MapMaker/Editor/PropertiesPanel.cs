@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using MapMaker.Data;
 
 namespace MapMaker.Editor
@@ -28,7 +29,7 @@ namespace MapMaker.Editor
             bool issues = Marks.IsOff(IssuesPart);
             float least = !issues ? 34f : _issues.Count == 0 && _issuesHidden == 0 ? 72f : MathF.Max(1f, MathF.Min(_issues.Count, 3)) * FindingH + 46f + (IssueTools ? 30f : 0f);
             float split = !issues ? bottom - least : MathF.Max(MathF.Min(Top + 420f, bottom - least), MathF.Min(top + _panelHigh + 10f, bottom - least));
-            var about = (_selected != 0 ? _selected : _piece != null ? -1 : _tag >= 0 ? -2 : TruckChosen ? -3 : 0, _roomLamps, _roomFill, _lampPictures, _newPart);
+            var about = (_selected != 0 ? _selected : _piece != null ? -1 : _tag >= 0 ? -2 : TruckChosen ? -3 : _tool == Tool.Paint ? -4 : 0, _roomLamps, _roomFill, _lampPictures, _newPart);
             if (about != _panelOf) (_panelOf, _panelScroll) = (about, default);
             ui.Scroll(x0, top, Right - 3f, split - top, _panelHigh, 80f, ref _panelScroll);
             float wasBottom = ui.Bottom;
@@ -77,8 +78,9 @@ namespace MapMaker.Editor
             float Number(string text, string value, string field = null, uint axis = 0)
             {
                 float change = 0f;
-                bool pulls = ui.Holds(text), over = ui.Over(x, y, 112f, 28f);
-                if (over && i.LeftDown && _act == Act.None) { StopTyping(); ui.Hold(text); _pullFrom = i.X; }
+                string hold = field ?? text; // there can be more with the same name
+                bool pulls = ui.Holds(hold), over = ui.Over(x, y, 112f, 28f);
+                if (over && i.LeftDown && _act == Act.None) { StopTyping(); ui.Hold(hold); _pullFrom = i.X; }
                 else if (pulls && (int)((i.X - _pullFrom) / PullStep) is var steps && steps != 0)
                 {
                     change = steps;
@@ -127,24 +129,23 @@ namespace MapMaker.Editor
                 {
                     if (Section("ruler", "Size and shape"))
                     {
-                        float wide = Number("Width", $"{room.Width:0.0} m"), deep = Number("Depth", $"{room.Depth:0.0} m");
-                        if (wide != 0f || deep != 0f)
-                        {
-                            // As if its east or north wall was pulled.
-                            Begin(Act.Resize, true);
-                            Layout.ResizeRoom(Map, room, wide != 0f ? 1 : 0, deep != 0f ? 1 : 0, room.East + wide * Layout.Snap, room.North + deep * Layout.Snap);
-                            CheckRoom(room);
-                            Confirm(false);
-                        }
+                        float wide = Number("Width", $"{room.Width:0.00} m", "wide"), deep = Number("Depth", $"{room.Depth:0.00} m", "deep");
+                        if (wide != 0f || deep != 0f) StepRoom(room, wide, deep);
+                        if (Wide("Mirror (M)", icon: "mirror")) { StopTyping(); MirrorIt(); }
                     }
-                    if (Section("paint", "Walls, floor and ceiling"))
+                    if (Section("paint", LooksPart))
                     {
-                        Choose("Walls", Looks.Walls, room.Wall, id => (room.Wall, room.Sides) = (id, null));
-                        Colour(room.WallTint, id => room.WallTint = id);
+                        int side = WhichWall(ui, x, ref y, w, room);
+                        Choose(side < 0 ? "Walls" : WallNames[side], Looks.Walls, side < 0 ? room.Wall : room.WallOn(side), id => OwnWalls.Look(Map, room, side, id));
+                        Colour(side >= 0 ? room.WallTintOn(side) : HasOwnTints(room) ? Several : room.WallTint, id => OwnWalls.Tint(Map, room, side, id));
+                        Texture("wallSize", side < 0 ? TextureSize.Of(room.WallSize) : room.WallSizeOn(side), side < 0 && room.SideSizes != null);
+                        if (side >= 0 && Wide("As the room", enabled: room.Sides?[side] != null || room.SideTints?[side] != null || room.SideSizes?[side] is > 0f, icon: "undo")) { StopTyping(); OwnWalls.AsRoom(Map, room, side); Done(); }
                         Choose("Floor", Looks.Grounds, room.Ground, id => room.Ground = id);
                         Colour(room.GroundTint, id => room.GroundTint = id);
+                        Texture("groundSize", TextureSize.Of(room.GroundSize));
                         Choose("Ceiling", Looks.Ceilings, room.Ceiling ?? Looks.Ceilings[0].Id, id => room.Ceiling = id);
                         Colour(room.CeilingTint, id => room.CeilingTint = id);
+                        Texture("ceilingSize", TextureSize.Of(room.CeilingSize));
                         if (Map.Rooms.Exists(r => r != room && r.Floor == room.Floor) && Wide("Same look for all rooms here", icon: "paint")) LookEverywhere(room);
                     }
                     if (Expert && More())
@@ -174,6 +175,9 @@ namespace MapMaker.Editor
                 else if (Works.Text(item.Asset) is { } does) Line(does, Good);
                 y += 4f;
                 Buttons(true, true);
+                HandlingPart(d, ui, i, x, ref y, w, item);
+                if (_also.Count == 0 && TableSet.Can(item) && CanLayAgain(item) is var again && Wide(again ? "Another set" : "Lay the table", icon: again ? "turn" : "add")) LayTable(item, again);
+                if (CanGroup && Wide("Save as group", icon: "save")) SaveGroup();
                 bool barrier = Barrier.IsBox(item);
                 if (Hideout.Is(item) && Section("closet", "Hiding spot")) HideoutPart(d, ui, x, ref y, w, item);
                 if (item.Hide != 0 && Section("closet", "Part of a hiding spot")) HidePart(d, ui, x, ref y, w, item);
@@ -189,7 +193,7 @@ namespace MapMaker.Editor
                 {
                     // From the west and south walls of its room, like the numbers in the files of ready-made rooms.
                     var (left, low) = CornerOf(item);
-                    float east = Number("From west", $"{item.X - left:0.00} m", "x", Theme.AxisX), north = Number("From south", $"{item.Z - low:0.00} m", "z", Theme.AxisZ), up = Number("Height", $"{item.Y:0.00} m", "height", Theme.AxisY),
+                    float east = Number("From west", $"{item.X - left:0.00} m", "x", Theme.AxisX), north = Number("From south", $"{item.Z - low:0.00} m", "z", Theme.AxisY), up = Number("Height", $"{item.Y:0.00} m", "height", Theme.AxisZ),
                         turn = Number("Angle", $"{item.Angle:0.#}", "angle"), size = barrier ? 0f : Number("Size", $"{item.Size * 100f:0} %", "size");
                     if (east != 0f || north != 0f) ChangeItem((o, _) => (o.X, o.Z) = (o.X + east * 0.05f, o.Z + north * 0.05f));
                     if (up != 0f) Raise(up * 0.05f);
@@ -303,7 +307,8 @@ namespace MapMaker.Editor
                     DoorChoice(d, ui, i, x, ref y, w, part);
                 }
                 if (part.Kind == WallKind.Door && Expert && Section("paint", "Colour")) Colour(part.Tint, id => part.Tint = _doorTint = id);
-                if (part.Kind == WallKind.Closet && Expert && Section("paint", "Colour of its doors")) Colour(part.Tint, id => part.Tint = id);
+                if (part.Kind == WallKind.Closet && Section("paint", "Colour of its doors")) Colour(part.Tint, id => part.Tint = id, true);
+                if (part.Kind == WallKind.Closet && Section("closet", "Inside")) InsidePart(part);
                 if (part.Kind == WallKind.Breaker && Section("breaker", "Fuse box")) BreakerChoice(d, ui, i, x, ref y, w, part);
                 if (part.Kind == WallKind.Switch && Section("switch", "Light switch"))
                 {
@@ -326,6 +331,7 @@ namespace MapMaker.Editor
                 Title("tree", Surroundings.Piece(piece.Asset).Name);
                 Buttons(true, true);
             }
+            else if (_tool == Tool.Paint) PaintPart(d, ui, i, x, ref y, w);
             else
             {
                 Title("map", Map.Name);
@@ -337,6 +343,8 @@ namespace MapMaker.Editor
                 if (Expert || _views > MapCheck.MaxViews * 0.8f) Line($"{_views} of {MapCheck.MaxViews} network IDs");
                 if (Expert) Line(_blockText);
                 y += 3f;
+                if (Map.Rooms.Count > 0 && Wide("Fill all empty rooms", icon: "item")) FillAll();
+                if (Map.Rooms.Count > 0 && Wide("Mirror the house", icon: "mirror")) MirrorHouse();
                 if (Map.Rooms.Count > 0 && Wide("Save all rooms as presets", icon: "save")) SaveAllRooms();
                 if (_savedAs != null && Wide("Older versions...", icon: "undo")) { ShowOlder(_savedAs); }
                 if (Section("list", "How full it is", true)) BudgetPart(ui, x, ref y, w, text => Line(text));
@@ -356,7 +364,8 @@ namespace MapMaker.Editor
                 }
                 if (Section("house", "Outside of the house"))
                 {
-                    Choose("Outer walls", Looks.Shells, Map.Shell ?? "", id => Map.Shell = id == "" ? null : id);
+                    Choose("Outer walls", Looks.Shells, Map.Shell ?? "", id => { Map.Shell = id == "" ? null : id; if (id == "") Map.ShellSize = 0f; });
+                    if (Map.Shell != null) Texture("shellSize", TextureSize.Of(Map.ShellSize));
                     var (roof, tiles) = Roof.Parts(Map.Roof);
                     Choose("Roof", Looks.RoofKinds, roof, id => Map.Roof = id == "" ? null : id is Roof.Flat ? id : $"{id} {tiles}");
                     if (roof is Roof.Hip or Roof.Gable) Choose("Tiles", Looks.RoofTiles, tiles, id => Map.Roof = $"{roof} {id}");
@@ -383,16 +392,41 @@ namespace MapMaker.Editor
             }
 
             _panelHigh = y + _panelScroll.At - top + 4f;
+            if (_pickerLow > 0f) { _panelScroll.To = MathF.Max(_panelScroll.To, _panelScroll.At + _pickerLow - split); _pickerLow = 0f; }
             if (_moreAt >= 0f) (_panelScroll.To, _moreAt) = (_moreAt, -1f);
             d.Unclip();
             (ui.Above, ui.Bottom) = (float.MinValue, wasBottom);
             ToFix(d, ui, i, x0, split, bottom);
 
             // Only for experts, so that the usual settings stay short.
-            void Colour(string now, Action<string> set)
+            void Colour(string now, Action<string> set, bool easy = false, [CallerLineNumber] int box = 0)
             {
-                if (!Expert || !Paintbox(d, ui, i, x, ref y, ref now) || _act != Act.None) return;
+                if (!Expert && !easy || !Paintbox(d, ui, i, x, ref y, ref now, box) || _act is not (Act.None or Act.Mix)) return;
                 set(now);
+                Done();
+            }
+
+            void Texture(string field, float now, bool differ = false)
+            {
+                if (!Expert) return;
+                float steps = Number("Texture size", differ ? "different" : $"{now * 100f:0} %", field);
+                if (steps != 0f) SetTexture(field, TextureSize.Next(now, steps));
+            }
+
+            // Of a closet: as its room, until something else is chosen.
+            void InsidePart(WallPart closet)
+            {
+                var now = Layout.InsideOf(Map, closet);
+                Choose("Inside walls", Looks.Walls, now.Wall, id => closet.InWall = id);
+                Colour(now.WallTint, id => TintWall(closet, id));
+                Texture("inWallSize", Layout.SizesIn(Map, closet).wall);
+                Choose("Inside floor", Looks.Grounds, now.Ground, id => closet.InGround = id);
+                Colour(now.GroundTint, id => TintGround(closet, id));
+                Texture("inGroundSize", Layout.SizesIn(Map, closet).ground);
+                if (!Wide("Same as the room", enabled: (closet.InWall ?? closet.InWallTint ?? closet.InGround ?? closet.InGroundTint) != null || closet.InWallSize + closet.InGroundSize > 0f, icon: "undo")) return;
+                StopTyping();
+                (closet.InWall, closet.InWallTint, closet.InGround, closet.InGroundTint) = (null, null, null, null);
+                closet.InWallSize = closet.InGroundSize = 0f;
                 Done();
             }
 
@@ -515,13 +549,65 @@ namespace MapMaker.Editor
         private static string IconOf(WallKind kind) => kind switch { WallKind.Door => "door", WallKind.Passage => "passage", WallKind.Window => "window", WallKind.Open => "nowall", WallKind.Closet => "closet", WallKind.Switch => "switch", _ => "breaker" };
 
         /// <summary>The number fields of an item, and how high a light switch hangs.</summary>
-        private static readonly string[] Fields = { "x", "z", "height", "angle", "size", "box0", "box1", "box2", "hang" };
+        private static readonly string[] Fields = { "x", "z", "height", "angle", "size", "box0", "box1", "box2", "hang", "wide", "deep", "wallSize", "groundSize", "ceilingSize", "inWallSize", "inGroundSize", "shellSize" };
 
         private (float x, float z) CornerOf(ItemData item) => Layout.RoomAt(Map, item) is { } room ? (room.X, room.Z) : (0f, 0f);
+
+        /// <summary>The width or depth of a room was typed. Close to another room its wall goes onto that one's, so it can differ a little.</summary>
+        private void TypeSize(string field)
+        {
+            string text = _text.Replace(',', '.').Trim(' ', 'm');
+            if (text == "" || SelectedRoom is not { } room) return;
+            if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) || !float.IsFinite(value)) { Say($"\"{_text}\" isn't a number", true); return; }
+            float asked = value;
+            value = Math.Clamp(MathF.Round(value * 100f) / 100f, Layout.MinRoom, Layout.MaxRoom);
+            int id = room.Id;
+            _messageTime = 0f;
+            SizeRoom(room, field == "wide" ? value : null, field == "deep" ? value : null);
+            if (_messageTime > 0f && _messageBad || Map.Rooms.FirstOrDefault(r => r.Id == id) is not { } now) return;
+            float got = field == "wide" ? now.Width : now.Depth;
+            if (MathF.Abs(asked - value) > 0.006f) Say($"A room is {Layout.MinRoom:0.0} to {Layout.MaxRoom:0} m, from wall to wall");
+            else if (MathF.Abs(got - value) > 0.006f) Say($"It is {got:0.00} m now: its wall went onto that of the room beside it");
+        }
+
+        /// <summary>How big a pattern is was typed, in percents.</summary>
+        private void TypeTexture(string field)
+        {
+            string text = _text.Replace(',', '.').Trim(' ', '%');
+            if (text == "" || text == "different") return;
+            if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) || !float.IsFinite(value)) { Say($"\"{_text}\" isn't a number", true); return; }
+            float size = TextureSize.Clean(MathF.Max(value / 100f, TextureSize.Least));
+            SetTexture(field, size);
+            if (MathF.Abs(size * 100f - value) > 0.6f) Say($"A texture is {TextureSize.Least * 100f:0} to {TextureSize.Most * 100f:0} % of its usual size");
+        }
+
+        private void SetTexture(string field, float size)
+        {
+            if (_act != Act.None) return;
+            if (field == "shellSize") Map.ShellSize = TextureSize.Whole(size);
+            else if (SelectedRoom is { } room)
+            {
+                if (field == "wallSize") OwnWalls.Size(Map, room, _wallSideOf == room.Id ? _wallSide : -1, size);
+                else if (field == "groundSize") room.GroundSize = TextureSize.Whole(size);
+                else if (field == "ceilingSize") room.CeilingSize = TextureSize.Whole(size);
+                else return;
+            }
+            else if (SelectedPart is { Kind: WallKind.Closet } closet)
+            {
+                // As its room again when that has the same.
+                if (field == "inWallSize") { closet.InWallSize = 0f; if (Layout.SizesIn(Map, closet).wall != size) closet.InWallSize = size; }
+                else if (field == "inGroundSize") { closet.InGroundSize = 0f; if (Layout.SizesIn(Map, closet).ground != size) closet.InGroundSize = size; }
+                else return;
+            }
+            else return;
+            Done();
+        }
 
         /// <summary>What was typed in a number field; a comma is fine too.</summary>
         private void SetNumber(string field)
         {
+            if (field is "wide" or "deep") { TypeSize(field); return; }
+            if (field.EndsWith("Size")) { TypeTexture(field); return; }
             string text = _text.Replace(',', '.').Trim(' ', '%', 'm');
             if (text == "" || (field == "hang" ? SelectedPart is not { Kind: WallKind.Switch } : SelectedItem == null)) return;
             if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) || !float.IsFinite(value)) { Say($"\"{_text}\" isn't a number", true); return; }

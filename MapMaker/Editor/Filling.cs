@@ -58,5 +58,18 @@ namespace MapMaker.Editor
             if (added.Count == 0) Say(Map.Items.Count >= MapFile.MaxItems ? "This map is full" : "There is no place for more in this room", true);
             else Say($"{added.Count} things added. Not nice? \"Try another\" gives other ones.");
         }
+
+        /// <summary>Every empty room at once, with the amount and the look that were last chosen; one step for Undo.</summary>
+        private void FillAll()
+        {
+            StopTyping();
+            Cancel();
+            FillHouse.Result done = FillHouse.Fill(Map, _fillAmount, _fillOld, ++_fillSeed);
+            if (done.Added.Count > 0) Done();
+            static string Names(List<string> names) => string.Join(", ", names.Take(4)) + (names.Count > 4 ? $" and {names.Count - 4} more" : "");
+            string left = (done.Unknown.Count > 0 ? $" Skipped: {Names(done.Unknown)}. Give a room a name such as Kitchen first." : "") + (done.NoPlace.Count > 0 ? $" No place in: {Names(done.NoPlace)}." : "");
+            if (done.Added.Count > 0) Say($"{done.Added.Count} things in {done.Rooms} {(done.Rooms == 1 ? "room" : "rooms")}. Ctrl+Z takes them out again.{left}");
+            else Say(left == "" ? "No room is empty" : left.Trim(), true);
+        }
     }
 }

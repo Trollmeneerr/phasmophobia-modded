@@ -22,7 +22,9 @@ namespace MapMaker.Editor
         /// <summary>Another number after every change of the map, but not when only the camera moved.</summary>
         private int _edits;
 
-        private readonly record struct Row(int Id, int Deep, string Text, string Icon, bool Folds, bool Locked, bool Held = false, string Count = null, bool Open = false);
+        private readonly record struct Row(int Id, int Deep, string Text, string Icon, bool Folds, bool Locked, bool Held = false, string Count = null, bool Open = false, string Asset = null);
+        /// <summary>A row while something is searched for: found by its text and by what the thing is, not by its room or colour.</summary>
+        private sealed record Named(Row Row, string Plain, string[] TagWords) : ISearched { public string Find => Plain; public string[] MoreWords => Array.Empty<string>(); }
         /// <summary>The row of the truck; it isn't in the map with the others.</summary>
         private const int TruckRow = int.MinValue;
 
@@ -37,9 +39,16 @@ namespace MapMaker.Editor
             _treeAt = _time;
             _treeOf = (_edits, Floor, _foldings, _find);
             _tree = MakeRows();
-            // While searching: a flat list of what has the word in its name.
-            if (_find != "") _tree = _tree.Where(r => !r.Locked && r.Text.Contains(_find, StringComparison.OrdinalIgnoreCase)).Select(r => r with { Deep = 0, Folds = false }).ToList();
+            if (_find != "") _tree = Found(_tree, _find);
             return _tree;
+        }
+
+        /// <summary>A flat list of what fits, with the rules of the asset browser. Nothing is left out of the words here: a list of other things says nothing about this house.</summary>
+        private static List<Row> Found(List<Row> rows, string find)
+        {
+            var all = rows.Where(r => !r.Locked).Select(r => new Named(r with { Deep = 0, Folds = false }, SearchWords.Plain(r.Text), Tags.Of(r.Asset, TagKind.Type).SelectMany(SearchWords.WordsOf).ToArray())).ToList();
+            SearchWords words = SearchWords.For(find, all, out string left);
+            return left != null ? new List<Row>() : all.Where(r => words.Fit(r) >= 0).Select(r => r.Row).ToList();
         }
 
         private void Find(string text)
@@ -61,7 +70,7 @@ namespace MapMaker.Editor
                 List<RoomData> tiles = Shape.Tiles(Map, room);
                 bool open = _find != "" || !_closed.Contains(room.Id);
                 rows.Add(new Row(room.Id, 0, room.Name, "room", true, false, Open: open));
-                if (open) for (int n = 1; n < tiles.Count; n++) rows.Add(new Row(tiles[n].Id, 1, $"Part {n + 1}: {tiles[n].Width:0.#} x {tiles[n].Depth:0.#} m", "part", false, false));
+                if (open) for (int n = 1; n < tiles.Count; n++) rows.Add(new Row(tiles[n].Id, 1, $"Part {n + 1}: {tiles[n].Width:0.##} x {tiles[n].Depth:0.##} m", "part", false, false));
                 foreach (WallPart part in Map.WallParts)
                 {
                     var (low, high) = Layout.Sides(Map, part);
@@ -99,7 +108,7 @@ namespace MapMaker.Editor
         {
             List<ItemData> inside = _folders.In(item);
             bool open = inside != null && (_find != "" || _unfolded.Contains(item.Id));
-            rows.Add(new Row(item.Id, deep, NameOf(item) + behind, IconOf(item), inside != null, false, item.Locked, inside == null ? null : _folders.Count(item).ToString(), open));
+            rows.Add(new Row(item.Id, deep, NameOf(item) + behind, IconOf(item), inside != null, false, item.Locked, inside == null ? null : _folders.Count(item).ToString(), open, item.Asset));
             if (open) foreach (ItemData one in inside) Folder(rows, one, deep + 1, "");
         }
 

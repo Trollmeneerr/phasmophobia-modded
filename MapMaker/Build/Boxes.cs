@@ -12,18 +12,20 @@ namespace MapMaker.Build
         public string Tag = "Untagged";
         /// <summary>How often the texture repeats in a metre.</summary>
         public float PerMetre = 0.5f; // measured on most of the game's walls and floors
+        /// <summary>How big the maker of the map wants the pattern; 1 is as in the game.</summary>
+        public float Size = 1f;
     }
 
     /// <summary>Own meshes for the building: any size, textured per metre, and readable, which the navmesh needs.</summary>
     internal static class Boxes
     {
-        public static GameObject Add(Transform parent, string name, Vector3 min, Vector3 max, Look look)
+        public static GameObject Add(Transform parent, string name, Vector3 min, Vector3 max, Look look, float foot = 0f)
         {
             var box = new GameObject(name) { layer = look.Layer, tag = look.Tag };
             box.transform.SetParent(parent, false);
             box.transform.position = (min + max) / 2f;
             Vector3 size = max - min;
-            box.AddComponent<MeshFilter>().sharedMesh = Mesh(min, size, look.PerMetre);
+            box.AddComponent<MeshFilter>().sharedMesh = Mesh(min, size, look.PerMetre, look.Size, foot);
             box.AddComponent<MeshRenderer>().sharedMaterial = look.Material;
             box.AddComponent<BoxCollider>().size = size;
             Game.LightFix.NotTheTrucks(box);
@@ -42,7 +44,8 @@ namespace MapMaker.Build
         }
 
         /// <summary>The texture follows the place in the world: it goes on over a door and in the next piece, and a painted lower half stays low.</summary>
-        private static Mesh Mesh(Vector3 min, Vector3 size, float perMetre)
+        /// <param name="big">How big the pattern is. It grows up from "foot", the height of the floor, so that a skirting board stays down there.</param>
+        private static Mesh Mesh(Vector3 min, Vector3 size, float perMetre, float big = 1f, float foot = 0f)
         {
             Vector3 h = size / 2f, place = min + h;
             var points = new List<Vector3>();
@@ -60,7 +63,8 @@ namespace MapMaker.Build
                     Vector3 point = middle + right * (x * w / 2f) + up * (y * t / 2f);
                     points.Add(point);
                     normals.Add(n);
-                    uv.Add(new Vector2(Vector3.Dot(right, place + point), Vector3.Dot(up, place + point)) * perMetre);
+                    float across = Vector3.Dot(right, place + point), high = Vector3.Dot(up, place + point), from = n.y == 0f ? foot : 0f;
+                    uv.Add(new Vector2(across / big, from + (high - from) / big) * perMetre);
                 }
                 // Unity shows the side from which the corners go clockwise.
                 triangles.AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });

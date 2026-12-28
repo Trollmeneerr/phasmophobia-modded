@@ -175,6 +175,7 @@ namespace MapMaker.Editor
                 map.Name = name[..Math.Min(name.Length, MapFile.MaxName - end.Length)] + end;
             }
             _maps.Save(map);
+            CopyPhotos(name, map.Name);
             _ownMaps = null;
             Say($"The copy is called \"{map.Name}\"");
         }

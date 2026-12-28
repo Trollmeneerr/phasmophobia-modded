@@ -61,6 +61,7 @@ namespace MapMaker.Editor
         private bool _serverTooOld;
         private Task<MapPack> _getting;
         private IMapServer _gettingAt;
+        private MapPictures _gettingWith;
         private Task _taking;
         private Task<string> _takingOff;
         private string _askedTakeOff;
@@ -210,6 +211,9 @@ namespace MapMaker.Editor
 
         // ── The player's maps that are only on the server ───────────────────────
 
+        /// <summary>A picture was taken or removed: the server gets it at once when this map is there.</summary>
+        private void PhotosChanged() { if (HasServer) Uploads.ComparePictures(_server); }
+
         private void AskMine()
         {
             if (HasServer && !_serverTooOld) (_asking, _askingAt) = (Uploads.Mine(_server), _server);
@@ -232,7 +236,7 @@ namespace MapMaker.Editor
         {
             if (_getting != null || !HasServer) return;
             _askedTakeOff = null;
-            (_getting, _gettingAt) = (_server.Download(map.Hash), _server);
+            (_getting, _gettingAt, _gettingWith) = (_server.Download(map.Hash), _server, map.Pictures);
             Say($"Getting \"{map.Name}\" from the private server...");
         }
 
@@ -242,7 +246,8 @@ namespace MapMaker.Editor
             MapData map = MapFile.Copy(pack.Map);
             map.Name = _maps.FreeName(map.Name);
             _maps.Save(map);
-            Uploads.Adopt(_gettingAt.Name, map.Name, pack.Hash);
+            Uploads.Adopt(_gettingAt.Name, map.Name, pack.Hash, _gettingWith);
+            Uploads.ComparePictures(_gettingAt); // brings them here too
             // Under another name it has to be published again anyway, and its pictures would come over those of the map that has this name here.
             if (map.Name == pack.Map.Name) _taking = Published?.Take(pack, map.Name);
             _ownMaps = null;
@@ -302,6 +307,7 @@ namespace MapMaker.Editor
         private List<MapCard> MyCards() => _ownMaps;
         private void GetBack(MapOffer map) { }
         private void TakeOff(MapOffer map) { }
+        private void PhotosChanged() { }
         private void CheckOnline() { }
 
 #endif

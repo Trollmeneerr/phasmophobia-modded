@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace MapMaker.Editor
 {
-    public enum DrawKind { Fill, Text, Line, Picture, Clip, Unclip, Icon }
+    public enum DrawKind { Fill, Text, Line, Picture, Clip, Unclip, Icon, Shade }
     public enum Align { Left, Middle, Right }
 
-    /// <summary>One thing to draw. "Rgba" is 0xRRGGBBAA. Measured on a screen that is always 1080 high. A line goes from X,Y to W,H and is "Size" thick. A picture has the asset's id in "Text", an icon its name. A fill can have round corners of "Size". Between Clip and Unclip only what is inside that area is seen; no lines there.</summary>
+    /// <summary>One thing to draw. "Rgba" is 0xRRGGBBAA. Measured on a screen that is always 1080 high. A line goes from X,Y to W,H and is "Size" thick. A picture has the asset's id in "Text", an icon its name, and a shade "wheel" or "bar", see <see cref="Data.Hues"/>. A fill can have round corners of "Size". Between Clip and Unclip only what is inside that area is seen; no lines there.</summary>
     public readonly record struct DrawOp(DrawKind Kind, float X, float Y, float W, float H, uint Rgba, string Text, int Size, Align Align, bool Bold);
 
     /// <summary>What the editor wants over the 3D picture this frame. The editor doesn't draw itself, so it can be tested without the game.</summary>
@@ -25,6 +25,9 @@ namespace MapMaker.Editor
 
         /// <summary>One of the icons in Data/ui, in any colour.</summary>
         public void Icon(float x, float y, float size, string name, uint rgba) => Ops.Add(new DrawOp(DrawKind.Icon, x, y, size, size, rgba, name, 0, Align.Left, false));
+
+        /// <summary>The colour wheel or the bar from black to white, with a colour over it.</summary>
+        public void Shade(float x, float y, float w, float h, string name, uint rgba) => Ops.Add(new DrawOp(DrawKind.Shade, x, y, w, h, rgba, name, 0, Align.Left, false));
 
         public void Outline(float x, float y, float w, float h, float thick, uint rgba)
         {
@@ -75,6 +78,8 @@ namespace MapMaker.Editor
         public int Other;
         /// <summary>G, R, M, T or Delete, F, Q, E, Page up, Page down.</summary>
         public bool Grab, Turn, Mirror, Delete, Focus, TurnLeft, TurnRight, Higher, Lower;
+        /// <summary>X, Y or Z: 1 west and east, 2 south and north, 3 up and down; otherwise 0.</summary>
+        public int Axis;
         /// <summary>The arrow keys, once per press: -1, 0 or 1 to the right and up on the screen. They move the selected item a centimetre.</summary>
         public int NudgeX, NudgeZ;
         /// <summary>1, 2 or 3 for the cameras; otherwise 0.</summary>

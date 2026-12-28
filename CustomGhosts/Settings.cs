@@ -38,7 +38,7 @@ namespace CustomGhosts
         {
             MenuRow.Choice("How often they appear", Chance, Chances, Save, Core.NotWorking.Count == 0
                 ? "How often you get one of the new ghosts. The host decides, and everyone needs this mod"
-                : "Some abilities of the new ghosts don't work in this version of the game. MelonLoader/Latest.log says which")
+                : "Some abilities of the new ghosts don't work in this version of the game")
         });
     }
 }

@@ -19,12 +19,12 @@ namespace RealisticSound
     internal static class Sounds
     {
         private const int MostAtOnce = 40, // a hunt makes all lights flicker, and one that is left out would be loud through the walls
-            Closely = 16, MostPlaced = 8, StaysPlaced = 11, // of the nearest ones
+            Closely = 16, // of the first ones
             SeenPerFrame = 40, NoiseLayer = 16;
         private const float SearchEvery = 5f, ListenerEvery = 1f, JudgeEvery = 0.2f, AtRest = 0.4f, SortEvery = 0.5f, FarSlower = 2f;
         private const float Moved = 0.1f, Elsewhere = 1.5f, Remembers = 2f; // metres, metres, seconds
         private const float JustStarted = 0.5f; // seconds
-        private const float Nearer = 1.5f; // so many metres before a sound takes the place of another, or two would keep swapping
+        private const float Silent = 0.001f;
         private const float Free = -0.05f; // decibels
         private const float Step = 10f; // in hundredths of a decibel: smaller changes aren't heard
         private const float PanStep = 0.01f, TurnsSlower = 0.6f; // a sound shouldn't tremble or jump to another side
@@ -36,6 +36,10 @@ namespace RealisticSound
             public Transform At;
             public AudioReverbFilter Filter;
             public bool Stays; // not muffled, whatever is in between
+            public Kind Kind;
+            public IntPtr Root; // of the object that it was part of when its kind was looked up
+            public bool Heard; // close enough, and not silent
+            public bool First => Kind != Kind.Other && Heard; // of the ghost: goes before all others
             public bool Theirs; // the filter was there already, for an effect of the game or another mod
             public float TheirDry, TheirRoom, TheirHigh;
             public bool Followed, On;
@@ -46,7 +50,7 @@ namespace RealisticSound
             public Vector3 JudgedAt, EarsThen;
             public float JudgedWhen = float.NegativeInfinity;
             public float Sight = 1f;
-            public int Rank; // 0 is the nearest
+            public int Rank; // 0 is the first: the ghost's, and then the nearest
             public int Busy; // so many times more it is judged quickly, until all groups of rays have seen the change
             public bool Learned, Placeable, Placed; // looked at once; it can come from another side; it does now
             public AnimationCurve Curve; // its own, of how it gets softer; null: one of the engine's
@@ -64,7 +68,7 @@ namespace RealisticSound
         private static Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppArrayBase<AudioSource> _found;
         private static int _read, _look, _judge;
         private static float _nextSearch, _nextListener, _nextSort;
-        private static readonly Comparison<Sound> ByDistance = (a, b) => a.Away.CompareTo(b.Away);
+        private static readonly Comparison<Sound> InOrder = (a, b) => Slots.Compare(a.First, a.Away, b.First, b.Away);
         private static bool _ready;
 
         public static float Strength { get; set; } = 0.75f;
@@ -77,7 +81,7 @@ namespace RealisticSound
             get
             {
                 var text = new StringBuilder($"{All.Count} sounds known, {Hearing.Cast} rays since the level began. {Followed.Count} followed. Now playing nearby:");
-                foreach (Sound sound in Followed) if (sound.Source != null) text.Append($" {sound.Source.name} {sound.Away:0.0} m {sound.Now:0.0} dB{(sound.Placed ? $" side {sound.Pan:0.0}" : "")}{(sound.Source.isVirtual ? " NO VOICE" : "")};");
+                foreach (Sound sound in Followed) if (sound.Source != null) text.Append($" {sound.Source.name}{(sound.Kind == Kind.Other ? "" : sound.Kind == Kind.Footstep ? " (ghost step)" : " (ghost)")} {sound.Away:0.0} m {sound.Now:0.0} dB{(sound.Placed ? $" side {sound.Pan:0.0}" : "")}{(sound.Source.isVirtual ? " NO VOICE" : "")};");
                 return text.ToString();
             }
         }
@@ -143,7 +147,7 @@ namespace RealisticSound
             if (now >= _nextSort)
             {
                 _nextSort = now + SortEvery;
-                Followed.Sort(ByDistance);
+                Followed.Sort(InOrder);
                 for (int n = 0; n < Followed.Count; n++) Followed[n].Rank = n;
             }
             // The one that couldn't be judged for lack of rays is the first of the next frame.
@@ -212,9 +216,25 @@ namespace RealisticSound
         {
             if (Known.TryGetValue(source.Pointer, out Sound sound)) return sound;
             sound = new Sound { Source = source, At = source.transform, Stays = !HasPlace(source), Fades = source.rolloffMode != AudioRolloffMode.Logarithmic };
-            if (!sound.Stays) All.Add(sound);
+            if (!sound.Stays)
+            {
+                FindKind(sound);
+                All.Add(sound);
+            }
             Known[source.Pointer] = sound;
             return sound;
+        }
+
+        /// <summary>Once, and again only when the game has moved the source to another object.</summary>
+        private static void FindKind(Sound sound)
+        {
+            IntPtr root = sound.At.root.Pointer;
+            if (root == sound.Root) return;
+            sound.Root = root;
+            // The game keeps objects ready that are switched off, so those count too. The steps of players have no Footstep.
+            sound.Kind = sound.Source.GetComponentInParent<Footstep>(true) != null ? Kind.Footstep
+                : sound.Source.GetComponentInParent<GhostAI>(true) != null || sound.Source.GetComponentInParent<GhostEventPlayer>(true) != null
+                    || sound.Source.GetComponentInParent<GhostVocalization>(true) != null ? Kind.Ghost : Kind.Other;
         }
 
         /// <summary>Once, the first time that it is heard: can this mod choose from which side it comes?</summary>
@@ -253,11 +273,12 @@ namespace RealisticSound
             All.RemoveAt(All.Count - 1);
         }
 
-        /// <summary>From now on, when it plays and can be heard from here. With too many at once the farthest one goes.</summary>
+        /// <summary>From now on, when it plays and can be heard from here. With too many at once the farthest one goes, but not the ghost's.</summary>
         /// <param name="starts">It starts just now.</param>
         private static void Follow(Sound sound, Vector3 ears, bool starts = false)
         {
             if (sound.Stays || !sound.Source.isPlaying) return;
+            if (starts) FindKind(sound);
             float now = Time.unscaledTime;
             Vector3 at = sound.At.position;
             if (sound.Followed)
@@ -270,12 +291,13 @@ namespace RealisticSound
                 return;
             }
             float away = (at - ears).magnitude;
-            if (away > Reach(sound, away) || sound.Source.volume < 0.001f) return;
+            if (away > Reach(sound, away) || sound.Source.volume < Silent) return;
+            bool ghost = sound.Kind != Kind.Other;
             if (Followed.Count >= MostAtOnce)
             {
                 int far = 0;
-                for (int n = 1; n < Followed.Count; n++) if (Followed[n].Away > Followed[far].Away) far = n;
-                if (Followed[far].Away <= away + Nearer)
+                for (int n = 1; n < Followed.Count; n++) if (InOrder(Followed[n], Followed[far]) > 0) far = n;
+                if (!Slots.TakesPlace(ghost, away, Followed[far].First, Followed[far].Away))
                 {
                     // It can't be followed, but it may not be loud through the walls either.
                     if (!starts && now - sound.JudgedWhen < Remembers) return;
@@ -289,7 +311,8 @@ namespace RealisticSound
                 Followed.RemoveAt(far);
             }
             sound.Followed = true;
-            sound.Rank = Followed.Count;
+            sound.Rank = Slots.FirstRank(ghost, Followed.Count);
+            if (ghost) _nextSort = 0f; // the others move up in this frame
             Followed.Add(sound);
             if (!sound.Learned) Learn(sound);
             // The next footstep, or a sound that got its place back, goes on where it was.
@@ -332,6 +355,7 @@ namespace RealisticSound
             sound.Away = (at - ears).magnitude;
             sound.Far = Reach(sound, sound.Away);
             sound.Near = sound.Source.minDistance;
+            sound.Heard = sound.Away <= sound.Far && sound.Source.volume >= Silent;
             // What the rays found long ago, or for another place, says nothing any more.
             if (now - sound.JudgedWhen > Remembers || (at - sound.JudgedAt).sqrMagnitude > Elsewhere * Elsewhere) sound.Paths.Forget();
             float clear = 1f, sight = 1f;
@@ -340,8 +364,8 @@ namespace RealisticSound
             if (!sound.At.IsChildOf(_body)) clear = Hearing.ClearnessOf(at, sound.Paths, out sound.FromTarget, out sight, out changed);
             sound.Target = Muffling.Settle(sound.Target, Muffling.InDecibels(clear));
             // The engine takes a sound that it doesn't place itself for a loud one close by, and it only has 32 real voices. So
-            // this mod places few of them: the nearest, and only when the doorway is on another side.
-            bool places = Sides && sound.Placeable && sound.Rank < (sound.Placed ? StaysPlaced : MostPlaced) && sight < 1f;
+            // this mod places few of them: the ghost's and the nearest, and only when the doorway is on another side.
+            bool places = Sides && sound.Placeable && Slots.Places(sound.Rank, sound.Placed) && sight < 1f;
             sound.TurnTarget = places ? Muffling.Turns((sound.FromTarget - (at - ears) / Mathf.Max(sound.Away, 0.01f)).magnitude, sight) : 0f;
 
             if (changed || sight != sound.Sight || (at - sound.JudgedAt).sqrMagnitude > Moved * Moved || (ears - sound.EarsThen).sqrMagnitude > Moved * Moved)
@@ -360,7 +384,7 @@ namespace RealisticSound
             }
             if (sound.Filter == null) AddFilter(sound);
             Vector3 at = sound.At.position;
-            var (dry, room, high) = Muffling.Levels(sound.Now, Strength, Muffling.Floors(at.y - ears.y));
+            var (dry, room, high) = Muffling.Levels(sound.Now, Strength, Muffling.Floors(at.y - ears.y), sound.Kind);
             // The filter of something else can be off, and then the sound would be as loud as close by.
             float turned = sound.Theirs ? 0f : sound.Turned, blend = 0f;
             bool places = turned > 0f;

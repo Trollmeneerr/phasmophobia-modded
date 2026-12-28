@@ -413,9 +413,10 @@ def old_ones(scene, old, pieces, models, light):
         house = go
         while scene.name(scene.up[house]) != 'ZONE_Interior':
             house = scene.up[house]
-        look = turned(scene.turn(house), [0, 0, 1])
-        lean = np.degrees(np.arctan2(look[0], look[2]))
-        lean = lean if abs(lean) < 3 else 0
+        # One of the houses stands slightly askew, also forward and sideways: Cloner.Straight in the mod does the same.
+        lean = scene.turn(house)
+        if angle_of(lean) >= 3:
+            lean = np.array([0, 0, 0, 1.0])
         p = dict(here.get(go) or {})
         rs = finder.renderers(go) or [r for b in scene.below(go) for r in scene.of.get(b, []) if scene.visible(r)]  # a holder of two shoes
         big = max(rs, key=lambda r: (len(scene.meshes[scene.renderers[r]['mesh']]['v']), str(scene.renderers[r]['mesh'])))
@@ -428,7 +429,7 @@ def old_ones(scene, old, pieces, models, light):
         siblings = models.get((scene.renderers[big]['mesh'], signs), [])
         kind = Kind([dict(p, key=p.get('key', ()))])
         kind.copies = siblings
-        row = measure(scene, kind, p, None, 1, siblings, light, old=multiply(yaw(-lean), q))
+        row = measure(scene, kind, p, None, 1, siblings, light, old=multiply(inverse(lean), q))
         row.update(kind=kind, chosen=p, old=o, id=one)
         rows.append(row)
     return rows

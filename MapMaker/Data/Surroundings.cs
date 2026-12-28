@@ -144,7 +144,7 @@ namespace MapMaker.Data
         /// <summary>Why this thing can't be at its place, or null. What is as big as a house also stays off the truck and the house.</summary>
         public static string CantStand(MapData map, ItemData item)
         {
-            if (Catalog.Get(item.Asset) is not { Group: Catalog.OutsideGroup } asset) return item.Floor > 0 && Placing.OnOutside(map, item) ? null : CantStand(map, item.X, item.Z, item.Floor);
+            if (Catalog.Get(item.Asset) is not { Group: Catalog.OutsideGroup } asset) return item.Floor > 0 && Placing.OnOutside(map, item) || item.Floor != 0 && InOpening.MayBeAnywhere(item) && InWall(map, item) ? null : CantStand(map, item.X, item.Z, item.Floor);
             if (asset.Aside != default)
                 return item.Floor != 0 ? "This belongs outside, on the ground floor" : Away(PlaceFor(map, item), item.X, item.Z) > 0f ? "This is too far from the house" : Buries(item, asset, YardOf(map)) ? "The garden would be under the mountain" : null;
             if (Layout.RoomAt(map, item) == null && item.Floor == 0 && Get(map.Surroundings) != None)
@@ -154,6 +154,14 @@ namespace MapMaker.Data
                 return Away(PlaceFor(map, item), item.X, item.Z) > 0f ? "This is too far from the house" : null;
             }
             return CantStand(map, item.X, item.Z, item.Floor);
+        }
+
+        /// <summary>Its middle is in the wall of a room, so in no room.</summary>
+        private static bool InWall(MapData map, ItemData item)
+        {
+            foreach (RoomData r in map.Rooms)
+                if (r.Floor == item.Floor && item.X > r.X - Layout.Half - 0.01f && item.X < r.East + Layout.Half + 0.01f && item.Z > r.Z - Layout.Half - 0.01f && item.Z < r.North + Layout.Half + 0.01f) return true;
+            return false;
         }
 
         // Measured in the models: around the middle of their ring each mountain leaves this many metres free, and also all that lies less far than this in one direction (degrees, metres).

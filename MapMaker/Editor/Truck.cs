@@ -149,6 +149,7 @@ namespace MapMaker.Editor
             }
             float step = _mode == PlaceMode.Precise ? 0.01f : _mode == PlaceMode.Snap ? SnapGround : FreeGround;
             float x = MathF.Round(_carryTo.X / step) * step, z = MathF.Round(_carryTo.Y / step) * step;
+            if (_lock == AxisX) z = _lockFrom.Z; else if (_lock == AxisY) x = _lockFrom.X;
             string to = FormattableString.Invariant($"{x:0.00} {z:0.00} {_carryTurn & 3}");
             if (to == _carryAs) return;
             _carryAs = to;

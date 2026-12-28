@@ -41,7 +41,7 @@ namespace MapMaker.Editor
         public uint Glass { get; init; }
         public uint Card { get; init; }
         public uint Sky { get; init; }
-        /// <summary>East, up and north.</summary>
+        /// <summary>East, north and up: for the player Z is up.</summary>
         public uint AxisX { get; init; } = 0xFF5F6DFF;
         public uint AxisY { get; init; } = 0x8BDC00FF;
         public uint AxisZ { get; init; } = 0x4C9FFFFF;

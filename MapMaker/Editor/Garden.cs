@@ -208,10 +208,14 @@ namespace MapMaker.Editor
             TakeSpot(false, now.Own ? now.Angle : Eye.Quarter);
         }
 
+        private Vector3 _spotFrom;
+
         private void TakeSpot(bool byDrag, float angle)
         {
             Begin(Act.Spot, byDrag);
             _spotAngle = angle;
+            CursedSpot now = Spots()[_tag];
+            _spotFrom = new Vector3(now.X, now.Y, now.Z);
         }
 
         /// <param name="another">On with the next one that has no place of the player yet.</param>
@@ -299,6 +303,7 @@ namespace MapMaker.Editor
             if (!circle) aim = Picker.AimFor(_start, _start.Items, _near, Eye.Place, _way, probe);
             else if (Picker.AtHeight(Eye.Place, _way, 0f, out Vector3 at)) aim = new Aim(at.X, at.Z);
             if (aim is not { } to) return;
+            if (_lock != 0) to = _lock == AxisX ? new Aim(to.X, _lockFrom.Z) : new Aim(_lockFrom.X, to.Z);
             var now = new Vector3(to.X, _spotAngle, to.Z);
             if (_spotAt == now && _spotOn == Floor) return;
             (_spotAt, _spotOn) = (now, Floor);

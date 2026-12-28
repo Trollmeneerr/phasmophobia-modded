@@ -26,7 +26,8 @@ namespace MapMaker.Build
         private static readonly List<Kind> Kinds = new();
         private static (int id, Vector3 value)[] _values;
         private static Texture3D _picture;
-        private static int _texture, _amount;
+        private static int _texture, _amount, _size, _turn;
+        private static Vector3 _turnedSize;
         private static float _more, _next;
 
         public static void KeepOut(Level level, MapData map)
@@ -40,8 +41,11 @@ namespace MapMaker.Build
                 _picture.Apply();
                 var (x, z, wide, deep, more) = Surroundings.WeatherOf(map);
                 (_texture, _amount, _more) = (Shader.PropertyToID("3D Texture (collision)"), Shader.PropertyToID("SpawnAmount"), more);
+                (_size, _turn) = (Shader.PropertyToID("3D Texture Size"), Shader.PropertyToID("3D Texture Rotation"));
+                var (sx, sy, sz) = dry.SizeFor(true);
+                _turnedSize = new Vector3(sx, sy, sz);
                 var values = new[] { ("3D Texture Size", Vector3.one * dry.Size), ("3D Texture Center", new Vector3(dry.X, dry.Y, dry.Z)), ("3D Texture Rotation", Vector3.zero), ("Truck Collision Center", TruckMiddle), ("Truck Collision Size", TruckSize),
-                    ("Area Center", new Vector3(x, 0f, z)), ("Area Size", new Vector3(wide, High, deep)) }; // the snow has no rotation
+                    ("Area Center", new Vector3(x, 0f, z)), ("Area Size", new Vector3(wide, High, deep)) };
                 TruckPlace truck = TruckPlace.Of(map);
                 if (!truck.IsUsual)
                 {
@@ -63,12 +67,15 @@ namespace MapMaker.Build
             catch (Exception ex) { Core.Fail("CHECK BAD it can rain in the house: " + ex); }
         }
 
+        /// <summary>The snow has no rotation to set, but a half turn of its own.</summary>
+        private static Vector3 For(VisualEffect effect, int id, Vector3 value) => id == _size && !effect.HasVector3(_turn) ? _turnedSize : value;
+
         /// <returns>How many of the values it has.</returns>
         private static int Give(VisualEffect effect)
         {
             int has = 0;
             effect.SetTexture(_texture, _picture);
-            foreach (var (id, value) in _values) if (effect.HasVector3(id)) { effect.SetVector3(id, value); has++; }
+            foreach (var (id, value) in _values) if (effect.HasVector3(id)) { effect.SetVector3(id, For(effect, id, value)); has++; }
             return has;
         }
 
@@ -99,7 +106,7 @@ namespace MapMaker.Build
             if (!on || kind.Told || Time.time < kind.Since + Settled) return;
             kind.Told = true;
             int lost = 0;
-            foreach (var (id, value) in _values) if (kind.Effect.HasVector3(id) && (kind.Effect.GetVector3(id) - value).sqrMagnitude > 0.0001f) lost++;
+            foreach (var (id, value) in _values) if (kind.Effect.HasVector3(id) && (kind.Effect.GetVector3(id) - For(kind.Effect, id, value)).sqrMagnitude > 0.0001f) lost++;
             Texture picture = kind.Effect.GetTexture(_texture);
             if (picture == null || picture.Pointer != _picture.Pointer) lost++;
             if (lost > 0) Give(kind.Effect);

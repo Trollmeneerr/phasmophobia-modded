@@ -56,6 +56,7 @@ namespace MapMaker.Net
         // Only for the task; a new one starts when the one before it has ended.
         private List<string> _list = new(); // newest first
         private HashSet<string> _listed = new(), _files = new();
+        private Dictionary<string, MapPictures> _pictures = new(); // of the maps on the list; without the server's older ones that have none
         private readonly HashSet<string> _asked = new(), _problems = new();
         private readonly Dictionary<string, double> _skip = new(); // until when
         private string _tag;
@@ -71,10 +72,16 @@ namespace MapMaker.Net
         internal Task Running { get; private set; } = Task.CompletedTask;
 
         public IMapServer Server { get; }
+        /// <summary>The pictures of these maps. They stay when the lobby closes, for the loading page.</summary>
+        public PictureCache Pictures { get; }
+        /// <summary>The one of the server that is used now; null before the first lobby.</summary>
+        public static ServerMaps Latest { get; private set; }
 
         public ServerMaps(IMapServer server, string folder)
         {
             (Server, _folder) = (server, folder);
+            Pictures = new PictureCache(server, Path.Combine(folder, "pictures")) { Say = Say };
+            Latest = this;
             var clock = Stopwatch.StartNew();
             Now = () => clock.Elapsed.TotalSeconds;
         }
@@ -112,6 +119,7 @@ namespace MapMaker.Net
         {
             _stop?.Cancel();
             _stop = null;
+            Pictures.Calm();
         }
 
         /// <summary>The lobby is gone: also lets go of the maps, except those that couldn't be put on disk.</summary>
@@ -189,7 +197,7 @@ namespace MapMaker.Net
                 if (Directory.Exists(_folder))
                     foreach (string path in Directory.EnumerateFiles(_folder, "*" + MapPack.Ending))
                         if (HashOf(Path.GetFileName(path), MapPack.Ending) is { } hash) _files.Add(hash);
-                if (!_known && ReadList(ListPath) is { } last && last.name == Server.Name) SetList(last.hashes, last.tag);
+                if (!_known && ReadList(ListPath) is { } last && last.name == Server.Name) SetList(last.hashes, last.tag, last.pictures);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { NoDisk(ex); }
             _known = true;
@@ -211,7 +219,12 @@ namespace MapMaker.Net
             {
                 MapList list = await answer;
                 (_online, _trouble, _failed, _nextAsk) = (true, null, 0, Now() + Every);
-                if (list != null) SetList(list.Maps.Select(m => m.Hash).Where(IsHash).Distinct().Take(Most).ToList(), list.Tag);
+                if (list != null)
+                {
+                    List<MapOffer> maps = list.Maps.Where(m => IsHash(m.Hash)).DistinctBy(m => m.Hash).Take(Most).ToList();
+                    SetList(maps.Select(m => m.Hash).ToList(), list.Tag, maps.Where(m => m.Pictures != null).ToDictionary(m => m.Hash, m => m.Pictures));
+                    if (maps.Count > 0 && _pictures.Count == 0) Problem(false, "CHECK      the server is too old for pictures of maps, so the drawn cards are used");
+                }
                 if (list != null || !_saved)
                 {
                     _saved = true;
@@ -223,15 +236,16 @@ namespace MapMaker.Net
             catch (MapServerException ex) when (ex.Problem == ServerProblem.TooOld)
             {
                 _tooOld = true;
-                SetList(new List<string>(), null);
+                SetList(new List<string>(), null, new Dictionary<string, MapPictures>());
                 Problem(false, "CHECK      no maps from the server: " + ex.Message);
             }
             catch (Exception ex) { Fail(ex); }
         }
 
-        private void SetList(List<string> hashes, string tag)
+        private void SetList(List<string> hashes, string tag, Dictionary<string, MapPictures> pictures)
         {
-            (_list, _listed, _tag) = (hashes, new HashSet<string>(hashes), tag);
+            (_list, _listed, _tag, _pictures) = (hashes, new HashSet<string>(hashes), tag, pictures);
+            Pictures.Listed(pictures);
             _skip.Clear();
         }
 
@@ -381,21 +395,35 @@ namespace MapMaker.Net
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { NoDisk(ex); }
         }
 
-        /// <summary>The name of the server, its tag for the list, and the hashes; a line each.</summary>
+        /// <summary>The name of the server, its tag for the list, and the hashes with their pictures; a line each.</summary>
         private void SaveList()
         {
             string tag = _tag != null && _tag.IndexOfAny(new[] { '\r', '\n' }) < 0 ? _tag : "";
-            Write(ListPath, Encoding.UTF8.GetBytes(string.Join('\n', _list.Prepend(tag).Prepend(Server.Name))));
+            Write(ListPath, Encoding.UTF8.GetBytes(string.Join('\n', _list.Select(LineOf).Prepend(tag).Prepend(Server.Name))));
         }
 
+        /// <summary>The hash and the three pictures, "-" for none; or "?" behind it when the server has no pictures at all.</summary>
+        private string LineOf(string hash) => !_pictures.TryGetValue(hash, out MapPictures p) ? hash + " ?" : $"{hash} {p.Cover ?? "-"} {p.Loading ?? "-"} {p.Support ?? "-"}";
+
         /// <returns>Null when there is none, or it is damaged.</returns>
-        private static (string name, string tag, List<string> hashes)? ReadList(string path)
+        private static (string name, string tag, List<string> hashes, Dictionary<string, MapPictures> pictures)? ReadList(string path)
         {
             var file = new FileInfo(path);
             if (!file.Exists || file.Length > 128 * 1024) return null;
             string[] lines = File.ReadAllText(path).Split('\n');
-            if (lines.Length < 2 || lines.Length > Most + 2 || !lines.Skip(2).All(IsHash)) return null;
-            return (lines[0], lines[1] == "" ? null : lines[1], lines.Skip(2).Distinct().ToList());
+            if (lines.Length < 2 || lines.Length > Most + 2) return null;
+            var hashes = new List<string>();
+            var pictures = new Dictionary<string, MapPictures>();
+            bool older = false; // from a Map Maker without pictures: the server has to say everything again
+            foreach (string line in lines.Skip(2))
+            {
+                string[] parts = line.Split(' ');
+                if (!IsHash(parts[0])) return null;
+                hashes.Add(parts[0]);
+                older |= parts.Length == 1;
+                if (parts.Length == 4) pictures[parts[0]] = new MapPictures(MapPictures.Tag(parts[1]), MapPictures.Tag(parts[2]), MapPictures.Tag(parts[3]));
+            }
+            return (lines[0], lines[1] == "" || older ? null : lines[1], hashes.Distinct().ToList(), pictures);
         }
 
         /// <summary>Once a session: away with maps that have been on no list for a month, and the oldest of those when all together take too much.</summary>
@@ -407,6 +435,7 @@ namespace MapMaker.Net
                 if (!Directory.Exists(_folder)) return;
                 DateTime now = DateTime.UtcNow, old = now.AddDays(-KeepDays);
                 var used = new HashSet<string>(_list);
+                var shown = new List<MapPictures>(_pictures.Values);
                 var loose = new List<FileInfo>();
                 var maps = new List<(string hash, FileInfo file)>();
                 string own = Path.GetFileName(ListPath);
@@ -417,9 +446,10 @@ namespace MapMaker.Net
                     else if (IsList(file.Name) && file.Name != own)
                     {
                         if (file.LastWriteTimeUtc < old) Remove(file.FullName); // a server that isn't used any more
-                        else if (ReadList(file.FullName) is { } other) used.UnionWith(other.hashes);
+                        else if (ReadList(file.FullName) is { } other) { used.UnionWith(other.hashes); shown.AddRange(other.pictures.Values); }
                     }
                 }
+                Pictures.Tidy(shown.SelectMany(p => new[] { p.Cover, p.Loading, p.Support }).Where(t => t != null).ToHashSet());
                 long size = maps.Sum(m => m.file.Length);
                 foreach (var (hash, file) in maps)
                     if (!used.Contains(hash)) loose.Add(file);

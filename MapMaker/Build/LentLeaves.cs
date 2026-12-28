@@ -52,6 +52,7 @@ namespace MapMaker.Build
                     // The hinge is made when it wakes up, so its size has to be right by then.
                     Vector3 middle = turn * new Vector3(like.MidX, like.Bottom, like.MidZ) - V(fit.Move);
                     GameObject working = _parts.Cloner.Place(template, "Lent to " + item.Asset, turn * upright, middle, foot, item.Angle, 1f);
+                    if (Handling.Goes(item)) Solids.GoThrough(working);
                     Transform carrier = Inside(working.transform, lender.Part);
 
                     foreach (Collider hard in part.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(hard);

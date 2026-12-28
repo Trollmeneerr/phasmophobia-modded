@@ -43,7 +43,7 @@ namespace MapMaker.Data
                 var good = Stairs.Good(map).Select(s => Stairs.Rooms(map, s)).ToList();
                 bool Lost(int floor) => floor != 0 && !good.Exists(s => s.low.Floor == floor || s.high.Floor == floor);
                 foreach (int floor in Floors.Used(map).Where(Lost)) Fault($"There are no stairs to the {Floors.NameOf(floor).ToLowerInvariant()}", map.Rooms.Find(r => r.Floor == floor).Id, Need.Stairs);
-                foreach (RoomData room in Shape.Mains(map).Where(r => !reached.Contains(r.Id) && !Lost(r.Floor))) Fault($"Nobody can get into {room.Name}", room.Id, Need.WayIn);
+                foreach (RoomData room in Shape.Mains(map).Where(r => !reached.Contains(r.Id) && !Lost(r.Floor))) Fault($"Nobody can get into {room.Name}{(Layout.TooSmallForDoor(map, room) ? ": it is too small for a door, so use a passage or \"No wall\"" : "")}", room.Id, Need.WayIn);
             }
 
             if (!map.WallParts.Exists(p => p.Kind == WallKind.Breaker)) Fault("There is no breaker", 0, Need.Breaker);
@@ -53,6 +53,8 @@ namespace MapMaker.Data
             var walks = new Dictionary<int, Walkable>();
             MapData open = map.Showing(Hideout.InSight(map.Items));
             Walkable WalkOn(int floor) => walks.TryGetValue(floor, out Walkable walk) ? walk : walks[floor] = new Walkable(open, floor, false);
+            // Not while a house is just begun, and once for the whole map.
+            if (reached.Count >= 4 && !Floors.Used(map).Any(f => WalkOn(f).HasLoop)) Advice("There is nowhere to run in a circle in a hunt: put a table in the middle of a room, or make a second door");
             foreach (var (item, near) in WithNear(map.Items))
             {
                 if (Hideout.Is(item))
@@ -62,6 +64,8 @@ namespace MapMaker.Data
                 }
                 if (item.Hide == 0 && near.Exists(o => o.Only != HideState.Always && Placing.StandsOn(item, o))) Advice($"{item.Name ?? Catalog.Get(item.Asset)?.Name} stands on something that isn't always there", item.Id);
                 Asset asset = Catalog.Get(item.Asset);
+                foreach (ItemData on in near) if (Handling.Advice(item, on) is { } handling && Placing.StandsOn(item, on)) Advice($"{item.Name ?? asset.Name} {handling}", item.Id);
+                if (Kitchen.IsUnit(item)) foreach (ItemData o in near) if (o.Id < item.Id && Kitchen.Crack(item, o) is > 0f and var crack) Advice($"There is a gap of {crack * 1000f:0} mm between {item.Name ?? asset.Name} and the one beside it: choose both and \"Push together\"", item.Id);
                 if (asset == null) Fault($"Unknown item \"{item.Asset}\"", item.Id);
                 else if (Stairs.Is(item))
                 {
@@ -71,10 +75,11 @@ namespace MapMaker.Data
                 else if (item.Floor != 0 && Layout.RoomAt(map, item) == null && !Placing.OnOutside(map, item)) Advice($"{item.Name ?? asset.Name} isn't in a room", item.Id);
                 else if (Layout.RoomAt(map, item) == null) {
                     if (Wiring.IsLamp(item.Asset) && Wiring.ControlOf(map, item) != LampControl.Switches) Advice($"{item.Name ?? asset.Name} outside only gives light with \"Switches...\"", item.Id);
-                    if ((Surroundings.CantStand(map, item)?.ToLowerInvariant() ?? Placing.Problem(map, near.FindAll(o => o.Id < item.Id), item)) is { } outside) Advice($"{item.Name ?? asset.Name}: {outside}", item.Id);
+                    if ((Surroundings.CantStand(map, item)?.ToLowerInvariant() ?? Placing.Doubt(map, near.FindAll(o => o.Id < item.Id && !InOpening.MayBeAnywhere(o)), item)) is { } outside) Advice($"{item.Name ?? asset.Name}: {outside}", item.Id);
                 }
-                else if (!Barrier.Is(item) && asset.Height * item.Size > 0.5f && item.Y < 0.5f && map.WallParts.Any(p => p.Kind is WallKind.Door or WallKind.Passage or WallKind.Closet && InTheWay(p, item))) Advice($"{asset.Name} blocks a door", item.Id);
-                else if ((Placing.Floats(map, near, item) ?? Placing.Problem(map, near.FindAll(o => o.Id < item.Id), item)) is { } problem) // two in each other are told once
+                else if (!Barrier.Is(item) && Handling.Collides(item) && asset.Height * item.Size > 0.5f && item.Y < 0.5f && map.WallParts.Any(p => p.Kind is WallKind.Door or WallKind.Passage or WallKind.Closet && (InOpening.MayBeAnywhere(item) ? InOpening.Blocks(p, item) : InTheWay(p, item)))) Advice($"{asset.Name} blocks a door", item.Id);
+                else if (InOpening.MayBeAnywhere(item)) { }
+                else if ((Placing.Floats(map, near, item) ?? Placing.Problem(map, near.FindAll(o => o.Id < item.Id && !InOpening.MayBeAnywhere(o)), item)) is { } problem) // two in each other are told once
                     Advice($"{item.Name ?? asset.Name} {problem}", item.Id);
                 else if (Covered(map, item, asset) is { } what) Advice($"{item.Name ?? asset.Name} stands in front of {what}", item.Id);
                 else if (asset.Niche && !Hiding.HasWall(map, item)) Advice($"{asset.Name}: turn its back to a wall, or the ghost sees who hides behind it", item.Id);
@@ -111,7 +116,7 @@ namespace MapMaker.Data
         public static int Views(MapData map) => Works.Cost(map);
 
         /// <summary>Without what <see cref="Works"/> chooses from. A door or window has 2, a double door 4, a closet 8 (the blocked one is a second closet), a light switch 2, and so has a lamp of another map that can be clicked.</summary>
-        public static int FixedViews(MapData map) => map.Items.Sum(i => (Works.Get(i.Asset) != null ? 0 : Catalog.Get(i.Asset)?.Views ?? 0) + (i.Control == LampControl.Own && i.Asset != Wiring.Always && Wiring.IsLamp(i.Asset) ? 2 : 0)) + Shape.Mains(map).Count() * 2
+        public static int FixedViews(MapData map) => map.Items.Sum(i => (Works.Get(i.Asset) != null || Handling.IsMadeFixed(i) ? 0 : Catalog.Get(i.Asset)?.Views ?? 0) + (i.Control == LampControl.Own && i.Asset != Wiring.Always && Wiring.IsLamp(i.Asset) ? 2 : 0)) + Shape.Mains(map).Count() * 2
             + map.WallParts.Sum(p => Doors.IsDouble(p) ? 4 : p.Kind switch { WallKind.Door or WallKind.Window or WallKind.Switch => 2, WallKind.Closet => 8, _ => 0 });
 
         /// <summary>The numbers of the rooms that can be walked to from outside.</summary>
@@ -179,11 +184,12 @@ namespace MapMaker.Data
             {
                 if (!Floors.IsOn(item, room.Floor) || item.Y > 1.6f || item.Y + Layout.SizeOf(item).height < 0.3f || !Blocks(item)) continue;
                 var (w, d) = Layout.Footprint(item);
+                bool through = InOpening.MayBeAnywhere(item); // through an archway somebody can walk
                 int i0 = Math.Max(0, (int)((item.X - w / 2f - Body - x0) / Step)), i1 = Math.Min(nx - 1, (int)((item.X + w / 2f + Body - x0) / Step));
                 int j0 = Math.Max(0, (int)((item.Z - d / 2f - Body - z0) / Step)), j1 = Math.Min(nz - 1, (int)((item.Z + d / 2f + Body - z0) / Step));
                 for (int i = i0; i <= i1; i++)
                     for (int j = j0; j <= j1; j++)
-                        if (open[i, j]) { var (x, z) = Place(i, j); open[i, j] = Layout.Away(item, x, z) >= Body - Step / 2f; }
+                        if (open[i, j]) { var (x, z) = Place(i, j); open[i, j] = (through ? Solid.Away(item, x, z) : Layout.Away(item, x, z)) >= Body - Step / 2f; }
             }
 
             var part = new int[nx, nz];
@@ -261,7 +267,7 @@ namespace MapMaker.Data
         }
 
         /// <summary>Small loose things are kicked aside.</summary>
-        private static bool Blocks(ItemData item) => Barrier.Is(item) ? Barrier.StopsPlayers(item) : !Hideout.Is(item) && !Solid.IsSmall(item) && (Catalog.Get(item.Asset) is not { Stands: Stands.Top } asset || !asset.Loose && MathF.Max(asset.Width, asset.Depth) * item.Size > 0.35f);
+        private static bool Blocks(ItemData item) => Barrier.Is(item) ? Barrier.StopsPlayers(item) : !Hideout.Is(item) && !Handling.Goes(item) && !Handling.IsMadeLoose(item) && !Solid.IsSmall(item) && (Catalog.Get(item.Asset) is not { Stands: Stands.Top } asset || !Handling.CanPickUp(item) && MathF.Max(asset.Width, asset.Depth) * item.Size > 0.35f);
 
         /// <summary>What on the wall behind it can't be seen or used any more because of this piece of furniture, or null.</summary>
         internal static string Covered(MapData map, ItemData item, Asset asset)
@@ -334,12 +340,13 @@ namespace MapMaker.Data
                 HashSet<int> reached = MapCheck.Reached(map);
                 if (reached.Count == map.Rooms.Count) break;
                 // Asked for one room: straight into it when it is beside a room that can be reached.
-                if (only != null && Add(map, WallKind.Door, (p, low, high) => low != null && high != null && (low.Id == into && reached.Contains(high.Id) || high.Id == into && reached.Contains(low.Id)), p => FromMiddle(map, p)) != null) { added.Add("door"); break; }
+                bool Into(WallPart p, RoomData low, RoomData high) => low != null && high != null && (low.Id == into && reached.Contains(high.Id) || high.Id == into && reached.Contains(low.Id));
+                if (only != null && Way(map, Into) is { } straight) { added.Add(straight); break; }
                 // Between a room that can be reached and one that can't; otherwise a second way in from outside.
-                WallPart door = Add(map, WallKind.Door, (p, low, high) => low != null && high != null && reached.Contains(low.Id) != reached.Contains(high.Id), p => FromMiddle(map, p))
-                    ?? Add(map, WallKind.Door, (p, low, high) => (low == null || high == null) && !reached.Contains((low ?? high).Id), p => FromMiddle(map, p));
-                if (door == null) break;
-                added.Add("door");
+                string way = Way(map, (p, low, high) => low != null && high != null && reached.Contains(low.Id) != reached.Contains(high.Id));
+                if (way == null && Add(map, WallKind.Door, (p, low, high) => (low == null || high == null) && !reached.Contains((low ?? high).Id), p => FromMiddle(map, p)) != null) way = "door";
+                if (way == null) break;
+                added.Add(way);
                 if (only != null) break; // one at a time: the card asks again when that isn't enough
             }
             if (Wants(Need.Breaker) && map.WallParts.All(p => p.Kind != WallKind.Breaker)
@@ -348,6 +355,10 @@ namespace MapMaker.Data
                 && Add(map, WallKind.Closet, (_, _, _) => true, p => -(MathF.Abs(p.X - tx) + MathF.Abs(p.Z - tz))) != null) added.Add("closet");
             return added;
         }
+
+        /// <summary>A door between two rooms, or a passage where the wall is too short for one.</summary>
+        private static string Way(MapData map, Func<WallPart, RoomData, RoomData, bool> wanted) =>
+            Add(map, WallKind.Door, wanted, p => FromMiddle(map, p)) != null ? "door" : Add(map, WallKind.Passage, wanted, p => FromMiddle(map, p)) != null ? "passage" : null;
 
         private static float FromMiddle(MapData map, WallPart part)
         {
@@ -365,6 +376,7 @@ namespace MapMaker.Data
                         for (float at = from + 0.25f; at < to; at += 0.25f)
                         {
                             var part = new WallPart { Floor = room.Floor, Kind = kind, AlongZ = alongZ, Line = line, At = at, Flip = flip };
+                            if (Layout.CanWiden(kind) && !Layout.Fit(map, part, Layout.WidthOf(kind), at)) continue;
                             if (Layout.Problem(map, part) != null || Layout.IsGap(kind) && Layout.TakesHung(map, part)) continue;
                             var (low, high) = Layout.Sides(map, part);
                             if (!wanted(part, low, high)) continue;

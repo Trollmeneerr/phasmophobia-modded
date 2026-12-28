@@ -129,7 +129,7 @@ namespace MapMaker.Editor
             string clicked = Pictures(d, ui, i, x, ref y, w, DoorSide, WindowPictures[_windowGroup], now, out string over);
             d.Text(x, ty, w, 20f, Ui.Cut(Windows.Get(over ?? now).Label, w, 14, false), 14, over != null ? Accent : Ink);
             y += 4f;
-            if (clicked != null && isNew) (_windowStyle, _windowLike) = (clicked, _windowLike is { } like ? new WallPart { Kind = WallKind.Window, Style = clicked, Roll = like.Roll, Back = like.Back, Mirror = like.Mirror, Curtain = like.Curtain } : null); // the one on the mouse takes it in the next picture
+            if (clicked != null && isNew) (_windowStyle, _windowLike) = (clicked, _windowLike is { } like ? new WallPart { Kind = WallKind.Window, Style = clicked, Roll = like.Roll, Back = like.Back, Mirror = like.Mirror, Curtain = like.Curtain, CurtainOut = like.CurtainOut } : null); // the one on the mouse takes it in the next picture
             else if (clicked != null && clicked != now && _act == Act.None) SetWindow(window, clicked);
             if (isNew || window == null) return;
             if (ui.Button(x, y, w, 30f, "All windows like this", false, true, Align.Middle, 0, 14) && _act == Act.None) AllWindowsLike(window);
@@ -154,7 +154,7 @@ namespace MapMaker.Editor
             int changed = 0, small = 0;
             foreach (WallPart other in Map.WallParts.Where(p => p.Kind == WallKind.Window && p.Id != window.Id).ToList())
             {
-                if (Windows.Get(other.Style) == Windows.Get(window.Style) && Windows.SizeOf(other) == Windows.SizeOf(window) && (other.Roll, other.Back, other.Mirror, other.Curtain) == (window.Roll, window.Back, window.Mirror, window.Curtain)) continue;
+                if (Windows.Get(other.Style) == Windows.Get(window.Style) && Windows.SizeOf(other) == Windows.SizeOf(window) && (other.Roll, other.Back, other.Mirror, other.Curtain, other.CurtainOut) == (window.Roll, window.Back, window.Mirror, window.Curtain, window.CurtainOut)) continue;
                 if (Take(other, window.Style, Windows.SizeOf(window), out _, window)) changed++; else small++;
             }
             if (changed > 0) Done();
@@ -167,7 +167,7 @@ namespace MapMaker.Editor
         private bool Take(WallPart part, string style, WindowSize size, out string problem, WallPart like = null) => Fits(part, out problem, p =>
         {
             p.Style = style;
-            if (like != null) (p.Roll, p.Back, p.Mirror, p.Curtain) = (like.Roll, like.Back, like.Mirror, like.Curtain);
+            if (like != null) (p.Roll, p.Back, p.Mirror, p.Curtain, p.CurtainOut) = (like.Roll, like.Back, like.Mirror, like.Curtain, like.CurtainOut);
             Windows.Resize(p, size == default ? Windows.Usual(p) : size);
         });
 
@@ -178,7 +178,7 @@ namespace MapMaker.Editor
             change(part);
             problem = Layout.Problem(Map, part);
             if (problem == null) return true;
-            (part.Style, part.Width, part.Height, part.Sill, part.Roll, part.Back, part.Mirror, part.Curtain) = (was.Style, was.Width, was.Height, was.Sill, was.Roll, was.Back, was.Mirror, was.Curtain);
+            (part.Style, part.Width, part.Height, part.Sill, part.Roll, part.Back, part.Mirror, part.Curtain, part.CurtainOut) = (was.Style, was.Width, was.Height, was.Sill, was.Roll, was.Back, was.Mirror, was.Curtain, was.CurtainOut);
             return false;
         }
 
@@ -211,14 +211,35 @@ namespace MapMaker.Editor
             string clicked = Pictures(d, ui, i, x, ref y, w, DoorSide, CurtainPictures, now, out string over);
             d.Text(x, ty, w, 20f, (over ?? now) is { } name ? Curtains.Get(name).Asset.Name : "None", 14, over != null ? Accent : Ink);
             y += 4f;
+            if (now != null && (isNew ? _windowLike : window) is { } hung)
+            {
+                // Radiators and deep sills need place, and some look better close to the glass.
+                d.Text(x, y, 112f, 28f, "From the window", 13, Ink);
+                d.Box(x + 114f, y, 122f, 28f, Panel, Theme.Line);
+                d.Text(x + 123f, y, 104f, 28f, hung.CurtainOut == 0f ? "as usual" : $"{hung.CurtainOut * 100f:+0;-0} cm", 14, Theme.Text);
+                if (ui.Button(x + 240f, y, 32f, 28f, "-", false, hung.CurtainOut > MapFile.LeastCurtainOut + 0.001f, Align.Middle, 0, 16, tip: "Closer to the window")) Shift(-CurtainStep);
+                if (ui.Button(x + 276f, y, 32f, 28f, "+", false, hung.CurtainOut < MapFile.MostCurtainOut - 0.001f, Align.Middle, 0, 16, tip: "Further into the room")) Shift(CurtainStep);
+                y += 32f;
+            }
             if (clicked != null && clicked != now) Put(clicked);
+
             void Put(string id)
             {
                 StopTyping();
                 if (isNew) (_windowLike ??= new WallPart { Kind = WallKind.Window, Style = _windowStyle }).Curtain = id; // the one on the mouse takes it in the next picture
-                else if (_act == Act.None && window != null) { window.Curtain = id; Done(); }
+                else if (_act == Act.None && window != null) { window.Curtain = id; if (id == null) window.CurtainOut = 0f; Done(); }
+            }
+
+            void Shift(float by)
+            {
+                StopTyping();
+                WallPart part = isNew ? _windowLike : window;
+                if (!isNew && _act != Act.None) return;
+                part.CurtainOut = MathF.Round(Math.Clamp(part.CurtainOut + by, MapFile.LeastCurtainOut, MapFile.MostCurtainOut) * 100f) / 100f;
+                if (!isNew) Done();
             }
         }
+        private const float CurtainStep = 0.02f;
 
         // ── Lamps ───────────────────────────────────────────────────────────────
 

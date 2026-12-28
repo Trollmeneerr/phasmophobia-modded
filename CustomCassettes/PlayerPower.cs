@@ -13,7 +13,7 @@ namespace CustomCassettes
     {
         private const float LookEvery = 0.5f;
 
-        private sealed class State { public CassettePlayer Player; public bool Open, Powered, HasTape, Playing, Told; }
+        private sealed class State { public CassettePlayer Player; public bool Open, Powered, HasTape, Playing; }
 
         private readonly List<State> _states = new();
         private float _nextLook;
@@ -66,26 +66,21 @@ namespace CustomCassettes
             player.field_Public_UnityEvent_1_Boolean_0?.Invoke(true);
         }
 
-        /// <returns>A message for the player, or null.</returns>
-        public string Update()
+        /// <summary>Only for the log.</summary>
+        public void Update()
         {
-            if (_states.Count == 0 || Time.unscaledTime < _nextLook) return null;
+            if (_states.Count == 0 || Time.unscaledTime < _nextLook || !ModLog.On) return;
             _nextLook = Time.unscaledTime + LookEvery;
-            string message = null;
             foreach (State state in _states)
             {
                 CassettePlayer player = state.Player;
                 if (player == null) continue;
                 AudioSource source = player.cassetteAudioSource;
                 bool open = IsOpen(player), powered = IsPowered(player), tape = HasTape(player), playing = source != null && source.isPlaying;
-                bool silent = tape && !open && !powered;
-                if (silent && !state.Told) message = "The cassette player has no power: switch on the breaker";
-                state.Told = silent;
                 if (open == state.Open && powered == state.Powered && tape == state.HasTape && playing == state.Playing) continue;
                 (state.Open, state.Powered, state.HasTape, state.Playing) = (open, powered, tape, playing);
-                if (ModLog.On) ModLog.Msg($"Cassette player: {(open ? "open" : "closed")}, power {(powered ? "on" : "off")}, {(tape ? "tape in" : "no tape")}, {(playing ? $"plays '{source.clip?.name}' at volume {source.volume:0.00}" : "silent")}.");
+                ModLog.Msg($"Cassette player: {(open ? "open" : "closed")}, power {(powered ? "on" : "off")}, {(tape ? "tape in" : "no tape")}, {(playing ? $"plays '{source.clip?.name}' at volume {source.volume:0.00}" : "silent")}.");
             }
-            return message;
         }
     }
 }

@@ -39,5 +39,13 @@ namespace MapMaker.Net
         Task<bool> Upload(MapPack pack, string replaces, bool over = false, CancellationToken stop = default);
         /// <summary>Also fine when it isn't there any more.</summary>
         Task Remove(string hash, CancellationToken stop = default);
+
+        // Its pictures. Only for a map whose Pictures aren't null in a list: other servers don't know these.
+        /// <summary>The file as the server gives it; <see cref="ServerProblem.Gone"/> when it hasn't got it.</summary>
+        Task<byte[]> Picture(string hash, MapPhoto kind, CancellationToken stop = default) => Task.FromException<byte[]>(new MapServerException(ServerProblem.TooOld, "The server is too old for pictures"));
+        /// <summary>In the place of the one that is there. Only for this player's own maps.</summary>
+        Task SendPicture(string hash, MapPhoto kind, byte[] jpg, CancellationToken stop = default) => Task.FromException(new MapServerException(ServerProblem.TooOld, "The server is too old for pictures"));
+        /// <summary>Also fine when it isn't there any more.</summary>
+        Task RemovePicture(string hash, MapPhoto kind, CancellationToken stop = default) => Task.FromException(new MapServerException(ServerProblem.TooOld, "The server is too old for pictures"));
     }
 }

@@ -18,9 +18,10 @@ namespace MapMaker.Editor
         public readonly record struct Box(Vector3 At, Vector3 Size, float Angle);
 
         /// <param name="map">Only what is on this floor, and all heights measured from it.</param>
-        public static Hit Pick(MapData map, List<Block> blocks, Vector3 from, Vector3 way, int except = 0, int floor = 0) => Pick(map, floor, map.Items, map.WallParts, blocks, from, way, except);
+        /// <param name="unseen">Items that aren't shown.</param>
+        public static Hit Pick(MapData map, List<Block> blocks, Vector3 from, Vector3 way, int except = 0, int floor = 0, HashSet<int> unseen = null) => Pick(map, floor, map.Items, map.WallParts, blocks, from, way, except, unseen);
 
-        private static Hit Pick(MapData map, int floor, List<ItemData> items, List<WallPart> parts, List<Block> blocks, Vector3 from, Vector3 way, int except = 0)
+        private static Hit Pick(MapData map, int floor, List<ItemData> items, List<WallPart> parts, List<Block> blocks, Vector3 from, Vector3 way, int except = 0, HashSet<int> unseen = null)
         {
             var best = new Hit(HitKind.None, 0, default, default, float.MaxValue);
             void Try(HitKind kind, int id, Box box)
@@ -35,7 +36,7 @@ namespace MapMaker.Editor
                 Vector3 front = best.At + best.Normal * 0.15f, back = best.At - best.Normal * 0.25f;
                 best = best with { Id = (Layout.RoomAt(map, front.X, front.Z, floor) ?? Layout.RoomAt(map, back.X, back.Z, floor))?.Id ?? 0 };
             }
-            if (ItemAt(OnGround(map, items), from, way, best.Away, except) is { } found)
+            if (ItemAt(OnGround(map, items), from, way, best.Away, except, unseen) is { } found)
             {
                 Try(HitKind.Item, found.Id, BoxOf(found));
                 if (best.Id != found.Id || best.Kind != HitKind.Item) // just beside a small thing, or it stands in the box of a big one
@@ -59,12 +60,12 @@ namespace MapMaker.Editor
         /// The item under the mouse. A box is bigger than the thing in it, so a small thing within the box of a big one wins,
         /// like a book in a bookcase or a chair at a table, unless a shelf of the big one hides it. Next to very small things is close enough.
         /// </summary>
-        private static ItemData ItemAt(List<ItemData> items, Vector3 from, Vector3 way, float limit, int except)
+        private static ItemData ItemAt(List<ItemData> items, Vector3 from, Vector3 way, float limit, int except, HashSet<int> unseen)
         {
             var hits = new List<(ItemData item, float near, float past, float size)>();
             foreach (ItemData item in items)
             {
-                if (item.Id == except || item.Locked || Hideout.Is(item) || Catalog.Get(item.Asset) is { } kind && kind.Aside != default) continue; // mountains: only while the garden is changed
+                if (item.Id == except || item.Locked || unseen != null && unseen.Contains(item.Id) || Hideout.Is(item) || Catalog.Get(item.Asset) is { } kind && kind.Aside != default) continue; // mountains: only while the garden is changed
                 Vector3 size = BoxOf(item).Size;
                 float most = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
                 bool hit = Placing.Through(item, size, from, way, out float near, out float past) && near > 0f;
@@ -94,23 +95,77 @@ namespace MapMaker.Editor
         /// Where the item on the mouse goes: the wall, shelf or floor that is pointed at, through all other furniture. What hangs
         /// away from a wall or from the ceiling goes at its own height, so that it stays under the mouse. Null: into the sky.
         /// </summary>
-        public static Aim? AimFor(MapData map, List<ItemData> others, List<Block> blocks, Vector3 from, Vector3 way, ItemData item)
+        /// <param name="exactly">Nothing pulls: what hangs on a wall can be taken off it, and openings don't matter.</param>
+        public static Aim? AimFor(MapData map, List<ItemData> others, List<Block> blocks, Vector3 from, Vector3 way, ItemData item, bool exactly = false)
         {
             Stands stands = Catalog.Get(item.Asset)?.Stands ?? Stands.Floor;
             Hit hit = Pick(map, item.Floor, new List<ItemData>(), new List<WallPart>(), blocks, from, way);
             float far = hit.Kind == HitKind.None ? 200f : hit.Away;
+            bool anywhere = !exactly && InOpening.MayBeAnywhere(item);
+            if (anywhere && WindowAt(map, item.Floor, blocks, hit, from, way) is { } window) return window;
             Aim? onto = Placing.ShelfAt(others, item, from, way, far);
             if (Placing.BesideAt(others, item, from, way, far, onto) is { } beside) return beside;
             if (onto is { } shelf) return shelf;
             WallSide? wall = hit.Kind == HitKind.Wall && stands != Stands.Ceiling ? WallAt(map, item.Floor, hit, way) : null;
-            if (wall == null && stands is Stands.Wall or Stands.Ceiling && AtHeight(from, way, item.Y, out Vector3 at)) return new Aim(at.X, at.Z);
-            return hit.Kind == HitKind.None ? null : new Aim(hit.At.X, hit.At.Z, wall, High: hit.Kind == HitKind.Wall && hit.Normal.Y != 0f ? null : hit.At.Y);
+            if ((wall == null || exactly && stands == Stands.Wall) && stands is Stands.Wall or Stands.Ceiling && AtHeight(from, way, item.Y, out Vector3 at)
+                && (wall is not { } near || IsOff(near, item, at))) return InPassage(new Aim(at.X, at.Z));
+            return hit.Kind == HitKind.None ? null : InPassage(new Aim(hit.At.X, hit.At.Z, wall, High: hit.Kind == HitKind.Wall && hit.Normal.Y != 0f ? null : hit.At.Y));
+
+            Aim InPassage(Aim aim) => anywhere && InOpening.At(map, item.Floor, aim.X, aim.Z, false) is { } hole ? aim with { Wall = null, Opening = hole } : aim;
+        }
+
+        /// <summary>It is before the wall and not just against it, nor behind it.</summary>
+        private static bool IsOff(WallSide wall, ItemData item, Vector3 at)
+        {
+            float away = wall.Away(at.X, at.Z) - wall.Of(Layout.Footprint(item)).deep / 2f;
+            return away > 0.05f;
+        }
+
+        /// <summary>The window that is pointed at, for what may stand in it. Of a wall that is cut away it is the top, for its low part means the wall.</summary>
+        private static Aim? WindowAt(MapData map, int floor, List<Block> blocks, Hit hit, Vector3 from, Vector3 way)
+        {
+            Aim? best = null;
+            float far = hit.Kind == HitKind.None ? 200f : hit.Away + 0.06f;
+            foreach (WallPart part in map.WallParts)
+            {
+                if (part.Kind != WallKind.Window || part.Floor != floor) continue;
+                if (CutAway(blocks, part))
+                {
+                    if (hit.Kind != HitKind.Wall || hit.Normal.Y <= 0f || InOpening.At(map, floor, hit.At.X, hit.At.Z, true) != part) continue;
+                    return new Aim(hit.At.X, hit.At.Z, Opening: part);
+                }
+                if (!Through(BoxOf(map, part), from, way, out float away, out _) || away >= far) continue;
+                // Where the line goes through the middle of the wall: there the thing will stand.
+                float ahead = part.AlongZ ? way.X : way.Z, to = MathF.Abs(ahead) > 0.05f ? (part.Line - (part.AlongZ ? from.X : from.Z)) / ahead : away, half = Layout.WidthOf(part) / 2f;
+                float along = Math.Clamp(part.AlongZ ? from.Z + way.Z * to : from.X + way.X * to, part.At - half, part.At + half);
+                (far, best) = (away, part.AlongZ ? new Aim(part.Line, along, Opening: part) : new Aim(along, part.Line, Opening: part));
+            }
+            return best;
+        }
+
+        /// <summary>The way over the wall whose top was hit: across it and away from the camera. A wall that the camera looks along is crossed to the side of its top that was hit.</summary>
+        private static Vector3 Over(MapData map, int floor, Vector3 at, Vector3 way)
+        {
+            float nearX = 0.12f, nearZ = 0.12f, offX = 0f, offZ = 0f;
+            foreach (RoomData r in map.Rooms)
+            {
+                if (r.Floor != floor) continue;
+                if (at.Z > r.Z - 0.12f && at.Z < r.North + 0.12f) { Try(at.X - r.X, ref nearX, ref offX); Try(at.X - r.East, ref nearX, ref offX); }
+                if (at.X > r.X - 0.12f && at.X < r.East + 0.12f) { Try(at.Z - r.Z, ref nearZ, ref offZ); Try(at.Z - r.North, ref nearZ, ref offZ); }
+            }
+            bool alongZ = nearX < 0.12f, alongX = nearZ < 0.12f;
+            // In a corner, or when it's no wall of a room: as the camera looks.
+            if (alongZ == alongX) (alongZ, offX, offZ) = (MathF.Abs(way.X) > MathF.Abs(way.Z), 0f, 0f);
+            float ahead = alongZ ? way.X : way.Z, off = alongZ ? offX : offZ, sign = MathF.Abs(ahead) < 0.1f && off != 0f ? MathF.Sign(off) : ahead < 0f ? -1f : 1f;
+            return alongZ ? new Vector3(sign, 0f, 0f) : new Vector3(0f, 0f, sign);
+
+            static void Try(float off, ref float near, ref float best) { if (MathF.Abs(off) < near) (near, best) = (MathF.Abs(off), off); }
         }
 
         /// <summary>The side of the wall that was hit: of a room, or the outside of the house. On top of a low wall that is the room behind it.</summary>
         private static WallSide? WallAt(MapData map, int floor, Hit hit, Vector3 way)
         {
-            Vector3 to = hit.Normal.Y == 0f ? -hit.Normal : MathF.Abs(way.X) > MathF.Abs(way.Z) ? new Vector3(MathF.Sign(way.X), 0f, 0f) : new Vector3(0f, 0f, MathF.Sign(way.Z));
+            Vector3 to = hit.Normal.Y == 0f ? -hit.Normal : Over(map, floor, hit.At, way);
             Vector3 front = hit.At - to * 0.25f, back = hit.At + to * 0.25f;
             int Side(Vector3 v) => MathF.Abs(v.X) > MathF.Abs(v.Z) ? v.X > 0f ? 1 : 3 : v.Z > 0f ? 0 : 2;
             if (hit.Normal.Y == 0f && Layout.RoomAt(map, front.X, front.Z, floor) is { } room) return Whole(room, Side(to));

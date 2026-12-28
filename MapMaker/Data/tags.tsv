@@ -181,7 +181,7 @@ double-bed-2	bed	furniture	white	bedroom	wood	modern	clean	floor
 master-bed-dirty	bed	furniture	brown	bedroom	wood	antique	dirty	floor	
 master-bed	bed	furniture	red	bedroom	wood	antique	clean	floor	
 bed-12	bed	medical	grey	hospital	metal		clean	floor	
-bed-10	bed	medical	beige	hospital	metal		dirty	floor	
+bed-10	bed	medical	beige	hospital	metal	spooky	dirty	floor	
 bed-13	bed	medical	grey	hospital	metal		clean	floor	
 bed-11	bed	medical	white	hospital	metal		clean	floor	
 loft-bed-desk	bed	furniture	grey	kids room	wood	modern	clean	floor	
@@ -510,20 +510,20 @@ bowl	bowl	kitchenware	grey	kitchen,dining room	metal		clean	on top
 porcelain-bowl	bowl	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
 bread-bin	bread bin	kitchenware	white	kitchen	wood		clean	on top	
 kitchen-bread-bin	bread bin	kitchenware	blue	kitchen	wood		clean	on top	
-kitchen-cutting-board	chopping board	kitchenware	brown	kitchen	wood		clean	on top	
+kitchen-cutting-board	chopping board	kitchenware	brown	kitchen	wood	rustic	clean	on top	
 bread-knife	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
 butcher-knife	knife	kitchenware	grey	kitchen	metal	spooky	dirty	on top	pickup
 butter-tray-lid	serving dish	kitchenware	white	dining room,kitchen	glass		clean	on top	pickup
 butter-tray	serving dish	kitchenware	white	dining room,kitchen	glass		clean	on top	
 spoon-2	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
 cake-stand	serving dish	kitchenware	beige	dining room,kitchen	glass		clean	on top	
-cake-stand-2	serving dish	kitchenware	white	dining room,kitchen	glass		clean	on top	
+cake-stand-2	serving dish	kitchenware	white	dining room,kitchen	glass	retro	clean	on top	
 fork-3	utensil	kitchenware	beige	kitchen	metal		clean	on top	pickup
 cash-register	cash register	electronics	grey	restaurant	plastic		clean	on top	sound
 chef-knife	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
 chest-freezer	fridge	appliance	white	kitchen	metal		clean	floor	storage
 chopping-board	chopping board	kitchenware	beige	kitchen	wood		clean	on top	
-chopping-board-2	chopping board	kitchenware	beige	kitchen	wood		clean	on top	
+chopping-board-2	chopping board	kitchenware	beige	kitchen	wood	rustic	clean	on top	
 cleaver	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
 coaster-2	placemat	textile	blue	dining room	fabric		clean	on top	
 coaster	placemat	textile	beige	dining room	fabric		clean	on top	
@@ -534,7 +534,7 @@ coffee-machine-2	coffee machine	appliance	black,white	kitchen	metal		clean	on to
 coffee-pot	coffee machine	appliance	grey	kitchen	metal		clean	on top	pickup
 coffee-press	coffee machine	appliance	grey	kitchen	metal		clean	on top	pickup
 colander	utensil	kitchenware	grey	kitchen	metal		clean	on top	
-cold-drink-dispenser	vending machine	appliance	grey	hallway,restaurant	metal		clean	on top	sound
+cold-drink-dispenser	vending machine	appliance	grey	hallway,restaurant	metal	retro	clean	on top	sound
 kitchen-counters	kitchen counter	furniture	beige	kitchen	wood		clean	floor	water,storage
 hob-extractor-hood	cooker hood	appliance	grey	kitchen	metal		clean	wall	sound
 cooker-hood	cooker hood	appliance	black	kitchen	metal		clean	ceiling	
@@ -556,8 +556,8 @@ kitchen-15	kitchen counter	furniture	brown,black	kitchen,restaurant	wood		clean	
 kitchen-10	wall cabinet	furniture	white	kitchen	wood	antique	clean	wall	storage
 kitchen-16	wall cabinet	furniture	beige	kitchen	wood		clean	wall	storage
 kitchen-5	kitchen counter	furniture	white,red	kitchen	wood	antique	clean	floor	storage
-cream-jug-closed	jug	kitchenware	grey	kitchen,dining room	metal		clean	on top	pickup
-cream-jug-o-pen	jug	kitchenware	grey	kitchen,dining room	metal		clean	on top	pickup
+cream-jug-closed	jug	kitchenware	grey	kitchen,dining room	metal	retro	clean	on top	pickup
+cream-jug-o-pen	jug	kitchenware	grey	kitchen,dining room	metal	retro	clean	on top	pickup
 cup-7	cup	kitchenware	white	kitchen,dining room	ceramic		clean	on top	
 cup-8	cup	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
 large-kitchen-counter-with-curved	counter	furniture	white	restaurant	wood		clean	floor	
@@ -570,7 +570,7 @@ plate-2	plate	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
 diner-rear-counter	counter	furniture	grey	restaurant	wood	retro	clean	floor	
 bustub	box	kitchenware	grey	restaurant	plastic		clean	floor	storage
 kitchen-dishwasher-station	sink	furniture	grey	kitchen	metal	industrial	clean	floor	water
-straw	dispenser	kitchenware	red,white	restaurant	metal		clean	on top	pickup
+straw	dispenser	kitchenware	red,white	restaurant	metal	retro	clean	on top	pickup
 drinks-fridge	fridge	appliance	grey	kitchen	metal		clean	floor	storage
 egg-timer	utensil	kitchenware	orange	kitchen	plastic		clean	on top	sound,pickup
 coffee-machine-3	coffee machine	appliance	grey	restaurant	metal	modern	clean	on top	sound
@@ -601,7 +601,7 @@ large-glass-bowl-two	bowl	kitchenware	clear	kitchen,dining room	glass		clean	on 
 small-glass-bowl	bowl	kitchenware	clear	kitchen,dining room	glass		clean	on top	pickup
 glass-cake-dome	serving dish	kitchenware	clear	dining room,kitchen	glass		clean	on top	pickup
 glass-cake-dome-stand	serving dish	kitchenware	clear	dining room,kitchen	glass		clean	on top	
-cake-stand-lid	serving dish	kitchenware	clear	dining room,kitchen	glass		clean	on top	pickup
+cake-stand-lid	serving dish	kitchenware	clear	dining room,kitchen	glass	retro	clean	on top	pickup
 extractor-unit-2	cooker	appliance	black	kitchen	glass	modern	clean	on top	sound
 jar-6	jar	kitchenware	clear	kitchen	glass		clean	on top	
 jar-1-filled-6	jar	kitchenware	clear	kitchen	glass		clean	on top	pickup
@@ -694,7 +694,7 @@ wall-cabinet-1-cuboard-open-0-5m	wall cabinet	furniture	brown	kitchen	wood		clea
 kitchen-shelf-piece	shelf	furniture	white	kitchen,restaurant	metal		clean	wall	storage
 wall-cabinet-4	shelf	furniture	white	kitchen	metal	modern	clean	wall	storage
 kitchen-set-3	shelf	furniture	white	kitchen	metal		clean	wall	storage
-kitchen-knife-stand	knife	kitchenware	brown	kitchen	wood		clean	on top	
+kitchen-knife-stand	knife	kitchenware	brown	kitchen	wood	rustic	clean	on top	
 knife-block-2	knife	kitchenware	black	kitchen	wood		clean	on top	
 knife-block	knife	kitchenware	brown	kitchen	wood		clean	on top	
 knife-stand	knife	kitchenware	brown	kitchen	wood		clean	on top	
@@ -727,7 +727,7 @@ mini-fridge	fridge	appliance	white	kitchen	metal		clean	floor	opens,storage
 mixing-bowl-dirty	bowl	kitchenware	grey	kitchen,dining room	ceramic		dirty	on top	pickup
 mixing-bowl	bowl	kitchenware	yellow,white	kitchen,dining room	ceramic		clean	on top	
 moka-pot	coffee machine	appliance	grey	kitchen	metal		clean	on top	pickup
-mortar	utensil	kitchenware	grey	kitchen	stone		clean	on top	
+mortar	utensil	kitchenware	grey	kitchen	stone	rustic	clean	on top	
 cup-full	cup	kitchenware	grey	kitchen,dining room	ceramic		clean	on top	
 cup-5	cup	kitchenware	blue	kitchen,dining room	ceramic		clean	on top	pickup
 porcelain-mug	cup	kitchenware	blue,white	kitchen,dining room	ceramic		clean	on top	pickup
@@ -736,7 +736,7 @@ cup-6	cup	kitchenware	purple,grey	kitchen,dining room	ceramic		clean	on top	pick
 cup-3	cup	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
 cup	cup	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
 cup-4	cup	kitchenware	yellow	kitchen,dining room	ceramic		clean	on top	pickup
-napkin-dispenser	dispenser	kitchenware	grey	restaurant	metal		clean	on top	pickup
+napkin-dispenser	dispenser	kitchenware	grey	restaurant	metal	retro	clean	on top	pickup
 single-napkin	napkin	kitchenware	brown	dining room,restaurant	paper		clean	on top	
 napkin	napkin	kitchenware	white	dining room,restaurant	paper		clean	on top	
 napkin-2	napkin	kitchenware	white	dining room,restaurant	paper		clean	on top	
@@ -756,7 +756,7 @@ pairing-knife	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
 pepper-mill	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
 salt-mill	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
 pepper-shaker	salt and pepper	kitchenware	white	kitchen,dining room	ceramic		clean	on top	pickup
-pestle	utensil	kitchenware	grey	kitchen	stone		clean	on top	pickup
+pestle	utensil	kitchenware	grey	kitchen	stone	rustic	clean	on top	pickup
 rect-placemat	placemat	textile	beige	dining room	fabric		clean	on top	
 round-placemat	placemat	textile	beige	dining room	fabric		clean	on top	
 rect-placemat-2	placemat	textile	blue	dining room	fabric		clean	on top	
@@ -836,7 +836,7 @@ jar	jar	kitchenware	beige	kitchen	glass	rustic	clean	on top	pickup
 china-jar	jar	kitchenware	beige	kitchen	glass	rustic	clean	on top	pickup
 jar-3	jar	kitchenware	white	kitchen	glass	rustic	clean	on top	
 jar-4	jar	kitchenware	white	kitchen	glass	rustic	clean	on top	pickup
-straw-dispenser	dispenser	kitchenware	grey	restaurant	metal		clean	on top	pickup
+straw-dispenser	dispenser	kitchenware	grey	restaurant	metal	retro	clean	on top	pickup
 sugarbowl	jug	kitchenware	beige	kitchen,dining room	ceramic		clean	on top	pickup
 jar-sugar	jar	kitchenware	white	kitchen	glass		clean	on top	
 knife-4	knife	kitchenware	grey	kitchen	metal		clean	on top	pickup
@@ -881,7 +881,7 @@ spatula	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
 wonky-spatula	utensil	kitchenware	beige	kitchen	wood		clean	on top	pickup
 wooden-spatula-one	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
 wooden-spatula-two	utensil	kitchenware	beige	kitchen	wood		clean	on top	pickup
-small-spoon	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
+small-spoon	utensil	kitchenware	brown	kitchen	wood	rustic	clean	on top	pickup
 large-wooden-spoon	utensil	kitchenware	brown	kitchen	wood		clean	on top	pickup
 small-wooden-spoon	utensil	kitchenware	beige	kitchen	wood		clean	on top	pickup
 aftershave	perfume	toiletry	grey	bathroom,bedroom	glass		clean	on top	pickup
@@ -953,7 +953,7 @@ towel	towel	textile	grey	bathroom	fabric		clean	on top
 towel-4	towel	textile	grey	bathroom	fabric		clean	on top	
 towel-folded-2	towel	textile	orange	bathroom	fabric		clean	on top	
 towel-folded-4	towel	textile	pink	bathroom	fabric		clean	on top	
-towel-19	towel	textile	pink,brown	bathroom	fabric		dirty	on top	
+towel-19	towel	textile	pink,brown	bathroom	fabric	spooky	dirty	on top	
 towel-9	towel	textile	white	bathroom	fabric		clean	on top	
 towel-8	towel	textile	white	bathroom	fabric		worn	on top	
 towel-folded-3	towel	textile	white	bathroom	fabric		clean	on top	
@@ -1040,8 +1040,8 @@ towel-12	towel	textile	green	kitchen	fabric		clean	on top
 toilet-7	toilet	furniture	white	bathroom	ceramic		worn	floor	water
 bathroom-toilet-brush	toilet brush	cleaning	grey	bathroom	plastic		clean	floor	
 cubicle	wall panel	building	grey	bathroom,restaurant	metal		clean	floor	
-toilet-cabin-openable	wall panel	building	grey	bathroom,prison	metal		clean	floor	opens
-toilet-cabin-wall	wall panel	building	grey	bathroom,prison	metal		clean	floor	
+toilet-cabin-openable	wall panel	building	grey	bathroom,prison	metal	industrial	clean	floor	opens
+toilet-cabin-wall	wall panel	building	grey	bathroom,prison	metal	industrial	clean	floor	
 toilet-roll	toilet roll	toiletry	grey	bathroom	paper		clean	on top	pickup
 roll-holder	toilet roll	toiletry	grey	bathroom	paper		clean	wall	
 toilet-paper-holder	toilet roll	toiletry	brown	bathroom	paper		clean	wall	
@@ -1120,8 +1120,8 @@ candelabra-base-2	candle	lighting	grey	living room,office	metal	antique	worn	on 
 ceiling-light-broken-middle	ceiling light	lighting	brown	kids room,living room	glass	antique	broken	ceiling	light
 ceiling-light-2	ceiling light	lighting	red	living room,kitchen	glass	antique	clean	ceiling	light
 ceiling-light	ceiling light	lighting	grey	living room,kitchen	glass	modern	clean	ceiling	light
-lamp-1-spot	ceiling light	lighting	white	office,prison	metal		clean	ceiling	light
-lamp-1-b-point	ceiling light	lighting	grey	office,prison	metal		clean	ceiling	light
+lamp-1-spot	ceiling light	lighting	white	office,prison	metal	industrial	clean	ceiling	light
+lamp-1-b-point	ceiling light	lighting	grey	office,prison	metal	industrial	clean	ceiling	light
 lamp-fluorescent-builtin-a-on-poin	ceiling light	lighting	grey	office,classroom	metal		clean	ceiling	light
 lamp-point	ceiling light	lighting	brown	living room,garage	glass		clean	ceiling	light
 chandelier	chandelier	lighting	gold	dining room,living room	metal	antique	clean	ceiling	light
@@ -1182,7 +1182,7 @@ bathroom-light	ceiling light	lighting	grey	living room,kitchen	glass		clean	ceil
 salt-lamp	lamp	lighting	beige	bedroom,living room	stone	modern	clean	on top	light
 lamp-4	ceiling light	lighting	beige	prison,living room	glass		clean	ceiling	light
 small-battery-light	lamp	lighting	white	bedroom,living room	plastic		clean	on top	light
-searchlight	street light	lighting	grey	street,prison	metal		clean	floor	light
+searchlight	street light	lighting	grey	street,prison	metal	industrial	clean	floor	light
 street-lamp	street light	lighting	grey	street	metal		clean	floor	light
 street-lamp-broken	street light	lighting	grey	street,classroom	metal		broken	floor	light
 lamp-street-high	street light	lighting	black	street	metal		clean	floor	light
@@ -1515,24 +1515,24 @@ drawing-frame-1d	picture	decoration	white	living room,hallway	paper		clean	wall
 drawing-frame-1f	picture	decoration	white	living room,hallway	paper		clean	wall	
 poster-8	sign	decoration	beige	hospital	paper		clean	wall	
 picture-frame-6	photo	decoration	brown	living room,dining room	paper		clean	wall	
-wall-picture-5	photo	decoration	brown	living room,hallway	paper		clean	wall	pickup
-wall-picture-8	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
+wall-picture-5	photo	decoration	brown	living room,hallway	paper	retro	clean	wall	pickup
+wall-picture-8	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
 wall-picture-12	photo	decoration	brown,blue	living room,hallway	paper		worn	wall	pickup
-wall-picture	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
-wall-picture-9	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
+wall-picture	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
+wall-picture-9	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
 picture-frame-5	photo	decoration	grey	living room,hallway	paper		clean	wall	
-wall-picture-2	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
-wall-picture-3	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
+wall-picture-2	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
+wall-picture-3	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
 picture-2-big	photo	decoration	white	living room,hallway	paper		clean	wall	
 picture-frame-wood-3	photo	decoration	white	living room,hallway	paper		clean	wall	
 picture-1-big	photo	decoration	white,purple	living room,hallway	paper	seaside	clean	wall	
-wall-picture-10	photo	decoration	white	living room,hallway	paper		clean	wall	pickup
+wall-picture-10	photo	decoration	white	living room,hallway	paper	retro	clean	wall	pickup
 wall-picture-13	photo	decoration	grey,blue	living room,hallway	paper		clean	wall	pickup
-wall-picture-4	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
+wall-picture-4	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
 wall-picture-14	photo	decoration	brown	living room,hallway	paper		clean	wall	pickup
 picture-frame-wood-2	photo	decoration	beige	living room,hallway	paper		clean	wall	pickup
 wall-picture-11	photo	decoration	grey,blue	living room,hallway	paper		clean	wall	pickup
-wall-picture-7	photo	decoration	grey	living room,hallway	paper		clean	wall	pickup
+wall-picture-7	photo	decoration	grey	living room,hallway	paper	retro	clean	wall	pickup
 picture-frame-wall-4	picture	decoration	blue,white	living room,hallway	paper		clean	wall	pickup
 floor-picture-frame-square	picture	decoration	brown,blue	living room,hallway	paper		clean	wall	pickup
 medium-painting-2	picture	decoration	white,brown	living room,hobby room	paper		clean	wall	
@@ -1540,18 +1540,18 @@ medium-painting	picture	decoration	blue,brown	living room,hallway	paper		clean	w
 floor-picture-frame-portrait	picture	decoration	brown,white	living room,hallway	paper		clean	wall	pickup
 picture-frame-wall-2	picture	decoration	orange	living room,hallway	paper		clean	wall	pickup
 picture-frame-wall-6	picture	decoration	orange	living room,kitchen	paper		clean	wall	pickup
-wall-picture-6	picture	decoration	brown	living room,hallway	paper		clean	wall	pickup
+wall-picture-6	picture	decoration	brown	living room,hallway	paper	retro	clean	wall	pickup
 picture-frame-wall-5	picture	decoration	white	living room,bedroom	paper		clean	wall	pickup
 medium-painting-4	picture	decoration	brown,blue	living room,bedroom	paper	seaside	clean	wall	
 picture-frame-wall-3	picture	decoration	yellow,white	living room,hallway	paper		clean	wall	pickup
-poster-santa-cruz-framed	picture	decoration	orange	living room,restaurant	paper		clean	wall	
+poster-santa-cruz-framed	picture	decoration	orange	living room,restaurant	paper	retro	clean	wall	
 poster-demon-dog-framed	picture	decoration	green	living room,restaurant	paper	spooky	clean	wall	sound
-poster-grand-canyon-framed	picture	decoration	white	living room,restaurant	paper		clean	wall	
-poster-hoizer-coffee-framed	picture	decoration	red,white	living room,restaurant	paper		clean	wall	
+poster-grand-canyon-framed	picture	decoration	white	living room,restaurant	paper	retro	clean	wall	
+poster-hoizer-coffee-framed	picture	decoration	red,white	living room,restaurant	paper	retro	clean	wall	
 office-poster	picture	decoration	grey	living room,office	paper		clean	wall	
-poster-malibu	picture	decoration	blue	living room,restaurant	paper		clean	wall	
+poster-malibu	picture	decoration	blue	living room,restaurant	paper	retro	clean	wall	
 picture-frame-wall	picture	decoration	white	living room,restaurant	paper		clean	wall	pickup
-poster-the-trail-framed	picture	decoration	white,orange	living room,restaurant	paper		clean	wall	
+poster-the-trail-framed	picture	decoration	white,orange	living room,restaurant	paper	retro	clean	wall	
 picture-frames-9	picture	decoration	grey	living room,hallway	paper		clean	wall	pickup
 picture-frames-2	picture	decoration	brown	living room,hallway	paper		clean	wall	pickup
 picture-frames-5	picture	decoration	grey	living room,hallway	paper		clean	wall	pickup
@@ -1749,10 +1749,10 @@ poster-2	poster	decoration	red	bedroom,attic	paper	spooky	clean	wall
 map-2	poster	decoration	red,black	kids room,bedroom	paper		clean	wall	
 curtain-2	blind	textile	white	living room,office	plastic		clean	wall	
 quartz-ball	crystal	decoration	grey	living room,bedroom	stone	antique	clean	on top	pickup
-rail-road-sign	sign	decoration	orange	street,garage	metal		clean	wall	pickup
-turn-right-sign	sign	decoration	orange	street,garage	metal		clean	wall	pickup
-speed-bump-sign	sign	decoration	orange	street,garage	metal		clean	wall	pickup
-speed-limit-sign	sign	decoration	beige	street,garage	metal		clean	wall	pickup
+rail-road-sign	sign	decoration	orange	street,garage	metal	retro	clean	wall	pickup
+turn-right-sign	sign	decoration	orange	street,garage	metal	retro	clean	wall	pickup
+speed-bump-sign	sign	decoration	orange	street,garage	metal	retro	clean	wall	pickup
+speed-limit-sign	sign	decoration	beige	street,garage	metal	retro	clean	wall	pickup
 stop-sign	sign	decoration	red	street,garage	metal		clean	wall	pickup
 rolled-rug-4-flat	rug	textile	beige	living room,hallway	fabric		worn	floor	
 rolled-rug	rug	textile	beige	kids room,living room	fabric		worn	floor	
@@ -1828,7 +1828,7 @@ no-smoking	sign	decoration	red	office,hallway	metal		clean	wall
 staff-only-plaque	sign	decoration	orange	office,hallway	metal		clean	wall	
 sign-stop-dont-enter	sign	decoration	white	office,hallway	metal		clean	wall	
 sign-restricted-area	sign	decoration	white	office,hallway	metal		clean	wall	
-sign-flat-toilets-mf	sign	decoration	brown	office,hallway	wood		clean	wall	
+sign-flat-toilets-mf	sign	decoration	brown	office,hallway	wood	rustic	clean	wall	
 sign-guest-hall	sign	decoration	black	office,hallway	metal		clean	wall	
 sign-wardens	sign	decoration	green	office,hallway	metal		clean	wall	
 wash-hands-sign	sign	decoration	white	office,hallway	metal		clean	wall	
@@ -2355,10 +2355,10 @@ coal	fuel	hardware	grey	garage,basement			clean	on top	pickup
 coal-3	fuel	hardware	grey	garage,basement			clean	on top	pickup
 measuring-tape-dirty	tool	hardware	beige	garage	metal		clean	on top	pickup
 straight-nail	tool	hardware	grey	garage	metal		clean	on top	
-number-plate-arizona	sign	decoration	white	garage	metal		clean	wall	pickup
-number-plate-california	sign	decoration	white	garage	metal		clean	wall	pickup
-number-plate-texas	sign	decoration	white	garage	metal		clean	wall	pickup
-number-plate-utah	sign	decoration	orange	garage	metal		clean	wall	pickup
+number-plate-arizona	sign	decoration	white	garage	metal	retro	clean	wall	pickup
+number-plate-california	sign	decoration	white	garage	metal	retro	clean	wall	pickup
+number-plate-texas	sign	decoration	white	garage	metal	retro	clean	wall	pickup
+number-plate-utah	sign	decoration	orange	garage	metal	retro	clean	wall	pickup
 oil-can	fuel	hardware	red	garage	metal		clean	on top	pickup
 varnish-3	fuel	hardware	green	garage	metal		clean	on top	pickup
 varnish-4	fuel	hardware	red	garage	metal		clean	on top	pickup
@@ -2523,15 +2523,15 @@ flat-rock-2	rock	nature	grey	garden	stone			floor
 flower-box	flower	nature	green	garden				floor	
 garden-furniture-table	table	furniture	beige	garden	wood	modern	clean	floor	
 fountain	fountain	outdoor	grey,green	garden,street	stone		clean	floor	water
-garden-arch	garden structure	outdoor	grey,green	garden	wood		clean	floor	
+garden-arch	garden structure	outdoor	grey,green	garden	wood	rustic	clean	floor	
 fence-post	fence	outdoor	white	garden	wood		clean	floor	
 fence-backyard-end	fence	outdoor	white	garden	wood		clean	floor	
 fence-dark-backyard-end	fence	outdoor	beige	garden	wood		clean	floor	
 garden-gate	gate	outdoor	white	garden,street	metal		clean	floor	opens
 garden-hose-tap	watering can	outdoor	blue	garden	metal		clean	floor	sound
-pergola-fence-1-52m	fence	outdoor	brown	garden	wood		clean	floor	
+pergola-fence-1-52m	fence	outdoor	brown	garden	wood	rustic	clean	floor	
 garden-cutters	garden tool	outdoor	beige	garden,garage	metal		clean	floor	pickup
-garden-shed	shed	outdoor	brown	garden	wood		clean	floor	
+garden-shed	shed	outdoor	brown	garden	wood	rustic	clean	floor	
 gardening-gloves-flat	garden tool	outdoor	beige	garden,garage	metal		clean	floor	
 gardening-gloves-bent	garden tool	outdoor	grey	garden,garage	metal		clean	floor	
 grass-8	grass	nature	green	garden				floor	
@@ -2577,7 +2577,7 @@ wild-ivy-2	plant	nature	green	garden,living room				floor
 kentia-palm	plant	nature	green	living room,office				floor	
 kentia-palm-3	plant	nature	green	living room,office				floor	
 kentia-palm-2	plant	nature	green	living room,office				floor	
-pergola-lattice	fence	outdoor	green	garden	wood		clean	floor	
+pergola-lattice	fence	outdoor	green	garden	wood	rustic	clean	floor	
 plant-lily	plant	nature	green	living room,office				floor	
 plant-box	flower	nature	green	garden				floor	
 plant-perennial	plant	nature	green	living room,office				floor	
@@ -2615,7 +2615,7 @@ peace-lily-small	plant	nature	green	living room,office				floor
 brad-ford-pear-tree	tree	nature	green	garden,street				floor	
 peperomia-mid	plant	nature	green	living room,office				on top	
 peperomia-small	plant	nature	green	living room,office				floor	
-pergola-support-center	garden structure	outdoor	brown	garden	wood		clean	floor	
+pergola-support-center	garden structure	outdoor	brown	garden	wood	rustic	clean	floor	
 philodendron-l-pot	plant	nature	green,brown	living room,office				floor	
 philodendron-m-pot	plant	nature	green,brown	living room,office				on top	
 philodendron	plant	nature	green	living room,office				floor	
@@ -2667,7 +2667,7 @@ rock-5-cut-leaves-top	rock	nature	grey	garden	stone			floor
 rock-28	rock	nature	grey	garden	stone			floor	
 rock-6	rock	nature	beige	garden	stone			floor	
 fence-net-broken	fence	outdoor	grey	garden,garage	metal		clean	floor	
-bench-4	table	furniture	grey	garden	concrete		clean	floor	
+bench-4	table	furniture	grey	garden	concrete	industrial	clean	floor	
 plastic-table	table	furniture	white	garden	plastic	modern	clean	floor	
 shrub	bush	nature	green	garden				floor	
 front-corn	grass	nature	green	garden				floor	
@@ -2698,8 +2698,8 @@ tree-medium	tree	nature	green,brown	garden,street				floor
 tree-medium-3	tree	nature	yellow	garden,street				floor	
 tree-medium-2	tree	nature	yellow	garden,street				floor	
 dwarf-umbrella	plant	nature	green	living room,office				floor	
-veranda-fence-end	fence	outdoor	brown	garden	wood		clean	floor	
-veranda-fence-full-length	fence	outdoor	brown	garden	wood		clean	floor	
+veranda-fence-end	fence	outdoor	brown	garden	wood	rustic	clean	floor	
+veranda-fence-full-length	fence	outdoor	brown	garden	wood	rustic	clean	floor	
 watering-can	watering can	outdoor	grey	garden	metal		clean	floor	pickup
 watering-can-dirty	watering can	outdoor	grey	garden	metal		dirty	floor	pickup
 meadow-plants	grass	nature	green	garden				floor	
@@ -2713,10 +2713,10 @@ trashbin	bin	container	grey	garden,street	plastic		clean	floor
 wheelie-bin-green	bin	container	green	garden,street	plastic		clean	floor	
 trash-bin	bin	container	green	garden,street	plastic		worn	floor	
 plant-flowers-white	flower	nature	white	garden				floor	
-white-painted-picket-fence-2m	fence	outdoor	white	garden	wood		clean	floor	
-white-painted-picket-fence-post	fence	outdoor	white	garden	wood		clean	floor	
+white-painted-picket-fence-2m	fence	outdoor	white	garden	wood	rustic	clean	floor	
+white-painted-picket-fence-post	fence	outdoor	white	garden	wood	rustic	clean	floor	
 fence-frontyard-end	fence	outdoor	white	garden	wood		clean	floor	
-white-painted-picket-fence-1m	fence	outdoor	white	garden	wood		clean	floor	
+white-painted-picket-fence-1m	fence	outdoor	white	garden	wood	rustic	clean	floor	
 flower-goldenrod-1-detailed	flower	nature	green	garden				floor	
 flower-sunroot-1-detailed	flower	nature	orange,green	garden				floor	
 flower-yellow	flower	nature	yellow	garden				floor	
@@ -2733,8 +2733,8 @@ fence-net-2m	fence	outdoor	grey	garden	metal		clean	floor
 fence-net-4m	fence	outdoor	grey	garden	metal		clean	floor	
 fence-net-2m-broken-3	fence	outdoor	grey	garden	metal		broken	floor	
 fence-net-gate	gate	outdoor	grey	garden,street	metal		clean	floor	
-fairy-lights-post	garden structure	outdoor	beige	garden	wood		clean	floor	
-fence-post-2	garden structure	outdoor	brown	garden	wood		clean	floor	
+fairy-lights-post	garden structure	outdoor	beige	garden	wood	rustic	clean	floor	
+fence-post-2	garden structure	outdoor	brown	garden	wood	rustic	clean	floor	
 fence-0-5m	fence	outdoor	brown	garden	wood		clean	floor	
 fence-1m	fence	outdoor	brown	garden	wood		clean	floor	
 fence-2m	fence	outdoor	brown	garden	wood		clean	floor	
@@ -2856,18 +2856,18 @@ trophy-case	display cabinet	furniture	brown	classroom,hallway	wood		clean	floor	
 whiteboard	blackboard	stationery	white	classroom	wood		clean	wall	
 stage	stage	building	beige	classroom,hospital	wood		worn	floor	
 atlas	map	decoration	beige	classroom,office	paper	antique	clean	wall	
-belt-barrier-pole	barrier post	building	grey	prison,street	metal		clean	floor	
-belt-barrier	barrier post	building	grey	prison,street	metal		clean	floor	
+belt-barrier-pole	barrier post	building	grey	prison,street	metal	industrial	clean	floor	
+belt-barrier	barrier post	building	grey	prison,street	metal	industrial	clean	floor	
 shelf-13	desk	furniture	grey	prison	metal	industrial	clean	wall	
 shelf-15	shelf	furniture	grey	prison	metal	industrial	clean	wall	storage
 shelf-14	desk	furniture	grey	prison	metal	industrial	clean	wall	
-bustub-black	box	container	black	prison	metal		clean	floor	storage
-guardbooth-exterior	shed	building	grey	prison	metal		clean	floor	
+bustub-black	box	container	black	prison	metal	industrial	clean	floor	storage
+guardbooth-exterior	shed	building	grey	prison	metal	industrial	clean	floor	
 handcuffs	handcuffs	hardware	grey	prison	metal		clean	on top	pickup
 handcuffs-folded	handcuffs	hardware	grey	prison	metal		clean	on top	pickup
 keypad	alarm	electronics	white	prison,office	plastic		clean	wall	
-metal-detector	barrier post	building	grey	prison,street	metal		clean	floor	
-parking-barrier	barrier post	building	blue,white	prison,street	metal		clean	floor	
+metal-detector	barrier post	building	grey	prison,street	metal	industrial	clean	floor	
+parking-barrier	barrier post	building	blue,white	prison,street	metal	industrial	clean	floor	
 cell-1-preset-high	bed	furniture	white	prison	metal	industrial	clean	floor	
 food-tray-empty	tray	kitchenware	grey	prison	metal		clean	on top	pickup
 cell-shelves	shelf	furniture	grey	prison,living room	metal		clean	floor	storage
@@ -2878,7 +2878,7 @@ toilet-8	toilet	furniture	grey	prison	metal	industrial	clean	floor	water
 shelf-12	table	furniture	white	prison	metal	industrial	clean	wall	
 beartrap	trap	camping	brown	campsite,garage	metal	spooky	clean	floor	sound
 fishing-rod-in-box	fishing gear	camping	brown	campsite,garage	wood	seaside	clean	on top	
-log-2	campfire	camping	grey	campsite	wood		worn	floor	
+log-2	campfire	camping	grey	campsite	wood	rustic	worn	floor	
 campfire	campfire	camping	grey	campsite	wood		clean	floor	light
 camping-chair	chair	camping	grey	campsite,garden	fabric		clean	floor	seat
 camping-lamp	lamp	camping	blue	campsite,garage	metal		clean	on top	light
@@ -2886,10 +2886,10 @@ camping-lamp-2	lamp	camping	yellow,grey	campsite,garage	metal		clean	on top	ligh
 camping-stove	camping kitchen	camping	green	campsite	metal		clean	on top	sound
 camping-stove-2	camping kitchen	camping	grey	campsite	metal		clean	on top	sound
 camping-table	table	camping	grey	campsite,garden	plastic		clean	floor	
-campsite-sign	gate	outdoor	brown	campsite	wood		clean	floor	
+campsite-sign	gate	outdoor	brown	campsite	wood	rustic	clean	floor	
 canoe	boat	vehicle	green,brown	campsite,garage	wood	seaside	clean	floor	
 paddle	boat	vehicle	grey	campsite,garage	wood	seaside	clean	floor	
-log-seating	bench	camping	beige	campsite,garden	wood		clean	floor	seat
+log-seating	bench	camping	beige	campsite,garden	wood	rustic	clean	floor	seat
 cooler-box-2	cool box	camping	black,white	campsite,garage	plastic		clean	floor	storage
 cooler-box-3	cool box	camping	blue,white	campsite,garage	plastic		clean	floor	storage
 cooler	cool box	camping	blue,white	campsite,garage	plastic		clean	floor	storage
@@ -3065,7 +3065,7 @@ dired-onion	vegetable	food	orange,brown	kitchen		rustic	clean	wall
 dried-sausage-string	meat	food	red,brown	kitchen			clean	wall	
 sugar-dispenser	sauce	food	grey	restaurant,kitchen	glass		clean	on top	pickup
 sugar-doughnut	cake	food	beige	kitchen,restaurant			clean	on top	pickup
-syrup	sauce	food	brown	restaurant,kitchen	glass		clean	on top	pickup
+syrup	sauce	food	brown	restaurant,kitchen	glass	retro	clean	on top	pickup
 tea-tin	biscuit tin	food	grey	kitchen	metal		clean	on top	pickup
 tomato-2	vegetable	food	red	kitchen			clean	on top	pickup
 butter-pot	ingredient	food	grey	kitchen	paper		clean	on top	pickup
@@ -3242,7 +3242,7 @@ animal-cage-2	pet cage	pet	clear	living room	glass		clean	on top
 animal-cage-4	pet cage	pet	clear	living room	glass		clean	on top	
 apron-2	clothes	clothing	blue	kitchen	fabric		clean	wall	
 apron	clothes	clothing	brown	kitchen	fabric		clean	wall	
-ashtray-2	ashtray	decoration	clear	living room,restaurant	glass		clean	on top	pickup
+ashtray-2	ashtray	decoration	clear	living room,restaurant	glass	retro	clean	on top	pickup
 ashtray-dirty	ashtray	decoration	grey	living room,restaurant	stone	antique	dirty	on top	
 ashtray	ashtray	decoration	grey	living room,restaurant	stone	antique	clean	on top	
 rucksack	bag	clothing	blue	hallway,office	leather		clean	on top	storage
@@ -3418,27 +3418,27 @@ archway-2-0m	door	building	white	hallway	wood		clean	floor
 archway-2-4m-2	door	building	white	hallway	wood		clean	floor	
 archway-1-6m-2	door	building	yellow,white	hallway	wood		clean	floor	
 attic-hatch	door	building	grey	attic,hallway	wood		clean	ceiling	
-banister-end-post-top-corner	railing	building	brown	hallway	wood		clean	floor	
-banister-landing-short	railing	building	brown	hallway	wood		clean	floor	
-banister-landing-long	railing	building	brown	hallway	wood		clean	floor	
+banister-end-post-top-corner	railing	building	brown	hallway	wood	rustic	clean	floor	
+banister-landing-short	railing	building	brown	hallway	wood	rustic	clean	floor	
+banister-landing-long	railing	building	brown	hallway	wood	rustic	clean	floor	
 basement-window	window	building	white	basement	wood		clean	wall	
 bathroom-window	window	building	white	bathroom,hallway	wood		clean	wall	
-veranda-steps	stairs	building	brown	hallway	wood		clean	floor	
+veranda-steps	stairs	building	brown	hallway	wood	rustic	clean	floor	
 broken-tiles	rubble	building	beige	basement	ceramic		broken	floor	
-cabin-window-frame-2	window	building	black,beige	living room,bedroom	wood		clean	wall	
+cabin-window-frame-2	window	building	black,beige	living room,bedroom	wood	rustic	clean	wall	
 cabin-window-frame-3	window	building	clear,brown	living room,bedroom	glass		broken	wall	
 front-stairs	stairs	building	grey	restaurant,hallway	concrete		clean	floor	
 back-stairs	stairs	building	grey	restaurant,hallway	concrete		clean	floor	
 copper-pipe-2m	pipe	building	gold	basement,garage	metal	industrial	clean	floor	
 single-archway	door	building	white	restaurant,hallway	wood		clean	floor	
-drain	pipe	building	grey	basement,prison	metal		clean	floor	
+drain	pipe	building	grey	basement,prison	metal	industrial	clean	floor	
 drainpipe-1story	pipe	building	grey	basement,garage	metal	industrial	clean	wall	
 large-electricity-box	electricity box	building	grey	garage,basement	metal	industrial	clean	wall	
 electric-meter	electricity box	building	grey	garage,basement	metal	industrial	clean	wall	
 farmhouse-single-window	window	building	grey	living room,bedroom	wood	rustic	clean	wall	
 fireplace-gate	fireplace	building	black	living room	metal		clean	floor	
 fireplace-single	fireplace	building	beige	living room	stone		clean	floor	
-fireplace-2	fireplace	building	brown	living room	wood		clean	floor	light
+fireplace-2	fireplace	building	brown	living room	wood	rustic	clean	floor	light
 front-window	window	building	white	living room,bedroom	wood		clean	wall	
 electrical-box	electricity box	building	grey	garage,basement	metal	industrial	clean	wall	
 electrical-box-2	electricity box	building	grey	garage,basement	metal		clean	wall	
@@ -3446,26 +3446,26 @@ stair-case-handrail-2mts	railing	building	white	hallway	wood		clean	floor
 hearth	fireplace	building	grey	living room	stone		clean	floor	
 kitchen-window	window	building	white	kitchen	wood		clean	wall	
 pillar-2-brick	pillar	building	beige	living room	wood		clean	floor	
-pillar-no-trim-interior	pillar	building	brown	living room,attic	wood		clean	floor	
-pillar-interior-2	pillar	building	brown	living room,hallway	wood		clean	floor	
+pillar-no-trim-interior	pillar	building	brown	living room,attic	wood	rustic	clean	floor	
+pillar-interior-2	pillar	building	brown	living room,hallway	wood	rustic	clean	floor	
 pillar-4	pillar	building	white,grey	prison,living room	wood		clean	floor	
 porch-stairs	stairs	building	beige	hallway	wood		clean	floor	
 plug-socket	socket	building	gold	living room,bedroom	metal	antique	clean	wall	
 socket	socket	building	white	living room,bedroom	plastic		clean	wall	
 radiator-mid	radiator	building	white	kids room,living room	metal		clean	floor	
 heater-2	radiator	building	grey,green	hospital,living room	metal		worn	floor	
-radiator-lg	radiator	building	grey	prison,living room	metal		worn	floor	
+radiator-lg	radiator	building	grey	prison,living room	metal	industrial	worn	floor	
 radiator	radiator	building	white	living room,bedroom	metal		clean	floor	
 radiator-dirty	radiator	building	white	kids room,living room	metal		dirty	floor	
-radiator-sm	radiator	building	yellow	prison,living room	metal		clean	floor	
-attic-window	window	building	grey	attic,church	wood		clean	wall	
+radiator-sm	radiator	building	yellow	prison,living room	metal	industrial	clean	floor	
+attic-window	window	building	grey	attic,church	wood	rustic	clean	wall	
 window-small-2	window	building	white	living room,bedroom	wood		clean	wall	
 smoke-detector-2	alarm	electronics	grey	hallway,bedroom	plastic		clean	ceiling	
 sstaircase	stairs	building	white	hallway	wood		clean	floor	
-window-11	window	building	brown	hospital,living room	wood		broken	wall	
-window-14	window	building	clear	hospital,living room	glass		broken	wall	
-window-15	window	building	brown	hospital,living room	wood		broken	wall	
-window-13	window	building	brown	hospital,living room	wood		broken	wall	
+window-11	window	building	brown	hospital,living room	wood	spooky	broken	wall	
+window-14	window	building	clear	hospital,living room	glass	spooky	broken	wall	
+window-15	window	building	brown	hospital,living room	wood	spooky	broken	wall	
+window-13	window	building	brown	hospital,living room	wood	spooky	broken	wall	
 window-12	window	building	black	hospital,living room	wood		worn	wall	
 generic-ventilation-panel	vent	building	beige	office,basement	metal		clean	wall	
 vent	vent	building	brown	office,basement	metal		dirty	wall	
@@ -3476,7 +3476,7 @@ pipe-10	pipe	building	red	basement,hospital	metal	industrial	worn	floor
 kitchen-hallway-stairwell	door	building	white	hallway	wood		clean	wall	opens
 rails-2	railing	building	white	prison,hallway	wood		clean	floor	
 rails-1-corner	railing	building	white	prison,hallway	wood		clean	floor	
-window-shutters-inverted	window	building	white	bedroom,living room	wood		worn	wall	
+window-shutters-inverted	window	building	white	bedroom,living room	wood	rustic	worn	wall	
 backroom-window-3	window	building	grey	restaurant,living room	wood		clean	wall	
 backroom-window	window	building	white	restaurant,living room	wood		clean	wall	
 window-narrow	window	building	white	living room,bedroom	wood		clean	wall	
@@ -3493,7 +3493,7 @@ beam-2	pillar	building	brown	living room	wood		clean	ceiling
 decking-1m	decking	building	grey	garden	wood		clean	floor	
 decking-2m	decking	building	grey	garden	wood		clean	floor	
 wood-deck	decking	building	beige	garden	wood		clean	floor	
-base-lader	pillar	building	brown	living room	wood		worn	floor	
+base-lader	pillar	building	brown	living room	wood	rustic	worn	floor	
 hide-locker	locker	furniture	grey	hallway,classroom	metal		clean	floor	hiding,storage
 hide-locker-rusty	locker	furniture	brown	hospital,hallway	metal		dirty	floor	hiding,storage
 hide-locker-cream	locker	furniture	beige	restaurant,hallway	metal		clean	floor	hiding,storage
@@ -3522,9 +3522,20 @@ hide-tray-trolley	trolley	furniture	grey	kitchen,restaurant	metal		clean	floor	h
 hide-bins	bin	container	yellow	garden,street	plastic		clean	floor	hiding
 hide-barrels	barrel	container	brown	garage,basement	metal		clean	floor	hiding
 hide-sleeping-bags	sleeping bag	camping	green,blue	campsite	fabric		clean	floor	hiding
-street-house-1	scenery	outdoor		street			clean	floor	
-street-house-2	scenery	outdoor		street			clean	floor	
-street-house-3	scenery	outdoor		street			clean	floor	
+hide-tent-teal	tent	camping	blue	campsite	fabric		clean	floor	hiding
+hide-tent-pink	tent	camping	pink	campsite	fabric		clean	floor	hiding
+hide-tent-green	tent	camping	green	campsite	fabric		clean	floor	hiding
+hide-fallen-bookcases	bookcase	furniture	brown	library,classroom	wood		broken	floor	hiding,storage
+hide-bookcase	bookcase	furniture	brown	library,classroom	wood		broken	floor	hiding,storage
+hide-display-cupboard	display cabinet	furniture	brown	dining room,living room	wood		broken	floor	hiding,storage
+hide-closet-door	folding screen	furniture	beige	living room,bedroom	wood		clean	floor	hiding
+hide-coolers	cool box	camping	blue	campsite,garage	plastic		clean	floor	hiding,storage
+hide-stretcher	stretcher	medical	grey	hospital	metal		clean	floor	hiding
+hide-screen-blue	folding screen	medical	blue	hospital	fabric		clean	floor	hiding
+hide-rubbish-bags	trolley	medical	grey	hospital,basement	metal		dirty	floor	hiding,storage
+street-house-1	scenery	outdoor	grey	street			clean	floor	
+street-house-2	scenery	outdoor	grey	street			clean	floor	
+street-house-3	scenery	outdoor	grey	street			clean	floor	
 street-post-lamp	street light	lighting	grey	street	metal		clean	floor	light
 street-pole	electricity box	outdoor	grey	street	metal		clean	floor	
 street-tree	tree	nature	green	garden,street				floor	
@@ -3535,15 +3546,15 @@ street-mailbox	mailbox	outdoor	grey,green	street,garden	metal		clean	floor
 street-bin	bin	container	green	garden,street	plastic		clean	floor	
 street-fence	fence	outdoor	grey	garden	wood		clean	floor	
 street-block	road block	outdoor	brown	street	concrete		clean	floor	
-street-far	scenery	outdoor		street			clean	floor	
+street-far	scenery	outdoor	green	street			clean	floor	
 woods-pine-1	tree	nature	green,brown	garden,street				floor	
 woods-pine-2	tree	nature	green,brown	garden,street				floor	
 woods-oak	tree	nature	green,brown	garden,street				floor	
 woods-oak-ivy	tree	nature	green,brown	garden,street				floor	
-woods-pine-1-far	tree	nature	green	garden,street				floor	
-woods-pine-1-mid	tree	nature	green	garden,street				floor	
-woods-pine-2-far	tree	nature	green	garden,street				floor	
-woods-oak-far	tree	nature	green	garden,street				floor	
+woods-pine-1-far	tree	nature	green,brown	garden,street				floor	
+woods-pine-1-mid	tree	nature	green,brown	garden,street				floor	
+woods-pine-2-far	tree	nature	green,brown	garden,street				floor	
+woods-oak-far	tree	nature	green,brown	garden,street				floor	
 woods-fern	plant	nature	green,beige	garden				floor	
 woods-fern-2	plant	nature	green	garden				floor	
 woods-bush	bush	nature	green,brown	garden				floor	
@@ -3552,7 +3563,7 @@ woods-stump	log	nature	green	garden,campsite	wood			floor
 woods-rock-1	rock	nature	beige	garden	stone			floor	
 woods-rock-2	rock	nature	beige	garden	stone			floor	
 woods-leaves	leaves	nature	brown	garden				floor	
-woods-far	scenery	outdoor		street			clean	floor	
+woods-far	scenery	outdoor	brown	street			clean	floor	
 woods-lamp	street light	lighting	grey	street	metal	modern	clean	floor	light
 woods-fence	fence	outdoor	white	garden	wood		clean	floor	
 woods-block	road block	outdoor	brown	street	concrete		clean	floor	
@@ -3565,33 +3576,102 @@ hills-hedge	fence	outdoor	white	garden	wood		clean	floor
 hills-bush	bush	nature	green	garden				floor	
 hills-tree	tree	nature	green	garden,street				floor	
 hills-treebush	bush	nature	green	garden				floor	
-hills-mountain-1	scenery	outdoor		street			clean	floor	
-hills-mountain-2	scenery	outdoor		street			clean	floor	
-hills-mountain-3	scenery	outdoor		street			clean	floor	
-hills-mountain-4	scenery	outdoor		street			clean	floor	
+hills-mountain-1	scenery	outdoor	grey	street			clean	floor	
+hills-mountain-2	scenery	outdoor	grey	street			clean	floor	
+hills-mountain-3	scenery	outdoor	grey	street			clean	floor	
+hills-mountain-4	scenery	outdoor	grey	street			clean	floor	
 hills-block	road block	outdoor	brown	street	concrete		clean	floor	
-hills-far	scenery	outdoor		street			clean	floor	
+hills-far	scenery	outdoor	green	street			clean	floor	
 farm-corn	grass	nature	green	garden				floor	
 farm-corn-far	grass	nature	green	garden				floor	
-farm-fence	fence	outdoor	brown	garden	wood		worn	floor	
-farm-fence-broken	fence	outdoor	brown	garden	wood		broken	floor	
+farm-fence	fence	outdoor	brown	garden	wood	rustic	worn	floor	
+farm-fence-broken	fence	outdoor	brown	garden	wood	rustic	broken	floor	
 farm-windmill	tower	outdoor	brown	garden	metal		clean	floor	
 farm-tree	tree	nature	green,brown	garden,street				floor	
 farm-grass	grass	nature	brown	garden			worn	floor	
 farm-grass-2	grass	nature	brown,green	garden			worn	floor	
 farm-rock	rock	nature	grey	garden	stone			floor	
-farm-far	scenery	outdoor		street			clean	floor	
+farm-far	scenery	outdoor	green	street			clean	floor	
 camp-pine-1	tree	nature	green,brown	garden,street				floor	
 camp-pine-3	tree	nature	green,brown	garden,street				floor	
 camp-pine-4	tree	nature	green,brown	garden,street				floor	
 camp-tree	tree	nature	green,brown	garden,street				floor	
-camp-far	scenery	outdoor		street			clean	floor	
-camp-gate	gate	outdoor	brown	campsite	wood		clean	floor	
+camp-far	scenery	outdoor	green	street			clean	floor	
+camp-gate	gate	outdoor	brown	campsite	wood	rustic	clean	floor	
 camp-willow	bush	nature	green	garden				floor	
 camp-rock	rock	nature	grey	garden	stone			floor	
 camp-stump	log	nature	grey,green	garden,campsite	wood			floor	
 camp-grass	grass	nature	green	garden				floor	
 camp-block	road block	outdoor	brown	street	concrete		clean	floor	
+suburb-house-1	tree	nature	green	garden,street				floor	
+suburb-house-2	tree	nature	green	garden,street				floor	
+suburb-house-3	tree	nature	green	garden,street				floor	
+suburb-house-4	tree	nature	green	garden,street				floor	
+suburb-house-5	tree	nature	green	garden,street				floor	
+suburb-house-6	tree	nature	green	garden,street				floor	
+suburb-lamp	tree	nature	green	garden,street				floor	
+suburb-fence	fence	outdoor	grey	garden	wood		clean	floor	
+suburb-fence-long	fence	outdoor	grey	garden	wood		clean	floor	
+suburb-picket	fence	outdoor	grey	garden	wood		clean	floor	
+suburb-tree	tree	nature	green	garden,street				floor	
+suburb-tree-far	tree	nature	green	garden,street				floor	
+suburb-bushes-far	bush	nature	green	garden				floor	
+suburb-far	scenery	outdoor	green	street			clean	floor	
+suburb-block	road block	outdoor	brown	street	concrete		clean	floor	
+suburb-mailbox	mailbox	outdoor	brown	street,garden	metal		clean	floor	
+suburb-umbrella	tree	nature	green	garden,street				floor	
+suburb-bin	tree	nature	green	garden,street				floor	
+desert-cactus-1	tree	nature	green	garden,street				floor	
+desert-cactus-2	tree	nature	green	garden,street				floor	
+desert-pole	electricity box	outdoor	grey	street	metal		clean	floor	
+desert-net	fence	outdoor	grey	garden	metal		clean	floor	
+desert-net-broken	fence	outdoor	grey	garden	metal		broken	floor	
+desert-bush	bush	nature	brown	garden			worn	floor	
+desert-rock	rock	nature	grey	garden	stone			floor	
+desert-block	road block	outdoor	brown	street	concrete		clean	floor	
+desert-dumpster	tree	nature	green,blue	garden,street				floor	
+desert-sign	tree	nature	green,brown	garden,street				floor	
+desert-car	tree	nature	green,red	garden,street				floor	
+coast-sea	tree	nature	green,blue	garden,street				floor	
+coast-cliff-far	tree	nature	green	garden,street				floor	
+coast-cliff-2	tree	nature	green,beige	garden,street				floor	
+coast-cliff-3	tree	nature	green,beige	garden,street				floor	
+coast-rock-1	rock	nature	beige	garden	stone			floor	
+coast-rock-2	rock	nature	grey	garden	stone			floor	
+coast-rock-3	rock	nature	grey	garden	stone			floor	
+coast-rock-4	rock	nature	grey	garden	stone			floor	
+coast-rocks-far	rock	nature	brown	garden	stone			floor	
+coast-rock-6	rock	nature	beige	garden	stone			floor	
+coast-rock-7	rock	nature	grey	garden	stone			floor	
+coast-pine-1	tree	nature	green	garden,street				floor	
+coast-pine-3	tree	nature	green	garden,street				floor	
+coast-pine-1-far	tree	nature	green	garden,street				floor	
+coast-pine-2-far	tree	nature	green	garden,street				floor	
+coast-pine-3-far	tree	nature	green	garden,street				floor	
+coast-fence	fence	outdoor	grey	garden	wood		clean	floor	
+coast-fence-2	fence	outdoor	grey	garden	wood		clean	floor	
+coast-post	fence	outdoor	grey	garden	wood		clean	floor	
+coast-lamp	tree	nature	green	garden,street				floor	
+coast-bench	tree	nature	green,brown	garden,street				floor	
+coast-bell	tree	nature	green,brown	garden,street				floor	
+coast-block	road block	outdoor	brown	street	concrete		clean	floor	
+lake-water	tree	nature	green,brown	garden,street				floor	
+lake-pier	tree	nature	green,brown	garden,street				floor	
+lake-canoe	tree	nature	green	garden,street				floor	
+lake-lighthouse	tree	nature	green,white	garden,street				floor	
+lake-pine-2	tree	nature	green,brown	garden,street				floor	
+lake-pine-3	tree	nature	green,brown	garden,street				floor	
+lake-tree-1	tree	nature	green,brown	garden,street				floor	
+lake-tree-2	tree	nature	green,brown	garden,street				floor	
+lake-tree-3	tree	nature	green,brown	garden,street				floor	
+lake-bush-1	bush	nature	green	garden				floor	
+lake-bush-2	bush	nature	green	garden				floor	
+lake-gate	gate	outdoor	brown	campsite	wood	rustic	clean	floor	
+lake-tent	tree	nature	green,white	garden,street				floor	
+lake-logs	tree	nature	green,brown	garden,street				floor	
+lake-picnic	tree	nature	green,beige	garden,street				floor	
+lake-far	scenery	outdoor	green	street			clean	floor	
+lake-block	road block	outdoor	brown	street	concrete		clean	floor	
 stairs-straight	stairs	building	brown	hallway	wood		clean	floor	
 stairs-turn	stairs	building	brown	hallway	wood		clean	floor	
 stairs-half	stairs	building	brown	hallway	wood		clean	floor	

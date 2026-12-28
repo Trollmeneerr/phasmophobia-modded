@@ -7,7 +7,11 @@ using MapMaker.Data;
 namespace MapMaker.Net
 {
     /// <summary>A map somebody has: enough for its card, and to ask for the map itself.</summary>
-    public sealed record MapOffer(string Hash, string Name, string Maker, int Rooms, int Floors, int Size);
+    public sealed record MapOffer(string Hash, string Name, string Maker, int Rooms, int Floors, int Size)
+    {
+        /// <summary>Only in the lists of a server: which pictures it has of this map. Null: it is a server without pictures. Players don't send it to each other.</summary>
+        public MapPictures Pictures { get; init; }
+    }
 
     internal enum Kind : byte { State = 1, AskOffers, Offers, Want, Chunk, Prepare, Ready, Go, GoOk, Cancel, Built }
 

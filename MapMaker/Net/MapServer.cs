@@ -23,7 +23,7 @@ namespace MapMaker.Net
     {
         public const int MostMaps = 500;
         private const int MostList = 1024 * 1024, MostAnswer = 16 * 1024, MostTag = 200, MostReason = 200;
-        private const string Files = "maps/v1/files/";
+        private const string Files = "maps/v1/files/", OfPictures = "maps/v1/pictures/";
         private static readonly TimeSpan ConnectTime = TimeSpan.FromSeconds(5), NextAddress = TimeSpan.FromSeconds(2);
 
         private readonly string _host, _key;
@@ -107,12 +107,12 @@ namespace MapMaker.Net
         }
 
         /// <summary>One question and its answer, on another thread. Everything that goes wrong becomes a <see cref="MapServerException"/>.</summary>
-        private Task<T> Ask<T>(HttpMethod how, string path, Action<HttpRequestMessage> add, Func<HttpResponseMessage, CancellationToken, Task<T>> read, CancellationToken stop) => Task.Run(async () =>
+        private Task<T> Ask<T>(HttpMethod how, string path, Action<HttpRequestMessage> add, Func<HttpResponseMessage, CancellationToken, Task<T>> read, CancellationToken stop, int slower = 1) => Task.Run(async () =>
         {
             try
             {
                 using var limit = CancellationTokenSource.CreateLinkedTokenSource(stop);
-                limit.CancelAfter(_patience);
+                limit.CancelAfter(_patience * slower);
                 using var question = new HttpRequestMessage(how, new Uri(_root, path));
                 add?.Invoke(question);
                 using HttpResponseMessage answer = await _client.Value.SendAsync(question, HttpCompletionOption.ResponseHeadersRead, limit.Token).ConfigureAwait(false);
@@ -252,6 +252,44 @@ namespace MapMaker.Net
                 answer.IsSuccessStatusCode || answer.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Gone ? true : throw await Refusal(answer, limit).ConfigureAwait(false), stop);
         }
 
+        /// <summary>Pictures are larger than maps.</summary>
+        private const int Slower = 3;
+        private static string PathOf(string hash, MapPhoto kind) => $"{OfPictures}{hash}/{kind.ToString().ToLowerInvariant()}";
+
+        public Task<byte[]> Picture(string hash, MapPhoto kind, CancellationToken stop = default)
+        {
+            string asked = HashOf(hash);
+            if (asked == null) return Task.FromException<byte[]>(NoMap());
+            return Ask(HttpMethod.Get, PathOf(asked, kind), null, async (answer, limit) =>
+            {
+                if (answer.StatusCode == HttpStatusCode.NotFound) throw NoPicture();
+                return answer.StatusCode == HttpStatusCode.OK ? await Body(answer, MapPictures.MostBytes, limit).ConfigureAwait(false) : throw await Refusal(answer, limit).ConfigureAwait(false);
+            }, stop, Slower);
+        }
+
+        public Task SendPicture(string hash, MapPhoto kind, byte[] jpg, CancellationToken stop = default)
+        {
+            string asked = HashOf(hash);
+            if (asked == null || jpg == null) return Task.FromException(NoMap());
+            return Ask(HttpMethod.Put, PathOf(asked, kind), q =>
+            {
+                q.Headers.Add("X-Map-Key", _key);
+                q.Content = new ByteArrayContent(jpg);
+                q.Content.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
+            }, async (answer, limit) => answer.StatusCode == HttpStatusCode.OK ? true
+                : throw (answer.StatusCode == HttpStatusCode.NotFound ? NoPicture() : await Refusal(answer, limit).ConfigureAwait(false)), stop, Slower);
+        }
+
+        public Task RemovePicture(string hash, MapPhoto kind, CancellationToken stop = default)
+        {
+            string asked = HashOf(hash);
+            if (asked == null) return Task.FromException(NoMap());
+            return Ask(HttpMethod.Delete, PathOf(asked, kind), q => q.Headers.Add("X-Map-Key", _key), async (answer, limit) =>
+                answer.IsSuccessStatusCode || answer.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Gone ? true : throw await Refusal(answer, limit).ConfigureAwait(false), stop);
+        }
+
+        private static MapServerException NoPicture() => new(ServerProblem.Gone, "The map or its picture isn't on the server any more");
+
         private static MapServerException NoMap() => new(ServerProblem.Damaged, "This isn't a map for the server");
 
         // ── Reading what it says ────────────────────────────────────────────────
@@ -288,9 +326,16 @@ namespace MapMaker.Net
         {
             if (one.ValueKind != JsonValueKind.Object || HashOf(TextOf(one, "hash")) is not { } hash || TextOf(one, "name") is not { } name) return null;
             return Number("rooms", MapFile.MaxRooms) is { } rooms && Number("floors", 20) is { } floors && Number("size", MapPack.MaxPacked) is { } size
-                ? new MapOffer(hash, MapFile.CleanName(name, "Map"), MapFile.CleanName(TextOf(one, "maker"), ""), rooms, floors, size) : null;
+                ? new MapOffer(hash, MapFile.CleanName(name, "Map"), MapFile.CleanName(TextOf(one, "maker"), ""), rooms, floors, size) { Pictures = PicturesOf(one) } : null;
 
             int? Number(string what, int most) => one.TryGetProperty(what, out JsonElement value) && NumberOf(value) is { } n && n >= 1 && n <= most ? n : null;
+        }
+
+        /// <summary>Null when the server doesn't speak of pictures at all.</summary>
+        private static MapPictures PicturesOf(JsonElement one)
+        {
+            if (!one.TryGetProperty("pictures", out JsonElement all) || all.ValueKind != JsonValueKind.Object) return null;
+            return new MapPictures(MapPictures.Tag(TextOf(all, "cover")), MapPictures.Tag(TextOf(all, "loading")), MapPictures.Tag(TextOf(all, "support")));
         }
 
         private static int? NumberOf(JsonElement value) => value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out int n) ? n : null;

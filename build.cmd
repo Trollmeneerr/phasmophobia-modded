@@ -32,7 +32,7 @@ exit /b 0
 set OUT=%ROOT%PrivateServer\launcher\Phasmophobia Modded.exe
 if not "%~2"=="" set OUT=%~f2
 cd /d "%ROOT%PrivateServer\launcher"
-%CSC% %~3 %LOOK% "/out:%OUT%" Launcher.cs LauncherWindow.cs Updates.cs ModFiles.cs Feed.cs Game.cs Look.cs ..\..\Shared\PackVersion.cs
+%CSC% %~3 %LOOK% "/out:%OUT%" Launcher.cs LauncherWindow.cs Updates.cs ModFiles.cs Feed.cs Game.cs Look.cs PackVersion.cs
 exit /b %ERRORLEVEL%
 
 :failed

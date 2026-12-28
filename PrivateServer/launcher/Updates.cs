@@ -212,6 +212,7 @@ internal sealed class Updates
     public const string LauncherName = "Phasmophobia Modded.exe", ManualName = "Manual.html";
     /// <summary>These keep the game off the official servers or run the menu, so they can't be switched off or removed.</summary>
     public static readonly string[] Required = { "PrivateServer", "ModManager", "OfflineBypass" };
+    private const string Bypass = "OfflineBypass", OldLoader = "Phasmo_Loader";
     private const string Aside = ".old";
     private const int MaxList = 4 << 20;
 
@@ -491,6 +492,26 @@ internal sealed class Updates
         SetAside(id);
     }
 
+    /// <summary>Whether the game plays on a private server without Offline Bypass. The window then installs it without asking.</summary>
+    public bool MissesBypass { get { return File.Exists(ModPath("PrivateServer")) && !HasBypass(); } }
+
+    private bool HasBypass() { return File.Exists(ModPath(Bypass)) && ModFiles.ModVersion(ModPath(Bypass)) != null; }
+
+    /// <summary>Offline Bypass took the place of a loader that somebody else made. Without either the game closes itself, so the old one only goes when the new one is there.</summary>
+    private void RemoveOldLoader()
+    {
+        string mods = Path.Combine(_modded, "Mods");
+        if (!Directory.Exists(mods)) return;
+        try
+        {
+            string[] old = Directory.GetFiles(mods, OldLoader + "*.dll");
+            if (old.Length == 0 || !HasBypass()) return;
+            foreach (string file in old) SetAside(Path.GetFileNameWithoutExtension(file));
+        }
+        catch (IOException) { } // the game runs: next time
+        catch (UnauthorizedAccessException) { }
+    }
+
     private void SetAside(string id)
     {
         Directory.CreateDirectory(Removed);
@@ -590,7 +611,7 @@ internal sealed class Updates
 
     /// <summary>
     /// Clears old files that were put aside. When an update was cut off, such as by a power cut, a file can be missing:
-    /// then the old one comes back.
+    /// then the old one comes back. Also removes the old loader.
     /// </summary>
     public void TidyUp()
     {
@@ -608,6 +629,7 @@ internal sealed class Updates
                 catch (IOException) { } // the launcher that is being replaced still runs: next time
                 catch (UnauthorizedAccessException) { }
             }
+        RemoveOldLoader();
     }
 
     /// <summary>Never reads more than the size it was promised.</summary>

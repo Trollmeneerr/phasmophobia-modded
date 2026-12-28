@@ -23,14 +23,75 @@ namespace MapMaker.Build
         /// <returns>The same material in that colour; the material itself when it has no colour to change.</returns>
         public static Material Of(Material original, string paint)
         {
-            if (paint == null || !Takes(original)) return original;
+            if (!Paints.TryRgb(paint, out byte r, out byte g, out byte b) || !Takes(original)) return original;
             var key = (original.GetInstanceID(), paint);
-            if (Made.TryGetValue(key, out Material made) && made != null) return made; // the engine may have cleaned up one that nothing had
+            if (Made.TryGetValue(key, out Material made) && made != null)
+            {
+                if (paint == Paints.Live) Colour(made, r, g, b); // it can still have the colour of the last time
+                return made; // the engine may have cleaned up one that nothing had
+            }
             // The same name: lamps, screens and floors are known by it.
             made = new Material(original) { name = original.name };
-            var (_, _, r, g, b) = Paints.All.First(p => p.Id == paint);
-            foreach (string name in Names) if (made.HasProperty(name)) made.SetColor(name, new Color(r / 255f, g / 255f, b / 255f, original.GetColor(name).a));
+            Colour(made, r, g, b);
             return Made[key] = made;
+        }
+
+        private static void Colour(Material made, byte r, byte g, byte b)
+        {
+            foreach (string name in Names) if (made.HasProperty(name)) made.SetColor(name, new Color(r / 255f, g / 255f, b / 255f, made.GetColor(name).a));
+        }
+
+        private static readonly Dictionary<(int, float), Material> Bigger = new();
+
+        /// <summary>
+        /// Most painted walls and plain floors of the game don't look at the model: their shader lays the texture over the world, 0.1 * _Tiling
+        /// times per metre. So those need a material of their own for another size; for all others the model does it (<see cref="Boxes"/>).
+        /// </summary>
+        public static Material Sized(Material original, float size)
+        {
+            if (size == 1f || original == null || !original.HasProperty("_Use_World_UVs") || original.GetFloat("_Use_World_UVs") < 0.5f || !original.HasProperty("_Tiling")) return original;
+            var key = (original.GetInstanceID(), size);
+            if (Bigger.TryGetValue(key, out Material made) && made != null) return made;
+            made = new Material(original) { name = original.name };
+            made.SetVector("_Tiling", original.GetVector("_Tiling") / size);
+            return Bigger[key] = made;
+        }
+
+        private static int _live = -1;
+
+        /// <summary>In every picture of the editor: what has the colour that is being mixed gets the one of now.</summary>
+        public static void Follow()
+        {
+            if (Paints.LiveRgb == _live) return;
+            _live = Paints.LiveRgb;
+            foreach (var (key, made) in Made) if (key.Item2 == Paints.Live && made != null) Colour(made, (byte)(_live >> 16), (byte)(_live >> 8), (byte)_live);
+        }
+
+        /// <summary>From this many on, those that nothing in the map has any more go.</summary>
+        private const int Many = 64;
+        private static int _nextTidy = Many;
+
+        /// <summary>After somebody tried a lot of colours. Only when everything that is shown has the colours of this map.</summary>
+        public static void Tidy(MapData map)
+        {
+            if (Made.Count + Bigger.Count < _nextTidy) return;
+            HashSet<float> sizes = OwnWalls.Sizes(map);
+            foreach (var key in Bigger.Keys.Where(k => !sizes.Contains(k.Item2)).ToList())
+            {
+                Bigger.Remove(key, out Material old);
+                if (old == null) continue;
+                // With its copies in a colour.
+                int id = old.GetInstanceID();
+                foreach (var of in Made.Keys.Where(k => k.Item1 == id).ToList()) if (Made.Remove(of, out Material tinted) && tinted != null) Object.Destroy(tinted);
+                Object.Destroy(old);
+            }
+            HashSet<string> used = OwnWalls.Colours(map);
+            foreach (var key in Made.Keys.Where(k => !used.Contains(k.Item2)).ToList())
+            {
+                Made.Remove(key, out Material old);
+                if (old != null) Object.Destroy(old);
+            }
+            _nextTidy = Math.Max(Many, 2 * (Made.Count + Bigger.Count)); // a map with that many colours isn't searched again at every change
         }
 
         private static bool Takes(Material material)
@@ -74,7 +135,10 @@ namespace MapMaker.Build
         public static void Forget()
         {
             foreach (Material one in Made.Values) if (one != null) Object.Destroy(one);
+            foreach (Material one in Bigger.Values) if (one != null) Object.Destroy(one);
             Made.Clear();
+            Bigger.Clear();
+            _nextTidy = Many;
             Refused.Clear();
         }
     }

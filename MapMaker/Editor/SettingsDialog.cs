@@ -35,7 +35,7 @@ namespace MapMaker.Editor
 
         private void SettingsDialog(DrawList d, Ui ui, EditorInput i, float width)
         {
-            const float w = 680f, h = 652f, pad = 32f;
+            const float w = 680f, h = 700f, pad = 32f;
             float x = MathF.Round((width - w) / 2f), y = MathF.Round((High - h) / 2f), wide = w - 2f * pad;
             d.Fill(0f, 0f, width, High, 0x000000A0);
             d.Box(x, y, w, h, Theme.Surface, Theme.Edge, 12);
@@ -55,19 +55,26 @@ namespace MapMaker.Editor
                 if (on || over) d.Outline(cx - 3f, ty - 3f, cw + 6f, 122f, on ? 3f : 2f, on ? Theme.Ice : Theme.Faint);
                 if (over && i.LeftDown) Prefs.Theme = n;
             }
-            ty += 138f;
+            ty += 130f;
 
             d.Text(x + pad, ty, wide, 22f, "Places of the panels", 14, Theme.Text, Align.Left, true);
             ty += 30f;
             PanelChoice(d, ui, i, x + pad, ty, wide);
-            ty += 106f;
+            ty += 100f;
+
+            d.Text(x + pad, ty, wide, 22f, "Tool bar", 14, Theme.Text, Align.Left, true);
+            ty += 28f;
+            float half = (wide - 8f) / 2f;
+            if (ui.Button(x + pad, ty, half, 30f, "New: with menus", !Prefs.ManyButtons, true, Align.Middle, 0, 13)) Prefs.ManyButtons = false;
+            if (ui.Button(x + pad + half + 8f, ty, half, 30f, "Old: all buttons separate", Prefs.ManyButtons, true, Align.Middle, 0, 13)) Prefs.ManyButtons = true;
+            ty += 42f;
 
             d.Text(x + pad, ty, wide, 22f, "Pictures in the asset browser", 14, Theme.Text, Align.Left, true);
             ty += 28f;
             int cards = ui.Slider("cards", x + pad, ty, wide - 84f, Prefs.Cards, Prefs.LeastCards, Prefs.MostCards, 10);
             d.Text(x + w - pad - 70f, ty, 70f, 24f, $"{cards} %", 15, Theme.Text, Align.Right);
             Prefs.Cards = cards;
-            ty += 54f;
+            ty += 46f;
 
             d.Text(x + pad, ty, wide, 22f, "Size of everything", 14, Theme.Text, Align.Left, true);
             ty += 28f;
@@ -79,7 +86,7 @@ namespace MapMaker.Editor
             d.Text(x + pad, ty, wide, 20f, _sizeTo >= 0 ? "Let go to see it" : most < Prefs.MostSize ? $"More than {most} % doesn't fit on this screen." : "", 13, Theme.Muted);
             if (_sizeTo >= 0 && !ui.Holds("size")) (Prefs.Size, _sizeTo) = (_sizeTo, -1);
 
-            if (ui.Button(x + pad, y + h - 60f, 170f, 34f, "Back to usual", false, Prefs.Theme != 0 || Prefs.Cards != 100 || Prefs.Size != 100 || Prefs.Panels != PanelLayout.Usual, Align.Middle, 0, 14, "undo")) (Prefs.Theme, Prefs.Cards, Prefs.Size, Prefs.Panels) = (0, 100, 100, PanelLayout.Usual);
+            if (ui.Button(x + pad, y + h - 60f, 170f, 34f, "Back to usual", false, Prefs.Theme != 0 || Prefs.Cards != 100 || Prefs.Size != 100 || Prefs.Panels != PanelLayout.Usual || Prefs.ManyButtons, Align.Middle, 0, 14, "undo")) (Prefs.Theme, Prefs.Cards, Prefs.Size, Prefs.Panels, Prefs.ManyButtons) = (0, 100, 100, PanelLayout.Usual, false);
             if (close || i.Escape || i.LeftDown && !_justOpened && !ui.Holds("size") && !ui.Holds("cards") && !ui.Over(x, y, w, h)) _dialog = Dialog.None;
             _justOpened = false;
         }

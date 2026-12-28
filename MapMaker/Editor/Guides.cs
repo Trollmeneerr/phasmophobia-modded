@@ -13,6 +13,9 @@ namespace MapMaker.Editor
 
         private void PlacingGuides(DrawList d)
         {
+            AxisGuide(d);
+            if (_act is Act.Move or Act.NewRoom or Act.Resize)
+                foreach (Guide g in _roomGuides) Eye.Line(d, new Vector3(g.X0, 0.03f, g.Z0), new Vector3(g.X1, 0.03f, g.Z1), 3, InLine);
             if (_act is not (Act.Move or Act.Turn) || SelectedItem is not { } item || Hideout.Is(item)) return;
             uint color = Wrong ? Bad : _doubt != null ? Doubt : Accent;
             if (_doubt != null && !Wrong) Cage(d, Picker.BoxOf(Map, item), Doubt, 2);
@@ -24,7 +27,7 @@ namespace MapMaker.Editor
                 Eye.Line(d, new Vector3(item.X, 0.01f, item.Z), new Vector3(item.X, item.Y, item.Z), 1, color & 0xFFFFFF00 | 0x80);
             }
             if (_act == Act.Move)
-                foreach (Guide g in _hanging.Guides) Eye.Line(d, new Vector3(g.X0, 0.03f, g.Z0), new Vector3(g.X1, 0.03f, g.Z1), 3, InLine);
+                foreach (Guide g in _hanging.Guides) Eye.Line(d, new Vector3(g.X0, g.Y + 0.03f, g.Z0), new Vector3(g.X1, g.Y + 0.03f, g.Z1), 3, InLine);
             if (Layout.RoomAt(Map, item) is { } room && _others.All(o => !Placing.StandsOn(item, o)))
             {
                 Distance(d, room, item, 1, 3);

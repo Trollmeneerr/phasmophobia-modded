@@ -49,3 +49,6 @@ menu	colour	white,red	seen
 clothes-rail-short	colour	black	seen
 street-pole	colour	grey	seen
 frying-pan-large	colour	grey,brown	seen
+hide-fallen-bookcases	condition	broken	its shelves are broken
+hide-coolers	colour	blue,red	its lids are white
+farm-far	colour	green	trees at night, not black

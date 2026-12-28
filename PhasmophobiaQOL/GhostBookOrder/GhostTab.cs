@@ -41,10 +41,6 @@ namespace GhostBookOrderMod
         private static readonly HashSet<int> Added = new HashSet<int>();
         private static readonly HashSet<int> Linked = new HashSet<int>();
 
-        private static readonly HashSet<string> Warned = new HashSet<string>();
-
-        /// <summary>Sorting is tried again every second, so each problem is only written once.</summary>
-
         /// <summary>Sorts the tab in every journal; returns how many worked, out of the journals that have pages.</summary>
         public static int Apply(IList<BookGhost> order, out int found)
         {

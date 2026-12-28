@@ -13,6 +13,9 @@ namespace MapMaker.Editor
         private readonly List<string> _budget = new();
         /// <summary>The game's maps that things come from, with those things; the one with the fewest first, as that is the one to do without.</summary>
         private readonly List<(string text, List<int> ids)> _lenders = new();
+        /// <summary>The scenes of those maps, and for which version of the map the browser knows them.</summary>
+        private readonly List<string> _packs = new();
+        private int _packsOf = -1;
 
         /// <summary>Only after a change.</summary>
         private void CountMap()
@@ -26,10 +29,23 @@ namespace MapMaker.Editor
             _budget.Add($"{Map.WallParts.Count} of {MapFile.MaxWallParts} doors, windows and other wall parts");
             _budget.Add($"{Map.Rooms.Count} of {MapFile.MaxRooms} rooms");
             _lenders.Clear();
+            _packs.Clear();
             foreach (var pack in Map.Items.Where(o => Catalog.Get(o.Asset) is { Pack.Length: > 0 }).GroupBy(o => Catalog.Get(o.Asset).Pack).OrderBy(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal))
+            {
                 _lenders.Add(($"{AssetList.MapName(pack.Key)}: {pack.Count()} thing(s)", pack.Select(o => o.Id).ToList()));
+                _packs.Add(pack.Key);
+            }
             _budget.Add(_lenders.Count == 0 ? "Everything comes from the test level" : $"Things from {_lenders.Count} other game map(s). With fewer it");
             if (_lenders.Count > 0) _budget.Add("loads faster. Click one to choose its things:");
+        }
+
+        /// <summary>Tells the browser which maps are loaded already. Not while something moves: then every picture is a change.</summary>
+        private void TellLoaded()
+        {
+            if (_act != Act.None || _packsOf == Version) return;
+            CountMap();
+            _packsOf = Version;
+            List.UseLoaded(_packs);
         }
 
         private void BudgetPart(Ui ui, float x, ref float y, float w, Action<string> line)
@@ -71,7 +87,8 @@ namespace MapMaker.Editor
             {
                 if (room == like || room.Floor != like.Floor) continue;
                 (room.Wall, room.Sides, room.Ground, room.Ceiling) = (like.Wall, null, like.Ground, like.Ceiling);
-                (room.WallTint, room.GroundTint, room.CeilingTint) = (like.WallTint, like.GroundTint, like.CeilingTint);
+                (room.SideTints, room.WallTint, room.GroundTint, room.CeilingTint) = (null, like.WallTint, like.GroundTint, like.CeilingTint);
+                (room.SideSizes, room.WallSize, room.GroundSize, room.CeilingSize) = (null, like.WallSize, like.GroundSize, like.CeilingSize);
                 changed++;
             }
             Done();

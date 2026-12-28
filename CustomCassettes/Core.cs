@@ -9,7 +9,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(CustomCassettes.Core), "Custom Cassettes", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(CustomCassettes.Core), "Custom Cassettes", "1.7.0-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 
 namespace CustomCassettes
@@ -38,7 +38,6 @@ namespace CustomCassettes
         public override void OnInitializeMelon()
         {
             ModLog.Start(LoggerInstance);
-            ModTheme.Start(MelonLoader.Utils.MelonEnvironment.UserDataDirectory);
             var category = MelonPreferences.CreateCategory("CustomCassettes", "Custom Cassettes");
             _maxTapes = category.CreateEntry("MaxTapes", 8, "Maximum number of custom tapes");
             _volume = new TapeVolume(category);
@@ -90,13 +89,7 @@ namespace CustomCassettes
             LoadingHold.Update();
             if (_player == null) return;
             _volume.Update();
-            string message = _power.Update();
-            if (message != null) _volume.Show(message);
-        }
-
-        public override void OnGUI()
-        {
-            if (_player != null) _volume.Draw();
+            _power.Update();
         }
 
         private static List<string> FindSongs(int max)
@@ -142,11 +135,9 @@ namespace CustomCassettes
             if (!SharedTapes.IsAlone && !SharedTapes.OnPrivateServer)
             {
                 ModLog.Msg("With other players, tapes are only added on a private server.");
-                _volume.Show("Custom tapes with other players only work on a private server");
                 yield break;
             }
 
-            _volume.ClearMissing();
             if (_maxTapes.Value <= 0 && SharedTapes.IsHost) yield break; // the player turned the tapes off
             List<string> songs = FindSongs(Math.Min(_maxTapes.Value, MostTapes));
             List<TapeInfo> shared = null;
@@ -169,7 +160,6 @@ namespace CustomCassettes
             else if (songs.Count == 0)
             {
                 ModLog.Warning($"No .mp3/.ogg/.wav files in {SongFolder}, so no tapes were added.");
-                _volume.Show("No custom tapes: put songs in UserData/CustomCassettes");
                 yield break;
             }
 
@@ -187,17 +177,15 @@ namespace CustomCassettes
             {
                 if (shared != null)
                 {
-                    ShowResult(TapeSpawner.SpawnShared(_player, shared, templateId, FindClip));
+                    TapeSpawner.SpawnShared(_player, shared, templateId, FindClip);
                     yield break;
                 }
                 List<TapeInfo> tapes = TapeSpawner.Spawn(_player, songs, _clips, out templateId);
                 if (SharedTapes.IsMultiplayer && tapes.Count > 0) SharedTapes.Publish(level, templateId, tapes);
-                ShowResult(tapes.Count);
             }
             catch (Exception ex)
             {
                 ModLog.Error($"Adding tapes failed: {ex}");
-                ShowResult(0);
             }
         }
 
@@ -259,10 +247,6 @@ namespace CustomCassettes
             return titles == null ? null : FindSongs(int.MaxValue).Where(s => titles.Contains(Path.GetFileNameWithoutExtension(s))).ToList();
         }
 
-        private void ShowResult(int count) => _volume.Show(count == 0
-            ? "Custom tapes could not be added; MelonLoader/Latest.log says why"
-            : count == 1 ? "1 custom tape added near the cassette player" : $"{count} custom tapes added near the cassette player");
-
         private void AddClip(string song, AudioClip clip)
         {
             _clips[song] = clip;
@@ -285,9 +269,7 @@ namespace CustomCassettes
             AudioClip own = _clips.Where(c => IsSong(tape, c.Key) && c.Value != null).Select(c => c.Value).FirstOrDefault();
             if (own != null) return own;
             ModLog.Warning($"You don't have the song '{tape.Title}', so that tape is silent for you. Put it in {SongFolder} under the same name.");
-            AudioClip silence = SongLoader.Silence(tape.Title, tape.Length);
-            _volume.AddMissing(silence);
-            return silence;
+            return SongLoader.Silence(tape.Title, tape.Length);
         }
 
         private static bool IsLevelReady() =>

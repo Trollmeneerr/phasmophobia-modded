@@ -5,7 +5,7 @@ using System.Linq;
 namespace MapMaker.Data
 {
     /// <summary>A block from one corner to the opposite one, in metres. Tint: a colour over its look, one of <see cref="Paints"/>.</summary>
-    public readonly record struct Block(float X0, float Y0, float Z0, float X1, float Y1, float Z1, string Look, BlockKind Kind, int Floor = 0, string Tint = null);
+    public readonly record struct Block(float X0, float Y0, float Z0, float X1, float Y1, float Z1, string Look, BlockKind Kind, int Floor = 0, string Tint = null, float Size = 1f);
 
     public enum BlockKind { Wall, Floor, Ceiling }
 
@@ -22,7 +22,9 @@ namespace MapMaker.Data
     /// </summary>
     public static class Layout
     {
-        public const float Snap = 0.5f, Height = 2.5f, Half = 0.1f, DoorHeight = 2.1f, MinRoom = 1.5f, MaxRoom = 16f;
+        public const float Snap = 0.5f, Height = 2.5f, Half = 0.1f, DoorHeight = 2.1f, MaxRoom = 16f;
+        /// <summary>From wall middle to wall middle: half a metre is free inside, just enough to stand in.</summary>
+        public const float MinRoom = 0.7f;
         /// <summary>From one floor to the next: the room, its ceiling and the floor on that. The game's own staircase in Test_Level is just as high.</summary>
         public const float Storey = Height + 0.2f;
         /// <summary>The height in the world of a floor: see <see cref="Floors"/>.</summary>
@@ -35,6 +37,7 @@ namespace MapMaker.Data
         private const float Tiny = 0.01f;
 
         public static float Snapped(float value) => MathF.Round(value / Snap) * Snap;
+        private static bool OnGrid(float value) => MathF.Abs(value - Snapped(value)) < 0.001f;
         private static bool Same(float a, float b) => MathF.Abs(a - b) < Tiny;
 
         // ── Rooms ───────────────────────────────────────────────────────────────
@@ -122,7 +125,7 @@ namespace MapMaker.Data
         public static string Problem(MapData map, WallPart part)
         {
             var (low, high) = Sides(map, part);
-            if (low == null && high == null) return Doors.IsEven(part) ? $"needs {Doors.WallOf(part.Style):0.0} m of straight wall" : "isn't on a wall, or too close to a corner";
+            if (low == null && high == null) return Doors.IsEven(part) ? $"needs {Doors.WallOf(part.Style):0.0} m of straight wall" : TooShort(map, part) ? "doesn't fit: this wall is too short for a door. Use a passage or \"No wall\"" : "isn't on a wall, or too close to a corner";
             if (Shape.Together(low, high)) return "is in the middle of a room";
             float half = WidthOf(part) / 2f;
             // Behind it: either one room over the whole width, or no room at all.
@@ -151,6 +154,13 @@ namespace MapMaker.Data
             return null;
         }
 
+        /// <summary>A door in a wall where none can be, wherever it is put.</summary>
+        private static bool TooShort(MapData map, WallPart part) => part.Kind == WallKind.Door
+            && Shape.Runs(map).Exists(r => r.Room.Floor == part.Floor && r.AlongZ == part.AlongZ && Same(r.Line, part.Line) && part.At >= r.From && part.At <= r.To && r.To - r.From < WidthOf(part) + 2f * Half - Tiny);
+
+        /// <summary>No wall of this room is long enough for a door.</summary>
+        public static bool TooSmallForDoor(MapData map, RoomData room) => Shape.Runs(map, room).TrueForAll(r => r.To - r.From < WidthOf(WallKind.Door) + 2f * Half - Tiny);
+
         private static bool TooClose(WallPart a, WallPart b)
         {
             if (a.Floor != b.Floor || a.AlongZ != b.AlongZ || !Same(a.Line, b.Line)) return false;
@@ -165,7 +175,7 @@ namespace MapMaker.Data
         public const float UsualSwitch = 1.25f, LeastSwitch = 0.3f, MostSwitch = 2.2f;
         public static float HeightOfSwitch(WallPart part) => part.Sill > 0f ? part.Sill : UsualSwitch;
 
-        public const float LeastWide = 0.9f, LeastHigh = 2f, MostHigh = 2.4f;
+        public const float LeastWide = MinRoom - 2f * Half, LeastHigh = 2f, MostHigh = 2.4f;
         /// <summary>Passages and missing walls: they lie between two rooms and can be made wider.</summary>
         public static bool CanWiden(WallKind kind) => kind is WallKind.Passage or WallKind.Open;
         /// <summary>The top of the hole for a door or passage.</summary>
@@ -196,7 +206,7 @@ namespace MapMaker.Data
         public static bool Fit(MapData map, WallPart part, float width, float at)
         {
             if (SharedAt(map, part.Floor, part.AlongZ, part.Line, part.At) is not var (from, to)) return false;
-            float most = MathF.Min(to - from, MaxRoom), wide = Math.Clamp(width, LeastWide, most);
+            float most = Math.Clamp(to - from, LeastWide, MaxRoom), wide = Math.Clamp(width, LeastWide, most);
             part.Width = part.Kind == WallKind.Passage && Same(wide, WidthOf(WallKind.Passage)) ? 0f : wide;
             part.At = most - wide < Tiny ? (from + to) / 2f : Math.Clamp(at, from + wide / 2f, to - wide / 2f);
             return true;
@@ -243,15 +253,22 @@ namespace MapMaker.Data
                     if (away >= bestAway || at < from || at > to) continue;
                     bestAway = away;
                     float free = (kind == WallKind.Window && width > 0f ? width : WidthOf(kind, style)) / 2f + Half + 0.02f;
-                    at = to - from <= free * 2f ? (from + to) / 2f : Math.Clamp(MathF.Round(at / step) * step, from + free, to - free);
+                    at = to - from <= free * 2f ? (from + to) / 2f : Math.Clamp(Stepped(at, (from + to) / 2f, step), from + free, to - free);
                     best = new WallPart { Floor = floor, Kind = kind, Style = style, AlongZ = alongZ, Line = line, At = at, Flip = Hangs(kind) && (alongZ ? x : z) > line };
                     if (!CanWiden(kind)) continue;
                     // On the wall that the two rooms share.
                     float pointed = best.At, wide = width > 0f ? width : kind == WallKind.Open ? MaxRoom : WidthOf(kind);
                     best.At = alongZ ? z : x;
-                    if (!Fit(map, best, wide, MathF.Round(best.At / step) * step)) best.At = pointed;
+                    if (!Fit(map, best, wide, Stepped(best.At, SharedAt(map, floor, alongZ, line, best.At) is var (a, b) ? (a + b) / 2f : best.At, step))) best.At = pointed;
                 }
             return best;
+        }
+
+        /// <summary>Whole steps over a wall, of which the middle of the wall is always one.</summary>
+        private static float Stepped(float at, float middle, float step)
+        {
+            float whole = MathF.Round(middle / step) * step;
+            return MathF.Abs(middle - whole) < 0.001f || step < 0.05f ? MathF.Round(at / step) * step : middle + MathF.Round((at - middle) / step) * step;
         }
 
         /// <summary>The side of a wall that is away from its room: -1 to the west or south, 1 to the east or north.</summary>
@@ -287,24 +304,50 @@ namespace MapMaker.Data
             var gaps = map.WallParts.Where(p => IsGap(p.Kind) && Problem(map, p) == null).OrderBy(p => p.At).ToList();
             foreach (RoomData room in map.Rooms)
             {
-                foreach (Area a in Floors.Minus(Floors.AreaOf(room), down)) blocks.Add(new Block(a.X0, -0.1f, a.Z0, a.X1, 0f, a.Z1, room.Ground, BlockKind.Floor, Tint: room.GroundTint));
-                foreach (Area a in Floors.Minus(Floors.AreaOf(room), up)) blocks.Add(new Block(a.X0, Height, a.Z0, a.X1, Height + 0.1f, a.Z1, room.Ceiling ?? "", BlockKind.Ceiling, Tint: room.CeilingTint));
+                foreach (Area a in Floors.Minus(Floors.AreaOf(room), down)) blocks.Add(new Block(a.X0, -0.1f, a.Z0, a.X1, 0f, a.Z1, room.Ground, BlockKind.Floor, Tint: room.GroundTint, Size: TextureSize.Of(room.GroundSize)));
+                foreach (Area a in Floors.Minus(Floors.AreaOf(room), up)) blocks.Add(new Block(a.X0, Height, a.Z0, a.X1, Height + 0.1f, a.Z1, room.Ceiling ?? "", BlockKind.Ceiling, Tint: room.CeilingTint, Size: TextureSize.Of(room.CeilingSize)));
                 List<RoomData> tiles = Shape.IsJoined(map, room) ? Shape.Tiles(map, room) : null;
                 foreach (var (alongZ, line, from, to) in Shape.Walls(map, room))
                 {
                     int outward = Outward(room, alongZ, line);
-                    string look = room.WallOn(alongZ ? outward < 0 ? 3 : 1 : outward < 0 ? 2 : 0);
+                    int side = alongZ ? outward < 0 ? 3 : 1 : outward < 0 ? 2 : 0;
+                    string look = room.WallOn(side), tint = room.WallTintOn(side);
+                    float size = room.WallSizeOn(side);
                     // Where the room goes around a corner, that corner is filled by the wall that runs east-west.
                     bool Around(float at) => tiles != null && !alongZ && tiles.Exists(t => t.Contains(at, line - 0.05f)) && tiles.Exists(t => t.Contains(at, line + 0.05f));
-                    Strip(gaps, blocks, look, room.WallTint, alongZ, line, -outward, Around(from - 0.05f) ? from - Half : from, Around(to + 0.05f) ? to + Half : to, Height);
+                    Strip(gaps, blocks, look, tint, size, alongZ, line, -outward, Around(from - 0.05f) ? from - Half : from, Around(to + 0.05f) ? to + Half : to, Height);
 
                     // The outer half, where no other room makes it.
                     // Upstairs it also covers the edge of the floor.
-                    foreach (var (a, b) in OuterParts(map, room, alongZ, line, outward, from, to)) Strip(gaps, blocks, map.Shell ?? look, map.Shell == null ? room.WallTint : null, alongZ, line, outward, a, b, Height + 0.1f, floor > 0 ? -0.1f : 0f);
+                    foreach (var (a, b) in OuterParts(map, room, alongZ, line, outward, from, to)) Strip(gaps, blocks, map.Shell ?? look, map.Shell == null ? tint : null, map.Shell == null ? size : TextureSize.Of(map.ShellSize), alongZ, line, outward, a, b, Height + 0.1f, floor > 0 ? -0.1f : 0f);
                 }
             }
             foreach (WallPart closet in gaps) if (closet.Kind == WallKind.Closet) InsideCloset(map, closet, gaps, blocks);
             return blocks;
+        }
+
+        /// <summary>
+        /// The walls and floor in a closet: as its room has them, with the look and the colour of the wall it is in, or its own.
+        /// With an own look it only has its own colour, so that one without a colour is possible in a coloured room too.
+        /// </summary>
+        public static (string Wall, string WallTint, string Ground, string GroundTint) InsideOf(MapData map, WallPart closet)
+        {
+            var (low, high) = Sides(map, closet);
+            int side = closet.AlongZ ? low == null ? 3 : 1 : low == null ? 2 : 0;
+            RoomData room = low ?? high ?? NoRoom;
+            return (closet.InWall ?? room.WallOn(side), closet.InWallTint ?? (closet.InWall == null ? room.WallTintOn(side) : null),
+                closet.InGround ?? room.Ground, closet.InGroundTint ?? (closet.InGround == null ? room.GroundTint : null));
+        }
+        private static readonly RoomData NoRoom = new();
+
+        /// <summary>How big the patterns in a closet are, by the same rule: with an own look they only have their own size.</summary>
+        public static (float wall, float ground) SizesIn(MapData map, WallPart closet)
+        {
+            var (low, high) = Sides(map, closet);
+            int side = closet.AlongZ ? low == null ? 3 : 1 : low == null ? 2 : 0;
+            RoomData room = low ?? high ?? NoRoom;
+            return (closet.InWallSize > 0f ? closet.InWallSize : closet.InWall == null ? room.WallSizeOn(side) : 1f,
+                closet.InGroundSize > 0f ? closet.InGroundSize : closet.InGround == null ? TextureSize.Of(room.GroundSize) : 1f);
         }
 
         /// <summary>
@@ -317,7 +360,8 @@ namespace MapMaker.Data
             var (low, high) = Sides(map, closet);
             int outward = low == null ? -1 : 1;
             RoomData room = low ?? high;
-            string look = room.WallOn(closet.AlongZ ? outward < 0 ? 3 : 1 : outward < 0 ? 2 : 0);
+            var (look, wallTint, ground, groundTint) = InsideOf(map, closet);
+            var (wallSize, groundSize) = SizesIn(map, closet);
             // A doorway close beside it stays free.
             float Side(int way)
             {
@@ -333,17 +377,18 @@ namespace MapMaker.Data
                 if (b - a < Tiny) return;
                 float l0 = MathF.Min(closet.Line + outward * near, closet.Line + outward * far), l1 = MathF.Max(closet.Line + outward * near, closet.Line + outward * far);
                 (a, b) = (closet.At + a, closet.At + b);
-                blocks.Add(closet.AlongZ ? new Block(l0, y0, a, l1, y1, b, with, kind, Tint: tint) : new Block(a, y0, l0, b, y1, l1, with, kind, Tint: tint));
+                float size = kind switch { BlockKind.Wall => wallSize, BlockKind.Floor => groundSize, _ => TextureSize.Of(room.CeilingSize) };
+                blocks.Add(closet.AlongZ ? new Block(l0, y0, a, l1, y1, b, with, kind, Tint: tint, Size: size) : new Block(a, y0, l0, b, y1, l1, with, kind, Tint: tint, Size: size));
             }
-            Part(left, right, 0f, ClosetDepth, -0.1f, 0f, room.Ground, room.GroundTint, BlockKind.Floor);
+            Part(left, right, 0f, ClosetDepth, -0.1f, 0f, ground, groundTint, BlockKind.Floor);
             Part(left, right, Half, ClosetDepth, Height, Height + 0.08f, room.Ceiling ?? "", room.CeilingTint, BlockKind.Ceiling);
-            Part(left, right, ClosetDepth - thick, ClosetDepth, 0f, Height, look, room.WallTint, BlockKind.Wall);
-            Part(left, left + thick, Half + cover, ClosetDepth - thick, 0f, Height, look, room.WallTint, BlockKind.Wall);
-            Part(right - thick, right, Half + cover, ClosetDepth - thick, 0f, Height, look, room.WallTint, BlockKind.Wall);
+            Part(left, right, ClosetDepth - thick, ClosetDepth, 0f, Height, look, wallTint, BlockKind.Wall);
+            Part(left, left + thick, Half + cover, ClosetDepth - thick, 0f, Height, look, wallTint, BlockKind.Wall);
+            Part(right - thick, right, Half + cover, ClosetDepth - thick, 0f, Height, look, wallTint, BlockKind.Wall);
             // Over the back of the wall with the doors, which has the look of the outside.
-            Part(left, -door, Half, Half + cover, 0f, Height, look, room.WallTint, BlockKind.Wall);
-            Part(door, right, Half, Half + cover, 0f, Height, look, room.WallTint, BlockKind.Wall);
-            Part(-door, door, Half, Half + cover, DoorHeight, Height, look, room.WallTint, BlockKind.Wall);
+            Part(left, -door, Half, Half + cover, 0f, Height, look, wallTint, BlockKind.Wall);
+            Part(door, right, Half, Half + cover, 0f, Height, look, wallTint, BlockKind.Wall);
+            Part(-door, door, Half, Half + cover, DoorHeight, Height, look, wallTint, BlockKind.Wall);
         }
 
         private static IEnumerable<(float from, float to)> OuterParts(MapData map, RoomData room, bool alongZ, float line, int outward, float from, float to)
@@ -399,7 +444,7 @@ namespace MapMaker.Data
         }
 
         /// <summary>Half a wall's thickness on one side of the line, with its doors cut out.</summary>
-        private static void Strip(List<WallPart> gaps, List<Block> blocks, string look, string tint, bool alongZ, float line, int side, float from, float to, float height, float low = 0f)
+        private static void Strip(List<WallPart> gaps, List<Block> blocks, string look, string tint, float size, bool alongZ, float line, int side, float from, float to, float height, float low = 0f)
         {
             float l0 = side < 0 ? line - Half : line, l1 = l0 + Half, at = from;
             foreach (WallPart gap in gaps)
@@ -427,16 +472,16 @@ namespace MapMaker.Data
             void Box(float a, float b, float bottom, float top, float from2, float to2, string look2)
             {
                 if (b - a < Tiny) return;
-                blocks.Add(alongZ ? new Block(from2, bottom, a, to2, top, b, look2, BlockKind.Wall, Tint: tint) : new Block(a, bottom, from2, b, top, to2, look2, BlockKind.Wall, Tint: tint));
+                blocks.Add(alongZ ? new Block(from2, bottom, a, to2, top, b, look2, BlockKind.Wall, Tint: tint, Size: size) : new Block(a, bottom, from2, b, top, to2, look2, BlockKind.Wall, Tint: tint, Size: size));
             }
         }
 
         // ── Moving rooms ────────────────────────────────────────────────────────
 
-        private static List<WallPart> PartsOf(MapData map, List<RoomData> tiles) => map.WallParts.Where(p => { var (a, b) = Sides(map, p); return tiles.Contains(a) || tiles.Contains(b); }).ToList();
+        internal static List<WallPart> PartsOf(MapData map, List<RoomData> tiles) => map.WallParts.Where(p => { var (a, b) = Sides(map, p); return tiles.Contains(a) || tiles.Contains(b); }).ToList();
 
         /// <summary>What goes along with a room: all in it, and what is against the outside of its walls.</summary>
-        private static List<ItemData> ItemsOf(MapData map, List<RoomData> tiles)
+        internal static List<ItemData> ItemsOf(MapData map, List<RoomData> tiles)
         {
             List<ItemData> items = map.Items.Where(o => tiles.Exists(t => IsIn(map, t, o))).ToList();
             items.AddRange(Placing.OnOutsideOf(map, tiles));
@@ -453,7 +498,15 @@ namespace MapMaker.Data
             foreach (RoomData t in tiles) (t.X, t.Z) = (t.X + dx, t.Z + dz);
         }
 
-        /// <summary>A quarter turn with everything in it and on its walls. Its middle stays, as far as the steps of half a metre allow.</summary>
+        /// <summary>Brings a room with its south-west corner to a place, in steps and against the rooms beside it: see <see cref="RoomEdges"/>.</summary>
+        public static void PlaceRoom(MapData map, RoomData room, float x, float z, RoomStep how, int only = 0)
+        {
+            List<RoomData> tiles = Shape.Tiles(map, room);
+            var (dx, dz) = RoomEdges.Move(map, tiles, x + tiles[0].X - room.X, z + tiles[0].Z - room.Z, how, only);
+            MoveRoom(map, room, dx, dz);
+        }
+
+        /// <summary>A quarter turn with everything in it and on its walls. Its middle stays; a room on whole steps of half a metre stays on those.</summary>
         public static void TurnRoom(MapData map, RoomData room)
         {
             List<RoomData> tiles = Shape.Tiles(map, room);
@@ -461,7 +514,8 @@ namespace MapMaker.Data
             var items = ItemsOf(map, tiles);
             Area all = Shape.Around(tiles);
             float wide = all.X1 - all.X0, deep = all.Z1 - all.Z0, oldX = all.X0, oldZ = all.Z0;
-            float x0 = Snapped((all.X0 + all.X1) / 2f - deep / 2f), z0 = Snapped((all.Z0 + all.Z1) / 2f - wide / 2f);
+            float x0 = (all.X0 + all.X1) / 2f - deep / 2f, z0 = (all.Z0 + all.Z1) / 2f - wide / 2f;
+            if (tiles.TrueForAll(t => OnGrid(t.X) && OnGrid(t.Z) && OnGrid(t.Width) && OnGrid(t.Depth))) (x0, z0) = (Snapped(x0), Snapped(z0));
             (float, float) To(float x, float z) => (x0 + z - oldZ, z0 + wide - (x - oldX));
             foreach (ItemData o in items) ((o.X, o.Z), o.Angle) = (To(o.X, o.Z), Degrees(o.Angle + 90f));
             foreach (WallPart p in parts)
@@ -478,18 +532,22 @@ namespace MapMaker.Data
                 var (x, z) = To(t.East, t.Z);
                 (t.X, t.Z, t.Width, t.Depth) = (x, z, t.Depth, t.Width);
                 if (t.Sides is { } s) t.Sides = new[] { s[3], s[0], s[1], s[2] };
+                if (t.SideTints is { } c) t.SideTints = new[] { c[3], c[0], c[1], c[2] };
+                if (t.SideSizes is { } big) t.SideSizes = new[] { big[3], big[0], big[1], big[2] };
             }
         }
 
         /// <summary>Pulls sides of a room (-1: west or south, 1: east or north, 0: not) to a place; doors stay on the wall that moves.</summary>
-        public static void ResizeRoom(MapData map, RoomData room, int edgeX, int edgeZ, float x, float z)
+        /// <param name="how">In which steps; without it whole ones.</param>
+        public static void ResizeRoom(MapData map, RoomData room, int edgeX, int edgeZ, float x, float z, RoomStep? how = null)
         {
-            float x0 = room.X, x1 = room.East, z0 = room.Z, z1 = room.North;
+            var (x0, z0, x1, z1) = RoomEdges.Place(map, room, room.Floor, new Area(edgeX < 0 ? x : room.X, edgeZ < 0 ? z : room.Z, edgeX > 0 ? x : room.East, edgeZ > 0 ? z : room.North),
+                edgeX < 0, edgeX > 0, edgeZ < 0, edgeZ > 0, how ?? RoomStep.Grid);
             var parts = PartsOf(map, new List<RoomData> { room });
-            if (edgeX < 0) x0 = Math.Clamp(Snapped(x), x1 - MaxRoom, x1 - MinRoom);
-            if (edgeX > 0) x1 = Math.Clamp(Snapped(x), x0 + MinRoom, x0 + MaxRoom);
-            if (edgeZ < 0) z0 = Math.Clamp(Snapped(z), z1 - MaxRoom, z1 - MinRoom);
-            if (edgeZ > 0) z1 = Math.Clamp(Snapped(z), z0 + MinRoom, z0 + MaxRoom);
+            if (edgeX < 0) x0 = Math.Clamp(x0, x1 - MaxRoom, x1 - MinRoom);
+            if (edgeX > 0) x1 = Math.Clamp(x1, x0 + MinRoom, x0 + MaxRoom);
+            if (edgeZ < 0) z0 = Math.Clamp(z0, z1 - MaxRoom, z1 - MinRoom);
+            if (edgeZ > 0) z1 = Math.Clamp(z1, z0 + MinRoom, z0 + MaxRoom);
             foreach (WallPart p in parts)
                 if (p.AlongZ) p.X = MathF.Abs(p.X - room.X) < Tiny ? x0 : x1;
                 else p.Z = MathF.Abs(p.Z - room.Z) < Tiny ? z0 : z1;
@@ -508,7 +566,14 @@ namespace MapMaker.Data
             var taken = kept.ToList();
             foreach (RoomData r in map.Rooms) if (r.Floor == 0) taken.Add(new Area(r.X - Half, r.Z - Half, r.East + Half, r.North + Half));
             foreach (WallPart part in map.WallParts) if (part.Floor == 0 && ClosetArea(map, part) is { } behind) taken.Add(behind);
-            float[] Cuts(float from, float to, IEnumerable<float> at) => at.Append(from).Append(to).Where(v => v >= from && v <= to).Distinct().OrderBy(v => v).ToArray();
+            // Edges that differ by a rounding are one: a strip of nothing between them would become an area too.
+            float[] Cuts(float from, float to, IEnumerable<float> at)
+            {
+                var cuts = new List<float> { from };
+                foreach (float v in at.Where(v => v > from && v < to).OrderBy(v => v)) if (v - cuts[^1] > 0.005f) cuts.Add(v);
+                if (to - cuts[^1] > 0.005f) cuts.Add(to); else cuts[^1] = to;
+                return cuts.ToArray();
+            }
             float[] xs = Cuts(Ground.X0, Ground.X1, taken.SelectMany(t => new[] { t.X0, t.X1 })), zs = Cuts(Ground.Z0, Ground.Z1, taken.SelectMany(t => new[] { t.Z0, t.Z1 }));
             var areas = new List<Area>();
             for (int i = 0; i + 1 < xs.Length; i++)

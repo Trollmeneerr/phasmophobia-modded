@@ -36,7 +36,7 @@ namespace MapMaker.Data
             if (!map.Rooms.Exists(r => r.Floor != floor) && !map.WallParts.Exists(p => p.Floor != floor) && !map.Items.Exists(i => i.Floor != floor) && map.Places?.Exists(p => p.Floor != floor) != true) return map;
             return new MapData
             {
-                Format = map.Format, Name = map.Name, NextId = map.NextId, Surroundings = map.Surroundings, Shell = map.Shell, Roof = map.Roof, Night = map.Night, Bright = map.Bright, Without = map.Without, Plants = map.Plants,
+                Format = map.Format, Name = map.Name, NextId = map.NextId, Surroundings = map.Surroundings, Shell = map.Shell, ShellSize = map.ShellSize, Roof = map.Roof, Night = map.Night, Bright = map.Bright, Without = map.Without, Plants = map.Plants,
                 Rooms = map.Rooms.FindAll(r => r.Floor == floor), WallParts = map.WallParts.FindAll(p => p.Floor == floor), Items = map.Items.FindAll(i => i.Floor == floor),
                 Places = map.Places?.FindAll(p => p.Floor == floor)
             };

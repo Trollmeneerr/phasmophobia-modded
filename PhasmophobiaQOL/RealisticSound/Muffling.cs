@@ -20,6 +20,9 @@ namespace RealisticSound
         private const float Squeeze = 36f; // decibels: the smaller, the less a wall takes away of the loudness. The dullness stays
         private const float DryFaster = 2.2f; // the direct sound goes down this much faster than the whole
         private const float DullPerDecibel = 150f;
+        // The ghost's sounds stay clearer: never more decibels in between than this, more of the direct sound, and less dull.
+        private const float GhostMost = 10f, GhostDryFaster = 1.5f, GhostDull = 80f;
+        private const float StepMost = 8f, StepDryFaster = 1.3f, StepDull = 60f;
         private const float Silence = -10000f;
         private const float SameSide = 0.2f, OtherSide = 0.5f; // about 11 and 29 degrees
         private const float SameWithin = 5f, FullFrom = 10f, MostFarther = 1.3f; // metres
@@ -116,15 +119,32 @@ namespace RealisticSound
         /// <summary>For Unity's AudioReverbFilter, in hundredths of a decibel: the direct sound, the reflection that takes its place, and the high tones of that.</summary>
         /// <param name="muffled">In decibels, 0 or below.</param>
         /// <param name="floors">From 0 to 1, see Floors.</param>
-        public static (float dry, float room, float roomHigh) Levels(float muffled, float strength, float floors)
+        /// <param name="kind">What makes the sound.</param>
+        public static (float dry, float room, float roomHigh) Levels(float muffled, float strength, float floors, Kind kind = Kind.Other)
         {
-            float all = Muffled(muffled, strength, floors);
+            var (most, dryFaster, dull) = kind switch
+            {
+                Kind.Footstep => (StepMost, StepDryFaster, StepDull),
+                Kind.Ghost => (GhostMost, GhostDryFaster, GhostDull),
+                _ => (0f, DryFaster, DullPerDecibel)
+            };
+            float all = Muffled(most > 0f ? Clearer(muffled, most) : muffled, strength, floors);
             if (all >= 0f) return (0f, Silence, 0f);
-            float dry = all * DryFaster, loud = Loudness(all);
+            float dry = all * dryFaster, loud = Loudness(all);
             // Together they are as loud as asked for: the reflection gets what the direct sound leaves.
             float rest = MathF.Pow(10f, loud / 10f) - MathF.Pow(10f, dry / 10f);
             float room = rest > 0f ? 1000f * MathF.Log10(rest) : Silence;
-            return (Math.Clamp(dry * 100f, Silence, 0f), Math.Clamp(room, Silence, 0f), Math.Clamp(all * DullPerDecibel, Silence, 0f));
+            return (Math.Clamp(dry * 100f, Silence, 0f), Math.Clamp(room, Silence, 0f), Math.Clamp(all * dull, Silence, 0f));
+        }
+
+        /// <summary>
+        /// Less in between, up to "most" decibels for the most that there can be. It bends gradually, so that each wall more still
+        /// sounds a little farther away.
+        /// </summary>
+        private static float Clearer(float muffled, float most)
+        {
+            float least = InDecibels(0f), now = Math.Clamp(muffled, least, 0f);
+            return now / (1f - now * (1f / most + 1f / least));
         }
 
         /// <summary>The same as loudness only, in decibels, for when the filter can't be used.</summary>

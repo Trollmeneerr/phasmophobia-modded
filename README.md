@@ -17,7 +17,7 @@ For Phasmophobia **0.21.1.0** on Steam. This is a beta, so expect some bugs.
 | **Custom Ghosts** | Three new ghosts: Hundun, Jibakurei and Dybbuk, each with its own evidence and journal page |
 | **Custom Cassettes** | Your own songs on tapes, on maps with a cassette player |
 | **Ghost Hunting Song** | The ghost plays a song while it hunts, and the lights move with it |
-| **Phasmophobia QOL** | Five small improvements: ghosts in release order in the journal, better ghost walking on event maps, hidden prestige buttons, realistic sound and faster cameras |
+| **Phasmophobia QOL** | Six small improvements: ghosts in release order in the journal, better ghost walking on event maps, hidden prestige buttons, realistic sound, faster cameras and smoother frames |
 | **Smoother Multiplayer** | Less work for your PC when you play with others |
 | **Mod Manager** | Switch mods on and off and change their settings, in your journal |
 | **Private Server** | Connects you to your own server and blocks the official ones |

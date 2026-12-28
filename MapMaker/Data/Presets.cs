@@ -33,6 +33,10 @@ namespace MapMaker.Data
             .OrderBy(h => Size(h.Map)).Select(h => new StartPreset(h.Map.Name, h.About, $"{h.Map.Rooms.Count} rooms, {Size(h.Map):0} m2{(Floors.Used(h.Map).Count is var floors && floors > 1 ? $", {floors} floors" : "")}", h.Map))
             .Prepend(new StartPreset(Empty, "Draw your own rooms", "", new MapData { Name = "My map" })).ToList();
 
+        /// <summary>Hiding places to put down, from Data/spots: each as somebody saves an own one. They are made to stand with their back to a wall.</summary>
+        public static IReadOnlyList<MapData> Spots => _spots ??= Files("spots").Select(f => MapFile.Read(f.text)).OrderBy(s => s.Name, StringComparer.Ordinal).ToList();
+        private static List<MapData> _spots;
+
         public static MapData RoomNamed(string name) => Rooms.FirstOrDefault(r => r.Name == name)?.Room;
 
         /// <summary>A new map from one of the houses; an empty one when there is no house with that name.</summary>

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using MapMaker.Data;
 
 namespace MapMaker.Editor
@@ -31,13 +32,15 @@ namespace MapMaker.Editor
 
         private static readonly uint[] PaintColours = Array.ConvertAll(Paints.All, p => (uint)(p.R << 24 | p.G << 16 | p.B << 8 | 0xFF));
 
-        /// <summary>None and all colours, with the name of the chosen one beside them. A click changes it at once.</summary>
+        /// <summary>None and all colours, with the name of the chosen one beside them, and the wheel for any other. A click changes it at once.
+        /// While a colour is mixed "now" is <see cref="Paints.Live"/>, once; the picker puts the real one in its place, in the map too.</summary>
+        /// <param name="box">Which of the boxes with colours it is: only one has its wheel open. By itself the line that calls this.</param>
         /// <returns>True when one was clicked; null in "now" is none.</returns>
-        private bool Paintbox(DrawList d, Ui ui, EditorInput i, float x, ref float y, ref string now)
+        private bool Paintbox(DrawList d, Ui ui, EditorInput i, float x, ref float y, ref string now, [CallerLineNumber] int box = 0)
         {
             const float side = 24f, step = 28f, left = 84f;
             const int perRow = 8;
-            string name = "None", clicked = now;
+            string name = now == null ? "None" : now == Several ? "Different" : now == Paints.Live ? HexOf(Paints.LiveRgb) : now, clicked = now;
             bool overOne = false;
             for (int n = 0; n <= Paints.All.Length; n++)
             {
@@ -51,9 +54,19 @@ namespace MapMaker.Editor
                 overOne |= over;
                 if (over && i.LeftDown) clicked = id;
             }
+            {
+                // Any other colour, in the place that is left at the end of the second row.
+                float bx = x + left + (perRow - 1) * step, by = y + step;
+                bool open = _pickerOf == box, over = ui.Over(bx, by, side, side), on = Paints.IsOwn(now) || now == Paints.Live;
+                d.Shade(bx, by, side, side, "wheel", 0xFFFFFFFFu);
+                if (on || over || open) d.Outline(bx, by, side, side, on ? 3f : 2f, on ? Accent : 0xFFFFFFFFu);
+                if (over) (name, overOne, ui.Tip, ui.TipX, ui.TipY) = ("Custom", true, "Any colour: a wheel, and a field for its code", bx + side / 2f, by + side);
+                if (over && i.LeftDown) { StopTyping(); (_pickerOf, _pickerNew) = (open ? 0 : box, !open); }
+            }
             d.Text(x, y, left - 6f, 24f, "Colour", 13, Ink);
             d.Text(x, y + 20f, left - 6f, 24f, name, 13, overOne ? Accent : Dim);
             y += (Paints.All.Length / perRow + 1) * step + 6f;
+            if (_pickerOf == box && Mixer(d, ui, i, x, ref y, ref now, ref clicked)) return true;
             if (clicked == now) return false;
             StopTyping();
             now = clicked;

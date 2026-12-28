@@ -4,7 +4,7 @@ using MapMaker.Data;
 
 namespace MapMaker.Editor
 {
-    /// <summary>The short menus under the tool bar: the two split buttons, and "View" with everything about how the picture looks.</summary>
+    /// <summary>The short menus under the tool bar: those of the buttons "Passages" and "Game logic", and "View" with everything about how the picture looks.</summary>
     public sealed partial class EditorSession
     {
         private enum Pop { None, Openings, Place, View }
@@ -21,6 +21,7 @@ namespace MapMaker.Editor
             (WallKind.Open, "No wall", "nowall", "Take away the wall between two rooms"),
         };
 
+        /// <summary>What the game itself uses.</summary>
         private static readonly (Placeable what, string name, string icon, string does)[] Places =
         {
             (Placeable.Closet, "Closet", "closet", "A closet to hide in"),
@@ -30,23 +31,24 @@ namespace MapMaker.Editor
             (Placeable.Barrier, "Barrier", "barrier", "An invisible wall: stops players or the ghost"),
         };
 
-        private static int RowOf(WallKind kind) { for (int n = 0; n < Openings.Length; n++) if (Openings[n].kind == kind) return n; return 0; }
+        private const string StairsDo = "Stairs to the floor above. Other kinds are below, in \"Building parts\"";
 
         private void Take(Placeable what)
         {
             StopTyping();
             if (what == Placeable.Barrier) HangBarrier();
             else if (what == Placeable.HidingSpot) HangItem(new ItemData { Asset = Catalog.Hideout });
+            else if (what == Placeable.Stairs) HangItem(new ItemData { Asset = Stairs.Straight });
             else HangPart(what == Placeable.Closet ? WallKind.Closet : what == Placeable.Breaker ? WallKind.Breaker : WallKind.Switch);
         }
 
-        /// <summary>Which of the second split button's things hangs on the mouse, or null.</summary>
+        /// <summary>Which of those things hangs on the mouse, or null.</summary>
         private Placeable? OnMouse => _newPart switch
         {
             WallKind.Closet => Placeable.Closet,
             WallKind.Breaker => Placeable.Breaker,
             WallKind.Switch => Placeable.Switch,
-            _ => _newItem == null ? null : Barrier.Is(_newItem) ? Placeable.Barrier : Hideout.Is(_newItem) ? Placeable.HidingSpot : null
+            _ => _newItem == null ? null : Barrier.Is(_newItem) ? Placeable.Barrier : Hideout.Is(_newItem) ? Placeable.HidingSpot : Stairs.Is(_newItem) ? Placeable.Stairs : null
         };
 
         private void OpenPop(Pop pop, float x)
@@ -86,11 +88,10 @@ namespace MapMaker.Editor
             for (int n = 0; n < count; n++, y += ToolRow)
             {
                 var (name, icon, does) = openings ? (Openings[n].name, Openings[n].icon, Openings[n].does) : (Places[n].name, Places[n].icon, Places[n].does);
-                bool on = openings ? Prefs.Opening == Openings[n].kind : Prefs.Place == Places[n].what;
-                bool hit = MenuRow(d, ui, i, x, y, ToolMenuW, ToolRow, on, open);
-                d.Icon(x + 18f, y + 13f, 18f, icon, on ? Theme.OnBlue : Theme.BlueText);
-                d.Text(x + 46f, y + 4f, ToolMenuW - 58f, 20f, name, 14, on ? Theme.OnBlue : Theme.Text, Align.Left, true);
-                d.Text(x + 46f, y + 23f, ToolMenuW - 58f, 17f, does, 12, on ? Theme.OnBlue : Dim);
+                bool hit = MenuRow(d, ui, i, x, y, ToolMenuW, ToolRow, false, open);
+                d.Icon(x + 18f, y + 13f, 18f, icon, Theme.BlueText);
+                d.Text(x + 46f, y + 4f, ToolMenuW - 58f, 20f, name, 14, Theme.Text, Align.Left, true);
+                d.Text(x + 46f, y + 23f, ToolMenuW - 58f, 17f, does, 12, Dim);
                 if (!hit) continue;
                 _pop = Pop.None;
                 if (openings) { StopTyping(); HangPart(Openings[n].kind); }

@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(OfflineBypass.Core), "Offline Bypass", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(OfflineBypass.Core), "Offline Bypass", "1.0.1-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 [assembly: MelonPriority(-10000)] // before the other mods
 [assembly: HarmonyDontPatchAll]

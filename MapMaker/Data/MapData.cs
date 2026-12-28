@@ -18,15 +18,21 @@ namespace MapMaker.Data
     {
         /// <summary>1: items in quarter turns. 2: any angle, size, own name and pack. 3: windows, open walls, switches, and what is around the house.</summary>
         /// <summary>Usual: what every version since 0.5 reads. Newest: with a moved truck or environment, or surroundings of now, which older versions would lose without a word.</summary>
-        public const int UsualFormat = 3, NewestFormat = 8;
+        public const int UsualFormat = 3, NewestFormat = 10;
         public int Format { get; set; } = UsualFormat;
         /// <summary>As old as can be, so that friends with an older version can open it: 4 knows a moved truck and garden, 5 garage doors,
         /// 6 own colours, and switches with their own height or look, 7 curtains, double doors, more fuse boxes and own hiding places,
-        /// 8 hiding places in which something turns, and closets with a colour.</summary>
-        internal int NeededFormat => Items.Exists(i => i.Turned != 0f) || WallParts.Exists(p => p.Kind == WallKind.Closet && p.Tint != null) ? 8 : WallParts.Exists(p => p.Curtain != null || Doors.IsDouble(p) || p.Kind == WallKind.Breaker && p.Style != null)
+        /// 8 hiding places in which something turns, and closets with a colour, 9 what <see cref="NeedsNewest"/> names, 10 textures in another size.</summary>
+        internal int NeededFormat => HasSizes ? 10 : NeedsNewest ? 9 : Items.Exists(i => i.Turned != 0f) || WallParts.Exists(p => p.Kind == WallKind.Closet && p.Tint != null) ? 8 : WallParts.Exists(p => p.Curtain != null || Doors.IsDouble(p) || p.Kind == WallKind.Breaker && p.Style != null)
             || WallParts.FindAll(p => p.Kind == WallKind.Breaker).Count > 1 || Items.Exists(Hideout.Is) ? 7 : Rooms.Exists(r => r.WallTint != null || r.GroundTint != null || r.CeilingTint != null)
             || WallParts.Exists(p => p.Tint != null || p.Kind == WallKind.Switch && (p.Sill != 0f || p.Style != null)) || Items.Exists(i => i.Tint != null) ? 6 :
             WallParts.Exists(Doors.IsGarage) ? 5 : Truck != null || Around != null || Outlook != 0 ? 4 : UsualFormat;
+        /// <summary>Any colour, a colour for one wall, small rooms, the inside of a closet, a moved curtain, and things that can be picked up or walked through.
+        /// Also what older versions would change by themselves: openings under 0.9 m, and parts of one room that share less than a metre.</summary>
+        private bool NeedsNewest => Rooms.Exists(r => r.SideTints != null || r.Width < 1.5f || r.Depth < 1.5f || Paints.IsOwn(r.WallTint) || Paints.IsOwn(r.GroundTint) || Paints.IsOwn(r.CeilingTint))
+            || Rooms.Exists(r => r.PartOf != 0) && Shape.IsNarrow(this) || WallParts.Exists(p => p.CurtainOut != 0f || p.Width is > 0f and < 0.895f && Layout.CanWiden(p.Kind) || p.InWall != null || p.InWallTint != null || p.InGround != null || p.InGroundTint != null || Paints.IsOwn(p.Tint))
+            || Items.Exists(i => i.Pickup != null || i.NoCollide || Paints.IsOwn(i.Tint));
+        private bool HasSizes => ShellSize != 0f || Rooms.Exists(r => r.WallSize != 0f || r.GroundSize != 0f || r.CeilingSize != 0f || r.SideSizes != null) || WallParts.Exists(p => p.InWallSize != 0f || p.InGroundSize != 0f);
         public string Name { get; set; } = "New map";
         public int NextId { get; set; } = 1;
         /// <summary>Who made it, only when they filled in a name; for on the card when it is shared.</summary>
@@ -35,6 +41,8 @@ namespace MapMaker.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string Surroundings { get; set; }
         /// <summary>The look of the outer walls; empty: as inside.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string Shell { get; set; }
+        /// <summary>How big the pattern of those is, see <see cref="TextureSize"/>.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float ShellSize { get; set; }
         /// <summary>The kind of roof; empty: none.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string Roof { get; set; }
         /// <summary>How much light there is without lamps: 1 is as until 0.7.0-test6. Null: the usual amount.</summary>
@@ -119,6 +127,14 @@ namespace MapMaker.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string WallTint { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string GroundTint { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string CeilingTint { get; set; }
+        /// <summary>Walls with a colour of their own, in the order of <see cref="Sides"/>. Empty: as WallTint; <see cref="Paints.None"/>: no colour. Never changed in place, always replaced.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string[] SideTints { get; set; }
+        /// <summary>How big the pattern is on the walls, floor and ceiling, see <see cref="TextureSize"/>.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float WallSize { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float GroundSize { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float CeilingSize { get; set; }
+        /// <summary>Walls with a size of their own, in the order of <see cref="Sides"/>; 0: as WallSize. Never changed in place, always replaced.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float[] SideSizes { get; set; }
 
         [JsonIgnore] public Glow Glow => new(LampBright, LampColour);
         [JsonIgnore] public float East => X + Width;
@@ -127,6 +143,10 @@ namespace MapMaker.Data
         [JsonIgnore] public float MiddleZ => Z + Depth / 2f;
         /// <param name="side">0 north, 1 east, 2 south, 3 west.</param>
         public string WallOn(int side) => Sides?[side] ?? Wall;
+        /// <summary>The colour over that wall, or null.</summary>
+        public string WallTintOn(int side) => SideTints?[side] is { } own ? own == Paints.None ? null : own : WallTint;
+        /// <summary>How big the pattern on that wall is; 1 is as in the game.</summary>
+        public float WallSizeOn(int side) => TextureSize.Of(SideSizes?[side] is > 0f and var own ? own : WallSize);
         /// <summary>Seen from above: this doesn't look at the floor.</summary>
         public bool Contains(float x, float z) => x > X && x < East && z > Z && z < North;
         public bool Contains(ItemData item) => item.Floor == Floor && Contains(item.X, item.Z);
@@ -164,6 +184,15 @@ namespace MapMaker.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string Curtain { get; set; }
         /// <summary>Doors: an own colour, one of <see cref="Paints"/>; empty: as it is.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string Tint { get; set; }
+        /// <summary>Closets: the look and colour of the walls and floor in it. Without a look: as its room.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string InWall { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string InWallTint { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string InGround { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public string InGroundTint { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float InWallSize { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float InGroundSize { get; set; }
+        /// <summary>Windows: how much further into the room its curtain hangs than usual, in metres; below 0 it is closer to the window.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float CurtainOut { get; set; }
 
         [JsonIgnore] public float Line { get => AlongZ ? X : Z; set { if (AlongZ) X = value; else Z = value; } }
         [JsonIgnore] public float At { get => AlongZ ? Z : X; set { if (AlongZ) Z = value; else X = value; } }
@@ -209,6 +238,10 @@ namespace MapMaker.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public HideState Only { get; set; }
         /// <summary>A part that is always there: how many degrees it is turned when the game blocked the place; 0: it stays as it is.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public float Turned { get; set; }
+        /// <summary>Whether players can pick it up. Null: as in the game.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool? Pickup { get; set; }
+        /// <summary>Players, things and the ghost go through it.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] public bool NoCollide { get; set; }
         [JsonIgnore] public Glow Glow => new(Bright, Colour);
         /// <summary>Quarter turns of format 1; only read, and turned into an angle.</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public int? Turn { get; set; }
@@ -228,7 +261,7 @@ namespace MapMaker.Data
     public static class MapFile
     {
         public const int MaxBytes = 1024 * 1024, MaxRooms = 60, MaxWallParts = 300, MaxItems = 600, MaxName = 40, MaxSwitches = 8, MaxLamps = 8, MaxWithout = 400;
-        public const float SmallestItem = 0.25f, BiggestItem = 4f;
+        public const float SmallestItem = 0.25f, BiggestItem = 4f, LeastCurtainOut = -0.1f, MostCurtainOut = 0.5f;
         private static readonly JsonSerializerOptions Options = new()
         {
             WriteIndented = true, MaxDepth = 8, PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -262,6 +295,7 @@ namespace MapMaker.Data
             map.Name = CleanName(map.Name, "Map");
             map.Maker = Word(map.Maker);
             (map.Surroundings, map.Shell, map.Roof) = (Word(map.Surroundings), Word(map.Shell), Word(map.Roof));
+            map.ShellSize = map.Shell == null ? 0f : TextureSize.Whole(map.ShellSize);
             if (map.Night is { } night) map.Night = float.IsFinite(night) ? Math.Clamp(night, 0f, RoomLight.MostNight) : null;
             if (map.Bright is { } whole) map.Bright = float.IsFinite(whole) ? Math.Clamp(whole, RoomLight.LeastWhole, RoomLight.MostWhole) : null;
             if (map.Plants is { } plants) map.Plants = float.IsFinite(plants) ? Math.Clamp(plants, 0f, Surroundings.MostPlants) : null;
@@ -277,14 +311,17 @@ namespace MapMaker.Data
                 if (room.Lamps is { } lamps) room.Lamps = Math.Clamp(lamps, 0, MaxLamps);
                 room.LampStyle = Wiring.IsCeilingLamp(room.LampStyle) ? room.LampStyle : null;
                 (room.LampBright, room.LampColour) = (Brightness(room.LampBright), RoomLight.Tint(room.LampColour)?.Id);
-                if (!Near(room.X) || !Near(room.Z) || !(room.Width >= Layout.MinRoom && room.Width <= Layout.MaxRoom)
-                    || !(room.Depth >= Layout.MinRoom && room.Depth <= Layout.MaxRoom)) throw new MapFileException($"Room \"{room.Name}\" has an impossible place or size");
+                if (!Near(room.X) || !Near(room.Z) || !(room.Width >= Layout.MinRoom - 0.002f && room.Width <= Layout.MaxRoom + 0.002f)
+                    || !(room.Depth >= Layout.MinRoom - 0.002f && room.Depth <= Layout.MaxRoom + 0.002f)) throw new MapFileException($"Room \"{room.Name}\" has an impossible place or size");
                 if (!Floors.Exists(room.Floor)) throw new MapFileException($"Room \"{room.Name}\" is on a floor that can't be");
                 room.Wall = Looks.Wall(room.Wall).Id;
                 room.Ground = Looks.Ground(room.Ground).Id;
                 if (room.Ceiling != null) room.Ceiling = Looks.Ceiling(room.Ceiling).Id;
                 (room.WallTint, room.GroundTint, room.CeilingTint) = (Paints.Clean(room.WallTint), Paints.Clean(room.GroundTint), Paints.Clean(room.CeilingTint));
                 if (room.Sides != null) room.Sides = room.Sides.Length == 4 ? Array.ConvertAll(room.Sides, s => s == null ? null : Looks.Wall(s).Id) : null;
+                room.SideTints = room.SideTints is { Length: 4 } && Array.ConvertAll(room.SideTints, t => t == Paints.None ? t : Paints.Clean(t)) is var tints && Array.Exists(tints, t => t != null) ? tints : null;
+                (room.WallSize, room.GroundSize, room.CeilingSize) = (TextureSize.Whole(room.WallSize), TextureSize.Whole(room.GroundSize), TextureSize.Whole(room.CeilingSize));
+                room.SideSizes = room.SideSizes is { Length: 4 } && Array.ConvertAll(room.SideSizes, TextureSize.Clean) is var sizes && Array.Exists(sizes, s => s != 0f) ? sizes : null;
             }
             foreach (WallPart part in map.WallParts)
             {
@@ -299,6 +336,11 @@ namespace MapMaker.Data
                 }
                 part.Tint = part.Kind is WallKind.Door or WallKind.Closet ? Paints.Clean(part.Tint) : null;
                 part.Curtain = part.Kind == WallKind.Window ? Word(part.Curtain) : null;
+                bool closet = part.Kind == WallKind.Closet;
+                (part.InWall, part.InWallTint) = (closet && part.InWall != null ? Looks.Wall(part.InWall).Id : null, closet ? Paints.Clean(part.InWallTint) : null);
+                (part.InGround, part.InGroundTint) = (closet && part.InGround != null ? Looks.Ground(part.InGround).Id : null, closet ? Paints.Clean(part.InGroundTint) : null);
+                (part.InWallSize, part.InGroundSize) = closet ? (TextureSize.Clean(part.InWallSize), TextureSize.Clean(part.InGroundSize)) : (0f, 0f);
+                part.CurtainOut = part.Curtain != null && float.IsFinite(part.CurtainOut) ? MathF.Round(Math.Clamp(part.CurtainOut, LeastCurtainOut, MostCurtainOut) * 100f) / 100f : 0f;
                 part.Mirror &= part.Kind is WallKind.Door or WallKind.Window;
             }
             foreach (ItemData item in map.Items)
@@ -362,6 +404,8 @@ namespace MapMaker.Data
             }
             Hideout.Renumber(map.Items, boxes);
             Hideout.Tidy(map);
+            map.Items.ForEach(Handling.Clean); // now that it is known what belongs to a hiding place
+            map.Format = map.NeededFormat;
             return map;
         }
 

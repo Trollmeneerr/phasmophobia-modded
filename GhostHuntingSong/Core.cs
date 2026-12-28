@@ -9,7 +9,7 @@ using ModToggles;
 using UnityEngine;
 using Key = UnityEngine.InputSystem.Key;
 
-[assembly: MelonInfo(typeof(GhostHuntingSong.Core), "Ghost hunting song", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(GhostHuntingSong.Core), "Ghost hunting song", "1.2.0-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 
 namespace GhostHuntingSong
@@ -41,7 +41,6 @@ namespace GhostHuntingSong
         public override void OnInitializeMelon()
         {
             ModLog.Start(LoggerInstance);
-            ModTheme.Start(MelonLoader.Utils.MelonEnvironment.UserDataDirectory);
             var category = MelonPreferences.CreateCategory(ModId, ModName);
             _songs = new SongLibrary(category);
             _volume = new SongVolume(category);
@@ -91,16 +90,8 @@ namespace GhostHuntingSong
 
         public override void OnUpdate()
         {
-            if (KeybindHelper.WasPressed(ModId, "ToggleMod", Key.Numpad9))
-            {
-                ModToggleHelper.SetEnabled(ModId, !_enabled);
-                _volume.Show(_enabled ? "Ghost song: on" : "Ghost song: off");
-            }
-            if (_enabled && KeybindHelper.WasPressed(ModId, "StaticLights", Key.Numpad6))
-            {
-                if (_hunt.OnMap) _lights.ApplyWarmLight();
-                _volume.Show(_hunt.OnMap ? "All house lights are on and warm" : "Warm house lights only work on a map");
-            }
+            if (KeybindHelper.WasPressed(ModId, "ToggleMod", Key.Numpad9)) ModToggleHelper.SetEnabled(ModId, !_enabled);
+            if (_enabled && KeybindHelper.WasPressed(ModId, "StaticLights", Key.Numpad6) && _hunt.OnMap) _lights.ApplyWarmLight();
             _songs.Update();
             if (Time.unscaledTime >= _nextShare)
             {
@@ -136,8 +127,6 @@ namespace GhostHuntingSong
                 _lights.Stop();
             }
         }
-
-        public override void OnGUI() => _volume.Draw();
 
         public void SetModEnabled(bool enabled)
         {

@@ -13,7 +13,7 @@ namespace MapMaker.Editor
     public sealed partial class EditorSession
     {
         private enum Tool { Select, Room, Wall, Paint, Link, Join, Pick }
-        private enum Dialog { None, Open, Leave, TruckMap, Older, Settings }
+        private enum Dialog { None, Open, Leave, TruckMap, Older, Settings, Pictures }
 
         private readonly MapStore _maps, _rooms;
         private readonly Func<float, float, bool> _blocked;
@@ -38,8 +38,8 @@ namespace MapMaker.Editor
         public bool Wrong => _act != Act.None && _why != null;
         /// <summary>It can stay, but it's in a wall or in other furniture: a warning.</summary>
         public bool Doubtful => _act != Act.None && _doubt != null;
-        /// <summary>There is something for the lamps to hang on.</summary>
-        public bool ShowsLamps => Walking || _walls == WallView.Full;
+        /// <summary>The walls are as high as they are, so there can be a ceiling and a roof on them.</summary>
+        public bool ShowsCeiling => Walking || _walls == WallView.Full;
         public bool Walking => Eye.Kind == CameraKind.Walk;
         /// <summary>The mouse is used to look around and has to stay in the window.</summary>
         public bool HoldsMouse => (Walking || Eye.Looking) && _dialog == Dialog.None;
@@ -173,6 +173,7 @@ namespace MapMaker.Editor
         /// <summary>After every finished change: one step that Undo can take back.</summary>
         private void Done()
         {
+            if (_act == Act.Mix) { Shape.ShareLooks(Map, _start); Changed(); return; } // it is one when the colour is right
             if (PutRight(Map, _last) is { } told) Say(told);
             string now = MapFile.Write(Map);
             if (now != _lastText)
@@ -213,6 +214,7 @@ namespace MapMaker.Editor
             KeepBefore(Map.Name);
             try { _maps.Save(Map); }
             catch (Exception ex) { Say("Saving failed: " + ex.Message, true); return false; }
+            if (_savedAs != null && _savedAs != Map.Name) CopyPhotos(_savedAs, Map.Name);
             _savedText = _lastText;
             _savedAs = Map.Name;
             _askedReplace = null;
@@ -321,7 +323,7 @@ namespace MapMaker.Editor
             Eye.Closely(at, size);
         }
 
-        private Vector3? UnderMouse(in EditorInput i) => Picker.Pick(Here, _near, Eye.Place, Eye.Through(i.X, i.Y), 0, Floor) is { Kind: not HitKind.None } hit ? hit.At : null;
+        private Vector3? UnderMouse(in EditorInput i) => Picker.Pick(Here, _near, Eye.Place, Eye.Through(i.X, i.Y), 0, Floor, _unseen) is { Kind: not HitKind.None } hit ? hit.At : null;
 
         // ── One frame ───────────────────────────────────────────────────────────
 
@@ -332,9 +334,11 @@ namespace MapMaker.Editor
             // Something else was chosen, or there is nothing left to move.
             if (_aroundOn && _act == Act.None && (_selected != 0 || Surroundings.Get(Map.Surroundings) == Surroundings.None)) _aroundOn = false;
             Theme.Use(Prefs.Theme);
+            if (_photo != null) { PhotoFrame(d, i, width); return; }
             if (Eye.Looking) (i.X, i.Y) = (Eye.HeldX, Eye.HeldY);
             Ui ui = new(d, i, _held);
             if (_held.What == null) _pulled = _sameStep = false;
+            WatchMixing(ui, i);
             _blink += i.Time;
             _time += i.Time;
             KeepSafe();
@@ -343,7 +347,7 @@ namespace MapMaker.Editor
             bool helped = _help; // on the click or key that opens the list it isn't closed again
             Pop popped = _pop; // the same for the short menus and the search field
             bool searched = _searching, over = popped != Pop.None || searched;
-            if (_dialog != Dialog.None || _menu || _help || over) ui.Blocked = true;
+            if (_dialog != Dialog.None || _menu || _help || over || OverBig(i)) ui.Blocked = true;
             (Eye.ViewX, Eye.ViewY, Eye.ViewW, Eye.ViewH) = Walking ? (0f, 0f, width, High) : (ViewX, Top + Bar, ViewWide, High - Top - Bar - Hint - BrowserHeight);
             PlaceNext(i.Time);
             _inside = !ui.Blocked && _held.What == null && !OverNext(i) && !OverCorner(i) && !OverStateBar(i) && (Walking || !OverFloors(i)) && i.X >= Eye.ViewX && i.X < Eye.ViewX + Eye.ViewW && i.Y >= Eye.ViewY && i.Y < Eye.ViewY + Eye.ViewH;
@@ -369,8 +373,8 @@ namespace MapMaker.Editor
             Slip(i);
             if (Walking) (_pop, _searching) = (Pop.None, false);
             _way = Walking ? Eye.Ahead : Eye.Through(i.X + _slipX, i.Y + _slipY);
-            _hit = _inside || Walking ? _act == Act.Move ? PickBehind(_way) : Picker.Pick(Here, _near, Eye.Place, _way, 0, Floor) : default;
-            if (_inside && !Walking && _act == Act.None && _tool == Tool.Select) _hit = OverSpotLines(OverSpots(OverTags(OverGarden(OverOwn(_hit, i)), i), i), i);
+            _hit = _inside || Walking ? _act == Act.Move ? PickBehind(_way) : Picker.Pick(Here, _near, Eye.Place, _way, 0, Floor, _unseen) : default;
+            if (_inside && !Walking && _act == Act.None && _tool == Tool.Select) _hit = OverSpotLines(OverSpots(OverTags(OverGarden(OverOwn(_hit)), i), i), i);
             else (_tagUnder, _pieceUnder) = (-1, null);
             _spotUnder = OnSpotHandle(i, out _spotX, out _spotZ);
             _ringUnder = !_spotUnder && OnRing(i);
@@ -414,7 +418,9 @@ namespace MapMaker.Editor
             else if (_dialog == Dialog.TruckMap) TruckMapDialog(d, ui, i, width);
             else if (_dialog == Dialog.Older) OlderDialog(d, ui, i, width);
             else if (_dialog == Dialog.Settings) SettingsDialog(d, ui, i, width);
+            else if (_dialog == Dialog.Pictures) PicturesDialog(d, ui, i, width);
             else if (_help) HelpOver(d, ui, i, width, helped);
+            WatchLamps();
         }
 
         private void Keys(EditorInput i)
@@ -425,6 +431,7 @@ namespace MapMaker.Editor
                 else if (i.View is 1 or 2) Look((CameraKind)(i.View - 1));
                 return;
             }
+            if (_mixing) { if (i.Escape) DropMix(); return; }
             if (i.Help) { _help = true; return; }
             if (_act == Act.Turn && TurnKeys(i)) return;
             if (i.Find) { FocusSearch(); return; }
@@ -483,7 +490,7 @@ namespace MapMaker.Editor
                 }
                 return;
             }
-            if (i.Escape) _typing = null;
+            if (i.Escape) { if (_typing == HexField) DropMix(); _typing = null; }
             else if (i.Enter) StopTyping();
         }
 
@@ -494,6 +501,7 @@ namespace MapMaker.Editor
             _typing = null;
             if (what == "all") _searching = false;
             if (what is "search" or "find" or "all") return;
+            if (what == HexField) { SetHex(_text); return; }
             if (SetGroundField(what)) return;
             if (Fields.Contains(what)) { SetNumber(what); return; }
             if (what == "rename") { RenameMap(_text); return; }
@@ -574,7 +582,7 @@ namespace MapMaker.Editor
                     || Bar(MathF.Min(0f, deep), -wide - 0.05f, MathF.Max(0f, deep), -wide) || Bar(MathF.Min(0f, deep), wide, MathF.Max(0f, deep), wide + 0.05f)) return true;
             }
             foreach (ItemData item in Here.Items)
-                if (!Hideout.Is(item) && !Stairs.Is(item) && item.Y < 1.5f && item.Y + Layout.SizeOf(item).height > 0.35f && Layout.Covers(item, x, z, body * 0.8f)) return true;
+                if (!Hideout.Is(item) && !Stairs.Is(item) && !Handling.Goes(item) && item.Y < 1.5f && item.Y + Layout.SizeOf(item).height > 0.35f && (InOpening.MayBeAnywhere(item) ? Solid.Away(item, x, z) < body * 0.8f : Layout.Covers(item, x, z, body * 0.8f))) return true;
             return false;
         }
     }

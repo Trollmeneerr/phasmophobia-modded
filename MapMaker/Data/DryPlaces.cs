@@ -44,6 +44,12 @@ namespace MapMaker.Data
             });
         }
 
+        /// <summary>
+        /// The size to give to the weather. The game's snow turns its picture half around, which can't be set: a size below zero along x and z
+        /// turns it back, as in Edgefield. Without that the house lay backwards, and it snowed in the rooms that this left open.
+        /// </summary>
+        public (float x, float y, float z) SizeFor(bool turnsItself) => turnsItself ? (-Size, Size, -Size) : (Size, Size, Size);
+
         private float Place(int n, float middle) => middle + ((n + 0.5f) / Side - 0.5f) * Size;
 
         /// <summary>What the weather finds at a place, in metres. For the tests.</summary>

@@ -57,6 +57,7 @@ namespace MapMaker.Build
                         if (hard.GetComponent<Noise>() == null && hard.GetComponent<Evidence>() == null && hard.GetComponent<SoundRecorderRecordable>() == null) Object.DestroyImmediate(hard);
                 if (spot == null) { _failed.Add($"{item.Asset}: {by.Asset} has no click"); return; }
                 spot.gameObject.layer = Props;
+                if (Handling.Goes(item)) Solids.GoThrough(copy);
                 Transform at = spot.transform;
                 Quaternion turned = Quaternion.Euler(0f, item.Angle, 0f);
                 // Dirty water has to stay in sight for a photo: of a basin only where its tap is, of a bath its sides.

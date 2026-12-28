@@ -14,12 +14,12 @@ using UnityEngine;
 namespace MapMaker
 {
     /// <summary>
-    /// The Map Editor button on the main menu opens <see cref="World.EditorWorld"/>. Its Play button opens the singleplayer
-    /// lobby; any map picked there loads the game's own Test_Level, and <see cref="MapBuilder"/> puts the custom map in it.
+    /// The Map Editor button on the main menu opens <see cref="World.EditorWorld"/>. Its Test button starts a match
+    /// in the singleplayer lobby; any map picked there loads the game's own Test_Level, and <see cref="MapBuilder"/> puts the custom map in it.
     /// </summary>
     public class Core : MelonMod
     {
-        public const string Version = PackVersion.Number, ModId = "MapMaker";
+        public const string Version = "0.10.1-beta", ModId = "MapMaker";
         private Moment _check, _light, _watch, _compare, _loaded, _power;
         private int _loadedLeft;
         private int _checksLeft, _boardFaults;
@@ -39,7 +39,7 @@ namespace MapMaker
         public static void Log(string text) => ModLog.Msg(text);
         /// <summary>Unusual, but nothing stopped working.</summary>
         public static void Warn(string text) => ModLog.Warning(text);
-        /// <summary>Something doesn't work: also written when the player has logging off.</summary>
+        /// <summary>Something doesn't work.</summary>
         public static void Fail(string text) => ModLog.Error(text);
 
         public override void OnInitializeMelon()
@@ -83,6 +83,7 @@ namespace MapMaker
         public static void SetPlaying(MapData map)
         {
             if (map == null && Playing == null) return;
+            TestRules.Back();
             Together = null;
             World.Packs.LeftOut.Clear();
             Playing = map;
@@ -107,7 +108,9 @@ namespace MapMaker
             if (sceneName.StartsWith("Main", StringComparison.OrdinalIgnoreCase))
             {
                 _check = _light = _watch = _compare = _loaded = _power = default;
+                Unlocks.Forget();
                 Board.MenuOpened();
+                TestRules.Back(); // the menu has noted by now which rules the match had
                 if (Together != null) SetPlaying(null);
                 _ownMap = null;
                 ErrorWatch.Stop();
@@ -162,6 +165,7 @@ namespace MapMaker
                 (_loaded, _loadedLeft) = (Moment.In(8f, 60), 6);
                 SelfCheck.Reset();
                 HidingCheck.Reset();
+                if (Together == null) TestRules.Check();
             }
             catch (Exception ex) { Fail("Building the custom map went wrong: " + ex); }
         }
@@ -184,13 +188,13 @@ namespace MapMaker
             if (World.EditorWorld.TakePlay() is { } map)
             {
                 SetPlaying(map);
-                Lobby.Open();
+                Lobby.Open(true);
             }
             EditorPlay.Step step = EditorPlay.Next(Playing != null, Together != null, GameAccess.IsSolo);
             if (step == EditorPlay.Step.Nothing) return;
-            if (step == EditorPlay.Step.Cancel) { SetPlaying(null); Warn("The editor's Play button is for singleplayer; with others there is a pin on the board."); return; }
+            if (step == EditorPlay.Step.Cancel) { SetPlaying(null); Warn("The editor's Test button is for singleplayer; with others there is a pin on the board."); return; }
             // The game clears the choice once more while its menu is still coming up.
-            if (!Picked || !Lobby.IsCalm) Picked = GameAccess.PickContract();
+            if (!Picked || !Lobby.IsCalm || Lobby.NeedsContract) Picked = GameAccess.PickContract();
         }
 
         public override void OnGUI()
@@ -203,7 +207,6 @@ namespace MapMaker
             if (Playing != null && Together == null && _menuStep.IsSet)
                 EditorWindow.DrawNext(Lobby.Doing is { } doing ? $"Your map \"{Playing.Name}\": {doing}"
                     : GameAccess.InRoom ? $"Your map \"{Playing.Name}\" is played, whatever contract you choose." : $"Singleplayer plays your map \"{Playing.Name}\".");
-            if (_menuStep.IsSet) Board.Draw();
             EditorWindow.DrawNotice();
             Smooth.Drawn();
         }
@@ -223,10 +226,11 @@ namespace MapMaker
                     if (_menuStep.Passed) MenuStep();
                     if (Playing != null && Together == null && EditorWindow.CrossClicked) { Lobby.Stop(); SetPlaying(null); }
                     Lobby.Update();
+                    MenuMaps.Update();
                 }
                 catch (Exception ex) { _menuStep = default; Lobby.Stop(); Fail("The main menu part went wrong: " + ex); }
 
-            if (_menuStep.IsSet && _boardFaults < 5)
+            if (_menuStep.IsSet && _boardFaults < 5 && !MenuMaps.Fetching)
                 try { Board.Update(); }
                 catch (Exception ex) { _boardFaults++; Fail("CHECK BAD the pin for custom maps: " + ex); }
 

@@ -35,7 +35,6 @@ namespace NavMeshFixer
         public string EventScene { get; private set; } = "";
         public Phase State { get; private set; } = Phase.Idle;
         public string StateText { get; private set; } = "Not on a map";
-        public int AddedNavMeshes => _added.Count;
         public int GhostsMoved { get; private set; }
 
         private readonly List<NavMeshDataInstance> _added = new();

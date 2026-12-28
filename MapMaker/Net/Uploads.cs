@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading;
 using System.Threading.Tasks;
 using MapMaker.Data;
 
@@ -42,6 +43,8 @@ namespace MapMaker.Net
             public bool Ours { get; set; }
             /// <summary>Was being uploaded, and no answer came: perhaps it is there.</summary>
             public string Tried { get; set; }
+            /// <summary>The pictures that were the same here and there the last time, by kind; <see cref="ToGet"/> for one that still has to come from the server.</summary>
+            [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public Dictionary<MapPhoto, string> Pictures { get; set; }
             /// <summary>How many uploads are waiting or running.</summary>
             [JsonIgnore] public int Busy;
             /// <summary>Unpublished while an upload was waiting or running.</summary>
@@ -54,6 +57,10 @@ namespace MapMaker.Net
             public Dictionary<string, Entry> Maps { get; set; } = new(StringComparer.OrdinalIgnoreCase);
             /// <summary>Hashes that still have to go off this server.</summary>
             public HashSet<string> Leaving { get; set; } = new();
+            /// <summary>The comparing of the pictures that is waiting for its turn, if any.</summary>
+            [JsonIgnore] public Task Comparing;
+            /// <summary>It is an older server; true for the rest of the session.</summary>
+            [JsonIgnore] public bool NoPictures;
         }
 
         private readonly string _file;
@@ -63,7 +70,15 @@ namespace MapMaker.Net
         private Task _last = Task.CompletedTask, _checking = Task.CompletedTask;
         private string _checks;
         private volatile int _version;
+        private int _waiting; // work that is in the queue and hasn't begun
+        private readonly Dictionary<string, (DateTime written, long size, string tag)> _tags = new(); // of the pictures on this PC, by path; only for the task
+        private readonly HashSet<string> _told = new();
+        private const string ToGet = "?";
 
+        /// <summary>The player's own maps, with their pictures; null: pictures aren't sent.</summary>
+        public MapStore Photos;
+        /// <summary>For the log; nothing went wrong.</summary>
+        public Action<string> Tell = _ => { };
         public Action<string> Warn = _ => { };
         /// <summary>Goes up when an answer of <see cref="Look"/> may have changed.</summary>
         public int Version => _version;
@@ -130,6 +145,7 @@ namespace MapMaker.Net
                     Keep();
                 }
                 if (left) try { await Clean(server, place); } catch (Exception) { } // later then; the upload itself is done
+                if (ours) _ = ComparePictures(server); // after this, so whatever happens to them the map is there
                 return entry.Gone ? null : new Sent(pack, ours, null);
             }
             catch (Exception ex)
@@ -252,13 +268,15 @@ namespace MapMaker.Net
         }
 
         /// <summary>An own map came back from the server: the next version goes in its place.</summary>
-        public void Adopt(string server, string name, string hash)
+        /// <param name="pictures">Those that the server has of it; <see cref="ComparePictures"/> then gets them.</param>
+        public void Adopt(string server, string name, string hash, MapPictures pictures = null)
         {
             lock (_lock)
             {
                 if (!Places.TryGetValue(server, out Place place)) Places[server] = place = new Place();
                 foreach (string old in place.Maps.Where(m => m.Value.Hash == hash && m.Value.Busy == 0).Select(m => m.Key).ToList()) place.Maps.Remove(old);
                 place.Maps[MapStore.FileName(name)] = new Entry { Hash = hash, Ours = true };
+                if (pictures != null) foreach (MapPhoto kind in MapPhotos.All) if (pictures[kind] != null) Know(place.Maps[MapStore.FileName(name)], kind, ToGet);
                 place.Leaving.Remove(hash);
                 _version++;
                 Keep();
@@ -318,6 +336,7 @@ namespace MapMaker.Net
             {
                 await Clean(server, place);
                 if (await server.List(null) is not { } list) return false;
+                _ = ComparePictures(server); // what didn't work the last time, or was changed without a server
                 var there = new HashSet<string>(list.Maps.Select(m => m.Hash), StringComparer.OrdinalIgnoreCase);
                 lock (_lock)
                 {
@@ -335,6 +354,130 @@ namespace MapMaker.Net
                 return true;
             }
             catch (Exception) { return false; } // the next time then
+        }
+
+        // ── Pictures ────────────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Makes the pictures of this player's maps on the server the same as those on this PC, after the work that is waiting. Only
+        /// what differs is sent. What doesn't work is only in the log, and is tried again the next time.
+        /// </summary>
+        public Task ComparePictures(IMapServer server)
+        {
+            lock (_lock)
+            {
+                if (Photos == null || server == null || !Places.TryGetValue(server.Name, out Place place) || place.NoPictures || !place.Maps.Values.Any(e => e.Ours && e.Hash != null)) return Task.CompletedTask;
+                return place.Comparing ??= Next(async () =>
+                {
+                    lock (_lock) place.Comparing = null;
+                    try { await Compare(server, place); }
+                    catch (Exception ex) { TellOnce("The pictures of your maps aren't all on the private server: " + ex.Message); }
+                    return true;
+                });
+            }
+        }
+
+        private async Task Compare(IMapServer server, Place place)
+        {
+            List<(string name, Entry entry)> mine;
+            if (place.NoPictures) return; // heard while this was waiting
+            lock (_lock) mine = place.Maps.Where(m => m.Value.Ours && m.Value.Hash != null).Select(m => (m.Key, m.Value)).ToList();
+            // Without any picture there is nothing to ask. A map that isn't on this PC (any more) says nothing about its pictures.
+            mine.RemoveAll(m => !Photos.Exists(m.name) || m.entry.Pictures == null && !MapPhotos.All.Any(k => MapPhotos.Has(Photos, m.name, k)));
+            if (mine.Count == 0) return;
+            IReadOnlyList<MapOffer> all;
+            try { all = await server.Mine(); }
+            catch (MapServerException ex) when (ex.Problem == ServerProblem.TooOld) { Without(place); return; }
+            var there = all.GroupBy(m => m.Hash).ToDictionary(g => g.Key, g => g.First().Pictures, StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, entry) in mine)
+            {
+                string hash;
+                lock (_lock) hash = entry.Ours && !entry.Gone && place.Maps.GetValueOrDefault(name) == entry ? entry.Hash : null; // or it got another name just now
+                if (hash == null || !there.TryGetValue(hash, out MapPictures pictures)) continue;
+                if (pictures == null) { Without(place); return; }
+                foreach (MapPhoto kind in MapPhotos.All)
+                {
+                    bool moved;
+                    try { moved = await Compare(server, entry, name, hash, kind, pictures[kind]); }
+                    catch (MapServerException ex) when (ex.Problem == ServerProblem.Gone) { continue; }
+                    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or MapFileException or MapServerException { Problem: ServerProblem.Damaged or ServerProblem.NotYours })
+                    {
+                        TellOnce($"The {kind} picture of \"{name}\" isn't the same on the private server: {ex.Message}");
+                        continue;
+                    }
+                    if (!moved || Volatile.Read(ref _waiting) == 0) continue;
+                    _ = ComparePictures(server); // a map mustn't wait for all pictures: go on after it
+                    return;
+                }
+            }
+        }
+
+        /// <returns>True when something went over the network.</returns>
+        private async Task<bool> Compare(IMapServer server, Entry entry, string name, string hash, MapPhoto kind, string there)
+        {
+            string path = MapPhotos.PathOf(Photos, name, kind), here = TagHere(path), known;
+            lock (_lock) known = entry.Pictures?.GetValueOrDefault(kind);
+            if (here == there) { Know(entry, kind, here); return false; }
+            if (here == null)
+            {
+                if (known == null) return false; // it came there without this PC
+                if (known == ToGet)
+                {
+                    byte[] got = await server.Picture(hash, kind);
+                    if (MapPictures.TagOf(got) != there || !MapPictures.IsFine(got)) throw new MapServerException(ServerProblem.Damaged, "the picture there is damaged");
+                    if (entry.Gone || File.Exists(path)) return true; // the player just took one
+                    MapPhotos.Save(Photos, name, kind, got);
+                    Know(entry, kind, there);
+                    Tell($"CHECK OK  the {kind} picture of \"{name}\" is back from the private server");
+                    return true;
+                }
+                if (!Photos.Exists(name)) return false; // the whole map just went
+                await server.RemovePicture(hash, kind);
+                Know(entry, kind, null);
+                Tell($"CHECK OK  the {kind} picture of \"{name}\" is off the private server");
+                return true;
+            }
+            if (there != null && here == known) return false; // changed from another PC of this player
+            byte[] jpg = await File.ReadAllBytesAsync(path);
+            if (!MapPictures.IsFine(jpg)) throw new MapFileException("it isn't a JPEG of at most 1.5 MB and 2048 x 2048");
+            await server.SendPicture(hash, kind, jpg);
+            Know(entry, kind, MapPictures.TagOf(jpg));
+            Tell($"CHECK OK  the {kind} picture of \"{name}\" is on the private server, {jpg.Length / 1024} kB");
+            return true;
+        }
+
+        /// <summary>Null when there is no picture. Only read again when the file changed.</summary>
+        private string TagHere(string path)
+        {
+            var file = new FileInfo(path);
+            if (!file.Exists) { _tags.Remove(path); return null; }
+            if (_tags.TryGetValue(path, out var last) && last.written == file.LastWriteTimeUtc && last.size == file.Length) return last.tag;
+            string tag = file.Length > MapPictures.MostBytes ? "" : MapPictures.TagOf(File.ReadAllBytes(path)); // "": like no picture on the server, so it is told
+            _tags[path] = (file.LastWriteTimeUtc, file.Length, tag);
+            return tag;
+        }
+
+        private void Know(Entry entry, MapPhoto kind, string tag)
+        {
+            lock (_lock)
+            {
+                if (entry.Pictures?.GetValueOrDefault(kind) == tag) return;
+                if (tag != null) (entry.Pictures ??= new())[kind] = tag;
+                else if (entry.Pictures.Remove(kind) && entry.Pictures.Count == 0) entry.Pictures = null;
+                Keep();
+            }
+        }
+
+        private void Without(Place place)
+        {
+            lock (_lock) { if (place.NoPictures) return; place.NoPictures = true; }
+            Tell("CHECK      the private server is too old for pictures of maps");
+        }
+
+        private void TellOnce(string text)
+        {
+            lock (_lock) if (_told.Count > 50 || !_told.Add(text)) return;
+            Tell(text);
         }
 
         /// <summary>Takes off what has to go. Stops with an exception when the server isn't there.</summary>
@@ -365,7 +508,8 @@ namespace MapMaker.Net
             lock (_lock)
             {
                 Task before = _last;
-                Task<T> next = Task.Run(async () => { await before; return await work(); });
+                Interlocked.Increment(ref _waiting);
+                Task<T> next = Task.Run(async () => { await before; Interlocked.Decrement(ref _waiting); return await work(); });
                 _last = next;
                 return next;
             }
@@ -398,7 +542,7 @@ namespace MapMaker.Net
                     Place place = good[server] = new Place();
                     if (read?.Maps != null)
                         foreach (var (name, e) in read.Maps)
-                            if (e != null && (IsHash(e.Hash) || IsHash(e.Tried))) place.Maps[name] = new Entry { Hash = IsHash(e.Hash) ? e.Hash : null, Ours = e.Ours && IsHash(e.Hash), Tried = IsHash(e.Tried) ? e.Tried : null };
+                            if (e != null && (IsHash(e.Hash) || IsHash(e.Tried))) place.Maps[name] = new Entry { Hash = IsHash(e.Hash) ? e.Hash : null, Ours = e.Ours && IsHash(e.Hash), Tried = IsHash(e.Tried) ? e.Tried : null, Pictures = Good(e.Pictures) };
                     if (read?.Leaving != null) place.Leaving.UnionWith(read.Leaving.Where(IsHash));
                 }
             }
@@ -415,6 +559,12 @@ namespace MapMaker.Net
                 Warn("What is on the private server can't be read: " + ex.Message);
             }
             return good;
+        }
+
+        private static Dictionary<MapPhoto, string> Good(Dictionary<MapPhoto, string> read)
+        {
+            var good = read?.Where(p => Enum.IsDefined(p.Key) && (p.Value == ToGet || MapPictures.Tag(p.Value) == p.Value && p.Value != null)).ToDictionary(p => p.Key, p => p.Value);
+            return good?.Count > 0 ? good : null;
         }
 
         private static bool IsHash(string hash) => hash is { Length: 2 * MapPack.HashBytes } && hash.All(Uri.IsHexDigit);

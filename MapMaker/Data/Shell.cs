@@ -44,7 +44,7 @@ namespace MapMaker.Data
                     if (low == null != (high == null)) Porch(blocks, door, low == null ? -1 : 1);
                 }
                 foreach (WallPart closet in closets.Where(p => p.Floor >= 0))
-                    Closet(blocks, closet, Layout.Sides(map, closet).low == null ? -1 : 1, map.Shell, doors);
+                    Closet(blocks, closet, Layout.Sides(map, closet).low == null ? -1 : 1, map.Shell, TextureSize.Of(map.ShellSize), doors);
             }
             if (Roof.Parts(map.Roof).kind == Roof.Flat) FlatRoof(map, blocks);
             return blocks;
@@ -54,11 +54,11 @@ namespace MapMaker.Data
         private static float Side(WallPart door) => door.Kind == WallKind.Closet ? Layout.ClosetWidth / 2f : Doors.IsGarage(door) ? Doors.GarageWide / 2f + 0.1f : 0.56f;
 
         /// <summary>A block beside a wall's line: "near" and "far" are how far it is from it, to the outside.</summary>
-        private static void Along(List<Block> blocks, bool alongZ, float line, int outward, float a, float b, float near, float far, float y0, float y1, string look, BlockKind kind = BlockKind.Wall, int floor = 0)
+        private static void Along(List<Block> blocks, bool alongZ, float line, int outward, float a, float b, float near, float far, float y0, float y1, string look, BlockKind kind = BlockKind.Wall, int floor = 0, float size = 1f)
         {
             if (b - a < 0.01f) return;
             float l0 = MathF.Min(line + outward * near, line + outward * far), l1 = MathF.Max(line + outward * near, line + outward * far);
-            blocks.Add(alongZ ? new Block(l0, y0, a, l1, y1, b, look, kind, floor) : new Block(a, y0, l0, b, y1, l1, look, kind, floor));
+            blocks.Add(alongZ ? new Block(l0, y0, a, l1, y1, b, look, kind, floor, Size: size) : new Block(a, y0, l0, b, y1, l1, look, kind, floor, Size: size));
         }
 
         private static void Porch(List<Block> blocks, WallPart door, int outward)
@@ -78,11 +78,11 @@ namespace MapMaker.Data
             Part(half - post, half, deep - post, deep, 0f, under, White);
         }
 
-        private static void Closet(List<Block> blocks, WallPart closet, int outward, string look, List<WallPart> doors)
+        private static void Closet(List<Block> blocks, WallPart closet, int outward, string look, float size, List<WallPart> doors)
         {
             const float half = Layout.ClosetWidth / 2f, deep = Layout.ClosetDepth, thick = 0.06f, top = Layout.Height + 0.08f;
             float up = Layout.BaseOf(closet.Floor);
-            void Part(float a, float b, float near, float far, float y0, float y1, string with, BlockKind kind = BlockKind.Wall) => Along(blocks, closet.AlongZ, closet.Line, outward, closet.At + a, closet.At + b, near, far, y0 + up, y1 + up, with, kind, closet.Floor);
+            void Part(float a, float b, float near, float far, float y0, float y1, string with, BlockKind kind = BlockKind.Wall) => Along(blocks, closet.AlongZ, closet.Line, outward, closet.At + a, closet.At + b, near, far, y0 + up, y1 + up, with, kind, closet.Floor, kind == BlockKind.Wall ? size : 1f);
             Part(-half - thick, half + thick, deep, deep + thick, -0.1f, top, look);
             // Not where it would stand in a doorway beside it.
             bool Free(float side) => !doors.Any(d => d.Floor == closet.Floor && d.AlongZ == closet.AlongZ && MathF.Abs(d.Line - closet.Line) < 0.01f && MathF.Abs(d.At - closet.At - side) < (Doors.IsGarage(d) ? Side(d) : 0.6f));

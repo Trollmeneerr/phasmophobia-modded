@@ -1,0 +1,13 @@
+{
+  "format": 7,
+  "name": "Behind stacked crates",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind stacked crates", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.7, 2, 1.95]},
+    {"asset": "crate-6", "x": -0.67, "z": -0.37, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "crate-6", "x": 0.67, "z": -0.37, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "crate-2", "x": -0.67, "z": -0.37, "y": 1.23, "angle": 15, "hide": 1},
+    {"asset": "crate-4", "x": -0.9, "z": 0.6, "y": 0, "angle": 12, "hide": 1, "only": "blocked"},
+    {"asset": "crate-4", "x": 0.9, "z": 0.6, "y": 0, "angle": 351, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.607, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.7, 2, 0.73]}
+  ]
+}

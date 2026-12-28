@@ -46,15 +46,17 @@ namespace MapMaker.Build
         /// </summary>
         /// <param name="mirror">With its west and east swapped, before it is turned.</param>
         /// <param name="tint">A colour over it, one of <see cref="Data.Paints"/>.</param>
-        public GameObject Copy(GameObject original, Vector3 from, Vector3 to, float turn, Transform parent = null, float size = 1f, bool mirror = false, string tint = null)
+        /// <param name="still">It would work, but stays where it is and only looks real.</param>
+        public GameObject Copy(GameObject original, Vector3 from, Vector3 to, float turn, Transform parent = null, float size = 1f, bool mirror = false, string tint = null, bool still = false)
         {
             GameObject copy = Object.Instantiate((Object)original, _holder.transform, true).Cast<GameObject>();
             copy.name = original.name;
             if (_onlyLooks) World.Sleep.OnlyLooks(copy);
             else
             {
+                if (still) Pieces.Decorate(copy);
                 foreach (PhotonView view in copy.GetComponentsInChildren<PhotonView>(true)) view.sceneViewId = IdFor(view);
-                _things = Mix(_things, copy.name);
+                _things = Mix(_things, still ? copy.name + " still" : copy.name);
             }
             // Where it stood in the old house's baked light means nothing here.
             foreach (Renderer renderer in copy.GetComponentsInChildren<Renderer>(true)) renderer.lightmapIndex = -1;
@@ -157,15 +159,15 @@ namespace MapMaker.Build
             view.ViewID = view.sceneViewId;
         }
 
-        /// <summary>How the house an original comes from is turned, when that is only a few degrees.</summary>
+        /// <summary>
+        /// How the house an original comes from is turned, when that is only a few degrees. Also forward and sideways: one leans 0.8 degrees,
+        /// and its kitchen units stood askew beside each other. The catalogue is measured in the same way (old_ones in index.py).
+        /// </summary>
         public Quaternion Straight(Transform original)
         {
             for (Transform t = original; t != null; t = t.parent)
                 if (t.parent == _originals)
-                {
-                    float lean = Mathf.DeltaAngle(0f, t.eulerAngles.y);
-                    return Mathf.Abs(lean) < 3f ? Quaternion.Euler(0f, lean, 0f) : Quaternion.identity;
-                }
+                    return Quaternion.Angle(t.rotation, Quaternion.identity) < 3f ? t.rotation : Quaternion.identity;
             return Quaternion.identity;
         }
 

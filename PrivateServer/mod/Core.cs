@@ -11,7 +11,7 @@ using PrivateServer.Secure;
 using PrivateServer.Voice;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(PrivateServer.Core), "Private Server", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(PrivateServer.Core), "Private Server", "0.5.1-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 [assembly: HarmonyDontPatchAll]
 

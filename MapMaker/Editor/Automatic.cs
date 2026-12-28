@@ -28,17 +28,13 @@ namespace MapMaker.Editor
             return new Picker.Box(new Vector3(t.X, Shown.SwitchHeight - 0.11f, t.Z), alongZ ? new Vector3(0.08f, 0.22f, 0.16f) : new Vector3(0.16f, 0.22f, 0.08f), 0f);
         }
 
-        /// <summary>Whether one of them is in front of what is under the mouse. Without a ceiling the lamps are only dots, of the chosen room.</summary>
-        private Hit OverOwn(Hit hit, EditorInput i)
+        /// <summary>Whether one of them is in front of what is under the mouse.</summary>
+        private Hit OverOwn(Hit hit)
         {
             foreach (Thing t in _nearThings)
             {
                 if (!IsOwn(t)) continue;
-                if (t.Kind == ThingKind.Lamp && !ShowsLamps)
-                {
-                    if (t.Id != _selected || !Eye.OnScreen(new Vector3(t.X, t.Y, t.Z), out float x, out float y) || MathF.Max(MathF.Abs(x - i.X), MathF.Abs(y - i.Y)) > 13f) continue;
-                    return new Hit(HitKind.Own, NumberOf(t), new Vector3(t.X, t.Y, t.Z), Vector3.UnitY, 0.1f);
-                }
+                if (!ShowsLamp(t)) continue;
                 if (Picker.Through(BoxOf(t), Eye.Place, _way, out float away, out Vector3 normal) && away < hit.Away + 0.02f) hit = new Hit(HitKind.Own, NumberOf(t), Eye.Place + _way * away, normal, away);
             }
             return hit;
@@ -85,19 +81,6 @@ namespace MapMaker.Editor
             var (id, n) = OwnOf(_ownLamp);
             _ownLamp = 0;
             return Map.Rooms.FirstOrDefault(r => r.Id == id) is { } room && LampsToFurniture(room, n);
-        }
-
-        /// <summary>Dots for the lamps of the chosen room, as they can't be seen without its ceiling.</summary>
-        private void OwnLamps(DrawList d)
-        {
-            if (ShowsLamps || _act != Act.None || _tool != Tool.Select || SelectedRoom == null) return;
-            foreach (Thing t in _nearThings)
-                if (t.Kind == ThingKind.Lamp && t.Id == _selected && Eye.OnScreen(new Vector3(t.X, t.Y, t.Z), out float x, out float y))
-                {
-                    int number = NumberOf(t);
-                    d.Fill(x - 9f, y - 9f, 18f, 18f, Theme.Glass);
-                    d.Fill(x - 7f, y - 7f, 14f, 14f, number == _ownLamp ? Accent : number == HoverId ? Theme.White : 0xFFE9A8FFu);
-                }
         }
     }
 }

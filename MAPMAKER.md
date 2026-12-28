@@ -188,7 +188,7 @@ Use your research to change these. All names are real ids.
 
 Outside: `shell` (such as `siding-cream`, `brick-red`, `render-white`) and `roof` (`gable` or `hip` with `slates`, `shingles`, `dark`, `wood` or `terracotta`) belong to the same style.
 
-Furniture, walls, doors and fabrics can also get a tint in the JSON: `white`, `cream`, `grey`, `black`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink`, `brown`, `beige`. A tint only darkens and colours what is there, so it works best on light things.
+Furniture, walls, doors and fabrics can also get a tint in the JSON: `white`, `cream`, `grey`, `black`, `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink`, `brown`, `beige`. A tint only darkens and colours what is there, so it works best on light things. Any other colour is `#RRGGBB`, such as `#5A8F9C`. Maps with one need Map Maker 0.9.4 or newer.
 
 ## 5. Furnish each room
 
@@ -260,7 +260,7 @@ Use these as a list to choose from. Leave some out, and add things of your resid
 ## 6. Make it a good ghost hunt
 
 - **Hiding places:** at least one for every two rooms, spread over the house, and at least one near the end of every dead end. Most difficulties block a part of them.
-  - `closet`: in a wall. Needs an empty strip of 1.6 x 1 m behind that wall: outside the house or in an unused gap.
+  - `closet`: in a wall. Needs an empty strip of 1.6 x 1 m behind that wall: outside the house or in an unused gap. Inside it looks like its room; `inWall` and `inGround` in the JSON change that.
   - With doors, such as `hide-wardrobe` and `hide-locker`: stand anywhere against a wall.
   - Behind something, such as `hide-moving-boxes`: the back has to be against a wall.
   - Choose what fits: a wardrobe in a bedroom, lockers in a workshop, a drying rack in a utility room.
@@ -410,6 +410,7 @@ json.dump(m, open(path, "w", encoding="utf8"), indent=2)
 | Where | Field | Meaning |
 |---|---|---|
 | Map | `surroundings`, `shell`, `roof` | As in the text |
+| | `shellSize` | How big the texture of `shell` is: 0.1 to 5 |
 | | `night` | Light without lamps, 0 to 1.5. Usual 0.3, handmade maps use 0.05 |
 | | `bright` | All light together, 0.1 to 2. Usual 0.5, handmade maps use 0.3 |
 | | `plants` | How many plants around the house. 1 is usual |
@@ -419,13 +420,20 @@ json.dump(m, open(path, "w", encoding="utf8"), indent=2)
 | | `lampStyle`, `lamps`, `lampBright`, `lampColour` | Ceiling lamp, how many (0 to 8), 0.25 to 2.5, and `warm`, `white`, `cold`, `candle` or a colour |
 | | `partOf` | The `id` of another room: together they are one room, such as an L. They share at least 1 m of wall. Give it the same name and looks |
 | | `wallTint`, `groundTint`, `ceilingTint` | A tint |
+| | `wallSize`, `groundSize`, `ceilingSize` | How big the texture is: 0.1 to 5, 1 is usual. 2 makes bricks, tiles or planks twice as big |
+| | `sideSizes` | Four of those, one for each wall, in the order of `sides`. 0 is `wallSize` |
+| | `sideTints` | Four tints, one for each wall, in the order of `sides`. `null` is `wallTint`, `"none"` is no tint |
 | Wall part | `kind` | `door`, `passage`, `closet`, `breaker`, `window`, `open` (the wall is gone), `switch` |
 | | `alongZ` | `true` when the wall runs north-south |
 | | `style`, `width`, `height`, `sill` | Which door or window, its size, and how high a window starts |
 | | `curtain`, `tint`, `mirror`, `flip` | Curtain of a window, tint of a door, hinge on the other side, opens to the other side |
+| | `curtainOut` | How much further from the window its curtain hangs, -0.1 to 0.5 m |
+| | `inWall`, `inWallTint`, `inGround`, `inGroundTint` | Look and tint of the walls and floor inside a closet. Without them: as its room. `tint` is for its doors |
+| | `inWallSize`, `inGroundSize` | How big the textures inside a closet are. Without them: as its room, or 1 with a look of its own |
 | Item | `asset`, `x`, `z`, `y`, `floor` | What and where. Here `x` and `z` are house coordinates of its middle, `y` the height of its underside |
 | | `angle` | Degrees clockwise. Most things look south at 0. With the back to a wall: N 0, E 90, S 180, W 270 |
 | | `size`, `tint`, `mirror` | 0.25 to 4, a tint, left and right swapped |
+| | `pickup`, `noCollide` | `pickup`: `true` lets players pick up a small decoration (1 network ID each), `false` keeps them from it. `noCollide`: `true` lets everybody walk through it |
 | | `control`, `bright`, `colour` | Lamps: `"own"` is switched by clicking it. Without it: with the room |
 
 **The garden** also goes in the JSON: items with `x` and `z` outside the rooms. Keep the path from the truck to the front door free, and the truck's own place: x -9.5 to 3, z 9 to 14.2.
@@ -487,7 +495,7 @@ The picture shows no wall things and no heights. Read the lines of each wall aga
 
 | What | Limit |
 |---|---|
-| Rooms | 60 rectangles, each 1.5 to 16 m |
+| Rooms | 60 rectangles, each 0.7 to 16 m, measured to the middle of the walls. A door needs about 1.2 m of wall |
 | Height of a room | 2.5 m |
 | Things | 600, garden included |
 | Doors, windows and other wall parts | 300 |

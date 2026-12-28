@@ -2,7 +2,7 @@ room Small sitting room | group Living | 4 x 4 | wall paint-yellow | floor carpe
 rug-2 at 2.0 2.0 size 0.75
 velvet-sofa wall N 1.9
 cushion-5 on velvet-sofa 0.65 0
-coffee-table-2 before velvet-sofa gap 0.4
+coffee-table-2 before velvet-sofa gap 0.5
 remote-2 on coffee-table-2 0.2 0
 wine-glass-two on coffee-table-2 -0.2 0
 armchair-2 at 3.4 1.6 face W

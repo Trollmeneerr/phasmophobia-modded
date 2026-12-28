@@ -46,7 +46,7 @@ namespace MapMaker.Data
         internal static IEnumerable<Asset> Assets()
         {
             foreach (var (id, name, w, d) in new[] { (Straight, "Stairs, straight", 1.6f, 4f), (Turn, "Stairs with a turn", 3.6f, 3.4f), (Half, "Stairs that turn back", 3.2f, 3.4f) })
-                yield return new Asset(id, name, "Building parts", "", w, Up, d, 0f, 0f, 0f, 0f, 0) { Solid = true, Boxes = Array.Empty<SolidBox>() };
+                yield return new Asset(id, name, InOpening.Group, "", w, Up, d, 0f, 0f, 0f, 0f, 0) { Solid = true, Boxes = Array.Empty<SolidBox>() };
         }
 
         /// <summary>Stands as stairs have to: square to the house, on the floor and as big as they are.</summary>

@@ -305,6 +305,23 @@ def tags_of(row, rules, works, materials, jpg):
     return t
 
 
+def clear_style(row, t):
+    """A style for what had none, only where the map or room says it plainly. It never takes the place of another tag."""
+    if t.get('style') or sum(map(len, t.values())) >= MOST: return
+    pack, path, category = row['pack'], row['path'], t['category'][0]
+    material, condition = t.get('material', [''])[0], t.get('condition', [''])[0]
+    if pack == 'Sunny_Meadows' and condition in ('dirty', 'broken') and category in ('furniture', 'medical', 'textile', 'lighting', 'decoration', 'building', 'container', 'appliance', 'cleaning'):
+        t['style'] = ['spooky']  # an asylum that was left
+    elif pack == 'Prison' and material in ('metal', 'concrete') and category in ('furniture', 'lighting', 'building', 'container'):
+        t['style'] = ['industrial']
+    elif pack in ('Bleasdale_Farmhouse', 'Grafton_Farmhouse') and material in ('wood', 'wicker', 'stone') and category in ('kitchenware', 'container', 'building', 'outdoor') and not re.search('plywood|shavings', row['name'], re.I):
+        t['style'] = ['rustic']
+    elif pack in ('Maple_Lodge_Campsite', 'Camp_Woodwind') and material == 'wood' and category in ('building', 'outdoor', 'decoration', 'camping', 'container'):
+        t['style'] = ['rustic']
+    elif pack == 'Nells_Diner' and 'Dining Area' in path and re.search(r'^framed|^road sign|^number plate|dispenser|drinking straw|cake|cream jug|ashtray', row['name'], re.I):
+        t['style'] = ['retro']
+
+
 def capped(t):
     """No more than 10: what is missed least goes first."""
     for kind in ('colour', 'style', 'use', 'room'):
@@ -330,7 +347,7 @@ def make():
         fixes.setdefault(r['id'], []).append((r['kind'], [v for v in r['tags'].split(',') if v]))
     types = {k for g in rules.values() for _, _, k, *_ in g}
     known = dict(VALUES, type=types, category={c for g in rules.values() for _, _, _, c, *_ in g})
-    rows, out = assets(), {}
+    rows, out, fixed = assets(), {}, {(i, kind) for i, all_ in fixes.items() for kind, _ in all_}
     strange = [f"{r['id']}: {r['name']} ({r['group']})" for r in rows if rule_for(rules, r) is None]
     if strange: raise SystemExit('no rule in tags-rules.txt for:\n' + '\n'.join(strange))
     for r in rows:
@@ -338,6 +355,7 @@ def make():
         for kind, tags in fixes.pop(r['id'], []):
             t[kind] = tags
         t = capped({k: v for k, v in t.items() if v})
+        if (r['id'], 'style') not in fixed: clear_style(r, t)
         for k, v in t.items():
             if not set(v) <= set(known[k]): raise SystemExit(f"{r['id']}: unknown {k} {v}")
         if sum(map(len, t.values())) > MOST: raise SystemExit(f"{r['id']}: more than {MOST} tags")

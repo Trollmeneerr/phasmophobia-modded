@@ -70,7 +70,7 @@ namespace MapMaker.Data
         /// </summary>
         public static IEnumerable<SolidBox> InGhostsWay(ItemData item)
         {
-            if (Catalog.Get(item.Asset) is not { } asset || Hideout.Is(item)) yield break; // nothing stands there: see Walkable
+            if (Catalog.Get(item.Asset) is not { } asset || Hideout.Is(item) || Handling.Goes(item)) yield break; // nothing stands there: see Walkable
             var (w, h, d) = Layout.SizeOf(item);
             if (Barrier.Is(item))
             {
@@ -83,6 +83,21 @@ namespace MapMaker.Data
             if (asset.Boxes == null && w * d > MostGround) yield break;
             foreach (SolidBox b in asset.Boxes?.Select(b => Grown(b, item.Size)) ?? new[] { Whole(w, h, d) })
                 if (item.Y + b.Y0 <= OverHead && item.Y + b.Y1 >= WalkAround) yield return b;
+        }
+
+        /// <summary>How far a place is from what stops somebody who walks, such as the posts of an archway; endlessly far when nothing does.</summary>
+        public static float Away(ItemData item, float x, float z)
+        {
+            if (Catalog.Get(item.Asset)?.Boxes is not { } boxes) return Layout.Away(item, x, z);
+            var (right, forward) = Layout.Own(item, x, z);
+            float near = float.PositiveInfinity;
+            foreach (SolidBox b in boxes)
+            {
+                if (item.Y + b.Y0 * item.Size > OverHead || item.Y + b.Y1 * item.Size < WalkAround) continue;
+                float dx = MathF.Max(0f, MathF.Max(b.X0 * item.Size - right, right - b.X1 * item.Size)), dz = MathF.Max(0f, MathF.Max(b.Z0 * item.Size - forward, forward - b.Z1 * item.Size));
+                near = MathF.Min(near, MathF.Sqrt(dx * dx + dz * dz));
+            }
+            return near;
         }
 
         /// <summary>A shoe, a toy, a bin: players and the ghost walk past it, or somebody gets stuck behind something they hardly see. It can still be clicked, and things lie on it.</summary>
@@ -146,7 +161,7 @@ namespace MapMaker.Data
             var filled = new HashSet<ItemData>();
             foreach (ItemData thing in map.Items)
             {
-                if (Catalog.Get(thing.Asset) is not { Loose: true }) continue;
+                if (!Handling.CanPickUp(thing)) continue;
                 float middle = thing.Y + Layout.SizeOf(thing).height / 2f;
                 foreach (ItemData around in map.Items)
                     if (around != thing && around.Floor == thing.Floor && !filled.Contains(around) && Contains(around, thing.X, middle, thing.Z)) filled.Add(around);
@@ -156,7 +171,7 @@ namespace MapMaker.Data
 
         /// <summary>Where the things are that can be taken out of a piece of furniture: their middles on the map, with the height above its floor.</summary>
         public static List<(float x, float y, float z)> PlacesIn(MapData map, ItemData around) =>
-            map.Items.Where(i => i != around && i.Floor == around.Floor && Catalog.Get(i.Asset) is { Loose: true }).Select(i => (x: i.X, y: i.Y + Layout.SizeOf(i).height / 2f, z: i.Z)).Where(p => Contains(around, p.x, p.y, p.z)).ToList();
+            map.Items.Where(i => i != around && i.Floor == around.Floor && Handling.CanPickUp(i)).Select(i => (x: i.X, y: i.Y + Layout.SizeOf(i).height / 2f, z: i.Z)).Where(p => Contains(around, p.x, p.y, p.z)).ToList();
 
         /// <summary>
         /// Furniture with things in it, as somebody would build it: sides, a back and shelves, and open in front. Many cupboards of the

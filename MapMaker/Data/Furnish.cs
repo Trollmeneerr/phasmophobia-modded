@@ -87,8 +87,18 @@ namespace MapMaker.Data
         /// <param name="amount">0, 1 or 2: see <see cref="Amounts"/>.</param>
         /// <param name="old">Worn and dirty things rather than neat ones.</param>
         /// <param name="seed">The same number gives the same room.</param>
+        /// <param name="share">When more rooms are filled: what this one may use.</param>
         /// <returns>The numbers of what was added.</returns>
-        public static List<int> Fill(MapData map, RoomData room, Kind kind, int amount, bool old, int seed) => new Filling(map, room, kind, amount, old, seed).Run();
+        public static List<int> Fill(MapData map, RoomData room, Kind kind, int amount, bool old, int seed, Share share = null) => new Filling(map, room, kind, amount, old, seed, share).Run();
+
+        /// <summary>The part of what is left in the map that one room may use, when the whole house is filled.</summary>
+        public sealed record Share(int Items, int Views);
+
+        /// <summary>How many network IDs one of these takes.</summary>
+        internal static int CostOf(Asset asset) => Works.Get(asset.Id)?.Views ?? asset.Views + Leaves.Views(asset.Id);
+
+        /// <summary>How many network IDs furniture may still use; some stay free for what the player adds.</summary>
+        public static int ViewsLeft(MapData map) => Math.Max(0, MapCheck.MaxViews - Spare - MapCheck.Views(map));
 
         /// <summary>One time that a room is filled.</summary>
         private sealed class Filling
@@ -110,9 +120,12 @@ namespace MapMaker.Data
             private string _main;
             private bool _mine; // the map has things of that house already
             private int _left;
+            private readonly int _most; // so many things in the map
+            private readonly bool _house; // more rooms are filled: they use each other's maps
+            private readonly bool _tight; // so small that a picture on the wall is in the way too
             private bool _blocked; // it was hard to walk through already
 
-            public Filling(MapData map, RoomData room, Kind kind, int amount, bool old, int seed)
+            public Filling(MapData map, RoomData room, Kind kind, int amount, bool old, int seed, Share share)
             {
                 (_map, _room, _kind, _amount, _old, _random) = (map, Shape.Main(map, room), kind, amount, old, new Random(seed));
                 _tiles = Shape.Tiles(map, _room);
@@ -121,7 +134,10 @@ namespace MapMaker.Data
                 _here = map.Items.Where(i => i.Floor == _room.Floor && _tiles.Exists(t => Layout.IsIn(map, t, i))).ToList();
                 _packs = map.Items.Select(i => Catalog.Get(i.Asset)?.Pack).Where(p => p != null).Append("").ToHashSet();
                 _area = _tiles.Sum(t => t.Width * t.Depth);
-                _left = MapCheck.MaxViews - Spare - MapCheck.Views(map);
+                _tight = _tiles.TrueForAll(t => MathF.Min(t.Width, t.Depth) < 1.5f);
+                _left = Math.Min(ViewsLeft(map), share?.Views ?? int.MaxValue);
+                _most = Math.Min(MapFile.MaxItems, map.Items.Count + (share?.Items ?? MapFile.MaxItems));
+                _house = share != null;
             }
 
             public List<int> Run()
@@ -147,6 +163,7 @@ namespace MapMaker.Data
                     .Select(g => (pack: g.Key, types: g.Select(p => p.type).Distinct().Count())).OrderByDescending(g => g.types).ThenBy(g => g.pack, StringComparer.Ordinal).Where(g => !not.Contains(g.pack)).Take(6).ToList();
                 if (able.Count == 0) { _main = ""; return; }
                 able.RemoveAll(g => g.types < able[0].types * 0.7f);
+                if (_house && able.Exists(g => _packs.Contains(g.pack))) able.RemoveAll(g => !_packs.Contains(g.pack));
                 _main = able[_random.Next(able.Count)].pack;
                 _mine = !_packs.Add(_main);
             }
@@ -345,6 +362,7 @@ namespace MapMaker.Data
                         float wide = wall.Of(Layout.Footprint(item)).wide;
                         if (along + wide > wall.To) break;
                         Placing.Against(item, wall, along + wide / 2f + 0.002f);
+                        if (Kitchen.IsUnit(item)) Kitchen.Join(_map, _room, _here, item, wall, 0.02f, false, new List<Guide>());
                         if (!Keep(item)) continue;
                         (_row, _rowAt) = (wall, wall.Along(item.X, item.Z) + wide / 2f);
                         return true;
@@ -404,7 +422,7 @@ namespace MapMaker.Data
             private bool Keep(ItemData item, ItemData table = null)
             {
                 Asset asset = Catalog.Get(item.Asset);
-                if (_map.Items.Count >= MapFile.MaxItems || !_tiles.Exists(t => t.Contains(item.X, item.Z))) return false;
+                if (_map.Items.Count >= _most || !_tiles.Exists(t => t.Contains(item.X, item.Z))) return false;
                 bool flat = Placing.IsFlat(item), hangs = asset.Stands == Stands.Wall;
                 if (Inside(item) == false) return false;
                 if (!flat)
@@ -413,10 +431,10 @@ namespace MapMaker.Data
                     foreach (WallPart part in _parts) if (InTheWay(part, item)) return false;
                     if (!hangs && table == null && Crowded(item)) return false;
                 }
-                else if (_here.Exists(o => Placing.IsFlat(o) && Layout.Away(o, item.X, item.Z) < 0.5f)) return false; // a rug on a rug
+                else if (Placing.OverHole(_map, item) || _here.Exists(o => Placing.IsFlat(o) && Layout.Away(o, item.X, item.Z) < 0.5f)) return false; // a rug on a rug
                 if (!Pay(asset)) return false;
                 Take(item);
-                if (flat || hangs || _blocked || Ways() == null) return true;
+                if (flat || hangs && !_tight || _blocked || Ways() == null) return true;
                 // Nobody would get past it.
                 _map.Items.Remove(item);
                 _here.Remove(item);
@@ -469,11 +487,11 @@ namespace MapMaker.Data
 
             private string Ways() => MapCheck.WaysIn(_map, _room, _parts).Problem;
 
-            private static int Cost(Asset asset) => Works.Get(asset.Id)?.Views ?? asset.Views + Leaves.Views(asset.Id);
+            private static int Cost(Asset asset) => CostOf(asset);
 
             private bool Pay(Asset asset)
             {
-                if (Cost(asset) > _left || _map.Items.Count >= MapFile.MaxItems) return false;
+                if (Cost(asset) > _left || _map.Items.Count >= _most) return false;
                 _left -= Cost(asset);
                 return true;
             }

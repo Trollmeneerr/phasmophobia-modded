@@ -66,7 +66,7 @@ internal sealed class LauncherWindow
     {
         new ReleasePart { id = "GhostBookOrderMod", name = "Ghost Book Order", on = true }, new ReleasePart { id = "NavMeshFixer", name = "Ghost Walking Fix", on = true },
         new ReleasePart { id = "PrestigeButtonHider", name = "Prestige Button Hider", on = true }, new ReleasePart { id = "RealisticSound", name = "Realistic Sound", on = false },
-        new ReleasePart { id = "CameraScreens", name = "Faster Cameras", on = true }
+        new ReleasePart { id = "CameraScreens", name = "Faster Cameras", on = true }, new ReleasePart { id = "SmootherFrames", name = "Smoother Frames", on = true }
     };
 
     /// <summary>Names for the first start without internet. After that the release has them.</summary>
@@ -74,7 +74,7 @@ internal sealed class LauncherWindow
     {
         { "PrivateServer", "Private Server" }, { "ModManager", "Mod Manager" }, { "OfflineBypass", "Offline Bypass" }, { "CustomGhosts", "Custom Ghosts" }, { "CustomCassettes", "Custom Cassettes" },
         { "GhostBookOrderMod", "Ghost Book Order" }, { "GhostHuntingSong", "Ghost Hunting Song" }, { "NavMeshFixer", "NavMesh Fixer" }, { "MapMaker", "Map Maker" },
-        { Qol, "Phasmophobia QOL" }, { "RealisticSound", "Realistic Sound" }, { "CameraScreens", "Faster Cameras" }, { "SmootherMultiplayer", "Smoother Multiplayer" },
+        { Qol, "Phasmophobia QOL" }, { "RealisticSound", "Realistic Sound" }, { "CameraScreens", "Faster Cameras" }, { "SmootherFrames", "Smoother Frames" }, { "SmootherMultiplayer", "Smoother Multiplayer" },
         { "PhasmophobiaHelper", "Phasmophobia Helper" }, { "TwitchIntegration", "Twitch Integration" }, { "PrestigeButtonHider", "Prestige Button Hider" }, { "GhostAIDebug", "Ghost AI Debug" }
     };
 
@@ -92,7 +92,7 @@ internal sealed class LauncherWindow
     private Release _release;
     private Action _yes;
     private Choice _choice = Choice.Close;
-    private bool _busy, _blocked, _warned;
+    private bool _busy, _blocked, _warned, _forced;
     private int _serverCheck;
     /// <summary>The website and the server are asked at most once per 30 seconds. Until then a check uses the last answer, and the player doesn't notice.</summary>
     private readonly Limit _serverLimit = new Limit(TimeSpan.FromSeconds(30));
@@ -313,7 +313,8 @@ internal sealed class LauncherWindow
     private void Buttons()
     {
         int old = _rows.Count(r => r.Found == FileState.Old && r.File != null);
-        _play.IsEnabled = !_busy && !_blocked;
+        // Offline Bypass may be about to be installed, so wait for the website's answer.
+        _play.IsEnabled = !_busy && !_blocked && !(_checks > 0 && _updates.MissesBypass);
         _normal.IsEnabled = !_busy;
         Get<Button>("Reload").IsEnabled = !_busy;
         _update.IsEnabled = !_busy && old > 0;
@@ -739,6 +740,7 @@ internal sealed class LauncherWindow
             return;
         }
         _checks++;
+        Buttons();
         Beside(() =>
         {
             Release release = online ? _updates.Fetch(8000) : last;
@@ -748,6 +750,7 @@ internal sealed class LauncherWindow
         }, (found, problem) =>
         {
             _checks--;
+            Buttons();
             if (check != _updateCheck) return; // the address was changed meanwhile
             if (online) _checkFailed = problem != null;
             if (_addressSaved) Hint("AddressHint", problem == null ? "Saved. Found release " + found.Item1.number + "." : "Saved, but not working: " + problem.Message.TrimEnd('.') + ".", problem == null ? "Ok" : "Warn");
@@ -767,7 +770,7 @@ internal sealed class LauncherWindow
             ShowRelease(found.Item1);
             ShowSongs(found.Item4);
             ShowArchive(found.Item1);
-            WarnOldMods(found.Item1);
+            if (!ForceBypass(found.Item1)) WarnOldMods(found.Item1);
         });
     }
 
@@ -828,6 +831,19 @@ internal sealed class LauncherWindow
         bool open = Get<TextBlock>("OlderNews").Visibility != Visibility.Visible;
         Visible("OlderNews", open);
         Get<Button>("MoreNews").Content = open ? "View less" : "View more";
+    }
+
+    /// <summary>
+    /// Everyone needs Offline Bypass, so it is installed without asking. All other updates come along, because it closes the
+    /// game with an old Private Server. Tried once; when it fails, the old loader is still there and the game can be played.
+    /// </summary>
+    private bool ForceBypass(Release release)
+    {
+        if (_forced || _busy || !_updates.MissesBypass || !release.files.Any(f => f.path == "Mods/OfflineBypass.dll")) return false;
+        if (Process.GetProcessesByName("Phasmophobia").Length > 0) return false;
+        _forced = true;
+        Install(_rows.Where(r => r.Found == FileState.Old && r.File != null).Select(r => r.File), "Offline Bypass is installed. It lets the game run with mods and replaces the old loader.");
+        return true;
     }
 
     /// <summary>Old separate mods that are now in another one: says so once in front of everything, and above the list until they are gone.</summary>

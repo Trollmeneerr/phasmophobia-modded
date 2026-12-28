@@ -5,7 +5,7 @@ using Il2CppPhoton.Pun;
 using MelonLoader;
 using ModToggles;
 
-[assembly: MelonInfo(typeof(SmootherMultiplayer.Core), "Smoother Multiplayer", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(SmootherMultiplayer.Core), "Smoother Multiplayer", "1.0.1-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 [assembly: HarmonyDontPatchAll]
 

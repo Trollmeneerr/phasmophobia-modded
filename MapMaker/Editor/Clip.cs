@@ -149,14 +149,14 @@ namespace MapMaker.Editor
         private static readonly (string head, (string key, string does)[] keys)[] HelpKeys =
         {
             ("Looking around", new[] { ("1  2  3", "Build, free and walking camera"), ("Right button", "Hold: look around (free), turn (build)"), ("W A S D", "Move or fly; with Shift faster"), ("Q  E", "Turn (build), down and up (free)"), ("Middle button", "Drag: around it (free), move (build)"), ("Wheel", "Closer; while looking: how fast"), ("F", "Close to what is chosen"), ("Home / End", "One floor up or down"), ("Walking", "Click a door to open it") }),
-            ("Building", new[] { ("G or drag", "Move"), ("R", "Turn; 90 and Enter: that many degrees"), ("Shift", "Placing: in steps, against walls, in line"), ("Alt", "Placing: slow and exact, no snapping"), ("M", "Mirror, or the hinge on the other side"), ("Wheel", "Placing: how high; turning: steps"), ("Page up / down", "Higher or lower"), ("Arrows", "A centimetre further; with Shift ten"), ("Esc, right click", "Stop, or let go") }),
-            ("Choosing and copying", new[] { ("Shift + click", "Choose more; painting: one wall"), ("Shift + drag", "Over the floor: all in the frame"), ("Ctrl + click", "Placing: several"), ("Ctrl + A", "Everything in the room"), ("Ctrl + C  X  V", "Copy, cut and paste, also to another map"), ("Ctrl + D", "Another one on the mouse"), ("I", "The same as under the mouse, once more"), (",  .", "Another thing of the same type"), ("Ctrl + Z  Y", "Undo and redo") }),
+            ("Building", new[] { ("G or drag", "Move"), ("R", "Turn; 90 and Enter: that many degrees"), ("Shift", "Placing: in steps, against walls, in line"), ("Alt", "Placing: slow and exact, no snapping"), ("X  Y  Z", "Moving: only east-west, north-south, up-down"), ("M", "Mirror, or the hinge on the other side"), ("Wheel", "Placing: how high; turning: steps"), ("Page up / down", "Higher or lower"), ("Arrows", "A centimetre further; with Shift ten"), ("Esc, right click", "Stop, or let go") }),
+            ("Choosing and copying", new[] { ("Shift + click", "Choose more, or join rooms; painting: one wall"), ("Shift + drag", "Over the floor: all in the frame"), ("Ctrl + click", "Placing: several, also rooms"), ("Ctrl + A", "Everything in the room"), ("Ctrl + C  X  V", "Copy, cut and paste, also to another map"), ("Ctrl + D", "Another one on the mouse"), ("I", "The same as under the mouse, once more"), (",  .", "Another thing of the same type"), ("Ctrl + Z  Y", "Undo and redo") }),
             ("Other", new[] { ("T or Delete", "Take away"), ("Ctrl + S", "Save"), ("Ctrl + F", "Search everything"), ("/", "Search the assets"), ("N", "Names of the rooms on or off"), ("Pull a number", "Drag its name left or right"), ("F1", "This list") })
         };
 
         private void HelpOver(DrawList d, Ui ui, EditorInput i, float width, bool open)
         {
-            const float w = 1080f, h = 660f, row = 28f, wide = w / 2f - 42f;
+            const float w = 1080f, h = 688f, row = 28f, wide = w / 2f - 42f;
             float x = (width - w) / 2f, y = (High - h) / 2f;
             d.Fill(0f, 0f, width, High, 0x000000A0);
             d.Box(x, y, w, h, Theme.Surface, Theme.Edge, 12);
@@ -165,7 +165,7 @@ namespace MapMaker.Editor
             bool close = ui.Button(x + w - 118f, y + 20f, 90f, 32f, "Close", false, true, Align.Middle, 0, 14, "close");
             for (int n = 0; n < HelpKeys.Length; n++)
             {
-                float cx = x + 28f + n % 2 * (wide + 28f), cy = y + (n < 2 ? 74f : 364f);
+                float cx = x + 28f + n % 2 * (wide + 28f), cy = y + (n < 2 ? 74f : 392f);
                 d.Text(cx, cy, wide, 26f, HelpKeys[n].head, 14, Theme.BlueText, Align.Left, true);
                 cy += 30f;
                 foreach (var (key, does) in HelpKeys[n].keys)

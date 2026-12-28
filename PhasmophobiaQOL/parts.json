@@ -3,5 +3,6 @@
   { "id": "NavMeshFixer", "name": "Ghost Walking Fix", "about": "Stops ghosts getting stuck on event maps", "on": true },
   { "id": "PrestigeButtonHider", "name": "Prestige Button Hider", "about": "Hides the prestige buttons. Switch it off when you want to prestige", "on": true },
   { "id": "RealisticSound", "name": "Realistic Sound", "about": "Walls make sounds softer and duller, only for you", "on": false },
-  { "id": "CameraScreens", "name": "Faster Cameras", "about": "Photo and video cameras cost less: a smaller picture and fewer pictures per second on their screens", "on": true }
+  { "id": "CameraScreens", "name": "Faster Cameras", "about": "Photo and video cameras cost less: their screens, also in the truck, only take a small part of the time", "on": true },
+  { "id": "SmootherFrames", "name": "Smoother Frames", "about": "Less to draw: tiny things cast no shadow. More choices under Settings", "on": true }
 ]

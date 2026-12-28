@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Il2Cpp;
 using Il2CppPhoton.Pun;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -9,49 +10,78 @@ using Cameras = Il2CppSystem.Collections.Generic.List<UnityEngine.Camera>;
 namespace CameraScreens
 {
     /// <summary>
-    /// The pictures on camera screens. All photo cameras share one texture, and nearly all video cameras another one. The
-    /// grid in the truck and the wall of screens have their own textures and pace; those are left alone.
+    /// The pictures of all photo and video cameras: on their own screens, in the grid in the truck and on the wall of screens.
+    /// They share one limit. Their size doesn't matter much: nearly all of the work is going through the house and its lamps again.
     /// </summary>
     internal static class Feeds
     {
-        private const string Photo = "DigiCam";
-        private static readonly string[] Names = { Photo, "CCTV", "CCTV Alternative" };
-        private const float LookAgain = 2f, TellAgain = 1f;
+        private const float LookAgain = 2f, TellAgain = 10f, TellSoon = 1f;
 
         private sealed class Feed : Turn
         {
             public RenderTexture Texture;
-            public string Name;
-            public int Width, Height, Percent = Turns.Whole; // its own size, and how much of that it has now
-            public bool Fixed; // its size can't be changed
             public int Index; // of its camera in the list
             public float Depth;
-            public int Drawn; // for the log
         }
 
-        /// <summary>Set by the settings; the sizes follow at the end of the frame.</summary>
-        public static bool On, CanResize, Shadows = true;
-        public static int Percent = Turns.Whole, PerSecond;
-
-        /// <summary>Whether a texture is smaller than the game made it.</summary>
-        public static bool AnySmall { get; private set; }
+        /// <summary>Set by the settings.</summary>
+        public static bool On, Shadows = true;
+        public static int PerSecond = 10, Percent;
 
         private static readonly List<Feed> All = new();
-        private static readonly HashSet<IntPtr> Others = new(); // textures that aren't camera screens
+        private static readonly Dictionary<IntPtr, bool> Known = new(); // cameras, and whether they are for a screen
         private static readonly List<int> Ours = new(); // places in the list of cameras, low to high
         private static readonly List<UniversalAdditionalCameraData> NoShadows = new();
-        private static bool _failed;
+        private static readonly TimeLimit Limit = new();
+        private static bool _failed, _due, _wall;
+        private static int _dueFrame = -1;
         private static float _nextLook;
 
         private static bool Working => On && !_failed;
+
+        // ---- When ----
+
+        /// <summary>The same answer in the whole frame, until there is a picture.</summary>
+        private static bool Due()
+        {
+            int frame = Time.frameCount;
+            if (frame != _dueFrame) (_dueFrame, _due) = (frame, Limit.Due(Time.unscaledTimeAsDouble));
+            return _due;
+        }
+
+        private static void Drawn()
+        {
+            _due = false;
+            _dueFrame = Time.frameCount;
+            _pictures++;
+            if (Working) Limit.Drawn(Time.unscaledTimeAsDouble, PerSecond, Percent);
+        }
+
+        /// <summary>
+        /// The truck's screens go on to the next camera in every frame, and draw it. They have to wait too, or a camera would lose
+        /// its turn while nothing is drawn.
+        /// </summary>
+        /// <returns>Whether the game may go on to the next one.</returns>
+        public static bool MayGoOn() => !Working || Due();
+
+        /// <summary>The wall of screens draws its cameras by itself.</summary>
+        public static void Wall(bool draws) => _wall = draws;
+
+        /// <summary>The game draws one camera by itself. Photos are left alone.</summary>
+        public static void BeforeOne(Camera camera)
+        {
+            if (!_wall) return;
+            if (ModLog.On) _seenFrame = Time.frameCount;
+            Drawn();
+            if (Working && !Shadows) WithoutShadows(camera);
+        }
 
         // ---- Drawing ----
 
         /// <summary>Each frame, just before the game draws all cameras.</summary>
         public static void BeforeDrawing(Cameras cameras)
         {
-            bool log = ModLog.On;
-            if (!Working && !log) return;
+            if (!Working && !ModLog.On) return;
             int count = cameras.Count;
             if (count < 2) return; // only the player's own view, or one camera that the game draws by itself
             Ours.Clear();
@@ -59,32 +89,54 @@ namespace CameraScreens
             for (int n = 0; n < count; n++)
             {
                 Camera camera = cameras[n];
-                if (camera == null) continue;
+                if (camera == null || !IsOurs(camera)) continue;
                 RenderTexture texture = camera.targetTexture;
-                if (texture == null || Find(texture) is not { } feed) continue;
+                if (texture == null) continue; // it would be the player's own view
                 Ours.Add(n);
+                Feed feed = Find(texture);
                 float depth = camera.depth;
                 // Several cameras can be on for one screen. Each draws over the one before it, so only the last one is seen.
                 if (feed.Live && depth < feed.Depth) continue;
                 (feed.Live, feed.Index, feed.Depth, feed.Camera) = (true, n, depth, camera.Pointer.ToInt64());
             }
-            if (log) Remember(cameras, count);
-            if (!Working || Ours.Count == 0) return;
-            if (PerSecond > 0 && Ours.Count < count)
+            if (Ours.Count == 0) return;
+            if (ModLog.On) Remember(cameras);
+            if (!Working || Ours.Count == count)
             {
-                int chosen = Turns.Choose(All, Time.unscaledTimeAsDouble, 1.0 / PerSecond);
-                int keep = chosen < 0 ? -1 : All[chosen].Index;
-                if (chosen >= 0) All[chosen].Drawn++;
-                if (!Shadows && keep >= 0) WithoutShadows(cameras[keep]);
-                for (int n = Ours.Count - 1; n >= 0; n--)
-                    if (Ours[n] != keep) cameras.RemoveAt(Ours[n]);
+                _pictures += Ours.Count;
                 return;
             }
-            foreach (Feed feed in All) if (feed.Live) feed.Drawn++;
-            if (!Shadows) foreach (int n in Ours) WithoutShadows(cameras[n]);
+            int chosen = Turns.Choose(All, Time.unscaledTimeAsDouble, Due());
+            int keep = chosen < 0 ? -1 : All[chosen].Index;
+            if (keep >= 0)
+            {
+                Drawn();
+                if (!Shadows) WithoutShadows(cameras[keep]);
+            }
+            for (int n = Ours.Count - 1; n >= 0; n--)
+                if (Ours[n] != keep) cameras.RemoveAt(Ours[n]);
         }
 
-        /// <summary>Only while the game draws this frame, so a photo has its shadows.</summary>
+        /// <summary>By what it is part of: the screens in the truck have no names. Looked up once in a while for each camera.</summary>
+        private static bool IsOurs(Camera camera)
+        {
+            IntPtr pointer = camera.Pointer;
+            if (Known.TryGetValue(pointer, out bool ours)) return ours;
+            ours = camera.GetComponentInParent<CCTV>(true) != null || camera.GetComponentInParent<HandCamera>(true) != null || camera.GetComponentInParent<CCTVFixed>(true) != null;
+            Known[pointer] = ours;
+            return ours;
+        }
+
+        private static Feed Find(RenderTexture texture)
+        {
+            IntPtr pointer = texture.Pointer;
+            foreach (Feed feed in All) if (feed.Texture.Pointer == pointer) return feed;
+            var found = new Feed { Texture = texture };
+            All.Add(found);
+            return found;
+        }
+
+        /// <summary>Only while the game draws, so a photo has its shadows.</summary>
         private static void WithoutShadows(Camera camera)
         {
             var data = camera.GetComponent<UniversalAdditionalCameraData>();
@@ -100,29 +152,11 @@ namespace CameraScreens
             NoShadows.Clear();
         }
 
-        /// <returns>Null when this isn't a camera screen.</returns>
-        private static Feed Find(RenderTexture texture)
-        {
-            IntPtr pointer = texture.Pointer;
-            foreach (Feed feed in All) if (feed.Texture.Pointer == pointer) return feed;
-            if (Others.Contains(pointer)) return null;
-            string name = texture.name;
-            if (Array.IndexOf(Names, name) < 0)
-            {
-                Others.Add(pointer);
-                return null;
-            }
-            var found = new Feed { Texture = texture, Name = name, Width = texture.width, Height = texture.height };
-            All.Add(found);
-            return found;
-        }
-
-        // ---- Size ----
-
         /// <summary>Each frame, after the game's own scripts.</summary>
         public static void Follow()
         {
             AfterDrawing(); // in case the drawing broke off
+            if (Working) Limit.Frame(Time.unscaledDeltaTime * 1000.0);
             float now = Time.unscaledTime;
             if (now >= _nextLook)
             {
@@ -130,101 +164,22 @@ namespace CameraScreens
                 Clean();
             }
             if (ModLog.On) Tell(now);
-            if (All.Count == 0) return;
-            int percent = Working && CanResize ? Percent : Turns.Whole;
-            foreach (Feed feed in All)
-                if (feed.Percent != percent && !feed.Fixed && feed.Texture != null) SetSize(feed, percent);
-        }
-
-        /// <summary>A photo is saved in the size of the texture, so that is whole until the next frame.</summary>
-        public static void BeforePhoto(Camera camera)
-        {
-            if (Small(camera) is { Name: Photo } feed) SetSize(feed, Turns.Whole);
-        }
-
-        /// <summary>The owner's picture has its own texture. For the others: a new picture in full size, instead of what is on the screen.</summary>
-        public static void BeforeStill(Camera camera, bool own)
-        {
-            if (own || Small(camera) is not { } feed) return;
-            SetSize(feed, Turns.Whole);
-            if (camera.isActiveAndEnabled) camera.Render();
-        }
-
-        private static Feed Small(Camera camera)
-        {
-            RenderTexture texture = camera != null ? camera.targetTexture : null;
-            if (texture == null) return null;
-            IntPtr pointer = texture.Pointer;
-            foreach (Feed feed in All) if (feed.Percent < Turns.Whole && feed.Texture.Pointer == pointer) return feed;
-            return null;
-        }
-
-        /// <summary>The same texture in another size, with the picture that is on it.</summary>
-        private static void SetSize(Feed feed, int percent)
-        {
-            RenderTexture texture = feed.Texture, active = RenderTexture.active, kept = null;
-            var (width, height) = Turns.Smaller(feed.Width, feed.Height, percent);
-            try
-            {
-                if (texture.IsCreated())
-                {
-                    kept = RenderTexture.GetTemporary(texture.width, texture.height, 0, texture.format, texture.sRGB ? RenderTextureReadWrite.sRGB : RenderTextureReadWrite.Linear);
-                    Graphics.Blit(texture, kept);
-                }
-                Make(texture, width, height);
-                feed.Percent = percent;
-                if (kept != null) Graphics.Blit(kept, texture);
-            }
-            catch (Exception ex)
-            {
-                feed.Fixed = true;
-                ModLog.Error($"The camera screen \"{feed.Name}\" can't get another size, so it keeps the game's own: {ex}");
-                Make(texture, feed.Width, feed.Height);
-                feed.Percent = Turns.Whole;
-            }
-            finally
-            {
-                RenderTexture.active = active;
-                if (kept != null) RenderTexture.ReleaseTemporary(kept);
-                AnySmall = false;
-                foreach (Feed other in All) AnySmall |= other.Percent < Turns.Whole;
-            }
-        }
-
-        private static void Make(RenderTexture texture, int width, int height)
-        {
-            RenderTexture.active = null;
-            // Unity doesn't want a texture released while a camera that is on draws on it. This is rare, so looking at all cameras is fine.
-            var drawing = new List<Camera>();
-            foreach (Camera camera in Camera.allCameras) if (camera != null && camera.targetTexture == texture) drawing.Add(camera);
-            foreach (Camera camera in drawing) camera.targetTexture = null;
-            try
-            {
-                texture.Release();
-                texture.width = width;
-                texture.height = height;
-                if (!texture.Create()) throw new InvalidOperationException($"no texture of {width} x {height}");
-            }
-            finally
-            {
-                // Without it a camera would draw over the player's own view.
-                foreach (Camera camera in drawing) camera.targetTexture = texture;
-            }
         }
 
         private static void Clean()
         {
-            Others.Clear(); // the address of a texture that is gone can get another one
+            Known.Clear(); // the address of a camera that is gone can get another one
             for (int n = All.Count - 1; n >= 0; n--) if (All[n].Texture == null) All.RemoveAt(n);
         }
 
         public static void NewScene()
         {
-            _failed = false;
+            _failed = _wall = false;
+            Limit.Forget();
             Clean();
         }
 
-        /// <summary>Until the next scene; the sizes go back at the end of the frame.</summary>
+        /// <summary>Until the next scene.</summary>
         public static void Stop(Exception ex)
         {
             if (_failed) return;
@@ -236,50 +191,40 @@ namespace CameraScreens
         {
             On = false;
             AfterDrawing();
-            foreach (Feed feed in All) if (feed.Percent < Turns.Whole && feed.Texture != null) SetSize(feed, Turns.Whole);
         }
 
         // ---- The log: which cameras are on, and what they cost ----
 
         private static readonly List<Camera> Seen = new();
-        private static int _state, _told, _seenFrame, _toldFrame, _cameras;
+        private static int _seenFrame = -10, _toldFrame, _pictures;
+        private static (bool Screens, bool Working, int PerSecond, int Percent, bool Shadows) _was;
         private static float _toldAt;
-        private static string _before;
 
-        private static void Remember(Cameras cameras, int count)
+        private static void Remember(Cameras cameras)
         {
-            var state = new HashCode();
-            state.Add(Working);
-            state.Add(Percent);
-            state.Add(PerSecond);
-            state.Add(Shadows);
-            foreach (int n in Ours) state.Add(cameras[n].Pointer);
-            int now = Ours.Count == 0 ? 0 : state.ToHashCode();
             _seenFrame = Time.frameCount;
-            _cameras = count;
-            if (now == _state) return;
-            _state = now;
-            Seen.Clear();
-            foreach (int n in Ours) Seen.Add(cameras[n]);
+            foreach (int n in Ours)
+            {
+                Camera camera = cameras[n];
+                bool known = false;
+                foreach (Camera seen in Seen) known |= seen != null && seen.Pointer == camera.Pointer;
+                if (!known) Seen.Add(camera);
+            }
         }
 
-        /// <summary>When something changed, at most once per second: how the last while went, and what is on now.</summary>
+        /// <summary>When something changed, and now and then while a camera is on: how the last while went.</summary>
         private static void Tell(float now)
         {
-            // The last drawing was in the frame before this one, and with one camera nothing is remembered.
-            if (_seenFrame < Time.frameCount - 1) _state = 0;
-            if (_state == _told || now < _toldAt + TellAgain) return;
+            // The last drawing was in the frame before this one. The wall doesn't always have a camera to draw.
+            var state = (_seenFrame >= Time.frameCount - 30, Working, PerSecond, Percent, Shadows);
             float seconds = now - _toldAt;
-            int frames = Time.frameCount - _toldFrame;
-            string last = _before == null ? "" : $"; before this {frames / seconds:0.0} FPS on average for {seconds:0.0} s with {_before}, new pictures per second: "
-                + (All.Count == 0 ? "none" : string.Join(", ", All.Select(f => $"{f.Name} {f.Drawn / seconds:0.0}")));
-            string list = _state == 0 ? "no camera screens on"
-                : $"{Seen.Count} camera(s) for a screen on ({string.Join("; ", Seen.Where(c => c != null).Select(Describe))}), {_cameras} cameras in all, Faster Cameras {(Working ? $"on, {Percent} %, {(PerSecond == 0 ? "every frame" : PerSecond + " per second")}, shadows {(Shadows ? "on" : "off")}" : "off")}";
-            ModLog.Msg($"Cameras: {list}{last}");
-            _before = _state == 0 ? "no camera screens on" : $"{Seen.Count} on";
-            (_told, _toldAt, _toldFrame) = (_state, now, Time.frameCount);
-            foreach (Feed feed in All) feed.Drawn = 0;
-            if (_state == 0) Seen.Clear();
+            bool changed = state != _was;
+            if (seconds < TellSoon || !changed && (!_was.Screens || seconds < TellAgain)) return;
+            string how = _was.Working ? $"on, at most {_was.PerSecond} per second and {(_was.Percent == 0 ? "no limit" : _was.Percent + " % of the time")}, shadows {(_was.Shadows ? "on" : "off")}, one picture costs {Limit.Cost:0.0} ms" : "off";
+            ModLog.Msg($"Cameras: {(Time.frameCount - _toldFrame) / seconds:0.0} FPS on average for {seconds:0.0} s with "
+                + (_was.Screens ? $"camera screens on, {_pictures / seconds:0.0} pictures per second ({string.Join("; ", Seen.Where(c => c != null).Select(Describe))})" : "no camera screens on") + $". Faster Cameras {how}");
+            (_was, _toldAt, _toldFrame, _pictures) = (state, now, Time.frameCount, 0);
+            Seen.Clear();
         }
 
         private static string Describe(Camera camera)
@@ -287,7 +232,7 @@ namespace CameraScreens
             RenderTexture texture = camera.targetTexture;
             PhotonView view = camera.GetComponentInParent<PhotonView>();
             string whose = view == null ? "of the map" : view.IsMine ? "yours" : "of another player";
-            return $"{(view != null ? view.name : camera.name)}, {whose}, on {(texture != null ? $"{texture.name} {texture.width} x {texture.height}" : "no texture")}";
+            return $"{(view != null ? view.name : camera.name)}, {whose}, on {(texture != null ? $"{(string.IsNullOrEmpty(texture.name) ? "a truck screen" : texture.name)} {texture.width} x {texture.height}" : "no texture")}";
         }
     }
 }

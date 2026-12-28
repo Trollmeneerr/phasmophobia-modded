@@ -6,12 +6,12 @@ using System.Linq;
 using MapMaker.Data;
 
 // Looks at a finished map without the game. It only reads: a map is never changed or installed.
-// mapcheck MAP.json [-p FOLDER]    everything that is wrong, numbers for each room, and with -p a picture from above of each floor
+// mapcheck MAP [-p FOLDER]         MAP is the folder of a map, its map.json or another .json: everything that is wrong, numbers for each room, and with -p a picture from above of each floor
 // mapcheck find WORD WORD ...      furniture that has all these words in its id, name, group or tags: "find sofa green retro"
 // mapcheck list looks|doors|windows|curtains|lamps|hiding|outside
 // Gives 1 when the map can't be played.
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-if (args.Length == 0) { Console.WriteLine("mapcheck MAP.json [-p FOLDER]  |  mapcheck find WORDS  |  mapcheck list looks|doors|windows|curtains|lamps|hiding|outside"); return 2; }
+if (args.Length == 0) { Console.WriteLine("mapcheck MAP.json or its folder [-p FOLDER]  |  mapcheck find WORDS  |  mapcheck list looks|doors|windows|curtains|lamps|hiding|outside"); return 2; }
 
 if (args[0] == "find")
 {
@@ -42,7 +42,13 @@ if (args[0] == "list")
 
 string pictures = Array.IndexOf(args, "-p") is >= 0 and var p && p + 1 < args.Length ? args[p + 1] : null;
 MapData map;
-try { map = MapFile.Read(File.ReadAllText(args[0])); }
+try
+{
+    string file = Directory.Exists(args[0]) ? Path.Combine(args[0], "map.json") : args[0];
+    map = MapFile.Read(File.ReadAllText(file));
+    // In a folder of its own the folder has the name, as in the game.
+    if (Path.GetFileName(file).Equals("map.json", StringComparison.OrdinalIgnoreCase)) map.Name = MapFile.CleanName(Path.GetFileName(Path.GetDirectoryName(Path.GetFullPath(file))), "Map");
+}
 catch (Exception ex) when (ex is MapFileException or IOException or UnauthorizedAccessException) { Console.WriteLine("FAULT  " + ex.Message); return 1; }
 
 int faults = 0;

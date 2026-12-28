@@ -13,7 +13,7 @@ knife-block on cab4 -0.15 0.1
 flour on cab4 0.1 0.1
 toaster on cab2 0 0.05
 coffee-machine-2 on sink -0.45 0.05
-dining-table at 2.2 1.45
+dining-table at 2.85 1.8
 round-dining-table-chair before dining-table back -0.4
 round-dining-table-chair before dining-table back 0.4
 round-dining-table-chair before dining-table front 0

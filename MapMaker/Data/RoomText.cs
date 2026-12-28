@@ -232,7 +232,7 @@ namespace MapMaker.Data
                 else if (w.Length == 3 && w[1] == "x") (room.Width, room.Depth) = (Half(w[0]), Half(w[2]));
                 else throw new LineException($"I don't understand \"{cell}\"");
             }
-            if (!(room.Width >= Layout.MinRoom && room.Width <= Layout.MaxRoom && room.Depth >= Layout.MinRoom && room.Depth <= Layout.MaxRoom)) throw new LineException($"Give a size from {Layout.MinRoom} to {Layout.MaxRoom} metres, like 6 x 5");
+            if (!(room.Width >= Layout.MinRoom && room.Width <= Layout.MaxRoom && room.Depth >= Layout.MinRoom && room.Depth <= Layout.MaxRoom)) throw new LineException($"Give a size from 1 to {Layout.MaxRoom} metres, like 6 x 5");
             if (inHouse && !placed) throw new LineException("Say where the room is, like: at 14 9");
             room.Id = read.Map.TakeId();
             read.Map.Rooms.Add(room);
@@ -393,6 +393,7 @@ namespace MapMaker.Data
                     float back = (bd - d) / 2f + (hung == (Catalog.Get(by.Asset).Stands == Stands.Wall) ? 0f : hung ? Placing.Gap : -Placing.Gap);
                     (item.X, item.Z) = Seen(by, side == "right" ? way : -way, back);
                     Turned();
+                    if (a is null or 0f && Kitchen.IsUnit(item)) Kitchen.Join(null, null, new[] { by }, item, null, 0.02f, false, new List<Guide>());
                     break;
                 }
                 case "above":

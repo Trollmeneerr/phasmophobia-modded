@@ -35,7 +35,7 @@ namespace MapMaker.World
         private static DrawList _screen = new();
         private static MapData _play;
         private static float _openedAt, _checkAt, _leaveAt;
-        private static int _shown, _arrived, _measured;
+        private static int _shown, _arrived, _measured, _lamps;
         private static MapData _waits; // Play was clicked, and not all furniture is there yet
         private static bool _leaving;
         private static (int, int, int, int) _groupIs;
@@ -50,12 +50,12 @@ namespace MapMaker.World
 
         public static string Folder { get; } = Path.Combine(MelonEnvironment.UserDataDirectory, "MapMaker");
         /// <summary>The player's own maps, the folder for files from and for others, and what is on the board in the lobby.</summary>
-        public static readonly MapStore Maps = new(Path.Combine(Folder, "maps"));
+        public static readonly MapStore Maps = new(Path.Combine(Folder, "maps"), folders: true) { Warn = Core.Warn };
         public static readonly MapShare Share = new(Maps, Path.Combine(Folder, "shared"));
         public static readonly PublishedMaps Published = new(Path.Combine(Folder, "published"), Core.Version, () => Share.Maker);
         /// <summary>What of it this player put on a private server.</summary>
 #if !OFFLINE
-        public static readonly Uploads Uploads = new(Path.Combine(Folder, "online.json")) { Warn = Core.Fail };
+        public static readonly Uploads Uploads = new(Path.Combine(Folder, "online.json")) { Warn = Core.Fail, Tell = Core.Log, Photos = Maps };
 #endif
         private static float _serverAt;
 
@@ -100,6 +100,9 @@ namespace MapMaker.World
 
         private static void Leave()
         {
+            DropShot();
+            _session?.EndPhoto();
+            Photos.Forget();
             TruckMap.Show(null);
             _outline?.Dispose();
             _house?.Dispose();
@@ -202,7 +205,8 @@ namespace MapMaker.World
         {
             _truck.Put(TruckPlace.Of(Session.Map)); // only does something when it has another place now
             (_shown, _arrived, _changedAt) = (Session.Version, Packs.Arrived, Time.realtimeSinceStartup);
-            _house.Sync(Session.Blocks, Session.Things, Session.ShowsLamps);
+            _house.Sync(Session.Blocks, Session.Things, Session.ShowsLamp);
+            _lamps = Session.LampsVersion;
             var (askew, measured) = _house.Measured;
             if (measured == _measured || Packs.Status != "") return;
             _measured = measured;
@@ -212,7 +216,7 @@ namespace MapMaker.World
         /// <summary>A moment after the last change, so that dragging a wall stays smooth.</summary>
         private static void ShowOutside()
         {
-            bool shell = Session.ShowsLamps;
+            bool shell = Session.ShowsCeiling;
             _outside.Show(Session.Floor >= 0 || Session.Walking, shell && Session.OnTop, shell && (Session.Walking || Session.OnTop && Session.Eye.Place.Y < Layout.Height), shell || Session.InGarden);
             if (_changedAt <= 0f || Time.realtimeSinceStartup < _changedAt + 0.25f) return;
             _changedAt = 0f;
@@ -220,8 +224,9 @@ namespace MapMaker.World
             var building = (Session.Building, Packs.Arrived);
             if (!building.Item1.Equals(_prepared.Item1) || _house.LooksMissed && building.Arrived != _prepared.Item2) { _prepared = building; _house.Prepare(Session.FromAllSides()); }
             MapData map = Session.Map;
+            Tints.Tidy(map);
             _outside.Refinish(map); // windows have frames too, and change nothing else outside
-            string now = $"{map.Bright}|{map.Surroundings}|{map.Outlook}|{map.Truck}|{map.Around}|{map.Plants}|{(map.Without == null ? "" : string.Join(";", map.Without))}|{string.Join(";", map.Items.Where(i => Layout.RoomAt(map, i) == null).Select(i => $"{i.Asset} {i.X} {i.Z} {i.Angle} {i.Size}"))}|{string.Join(";", Stairs.HolesIn(map, 0))}|{map.Shell}|{map.Roof}|{string.Join(";", map.Rooms.Select(r => $"{r.X} {r.Z} {r.Width} {r.Depth} {r.Floor}"))}|{string.Join(";", map.WallParts.Where(p => p.Kind is WallKind.Door or WallKind.Closet).Select(p => $"{p.Kind} {p.Floor} {p.X} {p.Z} {p.AlongZ}"))}";
+            string now = $"{map.Bright}|{map.Surroundings}|{map.Outlook}|{map.Truck}|{map.Around}|{map.Plants}|{(map.Without == null ? "" : string.Join(";", map.Without))}|{string.Join(";", map.Items.Where(i => Layout.RoomAt(map, i) == null).Select(i => $"{i.Asset} {i.X} {i.Z} {i.Angle} {i.Size}"))}|{string.Join(";", Stairs.HolesIn(map, 0))}|{map.Shell}|{map.ShellSize}|{map.Roof}|{string.Join(";", map.Rooms.Select(r => $"{r.X} {r.Z} {r.Width} {r.Depth} {r.Floor}"))}|{string.Join(";", map.WallParts.Where(p => p.Kind is WallKind.Door or WallKind.Closet).Select(p => $"{p.Kind} {p.Floor} {p.X} {p.Z} {p.AlongZ}"))}";
             if (now == _outsideAs && !(_outside.Waits && _outsideArrived != Packs.Arrived)) return;
             (_outsideAs, _outsideArrived) = (now, Packs.Arrived);
             _outside.Sync(map);
@@ -297,9 +302,14 @@ namespace MapMaker.World
         public static void Update()
         {
             if (_camera == null || Screen.height < 1) return;
+            if (_shot != null)
+            {
+                if (Time.frameCount < _shotAt) return; // the camera draws in the picture now
+                TakeShot();
+            }
             Packs.Update(_leaving, _waits ?? Session.Map);
             string loading = Packs.Status;
-            Session.Loading = _leaving ? "Closing the editor..." : _waits != null ? "Play starts when all furniture is here. " + loading : loading;
+            Session.Loading = _leaving ? "Closing the editor..." : _waits != null ? "The test starts when all furniture is here. " + loading : loading;
             Session.Aspect = (float)Screen.width / Screen.height;
             float high = Session.High, scale = Screen.height / high, width = Screen.width / scale;
             EditorWindow.Scale = scale;
@@ -316,9 +326,11 @@ namespace MapMaker.World
             using (Smooth.Measure(Smooth.Part.House))
             {
                 if (Session.Version != _shown || Packs.Arrived != _arrived) Show();
+                else if (Session.LampsVersion != _lamps) { _lamps = Session.LampsVersion; _house.ShowLamps(Session.ShowsLamp); }
                 ShowOutside();
             }
             _house.MakeSome();
+            Tints.Follow();
             float left = RoomLight.NightLeft(Session.Map);
             if (_nightShown != Session.NightView || _nightLeft != left) { (_nightShown, _nightLeft) = (Session.NightView, left); Air(); }
 
@@ -326,6 +338,12 @@ namespace MapMaker.World
             _camera.rect = new Rect(eye.ViewX / width, 1f - (eye.ViewY + eye.ViewH) / high, eye.ViewW / width, eye.ViewH / high);
             if (_skyOf != Editor.Theme.Now) { _skyOf = Editor.Theme.Now; _camera.backgroundColor = Rgba(_skyOf.Sky); }
             _camera.transform.SetPositionAndRotation(new Vector3(eye.Place.X, eye.Place.Y + Session.Base, eye.Place.Z), Quaternion.Euler(eye.Pitch, eye.Yaw, 0f));
+            if (Session.InPhoto)
+            {
+                EditorWindow.HoldMouse(Session.HoldsMouse, !Session.Walking);
+                if (Session.TakesPhoto) StartShot();
+                return;
+            }
             int hover = Session.HoverId, chosen = Session.Walking ? 0 : Session.SelectedId;
             using (Smooth.Measure(Smooth.Part.Outline)) _outline.Render(_camera, (Session.HoverSpot >= 0 ? _house.ModelsOfSpot(Session.HoverSpot) : _house.ModelsOf(hover == chosen ? 0 : hover), Color.white, 1.2f * scale), (Session.ChosenSpot >= 0 ? _house.ModelsOfSpot(Session.ChosenSpot) : ModelsOf(chosen), Session.Wrong ? new Color(1f, 0.3f, 0.25f) : Session.Doubtful ? new Color(1f, 0.45f, 0.1f) : Rgba(Editor.Theme.Ice), 3f * scale));
             EditorWindow.HoldMouse(Session.HoldsMouse, !Session.Walking);
@@ -340,8 +358,82 @@ namespace MapMaker.World
             if (_camera == null || Event.current.type != EventType.Repaint) return;
             Cameras eye = Session.Eye;
             float scale = EditorWindow.Scale;
-            _outline.Draw(new Rect(eye.ViewX * scale, eye.ViewY * scale, eye.ViewW * scale, eye.ViewH * scale));
+            if (!Session.InPhoto) _outline.Draw(new Rect(eye.ViewX * scale, eye.ViewY * scale, eye.ViewW * scale, eye.ViewH * scale));
             EditorWindow.Paint(_screen, scale);
+        }
+
+        // ── Pictures of the map ──
+        private static RenderTexture _shot;
+        private static int _shotAt;
+
+        /// <summary>The player's own picture of the open map, for the dialog about them.</summary>
+        public static Texture2D PhotoOf(string id)
+        {
+            foreach (MapPhoto kind in MapPhotos.All) if (id == EditorSession.IdOf(kind)) return Photos.Get(Session.PhotoMap, kind);
+            return null;
+        }
+
+        /// <summary>The camera draws in a picture instead of on the screen, like in every other frame: so it works with the game's way of drawing.</summary>
+        private static void StartShot()
+        {
+            try
+            {
+                var (w, h) = MapPhotos.SizeOf(Session.PhotoKind);
+                _shot = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { hideFlags = HideFlags.HideAndDontSave };
+                _shot.Create();
+                (_camera.rect, _camera.fieldOfView, _camera.targetTexture, _shotAt) = (new Rect(0f, 0f, 1f, 1f), Session.PhotoFov, _shot, Time.frameCount + 2);
+            }
+            catch (Exception ex) { DropShot(); FailShot(ex); }
+        }
+
+        private static void TakeShot()
+        {
+            RenderTexture before = RenderTexture.active;
+            Texture2D copy = null;
+            byte[] jpg = null;
+            Exception wrong = null;
+            try
+            {
+                RenderTexture.active = _shot;
+                copy = new Texture2D(_shot.width, _shot.height, TextureFormat.RGB24, false) { hideFlags = HideFlags.HideAndDontSave };
+                copy.ReadPixels(new Rect(0f, 0f, copy.width, copy.height), 0, 0);
+                copy.Apply();
+                jpg = ImageConversion.EncodeToJPG(copy, 88);
+                if (jpg == null || jpg.Length < 100) throw new InvalidDataException("the picture is empty");
+            }
+            catch (Exception ex) { wrong = ex; }
+            finally
+            {
+                RenderTexture.active = before;
+                if (copy != null) UnityEngine.Object.Destroy(copy);
+                DropShot();
+            }
+            if (wrong != null) { FailShot(wrong); return; }
+            MapPhoto kind = Session.PhotoKind;
+            bool saved = Session.PhotoTaken(jpg);
+            Photos.Changed(Session.PhotoMap, kind);
+            if (saved) Core.Log($"CHECK OK  picture {kind} of the map \"{Session.PhotoMap}\": {jpg.Length / 1024} kB");
+            else Core.Fail($"CHECK BAD the picture {kind} of the map \"{Session.PhotoMap}\" couldn't be saved");
+        }
+
+        private static void FailShot(Exception ex)
+        {
+            Core.Fail("CHECK BAD the picture of the map couldn't be taken: " + ex.Message);
+            Session.PhotoTaken(null);
+        }
+
+        /// <summary>The camera draws on the screen again.</summary>
+        private static void DropShot()
+        {
+            if (_shot == null) return;
+            if (_camera != null)
+            {
+                _camera.targetTexture = null; // its shape follows by itself; ResetAspect isn't in the game
+                _camera.fieldOfView = Cameras.Fov;
+            }
+            _shot.Release();
+            UnityEngine.Object.Destroy(_shot);
+            _shot = null;
         }
 
         /// <summary>Of everything that is chosen; of a big group only the first ones, as every line is drawn thirteen times.</summary>

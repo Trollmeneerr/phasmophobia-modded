@@ -1,0 +1,12 @@
+{
+  "format": 7,
+  "name": "Behind bookcases, in a corner",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind bookcases, in a corner", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.55, 2, 1.5]},
+    {"asset": "book-shelving-double-books", "x": 0.23, "z": -0.41, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "bookcase-4", "x": -1.05, "z": 0.11, "y": 0, "angle": 270, "hide": 1},
+    {"asset": "cardboard-box-9", "x": 0.4, "z": 0.35, "y": 0, "angle": 15, "hide": 1, "only": "blocked"},
+    {"asset": "cardboard-box-9", "x": 0.95, "z": 0.35, "y": 0, "angle": 350, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.345, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.55, 2, 0.81]}
+  ]
+}

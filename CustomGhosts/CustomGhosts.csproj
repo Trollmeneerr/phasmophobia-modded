@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(SharedDir)PackVersion.cs;$(SharedDir)ModLog.cs;$(SharedDir)ManagerLink.cs;$(SharedDir)ModToggleHelper.cs" LinkBase="Shared" />
+    <Compile Include="$(SharedDir)ModLog.cs;$(SharedDir)ManagerLink.cs;$(SharedDir)ModToggleHelper.cs" LinkBase="Shared" />
   </ItemGroup>
 
   <ItemGroup>

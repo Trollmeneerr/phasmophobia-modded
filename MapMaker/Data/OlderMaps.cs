@@ -53,7 +53,7 @@ namespace MapMaker.Data
         /// <summary>What is in the map's file now, before something else is written there.</summary>
         public void KeepFileOf(MapStore maps, string name)
         {
-            string path = Path.Combine(maps.Folder, MapStore.FileName(name) + ".json");
+            string path = maps.FileOf(name);
             if (File.Exists(path) && new FileInfo(path).Length <= MapFile.MaxBytes) Keep(name, File.ReadAllText(path), File.GetLastWriteTime(path));
         }
 

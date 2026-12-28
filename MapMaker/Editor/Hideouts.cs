@@ -320,12 +320,7 @@ namespace MapMaker.Editor
                 MapData saved = HideoutStore.Load(card.Name);
                 ItemData box = Hideout.BoxIn(saved) ?? throw new MapFileException("There is no hiding spot in it");
                 box.Name = saved.Name;
-                var (w, _, deep) = Layout.SizeOf(box);
-                (card.Hideout, card.Size, card.Area, card.CutAt) = (saved, $"{saved.Items.Count - 1} part(s)", w * deep, 0f);
-                // The biggest thing that is seen there is its picture.
-                float most = 0f;
-                foreach (ItemData o in saved.Items)
-                    if (!Barrier.IsBox(o) && o.Only != HideState.Blocked && Layout.SizeOf(o) is var (ow, oh, od) && ow * oh * od > most) (most, card.Picture) = (ow * oh * od, o.Asset);
+                AssetList.Fill(card, saved, box);
             }
             catch (Exception ex) { card.Problem = ex.Message; }
         }

@@ -48,7 +48,7 @@ namespace MapMaker.Data
             foreach (Block b in Layout.Blocks(map)) if (b.Kind == BlockKind.Wall && b.Y0 < DoorHigh + Layout.BaseOf(floor)) Close(open, new Area(b.X0, b.Z0, b.X1, b.Z1));
             if (hides) foreach (ItemData box in map.Items) if (Hideout.Is(box) && Layout.SizeOf(box) is var (w, h, d)) Close(open, box, Solid.Whole(w, h, d));
             foreach (ItemData item in map.Items)
-                if (Catalog.Get(item.Asset) is { Loose: false } && !Solid.InDoorway(map, item))
+                if (Catalog.Get(item.Asset) != null && !Handling.CanPickUp(item) && !Solid.InDoorway(map, item))
                     foreach (SolidBox b in Solid.InGhostsWay(item)) Close(open, item, b);
 
             _areas = new int[_nx, _nz];
@@ -74,6 +74,21 @@ namespace MapMaker.Data
         /// <summary>The ghost can come there from the rest of the house.</summary>
         public bool Reaches(float x, float z) => _reached.Contains(AreaAt(x, z));
 
+        /// <summary>Where the ghost waits until the game has chosen its room: in the room that is farthest from a place, of those where it can stand.</summary>
+        public static (RoomData room, float x, float z) StartFor(MapData map, float fromX, float fromZ)
+        {
+            var walks = new Dictionary<int, Walkable>();
+            List<RoomData> rooms = map.Rooms.OrderByDescending(r => MathF.Abs(r.MiddleX - fromX) + MathF.Abs(r.MiddleZ - fromZ)).ToList();
+            foreach (RoomData room in rooms)
+            {
+                if (!walks.TryGetValue(room.Floor, out Walkable walk)) walks[room.Floor] = walk = new Walkable(map, room.Floor);
+                var (x, z) = Layout.FreeSpot(map, room); // the middle can be a couch
+                if (walk.Reaches(x, z)) return (room, x, z);
+            }
+            var (someX, someZ) = Layout.FreeSpot(map, rooms[0]);
+            return (rooms[0], someX, someZ);
+        }
+
         /// <summary>The squares whose middle is between two places.</summary>
         private static (int from, int to) Between(float a, float b, float zero, int most) =>
             (Math.Clamp((int)MathF.Ceiling((a - zero) / Step - 0.5f), 0, most), Math.Clamp((int)MathF.Floor((b - zero) / Step - 0.5f) + 1, 0, most));
@@ -98,20 +113,102 @@ namespace MapMaker.Data
                 }
         }
 
+        /// <summary>In whole rows, as the floor of a big house has half a million squares.</summary>
         private void Flood(bool[,] open, int i, int j)
         {
-            int number = _sizes.Count;
-            var line = new Queue<(int i, int j)>();
-            _sizes.Add(0);
-            void Go(int i, int j)
+            int number = _sizes.Count, size = 0;
+            var starts = new Stack<(int i, int j)>();
+            starts.Push((i, j));
+            while (starts.Count > 0)
             {
-                if (i < 0 || j < 0 || i >= _nx || j >= _nz || !open[i, j] || _areas[i, j] != 0) return;
-                _areas[i, j] = number;
-                _sizes[number]++;
-                line.Enqueue((i, j));
+                (i, j) = starts.Pop();
+                if (_areas[i, j] != 0) continue;
+                int from = j, to = j;
+                while (from > 0 && open[i, from - 1] && _areas[i, from - 1] == 0) from--;
+                while (to < _nz - 1 && open[i, to + 1] && _areas[i, to + 1] == 0) to++;
+                for (int n = from; n <= to; n++) _areas[i, n] = number;
+                size += to - from + 1;
+                for (int side = i - 1; side <= i + 1; side += 2)
+                {
+                    if (side < 0 || side >= _nx) continue;
+                    bool before = false;
+                    for (int n = from; n <= to; n++)
+                    {
+                        bool now = open[side, n] && _areas[side, n] == 0;
+                        if (now && !before) starts.Push((side, n));
+                        before = now;
+                    }
+                }
             }
-            Go(i, j);
-            while (line.Count > 0) { (i, j) = line.Dequeue(); Go(i + 1, j); Go(i - 1, j); Go(i, j + 1); Go(i, j - 1); }
+            _sizes.Add(size);
+        }
+
+        // ── To run in a circle ──────────────────────────────────────────────────
+
+        /// <summary>Something to run around in a hunt: furniture that stands free, or the walls between rooms that go round.</summary>
+        /// <param name="Size">How long it is itself, in metres, without the free place around it.</param>
+        public sealed record Loop(float X, float Z, float Size, List<(Vector2 from, Vector2 to)> Lines);
+
+        /// <summary>Around something shorter than this the ghost is there at once.</summary>
+        public const float LeastLoop = 1f;
+
+        /// <summary>There is one at least. Quicker than all of them: this is asked after every change.</summary>
+        public bool HasLoop => Loops(false, 1).Count > 0;
+
+        /// <summary>Everything with place to walk all around it.</summary>
+        /// <param name="draw">Also gives the lines around it.</param>
+        public List<Loop> Loops(bool draw = true, int most = int.MaxValue)
+        {
+            var loops = new List<Loop>();
+            if (Biggest == 0) return loops;
+            var walks = new bool[_sizes.Count];
+            for (int n = 1; n < walks.Length; n++) walks[n] = _reached.Contains(n);
+            var part = new int[_nx, _nz];
+            var starts = new Stack<(int i, int j)>();
+            // What is connected to the edge is outside of the house, and the walls around it.
+            int number = 0;
+            Island(0, 0);
+            for (int i = 0; i < _nx && loops.Count < most; i++)
+                for (int j = 0; j < _nz && loops.Count < most; j++)
+                {
+                    if (part[i, j] != 0 || walks[_areas[i, j]]) continue;
+                    var (i0, i1, j0, j1) = Island(i, j);
+                    float size = MathF.Max(i1 - i0 + 1, j1 - j0 + 1) * Step - 2f * Radius;
+                    if (size < LeastLoop - 0.01f || i0 == 0 || j0 == 0 || i1 == _nx - 1 || j1 == _nz - 1) continue;
+                    int mine = number;
+                    loops.Add(new Loop(_x0 + (i0 + i1 + 1) * Step / 2f, _z0 + (j0 + j1 + 1) * Step / 2f, size, draw ? Outline((a, b) => a >= 0 && b >= 0 && a < _nx && b < _nz && part[a, b] == mine) : null));
+                }
+            return loops;
+
+            // Corners count too: nobody gets between two things that touch there. In whole rows, as above.
+            (int i0, int i1, int j0, int j1) Island(int i, int j)
+            {
+                var (i0, i1, j0, j1) = (i, i, j, j);
+                number++;
+                starts.Push((i, j));
+                while (starts.Count > 0)
+                {
+                    (i, j) = starts.Pop();
+                    if (part[i, j] != 0) continue;
+                    int from = j, to = j;
+                    while (from > 0 && part[i, from - 1] == 0 && !walks[_areas[i, from - 1]]) from--;
+                    while (to < _nz - 1 && part[i, to + 1] == 0 && !walks[_areas[i, to + 1]]) to++;
+                    for (int n = from; n <= to; n++) part[i, n] = number;
+                    (i0, i1, j0, j1) = (Math.Min(i0, i), Math.Max(i1, i), Math.Min(j0, from), Math.Max(j1, to));
+                    for (int side = i - 1; side <= i + 1; side += 2)
+                    {
+                        if (side < 0 || side >= _nx) continue;
+                        bool before = false;
+                        for (int n = Math.Max(0, from - 1); n <= Math.Min(_nz - 1, to + 1); n++)
+                        {
+                            bool now = part[side, n] == 0 && !walks[_areas[side, n]];
+                            if (now && !before) starts.Push((side, n));
+                            before = now;
+                        }
+                    }
+                }
+                return (i0, i1, j0, j1);
+            }
         }
 
         // ── To draw it ──────────────────────────────────────────────────────────
@@ -143,7 +240,9 @@ namespace MapMaker.Data
         }
 
         /// <summary>Around an area and around what stands in it, in as few straight lines as possible.</summary>
-        public List<(Vector2 from, Vector2 to)> Outline(bool reached)
+        public List<(Vector2 from, Vector2 to)> Outline(bool reached) => Outline((i, j) => Is(i, j, reached));
+
+        private List<(Vector2 from, Vector2 to)> Outline(Func<int, int, bool> inside)
         {
             var lines = new List<(Vector2, Vector2)>();
             var seen = new bool[_nx, _nz]; // the squares whose south side is in a line already
@@ -151,7 +250,7 @@ namespace MapMaker.Data
             for (int j = 0; j < _nz; j++)
                 for (int i = 0; i < _nx; i++)
                 {
-                    if (seen[i, j] || !Is(i, j, reached) || Is(i, j - 1, reached)) continue;
+                    if (seen[i, j] || !inside(i, j) || inside(i, j - 1)) continue;
                     // Along the edge with the area on the left, until it is back; every such way goes east somewhere.
                     corners.Clear();
                     int x = i, z = j, dx = 1, dz = 0;
@@ -168,7 +267,7 @@ namespace MapMaker.Data
                     Straighten(corners, lines);
 
                     // The square ahead, on the left (1) or on the right (-1).
-                    bool Side(int way) => Is(x + (dx - way * dz - 1) / 2, z + (dz + way * dx - 1) / 2, reached);
+                    bool Side(int way) => inside(x + (dx - way * dz - 1) / 2, z + (dz + way * dx - 1) / 2);
                 }
             return lines;
         }

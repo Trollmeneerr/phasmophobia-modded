@@ -48,6 +48,17 @@ PLACES = [
     ('hide-bins', 'Behind rubbish bins', 11, 'ROOM_Cafeteria Security/Blocked Zone.1', None, 270, '', ''),
     ('hide-barrels', 'Behind barrels', 5, 'Boiler Hiding Zone', None, 180, '', ''),
     ('hide-sleeping-bags', 'Behind rolled sleeping bags', 14, 'Yellow tent Sleeping bags Hiding area', None, 90, '', ''),
+    ('hide-tent-teal', 'Small tent, teal', 14, '_Small Tents/Small Tent With Door', (-4.54, 7.89), None, '', ''),
+    ('hide-tent-pink', 'Small tent, pink', 13, 'ROOM_CampsiteA/_Structure/Small Tent With Door', None, None, '', ''),
+    ('hide-tent-green', 'Small tent, green', 13, '_SmallTents/Small Tent With Door.3', None, None, '', ''),
+    ('hide-fallen-bookcases', 'Behind fallen bookcases', 8, 'HidingSpot Class31_2.3', None, 51, '', ''),
+    ('hide-bookcase', 'Behind a broken bookcase', 8, 'HidingSpot Class 15_1.4', None, 301, '', ''),
+    ('hide-display-cupboard', 'Behind a broken display cupboard', 10, 'ROOM_DiningRoom/Hiding Spot', None, 0, '', ''),
+    ('hide-closet-door', 'Behind a closet door and a plant', 12, '_Gameplay/Hiding Spot LivingRoom', None, 205, '', ''),
+    ('hide-coolers', 'Behind cooler boxes', 14, '_Gameplay/Cooler boxes hiding zone', None, 56, '', ''),
+    ('hide-stretcher', 'Behind a hospital stretcher', 5, 'Female Wing Hiding Zone 2', None, 270, '', ''),
+    ('hide-screen-blue', 'Behind a hospital screen, blue', 5, 'Operating Room Hiding Zone', None, 270, '', ''),
+    ('hide-rubbish-bags', 'Behind a trolley with rubbish bags', 5, 'Morgue Hiding Zone', None, 180, '', ''),
 ]
 
 

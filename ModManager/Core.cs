@@ -4,7 +4,7 @@ using HarmonyLib;
 using Il2Cpp;
 using MelonLoader;
 
-[assembly: MelonInfo(typeof(ModManager.Core), "Mod Manager", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(ModManager.Core), "Mod Manager", "2.1.3-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 
 namespace ModManager

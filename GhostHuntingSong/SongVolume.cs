@@ -13,11 +13,10 @@ namespace GhostHuntingSong
     public sealed class SongVolume
     {
         private const int Step = 10, Default = 100, Max = 400;
-        private const float RepeatDelay = 0.4f, RepeatInterval = 0.08f, LabelTime = 2f;
+        private const float RepeatDelay = 0.4f, RepeatInterval = 0.08f;
 
         private readonly MelonPreferences_Entry<int> _percent;
-        private float _nextRepeat, _labelUntil;
-        private string _label;
+        private float _nextRepeat;
         private bool _changed;
 
         /// <summary>1 is normal.</summary>
@@ -41,13 +40,6 @@ namespace GhostHuntingSong
         private string[] Options() => new[] { 0, 10, 25, 50, 75, 100, 125, 150, 200, 300, 400, _percent.Value }
             .Distinct().OrderBy(p => p).Select(p => p + "%").ToArray();
 
-        /// <summary>Shows a short message at the bottom of the screen.</summary>
-        public void Show(string text)
-        {
-            _label = text;
-            _labelUntil = Time.unscaledTime + LabelTime;
-        }
-
         public void Update()
         {
             int direction = Held("VolumeUp", Key.PageUp) - Held("VolumeDown", Key.PageDown);
@@ -56,7 +48,6 @@ namespace GhostHuntingSong
             {
                 _nextRepeat = Time.unscaledTime + (pressed ? RepeatDelay : RepeatInterval);
                 _percent.Value = Math.Clamp(_percent.Value + direction * Step, 0, Max);
-                Show($"Ghost song volume: {_percent.Value}%");
                 _changed = true;
             }
             else if (_changed && direction == 0)
@@ -64,12 +55,6 @@ namespace GhostHuntingSong
                 _changed = false;
                 MelonPreferences.Save();
             }
-        }
-
-        public void Draw()
-        {
-            if (_label == null || Time.unscaledTime > _labelUntil) return;
-            ThemedMessage.Draw(_label, 210f, 460f);
         }
 
         private static int Held(string action, Key key)

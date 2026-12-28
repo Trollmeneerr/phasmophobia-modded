@@ -55,6 +55,8 @@ namespace MapMaker.Data
             item.Y = asset.Stands == Stands.Ceiling ? Layout.Height - high : asset.Stands == Stands.Wall ? middle - high / 2f : rests ? Placing.RestHeight(others, item) : item.Y;
             item.Y = Math.Clamp(item.Y, 0f, MathF.Max(0f, Layout.Height - high));
 
+            Handling.Clean(item);
+
             // As much higher or lower as its top is; then down on what is there.
             float grown = top > 0f ? asset.Top * item.Size / top : 1f;
             int gone = 0;

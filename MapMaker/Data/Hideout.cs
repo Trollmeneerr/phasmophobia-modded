@@ -135,7 +135,7 @@ namespace MapMaker.Data
         /// <summary>Something can be seen of it when the game blocks it.</summary>
         public static bool CanBlock(MapData map, ItemData box) => map.Items.Exists(o => o.Hide == box.Id && (o.Only != HideState.Always || Turns(o)));
 
-        /// <summary>Nothing is put in it when it is blocked, so an invisible wall has to keep players out, as in front of the game's own locked wardrobes.</summary>
+        /// <summary>Nothing is put in it when it is blocked, so an invisible wall has to keep players out, as in front of the game's own locked wardrobes. Ask it of the map itself, not after <see cref="Spread"/>.</summary>
         public static bool NeedsWall(MapData map, ItemData box) => !map.Items.Exists(o => o.Hide == box.Id && o.Only == HideState.Blocked);
 
         // ── Turning when it is blocked ──────────────────────────────────────────

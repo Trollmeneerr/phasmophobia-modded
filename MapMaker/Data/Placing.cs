@@ -26,25 +26,29 @@ namespace MapMaker.Data
         public (float deep, float wide) Of((float width, float depth) footprint) => AlongZ ? footprint : (footprint.depth, footprint.width);
     }
 
-    /// <summary>A line on the floor that shows why something jumps to a place.</summary>
-    public readonly record struct Guide(float X0, float Z0, float X1, float Z1);
+    /// <summary>A line that shows why something jumps to a place, on the floor or higher.</summary>
+    public readonly record struct Guide(float X0, float Z0, float X1, float Z1, float Y = 0f);
 
     /// <summary>Where somebody wants to have an item: a place, and the wall or the shelf that was pointed at, if any. High: how high they pointed; it doesn't go on something above that.</summary>
-    public readonly record struct Aim(float X, float Z, WallSide? Wall = null, int On = 0, int Shelf = -1, float? High = null);
+    public readonly record struct Aim(float X, float Z, WallSide? Wall = null, int On = 0, int Shelf = -1, float? High = null, WallPart Opening = null);
 
-    public enum HoldKind { None, Wall, Shelf, Table }
+    public enum HoldKind { None, Wall, Shelf, Table, Opening }
 
-    /// <summary>What an item keeps to: a wall (Id is the room), a thing it stands on, or the table it is turned to.</summary>
+    /// <summary>What an item keeps to: a wall (Id is the room), a thing it stands on, the table it is turned to, or the window or passage it is in.</summary>
     public readonly record struct Hold(HoldKind Kind, int Id = 0, int Side = 0, bool Outside = false)
     {
-        public Hold(WallSide wall) : this(HoldKind.Wall, wall.Room.Id, wall.Side, wall.Outside) { }
+        public Hold(WallSide wall) : this(HoldKind.Wall, wall.Room?.Id ?? 0, wall.Side, wall.Outside) { }
     }
 
     /// <summary>How an item hangs on the mouse. Its angle is what the wall or furniture gives (Basis) and what the player adds (Turn).</summary>
     public sealed class Hanging
     {
         public Hold At;
+        /// <summary>What it is at in this moment; none while it's free in the room. It lets go of that a bit further away than where it was caught, so that it doesn't flicker between two places.</summary>
+        public Hold Now;
         public float Basis, Turn;
+        /// <summary>How much higher it's held than where it rests.</summary>
+        public float Lift;
         public readonly List<Guide> Guides = new();
     }
 
@@ -59,6 +63,8 @@ namespace MapMaker.Data
         public const float Gap = 0.01f;
         /// <summary>From how far edges jump to each other, and furniture to a wall.</summary>
         public const float Click = 0.12f, WallReach = 0.3f;
+        /// <summary>This much further away it lets go again of a wall or table, and of a shelf.</summary>
+        private const float Longer = 0.1f, ShelfLonger = 0.05f;
         /// <summary>Things may be this deep in each other: sizes in the game aren't exact either.</summary>
         public const float Tolerance = 0.02f;
         /// <summary>Rugs and mats: everything can stand on them.</summary>
@@ -153,8 +159,18 @@ namespace MapMaker.Data
             return levels;
         }
 
+        /// <summary>Quickly, as this is asked of all things in the house for every step of the mouse: it can't be under the item.</summary>
+        private static bool IsFar(ItemData on, Asset asset, ItemData item)
+        {
+            if (on.Box != null || asset.Group == Catalog.OutsideGroup || Stairs.Is(asset.Id)) return false;
+            float reach = (asset.Width + asset.Depth) / 2f * on.Size + 0.2f;
+            return MathF.Abs(on.X - item.X) > reach || MathF.Abs(on.Z - item.Z) > reach;
+        }
+
         /// <summary>What is under an item: the shelf that was pointed at when it fits there, otherwise the highest one below its middle; or the floor.</summary>
-        public static (ItemData on, int shelf, float y) Under(IReadOnlyList<ItemData> others, ItemData item, in Aim aim = default)
+        /// <param name="byHand">Also on what isn't known as a shelf: <see cref="Asset.Tops"/>.</param>
+        /// <param name="keeps">What it stands on now: it stays on that until it's a bit past the edge.</param>
+        public static (ItemData on, int shelf, float y) Under(IReadOnlyList<ItemData> others, ItemData item, in Aim aim = default, bool byHand = false, int keeps = 0)
         {
             Asset asset = Catalog.Get(item.Asset);
             (ItemData on, int shelf, float y) best = (null, -1, 0f);
@@ -162,13 +178,15 @@ namespace MapMaker.Data
             float high = asset.Height * item.Size;
             foreach (ItemData o in others)
             {
-                if (o.Id == item.Id || o.Floor != item.Floor || Catalog.Get(o.Asset) is not { Table: true } under || !Layout.Covers(o, item.X, item.Z, 0.15f)) continue;
-                for (int n = 0; n < under.Shelves.Length; n++)
+                if (o.Id == item.Id || o.Floor != item.Floor || Catalog.Get(o.Asset) is not { } under || IsFar(o, under, item) || !Layout.Covers(o, item.X, item.Z, 0.15f)) continue;
+                Shelf[] shelves = byHand ? under.Tops : under.Shelves;
+                bool kept = keeps != 0 && o.Id == keeps;
+                for (int n = 0; n < shelves.Length; n++)
                 {
-                    Shelf s = under.Shelves[n];
+                    Shelf s = shelves[n];
                     float y = o.Y + s.Y * o.Size;
                     bool pointed = o.Id == aim.On && n == aim.Shelf;
-                    if (!pointed && (y <= best.y || y > (aim.High ?? 99f) + 0.05f) || !Over(o, s, item.X, item.Z, pointed ? 0.15f : 0f) || !MayStand(asset, item, o, s)) continue;
+                    if (!pointed && (y <= best.y || !kept && y > (aim.High ?? 99f) + 0.05f) || !Over(o, s, item.X, item.Z, pointed ? 0.15f : kept ? ShelfLonger : 0f) || !MayStand(asset, item, o, s)) continue;
                     if (Room(o, under, s, item.X, item.Z) < high - Tolerance) continue;
                     if (pointed) return (o, n, y);
                     best = (o, n, y);
@@ -198,36 +216,36 @@ namespace MapMaker.Data
             Aim? best = null;
             foreach (ItemData o in others)
             {
-                if (o.Id == item.Id || o.Floor != item.Floor || Catalog.Get(o.Asset) is not { Table: true } on || IsFlat(o)) continue;
+                if (o.Id == item.Id || o.Floor != item.Floor || Catalog.Get(o.Asset) is not { } on || on.Tops is not { Length: > 0 } shelves || IsFlat(o)) continue;
                 var (w, h, d) = Layout.SizeOf(o);
                 if (!Through(o, new Vector3(w, h, d), from, way, out float near, out float past) || near >= far) continue;
-                bool Fits(int n, Vector3 at) => Over(o, on.Shelves[n], at.X, at.Z, 0f) && MayStand(asset, item, o, on.Shelves[n]) && Room(o, on, on.Shelves[n], at.X, at.Z) >= high - Tolerance;
+                bool Fits(int n, Vector3 at) => Over(o, shelves[n], at.X, at.Z, 0f) && MayStand(asset, item, o, shelves[n]) && Room(o, on, shelves[n], at.X, at.Z) >= high - Tolerance;
                 Aim? found = null;
                 float away = far;
-                for (int n = 0; n < on.Shelves.Length && way.Y < -0.001f; n++)
+                for (int n = 0; n < shelves.Length && way.Y < -0.001f; n++)
                 {
-                    float t = (o.Y + on.Shelves[n].Y * o.Size - from.Y) / way.Y;
+                    float t = (o.Y + shelves[n].Y * o.Size - from.Y) / way.Y;
                     if (t <= 0f || t >= away) continue;
                     Vector3 at = from + way * t;
-                    if (Over(o, on.Shelves[n], at.X, at.Z, 0f)) (away, found) = (t, Fits(n, at) ? new Aim(at.X, at.Z, null, o.Id, n) : null);
+                    if (Over(o, shelves[n], at.X, at.Z, 0f)) (away, found) = (t, Fits(n, at) ? new Aim(at.X, at.Z, null, o.Id, n) : null);
                 }
                 if (found == null && away < far)
                 {
                     // Too low for it: another board of the same thing, rather than a place far behind it.
                     Vector3 at = from + way * away;
                     int other = -1;
-                    for (int n = 0; n < on.Shelves.Length; n++) if (Fits(n, at) && (other < 0 || on.Shelves[n].Y > on.Shelves[other].Y)) other = n;
+                    for (int n = 0; n < shelves.Length; n++) if (Fits(n, at) && (other < 0 || shelves[n].Y > shelves[other].Y)) other = n;
                     if (other >= 0) found = new Aim(at.X, at.Z, null, o.Id, other);
                 }
                 if (found == null && away == far && way.Y < -0.001f)
                 {
                     // The rim of a top, or the hole of a basin: what is drawn there is wider than the shelf that is known.
                     float off = 0.15f;
-                    for (int n = 0; n < on.Shelves.Length; n++)
+                    for (int n = 0; n < shelves.Length; n++)
                     {
-                        float t = (o.Y + on.Shelves[n].Y * o.Size - from.Y) / way.Y;
+                        float t = (o.Y + shelves[n].Y * o.Size - from.Y) / way.Y;
                         Vector3 at = from + way * t;
-                        Shelf s = on.Shelves[n];
+                        Shelf s = shelves[n];
                         if (t <= 0f || t >= far || s.Y < on.Top - Shelf.Level || !Layout.Covers(o, at.X, at.Z) || !Over(o, s, at.X, at.Z, off) || !MayStand(asset, item, o, s)) continue;
                         var (r, f) = Layout.Own(o, at.X, at.Z);
                         float by = MathF.Max(MathF.Max(s.X0 * o.Size - r, r - s.X1 * o.Size), MathF.Max(s.Z0 * o.Size - f, f - s.Z1 * o.Size));
@@ -240,8 +258,8 @@ namespace MapMaker.Data
                     // Between two boards: the one below the place where the line ends in it.
                     Vector3 middle = from + way * ((near + past) / 2f), end = from + way * past;
                     int below = -1;
-                    for (int n = 0; n < on.Shelves.Length; n++)
-                        if (o.Y + on.Shelves[n].Y * o.Size <= MathF.Max(end.Y, middle.Y) + 0.02f && Fits(n, middle) && (below < 0 || on.Shelves[n].Y > on.Shelves[below].Y)) below = n;
+                    for (int n = 0; n < shelves.Length; n++)
+                        if (o.Y + shelves[n].Y * o.Size <= MathF.Max(end.Y, middle.Y) + 0.02f && Fits(n, middle) && (below < 0 || shelves[n].Y > shelves[below].Y)) below = n;
                     if (below >= 0) (away, found) = (near, new Aim(middle.X, middle.Z, null, o.Id, below));
                 }
                 if (away < far) (far, best) = (away, found);
@@ -263,14 +281,14 @@ namespace MapMaker.Data
             if (small == null || now is { } n && (n.On == small.Id || (n.X - from.X) * way.X + (n.Z - from.Z) * way.Z < far * (way.X * way.X + way.Z * way.Z))) return null;
             foreach (ItemData o in others)
             {
-                if (o.Id == small.Id || Catalog.Get(o.Asset) is not { Table: true } on || !StandsOn(small, o)) continue;
+                if (o.Id == small.Id || Catalog.Get(o.Asset) is not { } on || on.Tops is not { Length: > 0 } shelves || !StandsOn(small, o)) continue;
                 if (now is { } to && to.On == o.Id) return null;
-                for (int s = 0; s < on.Shelves.Length; s++)
-                    if (MathF.Abs(o.Y + on.Shelves[s].Y * o.Size - small.Y) < 0.03f && Over(o, on.Shelves[s], small.X, small.Z, 0.05f) && Room(o, on, on.Shelves[s], small.X, small.Z) >= asset.Height * item.Size - Tolerance)
+                for (int s = 0; s < shelves.Length; s++)
+                    if (MathF.Abs(o.Y + shelves[s].Y * o.Size - small.Y) < 0.03f && Over(o, shelves[s], small.X, small.Z, 0.05f) && Room(o, on, shelves[s], small.X, small.Z) >= asset.Height * item.Size - Tolerance)
                     {
                         // Where the line comes to the small thing, so that it follows the mouse; not past the edge of the shelf.
                         Vector3 at = from + way * far;
-                        return Over(o, on.Shelves[s], at.X, at.Z, 0.1f) ? new Aim(at.X, at.Z, null, o.Id, s) : new Aim(small.X, small.Z, null, o.Id, s);
+                        return Over(o, shelves[s], at.X, at.Z, 0.1f) ? new Aim(at.X, at.Z, null, o.Id, s) : new Aim(small.X, small.Z, null, o.Id, s);
                     }
             }
             return null;
@@ -296,12 +314,13 @@ namespace MapMaker.Data
         }
 
         /// <summary>Not over the edge: all of it on the shelf, or in the middle when it's bigger than that.</summary>
-        public static void KeepOn(ItemData item, ItemData on, int shelf)
+        /// <param name="byHand">What is bigger follows the mouse too, as long as it covers the shelf and its middle is on it.</param>
+        public static void KeepOn(ItemData item, ItemData on, int shelf, bool byHand = false)
         {
-            Shelf s = Catalog.Get(on.Asset).Shelves[shelf];
+            Shelf s = Catalog.Get(on.Asset).Tops[shelf];
             var (r, f) = Layout.Own(on, item.X, item.Z);
             var (hr, hf) = HalfIn(on, item);
-            float Keep(float at, float from, float to, float half) => to - from > half * 2f ? Math.Clamp(at, from + half, to - half) : (from + to) / 2f;
+            float Keep(float at, float from, float to, float half) => to - from > half * 2f ? Math.Clamp(at, from + half, to - half) : byHand ? Math.Clamp(at, MathF.Max(from, to - half), MathF.Min(to, from + half)) : (from + to) / 2f;
             (item.X, item.Z) = InWorld(on, Keep(r, s.X0 * on.Size, s.X1 * on.Size, hr), Keep(f, s.Z0 * on.Size, s.Z1 * on.Size, hf));
         }
 
@@ -310,7 +329,7 @@ namespace MapMaker.Data
         {
             if (Barrier.IsBox(on) || Hideout.Is(item) || Hideout.NeverTogether(item, on) || item.Id == on.Id || item.Floor != on.Floor || item.Y < 0.005f || Catalog.Get(item.Asset) is { Stands: Stands.Wall or Stands.Ceiling } || !Layout.Covers(on, item.X, item.Z, 0.05f)) return false;
             if (Catalog.Get(on.Asset) is { } asset)
-                foreach (Shelf s in asset.Shelves) if (MathF.Abs(on.Y + s.Y * on.Size - item.Y) < 0.03f && Over(on, s, item.X, item.Z, 0.05f)) return true;
+                foreach (Shelf s in asset.Tops) if (MathF.Abs(on.Y + s.Y * on.Size - item.Y) < 0.03f && Over(on, s, item.X, item.Z, 0.05f)) return true;
             return MathF.Abs(on.Y + Layout.SizeOf(on).height - item.Y) < 0.03f;
         }
 
@@ -354,7 +373,7 @@ namespace MapMaker.Data
         // ── Heights ─────────────────────────────────────────────────────────────
 
         /// <summary>The height an item has by itself: hanging, against the ceiling, on the furniture under it or on the floor.</summary>
-        public static float RestHeight(IReadOnlyList<ItemData> others, ItemData item, in Aim aim = default)
+        public static float RestHeight(IReadOnlyList<ItemData> others, ItemData item, in Aim aim = default, bool byHand = false)
         {
             if (Catalog.Get(item.Asset) is not { } asset || Hideout.Is(item)) return 0f; // players hide on the floor
             float high = asset.Height * item.Size, most = MathF.Max(0f, Layout.Height - high);
@@ -363,7 +382,7 @@ namespace MapMaker.Data
                 // Without a known height its middle is where people look.
                 Stands.Wall => Math.Clamp(asset.Hangs > 0f ? asset.Hangs + (asset.Height - high) / 2f : 1.5f - high / 2f, 0f, most),
                 Stands.Ceiling => most,
-                _ => Under(others, item, aim).y
+                _ => Under(others, item, aim, byHand).y
             };
         }
 
@@ -502,7 +521,7 @@ namespace MapMaker.Data
         // ── Tables and chairs ───────────────────────────────────────────────────
 
         /// <summary>The side of a table a place is at: the way out of the table there (its own right or forward), and how far from the edge.</summary>
-        private static (float right, float forward, float away) SideOf(ItemData table, float x, float z)
+        internal static (float right, float forward, float away) SideOf(ItemData table, float x, float z)
         {
             var (w, _, d) = Layout.SizeOf(table);
             var (r, f) = Layout.Own(table, x, z);
@@ -510,14 +529,17 @@ namespace MapMaker.Data
             return outR > outF ? (r < 0f ? -1f : 1f, 0f, outR) : (0f, f < 0f ? -1f : 1f, outF);
         }
 
-        private static ItemData TableAt(IReadOnlyList<ItemData> others, ItemData chair, Asset asset, float x, float z)
+        private static ItemData TableAt(IReadOnlyList<ItemData> others, ItemData chair, Asset asset, float x, float z, int keeps = 0)
         {
             ItemData best = null;
             float near = MathF.Max(asset.Width, asset.Depth) * chair.Size / 2f + 0.35f;
             foreach (ItemData o in others)
-                if (o.Id != chair.Id && o.Floor == chair.Floor && IsTable(Catalog.Get(o.Asset)) && Layout.Away(o, x, z) is var away && away < near) (best, near) = (o, away);
+                if (o.Id != chair.Id && o.Floor == chair.Floor && IsTable(Catalog.Get(o.Asset)) && Layout.Away(o, x, z) - (keeps != 0 && o.Id == keeps ? Longer : 0f) is var away && away < near) (best, near) = (o, away);
             return best;
         }
+
+        /// <summary>The table that a chair is at, or null.</summary>
+        public static ItemData TableOf(IReadOnlyList<ItemData> others, ItemData chair) => Catalog.Get(chair.Asset) is { } asset && IsChair(asset) ? TableAt(others, chair, asset, chair.X, chair.Z) : null;
 
         /// <summary>How far the middle of a chair is from the edge of a table when somebody can sit: a bit under it, as far as its back allows.</summary>
         private static float SitAway(ItemData chair, ItemData table)
@@ -551,6 +573,12 @@ namespace MapMaker.Data
         {
             Asset asset = Catalog.Get(item.Asset);
             var hanging = new Hanging { Basis = item.Angle };
+            if (InOpening.HoldOf(map, item) is { } opening)
+            {
+                (hanging.At, hanging.Basis) = (opening, InOpening.Across(map.WallParts.Find(p => p.Id == opening.Id), item));
+                hanging.Turn = Layout.Degrees(item.Angle - hanging.Basis);
+                return hanging;
+            }
             if (asset == null || asset.Stands == Stands.Ceiling || IsFlat(item)) return hanging;
             if (others.FirstOrDefault(o => StandsOn(item, o)) is { } on) Take(new Hold(HoldKind.Shelf, on.Id), LooksTo(on));
             else if (IsChair(asset) && TableAt(others, item, asset, item.X, item.Z) is { } table) Take(new Hold(HoldKind.Table, table.Id), ToTable(table, item.X, item.Z));
@@ -589,41 +617,57 @@ namespace MapMaker.Data
         {
             Asset asset = Catalog.Get(item.Asset);
             hanging.Guides.Clear();
+            Hold was = hanging.Now;
+            hanging.Now = default;
             (item.X, item.Z) = (aim.X, aim.Z);
             void Turn() => item.Angle = Layout.Degrees(hanging.Basis + hanging.Turn);
             void Keep(Hold hold, float looks)
             {
                 if (hanging.At.Kind != HoldKind.None && hanging.At != hold) hanging.Turn = 0f;
-                (hanging.At, hanging.Basis) = (hold, Facing(item, looks));
+                (hanging.At, hanging.Now, hanging.Basis) = (hold, hold, Facing(item, looks));
                 Turn();
             }
             Turn();
             if (asset == null) return;
             if (Stairs.Is(item)) { StairsTo(map, item, aim); return; }
+            if (aim.Opening is { } hole) { InOpening.Into(map, item, hole, aim.X, aim.Z, hanging, true); return; }
             RoomData room = aim.Wall is { } to ? to.Outside ? null : to.Room : Layout.RoomAt(map, aim.X, aim.Z, item.Floor);
 
             // Pointing at the wall above a counter means the counter.
             if (asset.Stands == Stands.Top && aim.Wall is { } behind) (item.X, item.Z) = behind.At(behind.Along(aim.X, aim.Z), behind.Of(Layout.Footprint(item)).deep / 2f + Gap);
-            if (asset.Stands is Stands.Top or Stands.Floor && !IsFlat(item) && Under(others, item, aim) is { on: { } on } under && !IsFlat(on))
+            if (asset.Stands is Stands.Top or Stands.Floor && !IsFlat(item) && Under(others, item, aim, true, was.Kind == HoldKind.Shelf ? was.Id : 0) is { on: { } on } under && !IsFlat(on))
             {
                 Keep(new Hold(HoldKind.Shelf, on.Id), LooksTo(on));
                 (item.X, item.Z) = (Steps(item.X, 0.01f), Steps(item.Z, 0.01f));
-                KeepOn(item, on, under.shelf);
+                KeepOn(item, on, under.shelf, true);
                 item.Y = under.y;
+                OnBoard(others, item, on, under.shelf, hanging.Guides);
                 return;
             }
-            if (IsChair(asset) && TableAt(others, item, asset, aim.X, aim.Z) is { } table)
+            bool unit = Kitchen.IsUnit(item);
+            float? high = null;
+            if (unit && room != null && InCorner(map, room, item, aim, out Hold corner, out float angle))
+            {
+                if (hanging.At != corner) hanging.Turn = 0f;
+                (hanging.At, hanging.Now, hanging.Basis) = (corner, corner, angle);
+                item.Y = RestHeight(others, item, new Aim(0f, 0f, High: aim.High));
+                return;
+            }
+            if (IsChair(asset) && TableAt(others, item, asset, aim.X, aim.Z, was.Kind == HoldKind.Table ? was.Id : 0) is { } table)
             {
                 Keep(new Hold(HoldKind.Table, table.Id), ToTable(table, aim.X, aim.Z));
                 ToSeat(item, table, hanging.Guides);
                 if (room != null) KeepIn(map, item, room);
             }
-            else if (asset.Stands != Stands.Ceiling && !IsFlat(item) && WallFor(map, room, item, asset, aim, hanging.At) is { } wall)
+            else if (asset.Stands != Stands.Ceiling && !IsFlat(item) && WallFor(map, room, item, asset, aim, hanging.At, was) is { } wall)
             {
                 Keep(new Hold(wall), wall.Faces);
-                item.Y = RestHeight(others, item, new Aim(0f, 0f, High: aim.High));
-                Flush(item, wall, AlongWall(others, item, wall, wall.Along(aim.X, aim.Z), hanging.Guides));
+                if (asset.Stands == Stands.Wall) high = HeightOf(others, item, wall, wall.Along(aim.X, aim.Z), hanging);
+                item.Y = high ?? RestHeight(others, item, new Aim(0f, 0f, High: aim.High), true);
+                Flush(item, wall, wall.Along(aim.X, aim.Z));
+                if (!unit || !Kitchen.Join(map, room, others, item, wall, Kitchen.Far, true, hanging.Guides)) Flush(item, wall, AlongWall(others, item, wall, wall.Along(aim.X, aim.Z), hanging.Guides));
             }
+            else if (unit && Kitchen.Join(map, room, others, item, null, Kitchen.Far, true, hanging.Guides)) { }
             else
             {
                 (item.X, item.Z) = (Steps(item.X, 0.05f), Steps(item.Z, 0.05f));
@@ -631,7 +675,7 @@ namespace MapMaker.Data
                 if (asset.Stands == Stands.Floor && !IsFlat(item)) Beside(others, item, hanging.Guides);
                 if (room != null) KeepIn(map, item, room);
             }
-            item.Y = RestHeight(others, item, new Aim(0f, 0f, High: aim.High));
+            item.Y = high ?? RestHeight(others, item, new Aim(0f, 0f, High: aim.High), true);
         }
 
         /// <summary>
@@ -643,6 +687,8 @@ namespace MapMaker.Data
         {
             Asset asset = Catalog.Get(item.Asset);
             hanging.Guides.Clear();
+            Hold was = hanging.Now;
+            hanging.Now = default;
             (item.X, item.Z, item.Angle) = (aim.X, aim.Z, Layout.Degrees(hanging.Basis + hanging.Turn));
             if (asset == null) return;
             if (Stairs.Is(item))
@@ -650,6 +696,7 @@ namespace MapMaker.Data
                 if (exactly) Stairs.Straighten(item); else StairsTo(map, item, aim);
                 return;
             }
+            if (aim.Opening is { } hole) { InOpening.Into(map, item, hole, aim.X, aim.Z, hanging, false); return; }
             RoomData room = aim.Wall is { } to ? to.Outside ? null : to.Room : Layout.RoomAt(map, aim.X, aim.Z, item.Floor);
             if (asset.Stands == Stands.Wall && aim.Wall is { } wall)
             {
@@ -659,21 +706,52 @@ namespace MapMaker.Data
                 item.Angle = Layout.Degrees(hanging.Basis + hanging.Turn);
                 Flush(item, wall, wall.Along(aim.X, aim.Z));
                 item.Y = RestHeight(others, item);
+                if (!exactly && Kitchen.IsUnit(item)) Kitchen.Join(map, room, others, item, wall, Kitchen.Near, false, hanging.Guides);
                 return;
             }
             hanging.At = default;
             // Pointing at the wall above a counter means the counter.
             if (asset.Stands == Stands.Top && aim.Wall is { } behind) (item.X, item.Z) = behind.At(behind.Along(aim.X, aim.Z), behind.Of(Layout.Footprint(item)).deep / 2f + Gap);
-            if (asset.Stands is Stands.Top or Stands.Floor && !IsFlat(item) && Under(others, item, aim) is { on: { } on } under && !IsFlat(on))
+            if (asset.Stands is Stands.Top or Stands.Floor && !IsFlat(item) && Under(others, item, aim, true, !exactly && was.Kind == HoldKind.Shelf ? was.Id : 0) is { on: { } on } under && !IsFlat(on))
             {
-                if (!exactly) KeepOn(item, on, under.shelf);
+                if (!exactly) KeepOn(item, on, under.shelf, true);
+                hanging.Now = new Hold(HoldKind.Shelf, on.Id);
                 item.Y = under.y;
                 return;
             }
             if (exactly) { }
             else if (room != null) KeepIn(map, item, room);
             else if (!IsFlat(item)) KeepOut(map, item);
-            item.Y = RestHeight(others, item, new Aim(0f, 0f, High: aim.High));
+            item.Y = RestHeight(others, item, new Aim(0f, 0f, High: aim.High), true);
+            // Kitchen units click together by themselves; everything else only with Shift.
+            if (!exactly && Kitchen.IsUnit(item)) Kitchen.Join(map, room, others, item, null, Kitchen.Near, false, hanging.Guides);
+        }
+
+        /// <summary>Puts a corner unit in a corner of the room that is near, with its open side to the room.</summary>
+        private static bool InCorner(MapData map, RoomData room, ItemData item, in Aim aim, out Hold hold, out float angle)
+        {
+            const float reach = 0.35f, ends = 0.25f;
+            (hold, angle) = (default, 0f);
+            if (!Kitchen.IsCorner(item)) return false;
+            float was = item.Angle, gap = Catalog.Get(item.Asset).Stands == Stands.Wall ? 0f : Gap;
+            List<WallSide> walls = WallsOf(map, room).ToList();
+            foreach (WallSide across in walls)
+                foreach (WallSide up in walls)
+                {
+                    // The two walls have to meet: a room of more rectangles has more corners than four.
+                    if (across.AlongZ || !up.AlongZ) continue;
+                    if (MathF.Abs((up.Side == 1 ? across.To : across.From) - up.Line) > ends || MathF.Abs((across.Side == 0 ? up.To : up.From) - across.Line) > ends) continue;
+                    item.Angle = Kitchen.AngleIn(item, across.Side, up.Side);
+                    var (w, d) = Layout.Footprint(item);
+                    float x = up.Line + up.Inward * (w / 2f + gap), z = across.Line + across.Inward * (d / 2f + gap);
+                    // On the wall itself only the way along it counts.
+                    bool near = (aim.Wall is { AlongZ: true } || MathF.Abs(aim.X - x) < reach) && (aim.Wall is { AlongZ: false } || MathF.Abs(aim.Z - z) < reach) && (aim.Wall is not { } at || at.Side == across.Side || at.Side == up.Side);
+                    if (!near) continue;
+                    (item.X, item.Z, hold, angle) = (x, z, new Hold(across), item.Angle);
+                    return true;
+                }
+            item.Angle = was;
+            return false;
         }
 
         /// <summary>What stands outside goes to the nearest place where it isn't in the walls of a room.</summary>
@@ -709,7 +787,7 @@ namespace MapMaker.Data
 
         private static float Steps(float value, float step) => MathF.Round(value / step) * step;
 
-        private static WallSide? WallFor(MapData map, RoomData room, ItemData item, Asset asset, in Aim aim, Hold held)
+        private static WallSide? WallFor(MapData map, RoomData room, ItemData item, Asset asset, in Aim aim, Hold held, Hold now)
         {
             if (aim.Wall != null) return aim.Wall;
             if (room == null)
@@ -717,10 +795,10 @@ namespace MapMaker.Data
                 // In the garden, beside the house. Trees and hedges stand where they are put.
                 if (asset.Group == Catalog.OutsideGroup || Catalog.IsBackground(asset)) return null;
                 var (outer, by) = NearestOutside(map, item);
-                return by < (asset.Stands == Stands.Wall ? 0.6f : WallReach + outer.Foot) ? outer : null;
+                return by < (asset.Stands == Stands.Wall ? 0.6f : WallReach + outer.Foot) + (now == new Hold(outer) ? Longer : 0f) ? outer : null;
             }
             var (wall, away) = NearestWall(map, room, item);
-            if (away >= (asset.Stands == Stands.Wall ? 0.6f : WallReach)) return null;
+            if (away >= (asset.Stands == Stands.Wall ? 0.6f : WallReach) + (now == new Hold(wall) ? Longer : 0f)) return null;
             if (held.Kind != HoldKind.Wall || held.Id != room.Id || held.Side == wall.Side) return wall;
             // In a corner it keeps its wall until the other one is clearly nearer: the side of a bed is nearer to its middle than its head.
             var (w, _, d) = Layout.SizeOf(item);
@@ -768,34 +846,155 @@ namespace MapMaker.Data
             return best;
         }
 
-        /// <summary>Free in the room: against a parallel neighbour, with the fronts, backs or middles in line.</summary>
+        /// <summary>
+        /// Free in the room: against a parallel neighbour with the fronts, backs or middles in line, and against another one on the
+        /// other axis, so that it fits in the corner between two. With none beside it, in line with the same things a bit further away.
+        /// </summary>
         private static void Beside(IReadOnlyList<ItemData> others, ItemData item, List<Guide> guides)
         {
-            float high = Layout.SizeOf(item).height, shift = Click;
-            bool table = IsTable(Catalog.Get(item.Asset));
-            ItemData by = null;
-            (float r, float f) to = default;
+            float high = Layout.SizeOf(item).height;
+            Asset own = Catalog.Get(item.Asset);
+            bool table = IsTable(own);
+            var (w, _, d) = Layout.SizeOf(item);
+            float hr = w / 2f, hf = d / 2f;
+            // Along its own right and forward: how far it moves for the best of each, and for whom.
+            ItemData byR = null, byF = null, lineR = null, lineF = null;
+            float moveR = 0f, moveF = 0f, nearR = Click, nearF = Click, alignR = 0f, alignF = 0f, farR = Far * Far, farF = Far * Far;
             foreach (ItemData o in others)
             {
-                if (o.Id == item.Id || !Close(item, o, 0.2f) || IsFlat(o) || !Square(o.Angle, item.Angle) || o.Y >= item.Y + high || Catalog.Get(o.Asset) is not { Stands: Stands.Floor } asset || table && IsChair(asset)) continue; // chairs may be under it
-                var (w, _, d) = Layout.SizeOf(o);
-                var (r, f) = Layout.Own(o, item.X, item.Z);
-                var (hr, hf) = HalfIn(o, item);
-                float besideR = MathF.CopySign(w / 2f + hr, r), besideF = MathF.CopySign(d / 2f + hf, f);
-                if (MathF.Abs(r - besideR) < shift && MathF.Abs(f) < d / 2f + hf) (by, to, shift) = (o, (besideR, Line(f, d / 2f, hf)), MathF.Abs(r - besideR));
-                if (MathF.Abs(f - besideF) < shift && MathF.Abs(r) < w / 2f + hr) (by, to, shift) = (o, (Line(r, w / 2f, hr), besideF), MathF.Abs(f - besideF));
+                bool same = o.Asset == item.Asset;
+                if (o.Id == item.Id || !Close(item, o, same ? Far : 0.2f) || IsFlat(o) || !Square(o.Angle, item.Angle) || o.Y >= item.Y + high || Catalog.Get(o.Asset) is not { Stands: Stands.Floor } asset || table && IsChair(asset)) continue; // chairs may be under it
+                var (r, f) = Layout.Along(item, o.X, o.Z);
+                var (or, of) = HalfIn(item, o);
+                float toR = r - MathF.CopySign(hr + or, r), toF = f - MathF.CopySign(hf + of, f);
+                bool beside = MathF.Abs(f) < hf + of, before = MathF.Abs(r) < hr + or;
+                if (beside && MathF.Abs(toR) < nearR) (byR, moveR, nearR) = (o, toR, MathF.Abs(toR));
+                if (before && MathF.Abs(toF) < nearF) (byF, moveF, nearF) = (o, toF, MathF.Abs(toF));
+                if (!same || r * r + f * f is var away && away >= Far * Far) continue;
+                if (away < farR && MathF.Abs(r) < InLine) (lineR, alignR, farR) = (o, r, away);
+                if (away < farF && MathF.Abs(f) < InLine) (lineF, alignF, farF) = (o, f, away);
             }
-            if (by == null) return;
-            var (x0, z0) = (by.X, by.Z);
-            (item.X, item.Z) = InWorld(by, to.r, to.f);
-            guides.Add(new Guide(x0, z0, item.X, item.Z));
-
-            static float Line(float at, float half, float own)
+            // At the corner of one neighbour it goes along the nearest side only.
+            if (byR != null && byR == byF) { if (nearR <= nearF) byF = null; else byR = null; }
+            if (byR == null && byF == null)
             {
-                float best = at, near = Click;
-                foreach (float t in new[] { half - own, own - half, 0f }) if (MathF.Abs(t - at) < near) (best, near) = (t, MathF.Abs(t - at));
+                if (lineR == null && lineF == null) return;
+                Go(lineR != null ? alignR : 0f, lineF != null ? alignF : 0f);
+                foreach (ItemData o in new[] { lineR, lineF }) if (o != null) guides.Add(new Guide(o.X, o.Z, item.X, item.Z));
+                return;
+            }
+            if (byF == null) moveF = Line(byR, false); else if (byR == null) moveR = Line(byF, true);
+            Go(moveR, moveF);
+            if (byR != null) guides.Add(new Guide(byR.X, byR.Z, item.X, item.Z));
+            if (byF != null) guides.Add(new Guide(byF.X, byF.Z, item.X, item.Z));
+
+            void Go(float right, float forward)
+            {
+                var (sin, cos) = MathF.SinCos(item.Angle * Rad);
+                (item.X, item.Z) = (item.X + right * cos + forward * sin, item.Z + forward * cos - right * sin);
+            }
+
+            float Line(ItemData o, bool right)
+            {
+                var (r, f) = Layout.Along(item, o.X, o.Z);
+                var (or, of) = HalfIn(item, o);
+                float at = right ? r : f, half = right ? or - hr : of - hf, best = 0f, near = Click;
+                foreach (float t in stackalloc[] { at + half, at - half, at }) if (MathF.Abs(t) < near) (best, near) = (t, MathF.Abs(t));
                 return best;
             }
+        }
+
+        /// <summary>From how far the same things line up when they aren't beside each other, and how near to that line it has to be.</summary>
+        private const float Far = 3f, InLine = 0.08f;
+
+        /// <summary>On a table or shelf: in the middle, or beside, in line with or as far apart as what stands there.</summary>
+        private static void OnBoard(IReadOnlyList<ItemData> others, ItemData item, ItemData on, int shelf, List<Guide> guides)
+        {
+            Shelf s = Catalog.Get(on.Asset).Tops[shelf];
+            var (r, f) = Layout.Own(on, item.X, item.Z);
+            var (hr, hf) = HalfIn(on, item);
+            float reach = Math.Clamp(MathF.Min(hr, hf), 0.02f, 0.05f);
+            Board.Clear();
+            foreach (ItemData o in others)
+                if (o.Id != on.Id && o.Floor == on.Floor && MathF.Abs(o.Y - item.Y) < 0.03f && Close(item, o, 1.5f) && Over(on, s, o.X, o.Z, 0.03f) && Catalog.Get(o.Asset) is { Stands: Stands.Top or Stands.Floor })
+                {
+                    var (or, of) = Layout.Own(on, o.X, o.Z);
+                    var (ohr, ohf) = HalfIn(on, o);
+                    Board.Add((o, or, of, ohr, ohf));
+                }
+            float toR = Best(r, hr, (s.X0 + s.X1) / 2f * on.Size, true, out ItemData byR), toF = Best(f, hf, (s.Z0 + s.Z1) / 2f * on.Size, false, out ItemData byF);
+            Board.Clear();
+            if (toR == r && toF == f) return;
+            var (x, z) = (item.X, item.Z);
+            (item.X, item.Z) = InWorld(on, toR, toF);
+            KeepOn(item, on, shelf, true);
+            // Where the edge of the shelf didn't allow it there is no line.
+            var (nowR, nowF) = Layout.Own(on, item.X, item.Z);
+            float y = item.Y + 0.01f;
+            if (toR != r && MathF.Abs(nowR - toR) < 0.002f) Show(byR, true);
+            if (toF != f && MathF.Abs(nowF - toF) < 0.002f) Show(byF, false);
+
+            void Show(ItemData by, bool right)
+            {
+                if (by != null) { guides.Add(new Guide(by.X, by.Z, item.X, item.Z, y)); return; }
+                var (x0, z0) = right ? InWorld(on, nowR, s.Z0 * on.Size) : InWorld(on, s.X0 * on.Size, nowF);
+                var (x1, z1) = right ? InWorld(on, nowR, s.Z1 * on.Size) : InWorld(on, s.X1 * on.Size, nowF);
+                guides.Add(new Guide(x0, z0, x1, z1, y));
+            }
+
+            float Best(float at, float half, float middle, bool right, out ItemData by)
+            {
+                float best = at, near = reach;
+                ItemData who = null;
+                void Try(float to, ItemData o) { if (MathF.Abs(to - at) < near) (best, near, who) = (to, MathF.Abs(to - at), o); }
+                Try(middle, null);
+                foreach (var (o, or, of, ohr, ohf) in Board)
+                {
+                    float there = right ? or : of, wide = right ? ohr : ohf;
+                    // Beside it only when it is beside it: not when they are behind each other.
+                    if (right ? MathF.Abs(of - f) < ohf + hf : MathF.Abs(or - r) < ohr + hr) { Try(there + wide + half, o); Try(there - wide - half, o); }
+                    else
+                    {
+                        Try(there, o);
+                        Try(there - wide + half, o);
+                        Try(there + wide - half, o);
+                        continue;
+                    }
+                    // As far from this one as that is from the next.
+                    foreach (var (o2, or2, of2, ohr2, ohf2) in Board)
+                        if (o2 != o && (right ? MathF.Abs(of2 - of) < ohf : MathF.Abs(or2 - or) < ohr) && there - (right ? or2 : of2) is var step && MathF.Abs(step) > wide + half) Try(there + step, o);
+                }
+                by = who;
+                return best;
+            }
+        }
+
+        /// <summary>What stands on the same shelf, while a place on it is looked for: used again, as this happens in every picture.</summary>
+        [ThreadStatic] private static List<(ItemData o, float r, float f, float hr, float hf)> _board;
+        private static List<(ItemData o, float r, float f, float hr, float hf)> Board => _board ??= new();
+
+        /// <summary>The height of a picture or cupboard on a wall: its usual one, or in line with the top, middle or underside of the nearest one that hangs there.</summary>
+        private static float HeightOf(IReadOnlyList<ItemData> others, ItemData item, WallSide wall, float along, Hanging hanging)
+        {
+            const float reach = 0.1f, far = 2.5f;
+            float rest = RestHeight(others, item), at = rest + hanging.Lift, high = Layout.SizeOf(item).height, best = at, nearest = far;
+            ItemData by = null;
+            foreach (ItemData o in others)
+            {
+                if (o.Floor != item.Floor || Catalog.Get(o.Asset) is not { Stands: Stands.Wall } || !Close(item, o, far) || !Square(o.Angle, wall.Side * 90f)) continue;
+                float there = wall.Along(o.X, o.Z), away = MathF.Abs(there - along);
+                if (there < wall.From || there > wall.To || away >= nearest || wall.Away(o.X, o.Z) is var off && (off < 0f || off - wall.Of(Layout.Footprint(o)).deep / 2f > 0.06f)) continue;
+                float oh = Layout.SizeOf(o).height, near = reach, to = at;
+                foreach (float y in stackalloc[] { o.Y + (oh - high) / 2f, o.Y, o.Y + oh - high }) if (MathF.Abs(y - at) < near) (to, near) = (y, MathF.Abs(y - at));
+                if (near < reach) (best, nearest, by) = (to, away, o);
+            }
+            if (by == null) return rest;
+            if (MathF.Abs(best - at) > 0.001f)
+            {
+                var (x0, z0) = wall.At(along, 0.02f);
+                hanging.Guides.Add(new Guide(by.X, by.Z, x0, z0, best + high / 2f));
+            }
+            return best - hanging.Lift;
         }
 
         private static void ToSeat(ItemData chair, ItemData table, List<Guide> guides)
@@ -840,8 +1039,8 @@ namespace MapMaker.Data
         /// <summary>Down on the furniture under it or on the floor; hanging things to their usual height.</summary>
         public static void PutDown(IReadOnlyList<ItemData> others, ItemData item)
         {
-            if (Under(others, item) is { on: { } on } under && !IsFlat(on)) KeepOn(item, on, under.shelf);
-            item.Y = RestHeight(others, item);
+            if (Under(others, item, default, true) is { on: { } on } under && !IsFlat(on)) KeepOn(item, on, under.shelf);
+            item.Y = RestHeight(others, item, default, true);
         }
 
         /// <summary>Another size: what was flush with a wall, on furniture or against the ceiling stays so.</summary>
@@ -871,10 +1070,12 @@ namespace MapMaker.Data
         /// The box of an item without the empty parts that are known: under a table, and above a mattress or seat, where
         /// only a back stands. A corner sofa is empty in its corner.
         /// </summary>
-        private static List<Solid> Solids(ItemData item)
+        private static List<Solid> Solids(ItemData item, bool bodies)
         {
             List<Solid> solids = Unmirrored(item);
             if (item.Mirror) for (int n = 0; n < solids.Count; n++) solids[n] = solids[n] with { X0 = -solids[n].X1, X1 = -solids[n].X0 };
+            if (bodies && Kitchen.BodyOf(item) is var body)
+                for (int n = 0; n < solids.Count; n++) solids[n] = solids[n] with { X0 = MathF.Max(solids[n].X0, body.X0), X1 = MathF.Min(solids[n].X1, body.X1), Z0 = MathF.Max(solids[n].Z0, body.Z0), Z1 = MathF.Min(solids[n].Z1, body.Z1) };
             return solids;
         }
 
@@ -933,8 +1134,9 @@ namespace MapMaker.Data
             if (Within(a, ah, b) || Within(b, bh, a)) return false;
             var (sin, cos) = MathF.SinCos((b.Angle - a.Angle) * Rad);
             var (mx, mz) = Layout.Along(a, b.X, b.Z);
-            List<Solid> of = Solids(b);
-            foreach (Solid p in Solids(a))
+            bool units = Kitchen.IsUnit(a) && Kitchen.IsUnit(b); // handles may be in the next row, in a corner
+            List<Solid> of = Solids(b, units);
+            foreach (Solid p in Solids(a, units))
                 foreach (Solid q in of)
                     if (a.Y + p.Y0 < b.Y + q.Y1 - Tolerance && b.Y + q.Y0 < a.Y + p.Y1 - Tolerance && Cross(p, q, mx, mz, sin, cos)) return true;
             return false;
@@ -943,8 +1145,8 @@ namespace MapMaker.Data
         /// <summary>It stands between two shelves of the other, or on its top one.</summary>
         private static bool Within(ItemData item, float high, ItemData on)
         {
-            if (Catalog.Get(on.Asset) is not { Table: true } asset) return false;
-            foreach (Shelf s in asset.Shelves)
+            if (Catalog.Get(on.Asset) is not { } asset) return false;
+            foreach (Shelf s in asset.Tops)
                 if (item.Y >= on.Y + s.Y * on.Size - Tolerance && Over(on, s, item.X, item.Z, 0.01f) && item.Y + high <= on.Y + s.Y * on.Size + Room(on, asset, s, item.X, item.Z) + Tolerance) return true;
             return false;
         }
@@ -959,6 +1161,9 @@ namespace MapMaker.Data
             return MathF.Abs(dx) < px + qx * c + qz * s - Tolerance && MathF.Abs(dz) < pz + qx * s + qz * c - Tolerance
                 && MathF.Abs(dx * cos - dz * sin) < qx + px * c + pz * s - Tolerance && MathF.Abs(dx * sin + dz * cos) < qz + px * s + pz * c - Tolerance;
         }
+
+        /// <summary>As <see cref="Problem"/>, but nothing for pieces of a house: those may be in walls, openings and other things.</summary>
+        public static string Doubt(MapData map, IReadOnlyList<ItemData> others, ItemData item) => InOpening.MayBeAnywhere(item) ? null : Problem(map, others, item);
 
         /// <summary>Why an item can't really stand here, in a few words, or null. It's only a warning: the maker decides.</summary>
         public static string Problem(MapData map, IReadOnlyList<ItemData> others, ItemData item)
@@ -979,7 +1184,7 @@ namespace MapMaker.Data
         }
 
         /// <summary>On the upper floor, where stairs come up; or at the ceiling, where they go through it.</summary>
-        private static bool OverHole(MapData map, ItemData item)
+        internal static bool OverHole(MapData map, ItemData item)
         {
             float w = 0f, d = 0f;
             foreach (ItemData stairs in map.Items)
@@ -1024,7 +1229,7 @@ namespace MapMaker.Data
         {
             if (Catalog.Get(item.Asset) is not { } asset) return null;
             if (asset.Stands == Stands.Ceiling) return Layout.Height - item.Y - asset.Height * item.Size > 0.05f ? "doesn't touch the ceiling" : null;
-            if (asset.Stands == Stands.Wall && OnOutside(map, item)) return null;
+            if (asset.Stands == Stands.Wall && (OnOutside(map, item) || item.Hide != 0 && item.Y < 0.3f)) return null; // a curtain to hide behind
             if (asset.Stands == Stands.Wall)
                 return Layout.RoomAt(map, item) is { } room && WallsBeside(map, room, item).Any(w => w.Away(item.X, item.Z) - w.Of(Layout.Footprint(item)).deep / 2f < 0.05f) ? null : "doesn't hang on a wall";
             if (item.Y < 0.03f) return null;

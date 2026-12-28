@@ -13,11 +13,11 @@ namespace MapMaker.Editor
     /// own switch is -1 and its lamps are 1 and up. Low and
     /// High say whether there is a room on that side of the wall. Extra: what else changes how it looks, like the railings of stairs.
     /// </summary>
-    public readonly record struct Thing(int Id, int N, ThingKind Kind, string Asset, bool AlongZ, bool Flip, bool Low, bool High, float X, float Y, float Z, float Turn, float Size, bool Open, Glow Glow = default, bool Mirror = false, System.Numerics.Vector3 Box = default, string Stops = null, int Floor = 0, StairLook Extra = null, int Roll = 0, bool Back = false, string Tint = null, string Curtain = null)
+    public readonly record struct Thing(int Id, int N, ThingKind Kind, string Asset, bool AlongZ, bool Flip, bool Low, bool High, float X, float Y, float Z, float Turn, float Size, bool Open, Glow Glow = default, bool Mirror = false, System.Numerics.Vector3 Box = default, string Stops = null, int Floor = 0, StairLook Extra = null, int Roll = 0, bool Back = false, string Tint = null, string Curtain = null, float CurtainOut = 0f)
     {
         /// <summary>True when the object that is there already only has to be moved.</summary>
         public bool SameObject(in Thing other) =>
-            Kind == other.Kind && Asset == other.Asset && AlongZ == other.AlongZ && Flip == other.Flip && Low == other.Low && High == other.High && Glow == other.Glow && Mirror == other.Mirror && Box == other.Box && Roll == other.Roll && Back == other.Back && Tint == other.Tint && Curtain == other.Curtain && Stops == other.Stops && Equals(Extra, other.Extra);
+            Kind == other.Kind && Asset == other.Asset && AlongZ == other.AlongZ && Flip == other.Flip && Low == other.Low && High == other.High && Glow == other.Glow && Mirror == other.Mirror && Box == other.Box && Roll == other.Roll && Back == other.Back && Tint == other.Tint && Curtain == other.Curtain && CurtainOut == other.CurtainOut && Stops == other.Stops && Equals(Extra, other.Extra);
     }
 
     /// <summary>The railings of stairs: they depend on the walls around them, and on how they are turned.</summary>
@@ -29,12 +29,14 @@ namespace MapMaker.Editor
         public string Wall { get; }
         /// <summary>The colour over that.</summary>
         public string WallTint { get; }
+        /// <summary>How big the pattern of that is.</summary>
+        public float WallSize { get; }
 
         public StairLook(MapData map, ItemData stairs)
         {
             RoomData room = Layout.RoomAt(map, stairs);
-            (Rails, Wall, WallTint) = (Stairs.Rails(map, stairs), room?.Wall ?? "", room?.WallTint);
-            _key = $"{Wall}|{WallTint}|{Stairs.Quarters(stairs.Angle)}|{string.Join("|", Rails.Select(r => $"{r.AlongZ}{r.Line:0.00}/{r.From:0.00}/{r.To:0.00}/{r.Low:0.00}/{r.High:0.00}"))}";
+            (Rails, Wall, WallTint, WallSize) = (Stairs.Rails(map, stairs), room?.Wall ?? "", room?.WallTint, TextureSize.Of(room?.WallSize ?? 0f));
+            _key = $"{Wall}|{WallTint}|{WallSize}|{Stairs.Quarters(stairs.Angle)}|{string.Join("|", Rails.Select(r => $"{r.AlongZ}{r.Line:0.00}/{r.From:0.00}/{r.To:0.00}/{r.Low:0.00}/{r.High:0.00}"))}";
         }
 
         public bool Equals(StairLook other) => other != null && other._key == _key;
@@ -87,7 +89,7 @@ namespace MapMaker.Editor
                 }
                 var (low, high) = Layout.Sides(map, p);
                 var kind = p.Kind == WallKind.Window ? ThingKind.Window : p.Kind == WallKind.Door ? ThingKind.Door : p.Kind == WallKind.Closet ? ThingKind.Closet : ThingKind.Breaker;
-                Add(p.Floor, new Thing(p.Id, 0, kind, p.Kind == WallKind.Window ? Windows.Get(p.Style).Id : p.Kind == WallKind.Door ? Doors.Get(p.Style)?.Id ?? "" : BreakerStyles.Of(p)?.Id ?? "", p.AlongZ, p.Flip, low != null, high != null, p.X, 0f, p.Z, 0f, 1f, open.Contains(p.Id), default, p.Mirror && !Doors.IsEven(p), p.Kind == WallKind.Window ? new(p.Width, p.Height, p.Sill) : default, Roll: p.Roll, Back: p.Back, Tint: p.Tint, Curtain: Curtains.Get(p.Curtain)?.Asset.Id));
+                Add(p.Floor, new Thing(p.Id, 0, kind, p.Kind == WallKind.Window ? Windows.Get(p.Style).Id : p.Kind == WallKind.Door ? Doors.Get(p.Style)?.Id ?? "" : BreakerStyles.Of(p)?.Id ?? "", p.AlongZ, p.Flip, low != null, high != null, p.X, 0f, p.Z, 0f, 1f, open.Contains(p.Id), default, p.Mirror && !Doors.IsEven(p), p.Kind == WallKind.Window ? new(p.Width, p.Height, p.Sill) : default, Roll: p.Roll, Back: p.Back, Tint: p.Tint, Curtain: Curtains.Get(p.Curtain)?.Asset.Id, CurtainOut: p.CurtainOut));
             }
             (Area, Func<float, float, float>)? known = null; // the shape of the land, worked out once for all of them
             foreach (ItemData i in map.Items) Add(i.Floor, new Thing(i.Id, 0, ThingKind.Item, i.Asset, false, false, false, false, i.X, i.Y + Surroundings.GroundAt(map, i, ref known), i.Z, i.Angle, i.Size, open.Contains(i.Id), Wiring.IsLamp(i.Asset) ? RoomLight.Of(map, i.Glow) : i.Glow, i.Mirror, Barrier.IsBox(i) ? BoxOf(i) : default, i.Stops, 0, Stairs.Is(i) ? new StairLook(map, i) : null, Tint: i.Tint));

@@ -1,0 +1,11 @@
+{
+  "format": 7,
+  "name": "Behind a wall unit",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a wall unit", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.3, 2, 1.25]},
+    {"asset": "shelf-4", "x": 0, "z": -0.4, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "suitcase-2", "x": -0.75, "z": 0.25, "y": 0, "angle": 15, "hide": 1, "only": "blocked"},
+    {"asset": "crate-4", "x": 0.75, "z": 0.25, "y": 0, "angle": 0, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.227, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.3, 2, 0.8]}
+  ]
+}

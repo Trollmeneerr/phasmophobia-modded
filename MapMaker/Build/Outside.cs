@@ -308,13 +308,13 @@ namespace MapMaker.Build
             LookData edge = Looks.Of(BlockKind.Wall, map.Shell ?? "offwhite");
             bool edgeHere = edge.Pack == "" || Packs.Get(edge) != null; // furniture that arrives doesn't change the roof
             if (roof != null) Waits |= material == null || !edgeHere;
-            string now = roof == null ? "" : $"{map.Roof} {map.Shell} {material != null} {edgeHere} {string.Join(" ", map.Rooms.Select(r => $"{r.X} {r.Z} {r.Width} {r.Depth} {r.Floor}"))}";
+            string now = roof == null ? "" : $"{map.Roof} {map.Shell} {map.ShellSize} {material != null} {edgeHere} {string.Join(" ", map.Rooms.Select(r => $"{r.X} {r.Z} {r.Width} {r.Depth} {r.Floor}"))}";
             if (now == _roofAs) return;
             _roofAs = "?"; // until it is finished: when it goes wrong, the next try makes it again
             foreach (GameObject old in _roofs) Drop(old);
             _roofs.Clear();
             if (roof == null) { _roofAs = now; return; }
-            Look trim = _parts.LookOf(BlockKind.Wall, map.Shell ?? "offwhite"), top = material == null ? _parts.LookOf(BlockKind.Floor, "concrete") : new Look { Material = material, PerMetre = tiles.PerMetre };
+            Look trim = _parts.LookOf(BlockKind.Wall, map.Shell ?? "offwhite", null, TextureSize.Of(map.ShellSize)), top = material == null ? _parts.LookOf(BlockKind.Floor, "concrete") : new Look { Material = material, PerMetre = tiles.PerMetre };
             var parts = new List<(string, Model, Look)> { ("Roof tiles", roof.Tiles, top), ("Roof edge", roof.Trim, trim), ("Gutters", roof.White, _parts.LookOf(BlockKind.Wall, "offwhite")) };
             if (roof.Chimney() is var (brick, cap)) parts.AddRange(new[] { ("Chimney", brick, _parts.LookOf(BlockKind.Wall, "brick")), ("Chimney cap", cap, _parts.LookOf(BlockKind.Floor, "concrete")) });
             foreach (var (name, model, look) in parts) if (model.Points.Count > 0) _roofs.Add(Draw(name, _roof, model, look));
@@ -345,7 +345,7 @@ namespace MapMaker.Build
         internal static GameObject Draw(string name, Transform parent, Model model, Look look)
         {
             static Vector3 V(System.Numerics.Vector3 v) => new(v.X, v.Y, v.Z);
-            return Draw(name, parent, model.Points.ConvertAll(V), model.Normals.ConvertAll(V), model.Texture.ConvertAll(t => new Vector2(t.X, t.Y) * look.PerMetre), null, model.Triangles, new Look { Material = look.Material, Layer = WallLayer });
+            return Draw(name, parent, model.Points.ConvertAll(V), model.Normals.ConvertAll(V), model.Texture.ConvertAll(t => new Vector2(t.X, t.Y) * (look.PerMetre / look.Size)), null, model.Triangles, new Look { Material = look.Material, Layer = WallLayer });
         }
 
         private static GameObject Draw(string name, Transform parent, List<Vector3> points, List<Vector3> normals, List<Vector2> uv, List<Color> colours, List<int> triangles, Look look)

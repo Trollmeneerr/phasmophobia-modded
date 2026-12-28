@@ -215,7 +215,7 @@ namespace MapMaker.Editor
                     else if (_hanging.At.Kind != HoldKind.Shelf && around != null && !Placing.IsFlat(item)) Placing.KeepIn(Map, item, around);
                     Placing.Carry(along, was, item);
                 }
-                _doubt = Placing.Problem(Map, _others, item);
+                _doubt = Placing.Doubt(Map, _others, item);
                 ItemsChanged();
                 return;
             }
@@ -298,7 +298,7 @@ namespace MapMaker.Editor
                 if (_speedOf != Eye.Speed) (_speedOf, _speedText) = (Eye.Speed, Eye.Speed.ToString("0.#", CultureInfo.InvariantCulture) + " m/s");
                 MouseLabel(d, i, _speedText, Theme.Text, 0f);
             }
-            else if (_mode != PlaceMode.Free && _act is Act.Move or Act.Turn or Act.Spot or Act.Widen or Act.Carry) MouseLabel(d, i, _mode == PlaceMode.Snap ? "Snap" : "Precise", Accent, _act == Act.Turn ? 28f : 0f);
+            else if (_mode != PlaceMode.Free && _act is Act.Move or Act.Turn or Act.Spot or Act.Widen or Act.Carry or Act.NewRoom or Act.Resize) MouseLabel(d, i, _mode == PlaceMode.Snap ? "Snap" : "Precise", Accent, _act == Act.Turn ? 28f : 0f);
         }
     }
 }

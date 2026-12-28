@@ -58,6 +58,7 @@ namespace MapMaker.World
         {
             if (string.IsNullOrEmpty(id)) return null;
             if (Maps.TryGetValue(id, out Made map)) { map.Used = Time.frameCount; return map.Picture; }
+            if (id.StartsWith(Editor.EditorSession.PhotoId, StringComparison.Ordinal)) return EditorWorld.PhotoOf(id);
             if (id == Editor.EditorSession.TruckMapId) return Build.TruckMap.Shown;
             if (!_opened) Open();
             if (_file == null || None.Contains(id)) return null;

@@ -11,7 +11,7 @@ namespace MapMaker.Data
         public static readonly (string id, string name)[] Ways = { (null, "Everybody"), (Players, "Players"), (Ghost, "The ghost") };
         private static readonly float[] Usual = { 2f, 2.6f, 0.2f };
 
-        internal static readonly Asset Asset = new(Catalog.Barrier, "Invisible wall", "Building parts", "", Usual[0], Usual[1], Usual[2], 0f, 0f, 0f, 0f, 0) { Stands = Stands.Floor, Boxes = new[] { Solid.Whole(Usual[0], Usual[1], Usual[2]) } };
+        internal static readonly Asset Asset = new(Catalog.Barrier, "Invisible wall", InOpening.Group, "", Usual[0], Usual[1], Usual[2], 0f, 0f, 0f, 0f, 0) { Stands = Stands.Floor, Boxes = new[] { Solid.Whole(Usual[0], Usual[1], Usual[2]) } };
 
         public static bool Is(ItemData item) => item.Asset == Catalog.Barrier;
         /// <summary>Only a box, that isn't seen in a match: an invisible wall or where players hide.</summary>

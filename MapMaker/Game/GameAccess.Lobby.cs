@@ -63,6 +63,15 @@ namespace MapMaker.Game
             return (own, example);
         }
 
+        /// <summary>The game shows the rooms and floors of this pin's map at the top of the board, also when it did so already.</summary>
+        public static void PointAt(Contract pin)
+        {
+            LevelSelectionManager board = Board;
+            if (board == null) return;
+            board.field_Private_Contract_0 = null;
+            board.ContractHovered(pin);
+        }
+
         public static Map MapOf(Contract pin) => pin.field_Public_Map_0;
         public static void SetMap(Contract pin, Map map) => pin.field_Public_Map_0 = map;
 

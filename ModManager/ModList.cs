@@ -30,12 +30,12 @@ namespace ModManager
 
         /// <summary>One file with several mods, which each have their own switch, settings and keys.</summary>
         public const string Qol = "PhasmophobiaQOL";
-        private static readonly string[] QolParts = { "GhostBookOrderMod", "NavMeshFixer", "PrestigeButtonHider", "RealisticSound", "CameraScreens" };
+        private static readonly string[] QolParts = { "GhostBookOrderMod", "NavMeshFixer", "PrestigeButtonHider", "RealisticSound", "CameraScreens", "SmootherFrames" };
 
         /// <summary>Plain names and descriptions of the known mods. Say it here when a switch doesn't work right away.</summary>
         private static readonly Dictionary<string, (string Name, string Description)> Known = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["CameraScreens"] = ("Faster Cameras", "Photo and video cameras slow the game down less. Change the size and speed of their screens under Settings"),
+            ["CameraScreens"] = ("Faster Cameras", "Photo and video cameras slow the game down less. Choose under Settings how much their screens may cost"),
             ["CustomCassettes"] = ("Custom Cassettes", "Tapes with your own songs, on maps with a cassette player. The switch works from the next contract"),
             ["CustomGhosts"] = ("Custom Ghosts", "New ghosts to hunt. Everyone in the lobby needs this mod. Switch it in the lobby, not during a contract"),
             ["GhostAIDebug"] = ("Ghost AI Debug", "Shows where the ghost is and where it goes. This gives the ghost away!"),
@@ -50,6 +50,7 @@ namespace ModManager
             ["PrestigeButtonHider"] = ("Prestige Button Hider", "Hides the Prestige button, so you can't press it by accident. Switch this off when you want to prestige"),
             ["PrivateServer"] = ("Private Server", "Lets you play modded with friends, away from the official servers. It is always on"),
             ["RealisticSound"] = ("Realistic Sound", "Walls make sounds softer and duller. Only for you; the ghost hears the same"),
+            ["SmootherFrames"] = ("Smoother Frames", "Less to draw, so the game can run faster: tiny things cast no shadow. There is more to choose under Settings"),
             ["SmootherMultiplayer"] = ("Smoother Multiplayer", "Less work for your PC when you play with others. Your friends don't need it"),
             ["TwitchIntegration"] = ("Twitch Integration", "Your Twitch viewers can change the game from chat. Set it up with Twitch in the pause menu"),
         };

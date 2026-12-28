@@ -49,7 +49,7 @@ namespace RealisticSound
                     _strength.Value = choice;
                     UseStrength();
                     MelonPreferences.Save();
-                }, "How soft and dull a sound behind a wall gets. Only for you; the ghost hears the same"),
+                }, "How soft and dull a sound behind a wall gets. The ghost and its footsteps stay clearer. Only for you; the ghost hears the same"),
                 MenuRow.Toggle("Sounds come from the doorway", _sides.Value, on =>
                 {
                     _sides.Value = Sounds.Sides = on;

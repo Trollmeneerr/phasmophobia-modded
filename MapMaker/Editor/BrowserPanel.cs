@@ -28,22 +28,30 @@ namespace MapMaker.Editor
         private bool _folded, _menu;
         /// <summary>The tags that things must have, and the kinds that have a button: on a narrow screen only the first four.</summary>
         private readonly TagFilter _tags = new();
-        private static readonly (TagKind kind, string name)[] TagButtons = { (TagKind.Colour, "Colour"), (TagKind.Room, "Room"), (TagKind.Material, "Material"), (TagKind.Condition, "Condition"), (TagKind.Style, "Style"), (TagKind.Use, "Use") };
+        private static readonly (AnyKind kind, string name)[] TagButtons = { (TagKind.Colour, "Colour"), (TagKind.Room, "Room"), (TagKind.Material, "Material"), (TagKind.Condition, "Condition"), (TagKind.Style, "Style"), (TagKind.Use, "Use") };
+        /// <summary>The kinds that are together in the list of the button "More...".</summary>
+        private static readonly (AnyKind kind, string name)[] MoreButtons = { (MoreKind.Size, "Size"), (MoreKind.CanDo, "Can do"), (MoreKind.Cost, "Cost"), (MoreKind.FoundIn, "Found in") };
         /// <summary>From how wide on there are more words and buttons; and narrower than this the buttons need two rows.</summary>
         private const float WideScreen = 1800f, LeastRow = 1152f;
-        // The list that is open: the game's maps (null) or the tags of a kind, below which button, and what is in it.
-        private TagKind? _menuOf;
-        private float _menuX;
-        private readonly List<(string to, string text, string count)> _menuRows = new();
+        // The list that is open: below which button, how wide its columns are, and what is in it. "Of": the kind of tag, or null for the game's maps. Without "to" and count it is a head.
+        private float _menuX, _menuWide;
+        private readonly List<(AnyKind? of, string to, string text, string count)> _menuRows = new();
         // Texts of what is shown now; only made again when that changes.
-        private List<Card> _countOf, _emptyOf;
+        private List<Card> _countOf, _emptyOf, _leftOf;
         private bool _countWide;
-        private string _countText = "";
+        private string _countText = "", _countShort = "", _moreText = MoreWord, _leftText;
+        private const string MoreWord = "More..."; // the inspector has a "More" of its own
+        private int _moreOf = -1;
         private List<string> _emptyLines;
         private float _emptyWide;
         private Card _aboutOf;
         private List<string> _aboutName, _aboutLines;
-        private readonly List<(string text, float x, float y, float w)> _aboutTags = new();
+        private readonly List<(AnyKind kind, string tag, string text, float x, float y, float w)> _aboutTags = new();
+        // The big picture stays while the mouse goes up to it, so that its tags can be clicked: whose it is, where it is, and how long it still waits.
+        private Card _big;
+        private (float x, float y, float w, float h) _bigAt;
+        private float _bigStays, _bigMouse;
+        private const float BigStays = 0.35f;
         private float _browserHeight = 340f, _sizeFrom;
         private Scrolling _groupScroll, _cardScroll;
         private LookData _paint = Looks.Walls[0];
@@ -125,8 +133,9 @@ namespace MapMaker.Editor
             if (_search != "" && ui.Button(cardsX + field + 6f, head, 30f, 30f, "", false, true, Align.Middle, 0, 14, "close")) { StopTyping(); Search(""); }
             bool kinds = AssetList.HasKinds(_group) && _search == "";
             string filter = Filter;
+            if (filter == AssetList.Loaded) TellLoaded();
             float x = cardsX + field + (wide ? 50f : 42f);
-            if (ui.Button(x, head, maps, 30f, filter ?? (kinds ? "All kinds" : "All maps"), filter != null, true, Align.Left, 0, 13)) OpenMenu(null, x);
+            if (ui.Button(x, head, maps, 30f, filter == AssetList.Loaded ? "Loaded maps" : filter ?? (kinds ? "All kinds" : "All maps"), filter != null, true, Align.Left, 0, 13)) OpenMaps(x);
             d.Icon(x + maps - 23f, head + 8f, 14f, "down", filter != null ? Theme.OnBlue : Dim);
             x += maps + 6f;
             var (after, row) = (x, head + (two ? SecondRow : 0f));
@@ -137,12 +146,13 @@ namespace MapMaker.Editor
                 (_sort, _cardScroll) = ((SortBy)(((int)_sort + 1) % 3), default);
             }
             ReadOwnLists();
-            x = TagRow(d, ui, x + sort + 6f, row, wide, two ? end - 6f : end - fold - 20f);
+            x = TagRow(d, ui, x + sort + 6f, row, wide, two ? end - 6f : end - fold - 20f, two ? 0f : 34f);
             if (two) x = after;
             List<Card> cards = List.Show(_group, _search, filter, _sort, _tags);
-            if (_countOf != cards || _countWide != wide) (_countOf, _countWide, _countText) = (cards, wide, _search != "" ? $"{cards.Count} found" : wide ? $"{List.Groups[_group]}: {cards.Count}" : cards.Count.ToString());
+            if (_countOf != cards || _countWide != wide) (_countOf, _countWide, _countText, _countShort) = (cards, wide, _search != "" ? $"{cards.Count} found" : wide ? $"{List.Groups[_group]}: {cards.Count}" : cards.Count.ToString(), cards.Count.ToString());
             float left = end - fold - 22f - x;
-            if (Ui.Wide(_countText, 13, false) <= left) d.Text(x, head, left, 30f, _countText, 13, Dim);
+            string count = Ui.Wide(_countText, 13, false) <= left ? _countText : _countShort;
+            if (Ui.Wide(count, 13, false) <= left) d.Text(x, head, left, 30f, count, 13, Dim);
 
             Groups(d, ui, i, x0, top + headH, BrowserHeight - headH);
             Cards(d, ui, i, cards, cardsX, top + headH, BrowserHeight - headH, width - CardsAt - 4f);
@@ -158,27 +168,43 @@ namespace MapMaker.Editor
                 List.UseOwn(_ownRooms);
             }
             OwnHideouts();
+            OwnGroups();
         }
 
         /// <summary>The buttons to limit the list to a colour, a room and so on, and one to let all of that go. Gives where the next thing in the row can be.</summary>
-        private float TagRow(DrawList d, Ui ui, float x, float y, bool wide, float right)
+        /// <param name="number">The width that stays free for how many there are.</param>
+        private float TagRow(DrawList d, Ui ui, float x, float y, bool wide, float right, float number)
         {
+            const float wideMore = 72f, clear = 76f, word = 80f; // the last: for the longest name
             int count = 0;
-            wide |= (right - x - 76f) / TagButtons.Length >= 100f;
+            // Very narrow: "More..." is only its icon, and there is no number.
+            bool brief = (right - x - wideMore - 4f - clear - number) / 4f < word;
+            float more = brief ? 32f : wideMore;
+            right -= more + 4f + clear + (brief ? 0f : number);
+            wide |= (right - x) / TagButtons.Length >= 100f;
             for (int n = 0; n < TagButtons.Length; n++) if (n < 4 || wide || _tags[TagButtons[n].kind] != null) count++;
-            float w = MathF.Min(wide ? 102f : 98f, MathF.Floor((right - x - 76f) / count) - 4f);
-            bool can = _search != "" || AssetList.HasTags(_group);
+            float w = MathF.Min(wide ? 102f : 98f, MathF.Floor((right - x) / count) - 4f);
+            bool can = _search != "" || AssetList.HasTags(_group), arrows = w >= 90f; // with less the words need the place
             for (int n = 0; n < TagButtons.Length; n++)
             {
                 var (kind, name) = TagButtons[n];
                 string on = _tags[kind];
                 if (n >= 4 && !wide && on == null) continue; // one that is on is always there, also when the screen got narrower
-                if (ui.Button(x, y, w, 30f, Ui.Cut(on == null ? name : Capital(on), w - (on == null ? 28f : 14f), 13, false), on != null && can, can, Align.Left, 0, 13)) OpenMenu(kind, x);
-                if (on == null) d.Icon(x + w - 20f, y + 9f, 12f, "down", can ? Dim : Theme.Faint);
+                if (ui.Button(x, y, w, 30f, Ui.Cut(on == null ? name : Capital(on), w - (on == null && arrows ? 28f : 14f), 13, false), on != null && can, can, Align.Left, 0, 13)) OpenMenu(kind, x);
+                if (on == null && arrows) d.Icon(x + w - 20f, y + 9f, 12f, "down", can ? Dim : Theme.Faint);
                 x += w + 4f;
             }
+            if (_moreOf != _tags.Version)
+            {
+                _moreOf = _tags.Version;
+                var chosen = MoreButtons.Where(b => _tags[b.kind] != null).Select(b => _tags[b.kind]).ToList();
+                _moreText = chosen.Count == 0 ? MoreWord : chosen.Count == 1 ? Ui.Cut(Capital(chosen[0]), wideMore - 14f, 13, false) : $"{chosen.Count} more";
+            }
+            if (ui.Button(x, y, more, 30f, brief ? "" : _moreText, _moreText != MoreWord && can, can, Align.Left, 0, 13, brief ? "more" : null, "Size, what it can do, what it costs and where it is in the game")) OpenMore(x);
+            if (_moreText == MoreWord && !brief) d.Icon(x + more - 16f, y + 9f, 12f, "down", can ? Dim : Theme.Faint);
+            x += more + 4f;
             if (_tags.Any && ui.Button(x + 2f, y, 72f, 30f, "Clear", false, true, Align.Middle, 0, 13, "close")) ClearFilters();
-            return x + 82f;
+            return x + (_tags.Any ? 82f : 8f);
         }
 
         /// <summary>All tags and the map; the words and the group stay.</summary>
@@ -240,6 +266,12 @@ namespace MapMaker.Editor
                 else if (_map != null && (_search != "" || _group >= AssetList.FirstGroup) && ui.Button(x0, y + 26f, 150f, 30f, "Show all maps", false, true, Align.Middle, 0, 14)) (_map, _cardScroll) = (null, default);
                 return;
             }
+            if (List.LeftOut != null)
+            {
+                if (_leftOf != cards) (_leftOf, _leftText) = (cards, Ui.Cut($"Nothing found for \"{_search}\". This is without \"{List.LeftOut}\":", w - 24f, 14, false));
+                d.Text(x0, y, w - 18f, 22f, _leftText, 14, Ink);
+                (y, h) = (y + 26f, h - 26f);
+            }
             float high = CardH, wide = w - 18f, step = high + CardGap;
             int columns = Math.Max(1, (int)((wide + CardGap) / (CardW + CardGap))), rows = (cards.Count + columns - 1) / columns;
             float cw = MathF.Floor((wide + CardGap) / columns) - CardGap; // together they fill the whole row
@@ -279,11 +311,12 @@ namespace MapMaker.Editor
 
         private string WhyEmpty(bool tagged)
         {
-            string map = _map != null ? $" in {_map}" : "";
+            string map = _map == AssetList.Loaded ? " from the maps this house loads" : _map != null ? $" in {_map}" : "";
             if (tagged) return (_search != "" ? $"Nothing found for \"{_search}\" that is: " : $"{List.Groups[_group]}: there is nothing here that is: ") + _tags + map;
             return _search != "" ? $"Nothing found for \"{_search}\"" + map : _group switch
             {
                 AssetList.Own => "Click \"Save all rooms as presets\" in the settings of the map, or, on Expert, \"Save this room as a preset\" under \"More\" of a room",
+                AssetList.Grouped => "Choose several things, or one with things on it, and click \"Save as group\" in its settings",
                 AssetList.Stars => "Click the star on a card to keep it here",
                 AssetList.Recent => "What you use comes here",
                 _ => "There is nothing of this kind" + map
@@ -327,6 +360,12 @@ namespace MapMaker.Editor
                 if (card.Picture != null && (HasPicture == null || HasPicture(card.Picture))) d.Picture(x, y, size, card.Picture); else d.Icon(x + size * 0.2f, y + size * 0.2f, size * 0.6f, "closet", Theme.Ice);
                 return;
             }
+            if (card.Grouped)
+            {
+                if (card.Things == null && card.Problem == null && !_readOne) { _readOne = true; ReadGroup(card); }
+                if (card.Picture != null && (HasPicture == null || HasPicture(card.Picture))) d.Picture(x, y, size, card.Picture); else d.Icon(x + size * 0.2f, y + size * 0.2f, size * 0.6f, "item", Theme.Ice);
+                return;
+            }
             if (card.Room == null && card.Problem == null && !_readOne) { _readOne = true; ReadOwn(card); }
             if (card.Room == null) return;
             string picture = "room." + card.Name;
@@ -363,29 +402,57 @@ namespace MapMaker.Editor
         private void Choose(Card card)
         {
             if (card.Hides) { if (card.Hideout == null && card.Problem == null) ReadHideout(card); }
+            else if (card.Grouped) { if (card.Things == null && card.Problem == null) ReadGroup(card); }
             else if (card.Own && card.Room == null && card.Problem == null) ReadOwn(card);
             if (card.Problem != null) { Say($"{card.Name}: {card.Problem}", true); return; }
             if (card.Asset != null && PutInSlot(card.Asset)) { }
             else if (card.Asset != null) HangItem(new ItemData { Asset = card.Asset.Id, Control = Wiring.Usual(card.Asset.Id) });
             else if (card.Room != null) HangRoom(card.Room);
             else if (card.Hideout != null) HangHideout(card.Hideout);
+            else if (card.Things != null) HangGroup(card.Things);
             else if (card.Look != null) PaintWith(card.Look);
             else if (card.Cursed != null) HangSpot(Array.IndexOf(Cursed.All, card.Cursed));
             if (card.Key != null) Marks.Used(card.Key);
         }
 
-        private void PaintWith(LookData look) { SetTool(Tool.Paint); _paint = look; }
+        private void PaintWith(LookData look) { SetTool(Tool.Paint); (_paint, _paintLook, _lookPicked) = (look, true, true); }
 
         private void RemoveOwn(Card card)
         {
             string name = card.Name;
             Cancel();
-            try { (card.Hides ? HideoutStore : _rooms).Remove(name); Say($"\"{name}\" is moved to the folder \"removed\""); }
+            try { (card.Hides ? HideoutStore : card.Grouped ? GroupStore : _rooms).Remove(name); Say($"\"{name}\" is moved to the folder \"removed\""); }
             catch (Exception ex) { Say(ex.Message, true); }
-            if (card.Hides) _ownHideouts = null; else _ownRooms = null;
+            if (card.Hides) _ownHideouts = null; else if (card.Grouped) _groupNames = null; else _ownRooms = null;
         }
 
         // ── Over the 3D picture ─────────────────────────────────────────────────
+
+        /// <summary>The mouse is on the big picture, which then takes the clicks and not what is behind it.</summary>
+        private bool OverBig(in EditorInput i) => _big != null && _act == Act.None && !Walking && !_folded && !_menu && !_help && !_searching && _pop == Pop.None && _dialog == Dialog.None && _held.What == null
+            && i.X >= _bigAt.x && i.X < _bigAt.x + _bigAt.w && i.Y >= _bigAt.y && i.Y < _bigAt.y + _bigAt.h;
+
+        /// <summary>Whose big picture is shown: of the card under the mouse. On its way up to the picture the mouse may go over other cards, and on the picture it stays.</summary>
+        private Card Pictured(in EditorInput i)
+        {
+            bool up = i.Y < _bigMouse, on = OverBig(i);
+            _bigMouse = i.Y;
+            if (_big != null && _hovered != _big && _act == Act.None && !_folded && (on || !i.LeftDown && !i.RightDown))
+            {
+                _bigStays = up || on ? BigStays : i.Time <= 0f ? 0f : _bigStays - i.Time;
+                if (_bigStays > 0f) return _big;
+            }
+            _bigStays = 0f;
+            return _hovered is { } card && _hoveredFor >= 0.2f && (card.Room ?? card.Hideout ?? card.Things ?? (object)card.Asset ?? card.Look ?? (object)card.Cursed) != null ? card : null;
+        }
+
+        /// <summary>A tag of the big picture was clicked: only things with that are shown, or all again.</summary>
+        private void FilterBy(AnyKind kind, string tag)
+        {
+            StopTyping();
+            if (kind == MoreKind.Map) _map = _map == tag ? null : tag; else _tags[kind] = _tags[kind] == tag ? null : tag;
+            _cardScroll = default;
+        }
 
         /// <summary>The big picture of the card under the mouse, and the list of maps to choose from.</summary>
         private void BrowserOver(DrawList d, Ui ui, EditorInput i)
@@ -393,28 +460,39 @@ namespace MapMaker.Editor
             float top = High - BrowserHeight;
             if (_menu)
             {
+                _big = null;
                 // While it's open the rest is blocked; on the click that opens it, it isn't yet.
                 bool open = ui.Blocked;
                 ui.Blocked = false;
                 FilterMenu(d, ui, i, top, open);
                 return;
             }
-            if (_hovered is not { } card || _hoveredFor < 0.2f || card.Room == null && card.Asset == null && card.Look == null && card.Cursed == null && card.Hideout == null) return;
+            bool on = OverBig(i);
+            if ((_big = Pictured(i)) is not { } card) return;
+            if (on) ui.Blocked = false; // it was for all that is behind this
             const float w = PreviewSize + 24f;
             float room = top - Hint - 8f - (Top + 6f);
             if (_aboutOf != card) About(card, w - 28f);
             float text = 26f + _aboutName.Count * 22f + _aboutLines.Count * 20f + (_aboutTags.Count > 0 ? _aboutTags[^1].y + 26f : 0f), size = Math.Clamp(room - text, 80f, PreviewSize);
             float h = size + text, x = Math.Clamp(_hoveredX - w / 2f, BrowserX + 8f, BrowserEnd - w - 8f), y = top - Hint - 8f - h;
+            if (card == _hovered) _bigAt = (x, y, w, h); else (x, y) = (_bigAt.x, _bigAt.y);
             d.Box(x, y, w, h, CardBack, Theme.Faint, 8);
             Face(d, card, x + (w - size) / 2f, y + 10f, size);
             y += size + 14f;
             foreach (string line in _aboutName) { d.Text(x + 14f, y, w - 28f, 22f, line, 17, Ink, Align.Left, true); y += 22f; }
             foreach (string line in _aboutLines) { d.Text(x + 14f, y, w - 28f, 20f, line, 14, Dim); y += 20f; }
-            foreach (var (tag, tx, ty, tw) in _aboutTags)
+            (AnyKind kind, string tag)? hit = null;
+            foreach (var (kind, tag, says, tx, ty, tw) in _aboutTags)
             {
-                d.Fill(x + 14f + tx, y + 4f + ty, tw, 19f, Theme.Deep, 4);
-                d.Text(x + 14f + tx, y + 4f + ty, tw, 19f, tag, 12, Theme.BlueText, Align.Middle);
+                bool chosen = (kind == MoreKind.Map ? _map : _tags[kind]) == tag, over = on && ui.Over(x + 14f + tx, y + 4f + ty, tw, 19f);
+                d.Fill(x + 14f + tx, y + 4f + ty, tw, 19f, chosen ? Theme.Blue : over ? Theme.DeepOver : Theme.Deep, 4);
+                d.Text(x + 14f + tx, y + 4f + ty, tw, 19f, says, 12, chosen ? Theme.OnBlue : over ? Theme.Text : Theme.BlueText, Align.Middle);
+                if (!over) continue;
+                (ui.Tip, ui.TipX, ui.TipY) = (chosen ? "Show the others again" : "Show only things with this", x + 14f + tx + tw / 2f, y + 23f + ty);
+                if (i.LeftDown) hit = (kind, tag);
             }
+            if (hit is { } click) FilterBy(click.kind, click.tag);
+            else if (on && (i.LeftDown || i.RightDown)) _big = null; // beside its tags: it goes away
         }
 
         /// <summary>The texts below the big picture, once for each card that is pointed at.</summary>
@@ -434,13 +512,18 @@ namespace MapMaker.Editor
                 if (a.Table) lines.Add("Things can stand on it");
                 if (a.Loose) lines.Add("Can be picked up");
                 float x = 0f, y = 0f;
-                foreach (string tag in Tags.Of(a.Id))
+                void Tag(AnyKind kind, string tag, string says)
                 {
-                    float wide = Ui.Wide(tag, 12, false) + 14f;
+                    float wide = Ui.Wide(says, 12, false) + 14f;
                     if (x > 0f && x + wide > w) (x, y) = (0f, y + 23f);
-                    _aboutTags.Add((tag, x, y, wide));
+                    _aboutTags.Add((kind, tag, says, x, y, wide));
                     x += wide + 4f;
                 }
+                // What it can do is already in the lines.
+                foreach (string tag in MoreTags.Of(a, MoreKind.Map)) Tag(MoreKind.Map, tag, tag);
+                foreach (string tag in MoreTags.Of(a, MoreKind.FoundIn)) Tag(MoreKind.FoundIn, tag, "found in: " + tag);
+                foreach (string tag in MoreTags.Of(a, MoreKind.Size)) Tag(MoreKind.Size, tag, tag);
+                foreach (string tag in Tags.Of(a.Id)) Tag(Tags.KindOf(tag), tag, tag);
             }
             else if (card.Room is { } room)
             {
@@ -449,9 +532,11 @@ namespace MapMaker.Editor
             }
             else if (card.Hideout is { } own)
             {
-                lines.Add($"{card.Size}, {own.Items.Count(o => o.Only == HideState.Blocked)} only when it is blocked");
-                lines.Add("Players can hide here: made by you");
+                if (card.Own) lines.Add($"{card.Size}, {own.Items.Count(o => o.Only == HideState.Blocked)} only when it is blocked");
+                else lines.Add($"{card.Size}. Turn its back to a wall");
+                lines.Add(card.Own ? "Players can hide here: made by you" : "Players can hide behind this");
             }
+            else if (card.Things != null) { lines.Add(card.Size); lines.Add("Made by you"); }
             else if (card.Cursed != null)
             {
                 lines.Add("Click it, then click where it has to be");
@@ -466,38 +551,65 @@ namespace MapMaker.Editor
         }
 
         /// <summary>Opens a list to choose from, above its button. What is in it doesn't change while it is open.</summary>
-        private void OpenMenu(TagKind? kind, float x)
+        private void OpenList(float x, float wide)
         {
             StopTyping();
-            (_menu, _menuOf, _menuX) = (true, kind, x);
+            (_menu, _menuX, _menuWide) = (true, x, wide);
             _menuRows.Clear();
-            if (kind is { } tags)
+        }
+
+        /// <summary>The tags of one kind.</summary>
+        private void OpenMenu(AnyKind kind, float x)
+        {
+            OpenList(x, 180f);
+            _menuRows.Add((kind, null, "Any " + ((TagKind)kind.Slot).ToString().ToLowerInvariant(), ""));
+            foreach (var (name, count) in List.Choices(kind, _group, _search, Filter, _tags)) _menuRows.Add((kind, name, Capital(name), count.ToString()));
+        }
+
+        /// <summary>The other kinds, each below its name.</summary>
+        private void OpenMore(float x)
+        {
+            OpenList(x, 230f);
+            foreach (var (kind, name) in MoreButtons)
             {
-                _menuRows.Add((null, "Any " + tags.ToString().ToLowerInvariant(), ""));
-                foreach (var (name, count) in List.Choices(tags, _group, _search, Filter, _tags)) _menuRows.Add((name, Capital(name), count.ToString()));
-                return;
+                var all = List.Choices(kind, _group, _search, Filter, _tags);
+                if (all.Count == 0) continue;
+                _menuRows.Add((kind, null, name, null));
+                foreach (var (tag, count) in all) _menuRows.Add((kind, tag, Capital(tag), count.ToString()));
             }
+            if (_menuRows.Count == 0) _menuRows.Add((null, null, "Nothing to choose", null));
+        }
+
+        /// <summary>The game's maps, or the kinds of rooms or looks.</summary>
+        private void OpenMaps(float x)
+        {
             bool kinds = AssetList.HasKinds(_group) && _search == "";
+            OpenList(x, kinds ? 230f : 340f);
             var all = List.Filters(kinds ? _group : AssetList.All);
-            _menuRows.Add((null, kinds ? "All kinds" : "All maps", all.Sum(f => f.count).ToString()));
-            foreach (var (name, count) in all) _menuRows.Add((name, name, count.ToString()));
+            _menuRows.Add((null, null, kinds ? "All kinds" : "All maps", all.Sum(f => f.count).ToString()));
+            if (!kinds)
+            {
+                TellLoaded();
+                _menuRows.Add((null, AssetList.Loaded, AssetList.Loaded, List.CountLoaded().ToString()));
+            }
+            foreach (var (name, count) in all) _menuRows.Add((null, name, name, count.ToString()));
         }
 
         private void FilterMenu(DrawList d, Ui ui, EditorInput i, float top, bool open)
         {
             const float row = 28f;
-            // With more than fits above the browser it gets a second column.
+            // With more than fits above the browser it gets more columns.
             int fit = Math.Max(1, (int)((top + 4f - Top - 6f - 12f) / row)), columns = (_menuRows.Count + fit - 1) / fit, rows = Math.Min(fit, (_menuRows.Count + columns - 1) / columns);
-            float cw = _menuOf == null ? 230f : 180f, w = cw * columns, x = MathF.Max(8f, MathF.Min(_menuX, BrowserEnd - w - 8f)), h = rows * row + 12f, y = top + 4f - h;
-            string chosen = _menuOf is { } kind ? _tags[kind] : Filter;
+            float cw = _menuWide, w = cw * columns, x = MathF.Max(8f, MathF.Min(_menuX, BrowserEnd - w - 8f)), h = rows * row + 12f, y = top + 4f - h;
             d.Box(x, y, w, h, Theme.Surface, Theme.Edge, 8);
             for (int n = 0; n < _menuRows.Count; n++)
             {
-                var (to, text, count) = _menuRows[n];
+                var (of, to, text, count) = _menuRows[n];
                 float rx = x + n / rows * cw, ry = y + 6f + n % rows * row, tx = rx + 16f;
-                bool on = chosen == to, over = ui.Over(rx + 6f, ry, cw - 12f, row - 1f);
+                if (count == null) { d.Text(tx, ry, cw - 32f, row - 1f, text, 13, Theme.BlueText, Align.Left, true); continue; }
+                bool on = (of is { } its ? _tags[its] : Filter) == to, over = ui.Over(rx + 6f, ry, cw - 12f, row - 1f);
                 if (on || over) d.Fill(rx + 6f, ry, cw - 12f, row - 1f, on ? Theme.Blue : Theme.Raised, 4);
-                if (_menuOf == TagKind.Colour && to != null)
+                if (of == TagKind.Colour && to != null)
                 {
                     d.Box(tx, ry + 6f, 15f, 15f, Swatches.GetValueOrDefault(to, Theme.Raised), Theme.Faint, 3);
                     tx += 24f;
@@ -505,7 +617,8 @@ namespace MapMaker.Editor
                 d.Text(tx, ry, rx + cw - 64f - tx, row - 1f, text, 13, on ? Theme.OnBlue : Ink);
                 d.Text(rx + cw - 60f, ry, 46f, row - 1f, count, 12, on ? Theme.OnBlue : Dim, Align.Right);
                 if (!open || !over || !i.LeftDown) continue;
-                if (_menuOf is { } of) _tags[of] = to;
+                // The list of "More" has no "any": a second click lets go.
+                if (of is { } kind) _tags[kind] = on ? null : to;
                 else Filter = to;
                 _cardScroll = default;
             }

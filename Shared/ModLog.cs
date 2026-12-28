@@ -12,8 +12,8 @@ namespace ModShared
 {
     /// <summary>
     /// How every mod writes to MelonLoader's log. "Developer logging" in Mod Manager (General, Expert) decides for all mods
-    /// at once: off, only errors are written; on, everything. Use <see cref="Error"/> for what stopped working, also when the
-    /// mod goes on without it, because that must be written for everyone. May be used from any thread.
+    /// at once: off, nothing is written, also no errors (the user's choice); on, everything. Use <see cref="Error"/> for what
+    /// stopped working, also when the mod goes on without it. May be used from any thread.
     /// </summary>
     internal static class ModLog
     {
@@ -55,13 +55,13 @@ namespace ModShared
 
         public static void Error(string text)
         {
-            if (_log != null) _log.Error(text);
-            else MelonLogger.Error(text);
+            if (On) _log?.Error(text);
         }
 
         /// <summary>For problems that can come back every frame.</summary>
         public static void ErrorOnce(string text)
         {
+            if (!On) return; // it can still be told when logging goes on
             lock (Told)
                 if (!Told.Add(text)) return;
             Error(text);

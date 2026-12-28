@@ -126,6 +126,7 @@ namespace MapMaker.Editor
             input.Delete |= Down(Key.T);
             input.Mirror = Down(Key.M);
             input.Names = Down(Key.N);
+            input.Axis = Down(Key.X) ? 1 : Down(Key.Y) ? 2 : Down(Key.Z) ? 3 : 0;
             input.Pick = Down(Key.I);
             input.Other = Down(Key.Period) ? 1 : Down(Key.Comma) ? -1 : 0;
             input.Find = Down(Key.Slash) || Down(Key.NumpadDivide);
@@ -207,6 +208,9 @@ namespace MapMaker.Editor
                             Texture2D icon = World.Pictures.Icon(op.Text);
                             if (icon != null) GUI.DrawTexture(area, icon, ScaleMode.StretchToFill, true);
                             break;
+                        case DrawKind.Shade:
+                            GUI.DrawTexture(area, Shade(op.Text), ScaleMode.StretchToFill, true);
+                            break;
                         case DrawKind.Text:
                             if (!string.IsNullOrEmpty(op.Text)) Style(PixelsOf(op.Size, scale), op.Bold, op.Align).Draw(area, Content(op.Text), false, false, false, false);
                             break;
@@ -236,6 +240,23 @@ namespace MapMaker.Editor
             float Of(string t) => style.CalcSize(Content(t)).x;
             wide = text[^1] == ' ' ? Of(text + "|") - Of("|") : Of(text);
             return Widths[(text, size, bold)] = wide / scale;
+        }
+
+        private static Texture2D _wheel, _bar;
+
+        /// <summary>Made when somebody first mixes a colour, and then kept: there are only these two.</summary>
+        private static Texture2D Shade(string name)
+        {
+            ref Texture2D made = ref name == "bar" ? ref _bar : ref _wheel;
+            if (made != null) return made;
+            const int side = 256;
+            byte[] from = name == "bar" ? Hues.Bar(side) : Hues.Wheel(side);
+            var dots = new Color32[from.Length / 4];
+            for (int n = 0; n < dots.Length; n++) dots[n] = new Color32(from[4 * n], from[4 * n + 1], from[4 * n + 2], from[4 * n + 3]);
+            made = new Texture2D(side, dots.Length / side, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+            made.SetPixels32(dots);
+            made.Apply(false, true);
+            return made;
         }
 
         /// <summary>A white block with round corners; the corners keep their size, whatever the block's.</summary>

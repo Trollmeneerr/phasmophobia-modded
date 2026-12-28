@@ -11,8 +11,8 @@ namespace MapMaker.Data
     /// </summary>
     public static class Shape
     {
-        /// <summary>Rectangles have to share at least this much of a wall, or nobody could walk from one to the other.</summary>
-        public const float LeastShared = 1f;
+        /// <summary>Rectangles have to share at least this much of a wall, or nobody could walk from one to the other: the walls beside it take 0.2 of it.</summary>
+        public const float LeastShared = Layout.MinRoom;
         private const float Tiny = 0.01f;
 
         public static bool Together(RoomData a, RoomData b) =>
@@ -53,7 +53,7 @@ namespace MapMaker.Data
         public static string CantJoin(MapData map, RoomData a, RoomData b) =>
             Together(a, b) ? "They are one room already"
             : Tiles(map, a).Any(p => Tiles(map, b).Any(q => Shared(p, q) >= LeastShared - Tiny)) ? null
-            : $"Only rooms that share at least {LeastShared:0} m of wall can be one room";
+            : $"Only rooms that share at least {LeastShared:0.#} m of wall can be one room";
 
         /// <summary>Makes one room of two. It gets the name and look of the first.</summary>
         public static void Join(MapData map, RoomData room, RoomData other)
@@ -102,6 +102,19 @@ namespace MapMaker.Data
             return apart;
         }
 
+        /// <summary>Whether parts of a room only hang together over less than a metre: versions before 0.9.4 take those apart.</summary>
+        internal static bool IsNarrow(MapData map)
+        {
+            foreach (var group in map.Rooms.GroupBy(KeyOf))
+            {
+                var tiles = group.ToList();
+                var near = new List<RoomData> { tiles[0] };
+                for (int n = 0; n < near.Count; n++) near.AddRange(tiles.FindAll(r => !near.Contains(r) && Shared(near[n], r) >= 1f - Tiny));
+                if (near.Count < tiles.Count) return true;
+            }
+            return false;
+        }
+
         /// <summary>One name and one look. What was changed on one rectangle is taken over by the others.</summary>
         /// <param name="before">The map before the change.</param>
         public static void ShareLooks(MapData map, MapData before)
@@ -115,13 +128,15 @@ namespace MapMaker.Data
             }
         }
 
-        private static (string, string, string, string, string, string, string, bool, bool, string, float, string) LookOf(RoomData r) =>
-            (r.Name, r.Wall, r.Ground, r.Ceiling, r.WallTint, r.GroundTint, r.CeilingTint, r.OwnLight, r.NoSwitch, r.LampStyle, r.LampBright, r.LampColour);
+        private static (string, string, string, string, string, string, string, bool, bool, string, float, string, float, float, float) LookOf(RoomData r) =>
+            (r.Name, r.Wall, r.Ground, r.Ceiling, r.WallTint, r.GroundTint, r.CeilingTint, r.OwnLight, r.NoSwitch, r.LampStyle, r.LampBright, r.LampColour, r.WallSize, r.GroundSize, r.CeilingSize);
 
         private static void Share(RoomData from, RoomData to)
         {
             if (to.Wall != from.Wall) to.Sides = null; // painted as a whole
-            (to.Name, to.Wall, to.Ground, to.Ceiling, to.WallTint, to.GroundTint, to.CeilingTint, to.OwnLight, to.NoSwitch, to.LampStyle, to.LampBright, to.LampColour) = LookOf(from);
+            if (to.WallTint != from.WallTint) to.SideTints = null;
+            if (to.WallSize != from.WallSize) to.SideSizes = null;
+            (to.Name, to.Wall, to.Ground, to.Ceiling, to.WallTint, to.GroundTint, to.CeilingTint, to.OwnLight, to.NoSwitch, to.LampStyle, to.LampBright, to.LampColour, to.WallSize, to.GroundSize, to.CeilingSize) = LookOf(from);
         }
 
         // ── Walls ───────────────────────────────────────────────────────────────

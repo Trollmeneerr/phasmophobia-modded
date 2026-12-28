@@ -18,7 +18,7 @@ tall-cabinet beside kitchen-large-american-fridge left 0.05
 plate-on-stand on tall-cabinet 0 0 shelf 2
 porcelain-teapot on tall-cabinet 0 0 shelf 3
 cooker-stove beside tall-cabinet left 0.05
-kitchen-set-4 beside cooker-stove left 0.02
+kitchen-set-4 beside cooker-stove left
 dining-table-6 at 2.1 2.3 size 0.8
 dining-chair-5 before dining-table-6 N -0.4
 dining-chair-5 before dining-table-6 N 0.4

@@ -1,0 +1,11 @@
+{
+  "format": 7,
+  "name": "Behind a grand piano",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a grand piano", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.1, 2, 2.15]},
+    {"asset": "piano-2", "x": 0, "z": -0.36, "y": 0, "angle": 90, "hide": 1},
+    {"asset": "crate-2", "x": -0.65, "z": 0.7, "y": 0, "angle": 10, "hide": 1, "only": "blocked"},
+    {"asset": "crate-2", "x": 0.65, "z": 0.7, "y": 0, "angle": 352, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.718, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.1, 2, 0.71]}
+  ]
+}

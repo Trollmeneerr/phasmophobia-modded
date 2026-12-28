@@ -123,7 +123,7 @@
     <PathMap>$(MSBuildProjectDirectory)=MapMaker</PathMap>
   </PropertyGroup>
   <ItemGroup Condition="'$(Offline)' == 'true'">
-    <Compile Remove="Net\MapServer.cs;Net\IMapServer.cs;Net\ServerMaps.cs;Net\ServerKey.cs;Net\Uploads.cs;Game\ServerAccess.cs" />
+    <Compile Remove="Net\MapServer.cs;Net\IMapServer.cs;Net\ServerMaps.cs;Net\PictureCache.cs;Net\ServerKey.cs;Net\Uploads.cs;Game\ServerAccess.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data\catalog.tsv" LogicalName="MapMaker.catalog.tsv" />
@@ -145,6 +145,7 @@
     <EmbeddedResource Include="Data\ui\*.ttf" LogicalName="MapMaker.%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\rooms\*.txt" LogicalName="MapMaker.rooms.%(Filename)" />
     <EmbeddedResource Include="Data\houses\*.txt" LogicalName="MapMaker.houses.%(Filename)" />
+    <EmbeddedResource Include="Data\spots\*.json" LogicalName="MapMaker.spots.%(Filename)" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

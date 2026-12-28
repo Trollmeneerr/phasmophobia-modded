@@ -1,0 +1,11 @@
+{
+  "format": 7,
+  "name": "Behind a long curtain",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a long curtain", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.6, 2, 1.0]},
+    {"asset": "farmhouse-curtains-12", "x": 0, "z": -0.4, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "cardboard-box-9", "x": -0.95, "z": 0.1, "y": 0, "angle": 10, "hide": 1, "only": "blocked"},
+    {"asset": "suitcase-2", "x": 0.95, "z": 0.1, "y": 0, "angle": 340, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.1, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.6, 2, 0.8]}
+  ]
+}

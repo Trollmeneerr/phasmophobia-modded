@@ -40,7 +40,7 @@ room Kitchen | 6 x 5 | at 10 14 | wall cream | floor wood
 kitchen-7 wall N 2.4
 kitchen-sink-2 beside kitchen-7 right
 kitchen-2 beside kitchen-sink-2 right
-oven-2 beside kitchen-7 left 0.03
+oven-2 beside kitchen-7 left
 kitchen-large-american-fridge wall W 3.5
 porcelain-teapot on kitchen-2 0.2 0
 jar-4 on kitchen-7 0.2 0.1

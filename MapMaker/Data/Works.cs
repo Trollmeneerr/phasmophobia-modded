@@ -179,11 +179,11 @@ namespace MapMaker.Data
 
         private const int ClickSpot = 2;
         /// <summary>What is only sometimes there in a hiding place is always decoration.</summary>
-        private static bool Can(ItemData item) => item.Only == HideState.Always && (Get(item.Asset) != null || Lent.ContainsKey(item.Asset) || Leaves.Of(item.Asset).Length > 0);
+        private static bool Can(ItemData item) => item.Only == HideState.Always && (Get(item.Asset) != null || Lent.ContainsKey(item.Asset) || Leaves.Of(item.Asset).Length > 0 || Handling.IsMadeLoose(item));
         private static int ViewsOf(ItemData item, HashSet<ItemData> alone) =>
-            (Get(item.Asset)?.Views ?? 0) + (Lent.TryGetValue(item.Asset, out Lender by) ? Get(by.Asset)?.Views ?? 0 : 0) + Leaves.Views(item.Asset) + (alone.Contains(item) ? ClickSpot : 0);
+            (Get(item.Asset)?.Views ?? 0) + (Lent.TryGetValue(item.Asset, out Lender by) ? Get(by.Asset)?.Views ?? 0 : 0) + Leaves.Views(item.Asset) + (Handling.IsMadeLoose(item) ? 1 : 0) + (alone.Contains(item) ? ClickSpot : 0);
         // What is missed least comes last: things that only fall, and prints on glass.
-        private static int Order(ItemData item) => Get(item.Asset)?.Does switch { "fall" => 3, "print" => 2, "open" => 1, null when !Lent.ContainsKey(item.Asset) => 1, _ => 0 };
+        private static int Order(ItemData item) => Handling.IsMadeLoose(item) ? 2 : Get(item.Asset)?.Does switch { "fall" => 3, "print" => 2, "open" => 1, null when !Lent.ContainsKey(item.Asset) => 1, _ => 0 };
 
         private static (HashSet<ItemData> works, HashSet<ItemData> still, int views) Choose(MapData map)
         {

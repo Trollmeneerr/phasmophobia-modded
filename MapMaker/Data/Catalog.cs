@@ -79,6 +79,10 @@ namespace MapMaker.Data
         /// <summary>Things can stand on it.</summary>
         public bool Table => Shelves.Length > 0;
 
+        private Shelf[] _tops;
+        /// <summary>The shelves, and after those the other places where things can be put by hand: see <see cref="Data.Tops"/>.</summary>
+        public Shelf[] Tops => _tops ??= Data.Tops.Make(this);
+
         private float? _top;
         /// <summary>The height of its real top: a table's top, a seat, a mattress; not the narrow edge of an arm or a back.</summary>
         public float Top => _top ??= FindTop();

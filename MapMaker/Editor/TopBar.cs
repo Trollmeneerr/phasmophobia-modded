@@ -28,9 +28,14 @@ namespace MapMaker.Editor
 
             bool ready = true;
             foreach (Finding f in _findings) ready &= !f.Fault;
-            if (ui.Button(MathF.Max(x + 6f, width / 2f - 62f), y, 124f, h, "PLAY", false, true, Align.Middle, ready ? Theme.Blue : 0, 15, "play")) PlayNow();
+            if (ui.Button(MathF.Max(x + 6f, width / 2f - 62f), y, 124f, h, "TEST", false, true, Align.Middle, ready ? Theme.Blue : 0, 15, "play")) PlayNow();
 
             PublishButton(ui, MathF.Max(x + 6f, width / 2f - 62f) + 130f, y, 128f, h);
+
+            // Between "Publish" and the cameras; on a narrow screen there is only room for its icon.
+            float px = MathF.Max(x + 6f, width / 2f - 62f) + 130f + 128f + (narrow ? 3f : 6f);
+            bool named = px + 106f <= width - (narrow ? 340f : 394f) - 6f;
+            if (ui.Button(px, y, named ? 106f : h, h, named ? "Pictures" : "", _dialog == Dialog.Pictures, true, Align.Middle, 0, narrow ? 13 : 14, "eye", "Your own pictures of this map")) OpenPictures();
 
             x = width - (narrow ? 340f : 394f);
             // One button for the two cameras that are built with: it says which one it is.
@@ -63,50 +68,80 @@ namespace MapMaker.Editor
             if (Unsaved && Map.Rooms.Count > 0) _dialog = Dialog.Leave; else WantsClose = true;
         }
 
-        /// <summary>Six tools and "View". Two of the tools are split: the button takes what was used last, the arrow has the others.</summary>
+        /// <summary>The tools and "View". What can be hung in a wall and what the game uses are in two menus, or in the old bar each a button of its own.</summary>
         private void Tools(DrawList d, Ui ui)
         {
-            float x = ViewX, w = ViewWide, y = Top + 6f, h = Bar - 12f;
-            d.Fill(x, Top, w, Bar, Theme.Surface);
-            d.Fill(x, Top + Bar - 1f, w, 1f, Theme.Line);
-            // Icons and names when there is room for both; on a small screen only the split buttons keep theirs.
-            bool full = w >= 700f;
-            float gap = full ? 6f : 3f;
-            x += 8f;
+            float x = ViewX + 8f, right = ViewX + ViewWide - 8f, y = Top + 6f, h = Bar - 12f;
+            d.Fill(ViewX, Top, ViewWide, Bar, Theme.Surface);
+            d.Fill(ViewX, Top + Bar - 1f, ViewWide, 1f, Theme.Line);
+            bool many = Prefs.ManyButtons;
+            _toolsWide = many == _toolsMany && _toolsWide > 0f ? _toolsWide : WideOfTools(many);
+            _toolsMany = many;
+            // Icons and names when there is room for all; on a small screen only the menus keep theirs.
+            bool full = x + _toolsWide <= right;
+            float gap = full && !many ? 6f : 3f;
             bool Next(string text, string icon, string tip, bool on)
             {
-                float bw = full ? Ui.Wide(text, 13, false) + 36f : 29f;
+                float bw = full ? WideTool(text, many) : 29f;
                 bool hit = ui.Button(x, y, bw, h, full ? text : "", on, true, Align.Middle, 0, 13, icon, tip);
                 x += bw + gap;
                 return hit;
             }
-            bool Split(Pop menu, string text, string icon, string tip, bool on)
+            void Menu(Pop menu, string text, string icon, string tip, bool on)
             {
-                float bw = Ui.Wide(text, 13, false) + 36f, at = x;
-                bool hit = ui.Button(x, y, bw, h, text, on, true, Align.Middle, 0, 13, icon, tip);
-                x += bw + 1f;
-                bool shown = on || _pop == menu;
-                if (ui.Button(x, y, 20f, h, "", shown, true, Align.Middle, 0, 13, null, menu == Pop.Openings ? "Door, passage, window or no wall" : "Closet, breaker, switch, hiding spot or barrier")) OpenPop(menu, at);
-                d.Icon(x + 4f, y + 9f, 12f, "down", shown ? Theme.OnBlue : Theme.Body);
-                x += 20f + gap;
-                return hit;
+                float bw = WideTool(text) + 20f, at = x;
+                if (MenuButton(d, ui, x, y, bw, h, text, icon, tip, on || _pop == menu)) OpenPop(menu, at);
+                x += bw + gap;
             }
-            if (Next("Select", "select", "Choose, move and turn things", _tool == Tool.Select)) SetTool(Tool.Select);
+            if (Next("Select", "select", "Choose, move and turn things", _tool == Tool.Select && OnMouse == null)) SetTool(Tool.Select);
             if (Next("Room", "room", "Draw a room on the ground", _tool == Tool.Room)) SetTool(Tool.Room);
-            WallKind kind = Prefs.Opening;
-            var (_, opening, openingIcon, openingDoes) = Openings[RowOf(kind)];
-            if (Split(Pop.Openings, opening, openingIcon, openingDoes, _tool == Tool.Wall && _newPart is WallKind.Door or WallKind.Passage or WallKind.Window or WallKind.Open)) { StopTyping(); HangPart(kind); }
-            var (place, placeName, placeIcon, placeDoes) = Places[(int)Prefs.Place];
-            if (Split(Pop.Place, placeName, placeIcon, placeDoes, OnMouse != null)) Take(place);
+            WallKind? hung = _tool == Tool.Wall ? _newPart : null;
+            Placeable? held = OnMouse;
+            if (many)
+            {
+                foreach (var (kind, name, icon, does) in Openings) if (Next(name, icon, does, hung == kind)) { StopTyping(); HangPart(kind); }
+                foreach (var (what, name, icon, does) in Places) if (Next(name, icon, does, held == what)) Take(what);
+            }
+            else
+            {
+                Menu(Pop.Openings, PassagesName, "door", "Door, passage, window or no wall", hung is WallKind.Door or WallKind.Passage or WallKind.Window or WallKind.Open);
+                Menu(Pop.Place, LogicName, "system", "Closet, breaker, switch, hiding spot or barrier", held is not (null or Placeable.Stairs));
+            }
+            if (Next("Stairs", "stairs", StairsDo, held == Placeable.Stairs)) Take(Placeable.Stairs);
             if (Next("Paint", "paint", "Other walls, floors and ceilings", _tool == Tool.Paint)) SetPaint(_paint);
             if (Next("Pick", "copy", "Click a thing, wall or floor to use the same once more (I)", _tool == Tool.Pick)) SetTool(_tool == Tool.Pick ? Tool.Select : Tool.Pick);
 
-            float vw = full ? Ui.Wide("View", 13, false) + 56f : 48f, vx = ViewX + w - 8f - vw;
-            if (ui.Button(vx, y, vw, h, "", _pop == Pop.View, true, Align.Middle, 0, 13, null, "Walls, truck map, ghost, names and more")) OpenPop(Pop.View, vx + vw - ViewMenuW);
-            uint ink = _pop == Pop.View ? Theme.OnBlue : Theme.Body;
-            d.Icon(vx + 9f, y + 7f, 16f, "eye", ink);
-            if (full) d.Text(vx + 31f, y, vw - 49f, h, "View", 13, ink);
-            d.Icon(vx + vw - 18f, y + 9f, 12f, "down", ink);
+            float vw = full ? WideTool("View") + 20f : 48f;
+            if (MenuButton(d, ui, right - vw, y, vw, h, full ? "View" : "", "eye", "Walls, truck map, ghost, names and more", _pop == Pop.View)) OpenPop(Pop.View, right - ViewMenuW);
+        }
+
+        private const string PassagesName = "Passages", LogicName = "Game logic";
+        private float _toolsWide;
+        private bool _toolsMany;
+
+        /// <param name="close">Closer together, for the bar with many buttons.</param>
+        private static float WideTool(string text, bool close = false) => Ui.Wide(text, 13, false) + (close ? 34f : 36f);
+
+        /// <summary>How wide the whole bar is with all its names.</summary>
+        private static float WideOfTools(bool many)
+        {
+            float wide = WideTool("View") + 20f, gap = many ? 3f : 6f;
+            foreach (string name in new[] { "Select", "Room", "Stairs", "Paint", "Pick" }) wide += WideTool(name, many) + gap;
+            if (!many) return wide + WideTool(PassagesName) + WideTool(LogicName) + 52f;
+            foreach (var (_, name, _, _) in Openings) wide += WideTool(name, true) + gap;
+            foreach (var (_, name, _, _) in Places) wide += WideTool(name, true) + gap;
+            return wide;
+        }
+
+        /// <summary>A button that opens a menu: its icon, its name if it has one, and an arrow, all of it one button.</summary>
+        private static bool MenuButton(DrawList d, Ui ui, float x, float y, float w, float h, string text, string icon, string tip, bool on)
+        {
+            bool hit = ui.Button(x, y, w, h, "", on, true, Align.Middle, 0, 13, null, tip);
+            uint ink = on ? Theme.OnBlue : Theme.Body;
+            d.Icon(x + 9f, y + 7f, 16f, icon, ink);
+            if (text != "") d.Text(x + 31f, y, w - 49f, h, text, 13, ink);
+            d.Icon(x + w - 18f, y + 9f, 12f, "down", ink);
+            return hit;
         }
 
         /// <summary>The head of a panel, like a tab.</summary>
@@ -137,7 +172,8 @@ namespace MapMaker.Editor
 
         private void SetPaint(LookData look)
         {
-            PaintWith(look);
+            SetTool(Tool.Paint);
+            (_paint, _lookPicked) = (look, false);
             (_group, _search, _folded, _cardScroll) = (PaintGroup, "", false, default);
         }
 
@@ -155,7 +191,7 @@ namespace MapMaker.Editor
                 d.Text(x + space, y, w - 2f * space, h, Ui.Cut(value == "" ? empty : value, w - 2f * space, size, false), size, value == "" ? Theme.Faint : Ink);
                 if (!ui.LeftDownOver(x, y, w, h)) return;
                 StopTyping();
-                Cancel();
+                if (id != HexField) Cancel(); // a new door stays on the mouse while its colour is typed
                 (_typing, _text, _blink, _clickedAt, _shownFrom) = (id, value, 0f, _time, 0);
                 return;
             }
@@ -198,8 +234,9 @@ namespace MapMaker.Editor
             {
                 _ when Eye.Flying => "WASD: fly   Q/E: down and up   Shift: faster",
                 Act.Move when _newPart != null => _newPart == WallKind.Door ? "Click a wall   R: opens the other way   Esc: stop" : _wallBack != 0 ? "Click: the wall comes back   Esc: stop" : _newPart is WallKind.Open or WallKind.Passage ? "Click a wall between two rooms   Ctrl + click: several   Esc: stop" : _newPart == WallKind.Window ? "Click a wall   R: a quarter turn   Esc: stop" : _newPart == WallKind.Switch ? "Click a wall   Wheel: height   Esc: stop" : "Click a wall   Esc: stop",
+                Act.Move when _byDrag && SelectedRoom != null => "Let go to put it down   Shift: in steps   Alt: exactly",
                 Act.Move when _byDrag => "Let go to put it down   Shift: in steps   Wheel: height",
-                Act.Move when _newRoom != null || SelectedRoom != null => "Click: put it down   R: turn   Esc: cancel",
+                Act.Move when _newRoom != null || SelectedRoom != null => "Click: put it down   Shift: in steps   R: turn",
                 Act.Move when SelectedPart?.Kind == WallKind.Window => "Click: put it down   R: a quarter turn   Esc: cancel",
                 Act.Move when SelectedPart?.Kind == WallKind.Switch => "Click: put it down   Wheel: height   Esc: cancel",
                 Act.Move when _newItem == null && SelectedPart != null => "Click: put it down   Esc: cancel",
@@ -207,7 +244,7 @@ namespace MapMaker.Editor
                 {
                     PlaceMode.Snap => "Click: put it down   Wheel or R: turn in steps",
                     PlaceMode.Precise => "Click: put it down   Wheel or R: turn by one degree",
-                    _ => _newItem != null ? "Click: put it down   R: turn   Esc: stop" : "Click: put it down   R: turn   Esc: cancel"
+                    _ => "Click: put it down   R: turn   X, Y or Z: one direction"
                 },
                 Act.Spot when !_byDrag => "Click the floor or furniture   R: turn   Esc: cancel",
                 Act.Turn => _byDrag ? "Let go when it's right   Shift: in steps   Esc: cancel" : "Click: ready   Or type degrees, then Enter   Esc: cancel",
@@ -215,7 +252,8 @@ namespace MapMaker.Editor
                 Act.Spot => "Let go on the floor or on furniture   Esc: cancel",
                 Act.Stretch => "Let go when it's the right size   Shift: in steps   Esc: cancel",
                 Act.Widen => "Let go when it's wide enough   Shift: in steps   Esc: cancel",
-                Act.NewRoom or Act.Resize => "Let go when it's the right size   Esc: cancel",
+                Act.Mix => _typing == HexField ? "Enter: ready   Esc: the colour it was" : "Let go when the colour is right   Esc: the colour it was",
+                Act.NewRoom or Act.Resize => "Let go when it's the right size   Shift: in steps   Alt: exactly",
                 _ => _tool switch
                 {
                     Tool.Room when _drawFor != 0 => "Drag the new part over the ground, against the room: there will be no wall between them   Esc: stop",
@@ -223,7 +261,7 @@ namespace MapMaker.Editor
                     Tool.Room => "Drag over the ground, from corner to corner. Rooms that touch share a wall   Esc: stop",
                     Tool.Link => SelectedItem != null ? "Click the light switches for this lamp, here or in the list on the left. Again: not that one   Esc: ready" : "Click the lamps for this switch, here or in the list on the left. Again: not that one   Esc: ready",
                     Tool.Pick => "Click a thing to place the same once more, or a wall or floor to paint with it   Esc: stop",
-                    Tool.Paint => "Choose a look below and click a room   Shift + click: only that wall   Esc: stop",
+                    Tool.Paint => _oneWall ? "Click a wall to paint only that one   Shift + click: the whole room   Esc: stop" : "Click a room to paint it   Shift + click: only that wall   Esc: stop",
                     _ when _spotUnder => "Drag: scale it   Shift: in steps   Alt: exactly",
                     _ when _ringUnder => "Drag the ring: turn   Shift: in steps   Alt: exactly",
                     _ when _tag >= 0 => "Drag or G: move   R: turn   T: a place by itself again",
@@ -234,7 +272,7 @@ namespace MapMaker.Editor
                 }
             };
             uint color = Dim;
-            hint = GroundHint() ?? hint;
+            hint = AxisHint() ?? GroundHint() ?? hint;
             if (Wrong) (hint, color) = (_why + ".   " + (_byDrag ? "" : "Esc: cancel"), Bad);
             else if (_doubt != null && (_newItem != null || SelectedItem != null)) (hint, color) = ($"This {_doubt}: you can put it here, but it looks strange", Doubt);
             if (_messageTime > 0f) { _messageTime -= MathF.Max(i.Time, 0.001f); (hint, color) = (_message, _messageBad ? Bad : Good); }

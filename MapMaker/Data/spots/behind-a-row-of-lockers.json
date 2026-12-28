@@ -1,0 +1,11 @@
+{
+  "format": 7,
+  "name": "Behind a row of lockers",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a row of lockers", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.1, 2, 1.45]},
+    {"asset": "locker-5", "x": 0, "z": -0.385, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "trashbag", "x": -0.7, "z": 0.3, "y": 0, "angle": 30, "hide": 1, "only": "blocked"},
+    {"asset": "mop-bucket", "x": 0.7, "z": 0.3, "y": 0, "angle": 0, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.342, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.1, 2, 0.77]}
+  ]
+}

@@ -42,8 +42,8 @@ namespace MapMaker.Build
 
         public LiveHouse(Transform parent, HouseParts parts) => (_parent, _parts) = (parent, parts);
 
-        /// <param name="lamps">False when there is no ceiling to see: then the lamps give light but aren't shown.</param>
-        public void Sync(List<Block> blocks, List<Thing> things, bool lamps)
+        /// <param name="seen">False for a ceiling lamp that gives light but isn't shown.</param>
+        public void Sync(List<Block> blocks, List<Thing> things, Seen seen)
         {
             var wanted = new HashSet<Block>(blocks);
             foreach (Block old in _blocks.Keys.Where(b => !wanted.Contains(b) || _bare.TryGetValue(b, out LookData look) && World.Packs.Get(look) != null).ToList())
@@ -83,8 +83,21 @@ namespace MapMaker.Build
                     }
                     held.Thing = thing;
                 }
-                if (thing.Kind == ThingKind.Lamp) foreach (Renderer look in held.Looks) if (look != null && look.enabled != lamps) look.enabled = lamps;
+                ShowLamp(held, seen);
             }
+        }
+
+        public delegate bool Seen(in Thing thing);
+
+        /// <summary>Another room was chosen: only its lamps are looked at, and nothing is made again.</summary>
+        public void ShowLamps(Seen seen) { foreach (Held held in _things.Values) ShowLamp(held, seen); }
+
+        /// <summary>Only what is drawn of a ceiling lamp comes and goes; its light stays on.</summary>
+        private static void ShowLamp(Held held, Seen seen)
+        {
+            if (held.Thing.Kind != ThingKind.Lamp && (held.Thing.Kind != ThingKind.Item || !Wiring.IsCeilingLamp(held.Thing.Asset))) return;
+            bool on = seen(held.Thing);
+            foreach (Renderer look in held.Looks) if (look != null && look.enabled != on) look.enabled = on;
         }
 
         /// <summary>Hides the doors, drawers and lids of a cupboard, to see what is in it; or shows them again.</summary>
@@ -194,7 +207,7 @@ namespace MapMaker.Build
                     return held;
                 }
                 RoomData low = thing.Low ? SomeRoom : null, high = thing.High ? SomeRoom : null;
-                var part = new WallPart { AlongZ = thing.AlongZ, Flip = thing.Flip, Mirror = thing.Mirror, Style = thing.Kind is ThingKind.Window or ThingKind.Door or ThingKind.Breaker ? thing.Asset : null, Kind = thing.Kind switch { ThingKind.Window => WallKind.Window, ThingKind.Breaker => WallKind.Breaker, _ => WallKind.Door }, Tint = thing.Tint, Curtain = thing.Curtain };
+                var part = new WallPart { AlongZ = thing.AlongZ, Flip = thing.Flip, Mirror = thing.Mirror, Style = thing.Kind is ThingKind.Window or ThingKind.Door or ThingKind.Breaker ? thing.Asset : null, Kind = thing.Kind switch { ThingKind.Window => WallKind.Window, ThingKind.Breaker => WallKind.Breaker, _ => WallKind.Door }, Tint = thing.Tint, Curtain = thing.Curtain, CurtainOut = thing.CurtainOut };
                 if (thing.Kind == ThingKind.Window) (part.Width, part.Height, part.Sill, part.Roll, part.Back) = (thing.Box.X, thing.Box.Y, thing.Box.Z, thing.Roll, thing.Back);
                 GameObject shade = null;
                 GameObject copy = thing.Kind switch

@@ -6,7 +6,7 @@ using HarmonyLib;
 using MelonLoader;
 using MelonLoader.Utils;
 
-[assembly: MelonInfo(typeof(PhasmophobiaQOL.Core), "Phasmophobia QOL", PackVersion.Number, "TheFridge")]
+[assembly: MelonInfo(typeof(PhasmophobiaQOL.Core), "Phasmophobia QOL", "1.4.1-beta", "TheFridge")]
 [assembly: MelonGame("Kinetic Games", "Phasmophobia")]
 // Each part is patched on its own below, so a game update that breaks one part leaves the others working.
 [assembly: HarmonyDontPatchAll]
@@ -14,8 +14,8 @@ using MelonLoader.Utils;
 namespace PhasmophobiaQOL
 {
     /// <summary>
-    /// Five small mods in one file, each with its own switch: Ghost Book Order, NavMesh Fixer, Prestige Button Hider,
-    /// Realistic Sound and Faster Cameras. This only passes the game's events on. A problem in one part never stops the others.
+    /// Six small mods in one file, each with its own switch: Ghost Book Order, NavMesh Fixer, Prestige Button Hider,
+    /// Realistic Sound, Faster Cameras and Smoother Frames. This only passes the game's events on. A problem in one part never stops the others.
     /// </summary>
     public sealed class Core : MelonMod
     {
@@ -26,7 +26,7 @@ namespace PhasmophobiaQOL
         {
             ModLog.Start(LoggerInstance);
             var parts = new List<QolPart>();
-            foreach (QolPart part in new QolPart[] { new GhostBookOrderMod.Core(), new NavMeshFixer.Core(), new PrestigeButtonHider.Core(), new RealisticSound.Core(), new CameraScreens.Core() })
+            foreach (QolPart part in new QolPart[] { new GhostBookOrderMod.Core(), new NavMeshFixer.Core(), new PrestigeButtonHider.Core(), new RealisticSound.Core(), new CameraScreens.Core(), new SmootherFrames.Core() })
             {
                 // The old separate mod would do everything a second time.
                 if (File.Exists(Path.Combine(MelonEnvironment.ModsDirectory, part.Id + ".dll")))

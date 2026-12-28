@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using Il2Cpp;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using MelonLoader;
@@ -14,7 +13,6 @@ namespace CustomCassettes
     /// <summary>
     /// Volume of the tape player for this player only: comma is quieter, period is louder. Custom songs are evened out,
     /// so they all sound equally loud. At the default 100% the game's own tapes keep their normal volume.
-    /// Also shows the mod's short messages, such as the name of the song that starts.
     /// </summary>
     public sealed class TapeVolume
     {
@@ -22,17 +20,15 @@ namespace CustomCassettes
         private const int Step = 10, Default = 100, Max = 400;
         private const float TargetLoudness = 0.1f; // average level (RMS, -20 dB) of a custom song at 100%
         private const float TypicalLoudness = 0.28f; // of a modern song, for files that can't be measured
-        private const float RepeatDelay = 0.4f, RepeatInterval = 0.08f, LabelTime = 2f, MessageTime = 6f;
+        private const float RepeatDelay = 0.4f, RepeatInterval = 0.08f;
 
         private static readonly Dictionary<IntPtr, float> Loudness = new();
-        private readonly HashSet<IntPtr> _missing = new(); // silent clips, for songs this player doesn't have
 
         private readonly MelonPreferences_Entry<int> _percent;
-        private sealed class Machine { public AudioSource Source; public float Usual; public IntPtr Playing; }
+        private sealed class Machine { public AudioSource Source; public float Usual; }
         private readonly List<Machine> _machines = new();
-        private float _nextRepeat, _labelUntil;
+        private float _nextRepeat;
         private bool _changed;
-        private string _label;
 
         public TapeVolume(MelonPreferences_Category category)
         {
@@ -67,7 +63,6 @@ namespace CustomCassettes
             {
                 _nextRepeat = Time.unscaledTime + (pressed ? RepeatDelay : RepeatInterval);
                 _percent.Value = Math.Clamp(_percent.Value + direction * Step, 0, Max);
-                Show($"Tape volume: {_percent.Value}%", LabelTime);
                 _changed = true;
             }
             else if (_changed && direction == 0)
@@ -81,45 +76,9 @@ namespace CustomCassettes
                 AudioSource source = machine.Source;
                 if (source == null) continue;
                 AudioClip clip = source.clip;
-                ShowSong(machine, clip);
                 float volume = Math.Min(1f, machine.Usual * Evenness(clip) * Math.Clamp(_percent.Value, 0, Max) / 100f);
                 if (Math.Abs(source.volume - volume) > 0.001f) source.volume = volume;
             }
-        }
-
-        public void Draw()
-        {
-            if (Time.unscaledTime > _labelUntil) return;
-            ThemedMessage.Draw(_label, 160f, 240f);
-        }
-
-        /// <summary>Shows a message at the bottom of the screen for a few seconds.</summary>
-        public void Show(string text, float seconds = MessageTime)
-        {
-            _label = text;
-            _labelUntil = Time.unscaledTime + seconds;
-        }
-
-        public void ClearMissing() => _missing.Clear();
-
-        public void AddMissing(AudioClip silence) => _missing.Add(silence.Pointer);
-
-        /// <summary>All tapes have the same label, so the name of a custom song is shown when it starts.</summary>
-        private void ShowSong(Machine machine, AudioClip clip)
-        {
-            IntPtr playing = clip == null || !machine.Source.isPlaying ? IntPtr.Zero : clip.Pointer;
-            if (playing == machine.Playing) return;
-            machine.Playing = playing;
-            if (playing == IntPtr.Zero) return;
-            if (_missing.Contains(playing)) Show($"You don't have the song '{Readable(clip.name)}', so this tape is silent for you");
-            else if (Loudness.ContainsKey(playing)) Show($"Now playing: {Readable(clip.name)}");
-        }
-
-        /// <summary>The song name without what video downloaders add: "Song (Audio) [FdBqOCS8LmM]" becomes "Song".</summary>
-        private static string Readable(string name)
-        {
-            string text = Regex.Replace(name, @"\s*\[[\w-]{11}\]$|\s*\((Official [^)]*|Audio)\)", "");
-            return text == "" ? name : text;
         }
 
         /// <summary>What brings a custom song to the shared level. The game's own tapes are left as they are.</summary>

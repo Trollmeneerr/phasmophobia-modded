@@ -55,7 +55,7 @@ namespace MapMaker.Editor
             var ids = new List<int>();
             foreach (ItemData o in Here.Items)
             {
-                if (o.Locked || Hideout.Is(o) && o.Id == HideId) continue;
+                if (o.Locked || _unseen.Contains(o.Id) || Hideout.Is(o) && o.Id == HideId) continue;
                 if (!Eye.OnScreen(new System.Numerics.Vector3(o.X, o.Y + Layout.SizeOf(o).height / 2f, o.Z), out float x, out float y) || x < x0 || x > x1 || y < y0 || y > y1) continue;
                 int id = WholeOf(o.Id);
                 if (!ids.Contains(id)) ids.Add(id);

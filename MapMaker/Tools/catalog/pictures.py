@@ -57,8 +57,8 @@ def upright(scene, go, row):
         if scene.go[scene.transforms[up]['m_GameObject']['m_PathID']]['m_Name'] == 'ZONE_Interior': break
         t = up
     r = scene.turned(t)
-    lean = np.degrees(np.arctan2(r[0, 2], r[2, 2]))
-    return models.turn(-lean if abs(lean) < 3 else 0) @ scene.turned(scene.transform[go])
+    lean = np.degrees(np.arccos(np.clip((np.trace(r) - 1) / 2, -1, 1)))
+    return (r.T if lean < 3 else np.eye(3)) @ scene.turned(scene.transform[go])
 
 
 def extract(level, jobs):

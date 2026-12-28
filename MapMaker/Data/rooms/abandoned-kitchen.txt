@@ -2,7 +2,7 @@ room Abandoned kitchen | group Kitchen | 5 x 4.5 | wall plaster-old | floor tile
 old-fridge-dirty corner NW
 side-cabinet-dirty beside old-fridge-dirty right 0.1
 oven-dirty beside side-cabinet-dirty right 0.05
-kitchen-sink-2 beside oven-dirty right 0.02
+kitchen-sink-2 beside oven-dirty right
 plate-stack-2 on side-cabinet-dirty -0.3 0
 clay-pot-dirty on side-cabinet-dirty 0.3 0
 bottle-dirty-2 on side-cabinet-dirty 0 0.1

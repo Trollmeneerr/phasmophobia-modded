@@ -19,7 +19,7 @@ namespace CustomGhosts
     /// </summary>
     public class Core : MelonMod
     {
-        public const string Version = PackVersion.Number, ModId = "CustomGhosts", ModName = "Custom Ghosts";
+        public const string Version = "0.6.1-beta", ModId = "CustomGhosts", ModName = "Custom Ghosts";
 
         public static bool Enabled { get; private set; } = true;
         private float _nextJournalCheck;

@@ -23,6 +23,7 @@ namespace MapMaker.Build
 
         public static void Build(string sceneName, MapData map)
         {
+            MapData made = map;
             map = Hideout.Spread(map); // what turns when it is blocked stands there twice
             TruckMap.Begin(map);
             var built = new Level(sceneName);
@@ -154,13 +155,15 @@ namespace MapMaker.Build
                     Core.Fail($"\"{asset?.Name}\" couldn't be placed: {ex.Message}");
                 }
             }
-            hiding.Finish(map);
+            hiding.Finish(made); // in the other one what turned looks like something that was put in
             if (Floors.Used(map) is { Count: > 1 } floors) Core.Log($"CHECK {(stairs >= floors.Count - 1 ? "OK " : "BAD")} floors: {string.Join(", ", floors.Select(f => $"{Floors.NameOf(f)} {map.Rooms.Count(r => r.Floor == f)} rooms"))}; {stairs} stairs");
             bands.Connect(map, works, systems.GetComponentInChildren<SoundController>(true));
             others.Report();
             taps.Report();
+            parts.MadeLoose.Tell(map.Items.Count(i => Handling.IsMadeLoose(i) && !works.Contains(i)));
+            if (map.Items.Count(Handling.IsMadeFixed) is > 0 and var stay) Core.Log($"CHECK      loose things that stay where they are: {stay}");
             int still = map.Items.Count(i => i.Only == HideState.Always && Works.Get(i.Asset) != null && !works.Contains(i));
-            Core.Log($"CHECK      furniture that works: {string.Join(", ", works.Select(i => Works.Get(i.Asset)?.Does ?? "lent").GroupBy(d => d).Select(g => $"{g.Count()} {g.Key}"))}{(still > 0 ? $"; {still} only look real, as there are too many" : "")}");
+            Core.Log($"CHECK      furniture that works: {string.Join(", ", works.Where(i => !Handling.IsMadeLoose(i)).Select(i => Works.Get(i.Asset)?.Does ?? "lent").GroupBy(d => d).Select(g => $"{g.Count()} {g.Key}"))}{(still > 0 ? $"; {still} only look real, as there are too many" : "")}");
 
             foreach (var (part, door) in doorIn) Occlusion.Add(part, door);
             foreach (var (part, curtain) in curtains) Occlusion.Add(curtain.gameObject, part.X + curtain.forward.x * -0.3f, part.Z + curtain.forward.z * -0.3f, part.Floor); // it looks into the room
@@ -209,8 +212,7 @@ namespace MapMaker.Build
             Core.Log($"CHECK {(unknown.Count == 0 ? "OK " : "BAD")} cursed items: {cursed.Length} spots, {places.Count(p => p.Own)} placed by hand{(unknown.Count == 0 ? "" : ", not known: " + World.Packs.Some(unknown))}");
             // It moves to its own room when the game has chosen one; until then as far from the truck as possible.
             var (backX, backZ) = TruckPlace.Of(map).At(1f, 11.5f);
-            RoomData far = map.Rooms.OrderByDescending(r => Mathf.Abs(r.MiddleX - backX) + Mathf.Abs(r.MiddleZ - backZ)).First();
-            var (farX, farZ) = Layout.FreeSpot(map, Shape.Main(map, far)); // the middle can be a couch
+            var (far, farX, farZ) = Walkable.StartFor(map, backX, backZ);
             Level.Need(controllers, "GhostController").Find("Ghost_Main").position = new Vector3(farX, Layout.BaseOf(far.Floor), farZ);
             GameAccess.SetFloorHeights(systems, map);
 

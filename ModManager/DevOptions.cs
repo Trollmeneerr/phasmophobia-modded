@@ -15,7 +15,7 @@ namespace ModManager
         /// <summary>Whether the menu shows everything, or only the switches and main settings.</summary>
         public static bool Expert { get; private set; }
 
-        /// <summary>Whether all mods write everything to the log, or only errors.</summary>
+        /// <summary>Whether all mods write everything to the log, or nothing.</summary>
         public static bool LoggingOn => _logging;
 
         static DevOptions() => Load();

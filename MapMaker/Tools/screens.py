@@ -1,8 +1,8 @@
 # Draws the editor's screens the way EditorWindow.Paint does (whole pixels, letters of whole sizes), with a simple painter's algorithm for the 3D picture.
 # python screens.py <folder with json's from the test Screens> <height in pixels> <names...>
 # Pictures come from Data/pictures.bin, or else from the folder in MAPMAKER_PICTURES with <id>.jpg; without one: a grey block.
-import sys,json,math,os,io,struct
-from PIL import Image,ImageDraw,ImageFont
+import sys,json,math,os,io,struct,colorsys
+from PIL import Image,ImageChops,ImageDraw,ImageFont
 folder=sys.argv[1]; high=int(sys.argv[2]); names=sys.argv[3:] or sorted(f[:-5] for f in os.listdir(folder) if f.endswith('.json'))
 F={}; here=os.path.dirname(os.path.abspath(__file__))
 def font(s,b):
@@ -26,6 +26,15 @@ def picture(i,w):
         elif loose and os.path.exists(f'{loose}/{i}.jpg'): p=Image.open(f'{loose}/{i}.jpg')
         P[i,w]=p.convert('RGB').resize((w,w),Image.BILINEAR) if p else Image.new('RGB',(w,w),(70,80,106))
     return P[i,w]
+def shade(name,w,h): # the colour wheel and the bar of Data/Hues.cs
+    if (name,w,h) in P: return P[name,w,h]
+    m=Image.new('RGBA',(w,h)); q=m.load()
+    for a in range(w):
+        for b in range(h):
+            if name=='bar': v=255*a//max(1,w-1); q[a,b]=(v,v,v,255); continue
+            dx=(a+.5)*2/w-1; dy=1-(b+.5)*2/h; r=math.hypot(dx,dy); c=colorsys.hsv_to_rgb(math.atan2(dy,dx)/math.tau%1,min(1,r),1)
+            q[a,b]=tuple(round(255*v) for v in c)+(round(255*max(0,min(1,(1-r)*w/2+.5))),)
+    P[name,w,h]=m; return m
 for n in names:
     J=json.load(open(f'{folder}/{n}.json',encoding='utf-8'))
     z=high/J.get('high',1080); W0=round(J['width']*z)
@@ -58,6 +67,7 @@ for n in names:
                 m=Image.new('L',((X1-X)*4,(Y1-Y)*4),0); ImageDraw.Draw(m).rounded_rectangle((0,0,m.width-1,m.height-1),r*4,fill=col[3]); im.paste(col[:3],(X,Y),m.resize((X1-X,Y1-Y),Image.LANCZOS))
         elif k==2: d.line((o['X']*z,o['Y']*z,o['W']*z,o['H']*z),fill=col,width=max(1,round(o['Size']*z)))
         elif k==6: m=I['icon.'+o['Text']].resize((X1-X,Y1-Y),Image.LANCZOS).point(lambda v:v*col[3]//255); im.paste(col[:3],(X,Y),m)
+        elif k==7: m=shade(o['Text'],X1-X,Y1-Y); im.paste(Image.composite(ImageChops.multiply(m.convert('RGB'),Image.new('RGB',m.size,col[:3])),im.crop((X,Y,X1,Y1)),m.split()[3]),(X,Y))
         elif k==3: im.paste(picture(o['Text'],X1-X),(X,Y))
         elif k==4: whole=(im,X,Y,X1,Y1); im=im.copy(); d=ImageDraw.Draw(im,'RGBA')
         elif k==5: whole[0].paste(im.crop(whole[1:]),whole[1:3]); im=whole[0]; d=ImageDraw.Draw(im,'RGBA')

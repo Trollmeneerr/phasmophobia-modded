@@ -13,7 +13,7 @@
 
 	<!-- A build doesn't copy it to the game: Deploy-Mods.ps1 and Package Maker do. -->
 	<ItemGroup>
-		<Compile Include="$(SharedDir)PackVersion.cs;$(SharedDir)ModLog.cs;$(SharedDir)ManagerLink.cs" LinkBase="Shared" />
+		<Compile Include="$(SharedDir)ModLog.cs;$(SharedDir)ManagerLink.cs" LinkBase="Shared" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -225,7 +225,7 @@ namespace MapMaker.Editor
                 Square(d, chosen.X, chosen.Z, chosen.East, chosen.North, HandleY, 3, color);
                 if (Eye.OnScreen(new Vector3(chosen.MiddleX, 0f, chosen.MiddleZ), out float x, out float y))
                 {
-                    string about = $"{chosen.Name}  {chosen.Width:0.#} x {chosen.Depth:0.#} m";
+                    string about = $"{chosen.Name}  {chosen.Width:0.##} x {chosen.Depth:0.##} m";
                     float wide = Ui.Wide(about, 14, true) + 22f;
                     d.Fill(x - wide / 2f, y - 13f, wide, 26f, Theme.Glass, 5);
                     d.Text(x - wide / 2f, y - 13f, wide, 26f, about, 14, color, Align.Middle, true);
@@ -244,10 +244,11 @@ namespace MapMaker.Editor
             SpotTags(d);
             Links(d);
             BandLines(d);
-            OwnLamps(d);
+            WallMarks(d, i);
             if (_refused is { } box) Cage(d, box, Bad, 3);
             if (_tool == Tool.Room && _act == Act.None && _inside && Picker.AtHeight(Eye.Place, _way, 0f, out Vector3 at)
-                && Eye.OnScreen(new Vector3(Layout.Snapped(at.X), 0f, Layout.Snapped(at.Z)), out float px, out float py)) d.Fill(px - 6f, py - 6f, 12f, 12f, Good);
+                && RoomEdges.Place(Map, null, Floor, new Area(at.X, at.Z, at.X, at.Z), true, false, true, false, RoomSteps) is var corner
+                && Eye.OnScreen(new Vector3(corner.X0, 0f, corner.Z0), out float px, out float py)) d.Fill(px - 6f, py - 6f, 12f, 12f, Good);
 
             Frame(d, i);
             if (_act != Act.None) return;
@@ -285,7 +286,7 @@ namespace MapMaker.Editor
         /// <summary>A box of lines around an item or wall part, unless the 3D world gives it a real outline.</summary>
         private void Mark(DrawList d, int id, uint color, int thick)
         {
-            if (id < 0) { if (!RealOutlines && FindOwn(id, out Thing own) && (own.Kind == ThingKind.Switch || ShowsLamps)) Cage(d, BoxOf(own), color, thick); return; }
+            if (id < 0) { if (!RealOutlines && FindOwn(id, out Thing own) && (own.Kind == ThingKind.Switch || ShowsLamp(own))) Cage(d, BoxOf(own), color, thick); return; }
             if (Map.WallParts.FirstOrDefault(p => p.Id == id) is { } part) { if (!RealOutlines || Layout.CanWiden(part.Kind)) Cage(d, Picker.BoxOf(Map, part), color, thick); }
             else if (!RealOutlines && Map.Items.FirstOrDefault(o => o.Id == id) is { } item && !Hideout.Is(item)) Cage(d, Picker.BoxOf(Map, item), color, thick);
         }

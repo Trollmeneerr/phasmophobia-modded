@@ -1,10 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Il2Cpp;
-using Il2CppPhoton.Pun;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -12,12 +10,12 @@ using Cameras = Il2CppSystem.Collections.Generic.List<UnityEngine.Camera>;
 
 namespace CameraScreens
 {
-    /// <summary>Whether the game could be followed. Without the last two a saved photo or video could lose quality.</summary>
+    /// <summary>Whether the game could be followed.</summary>
     internal static class Patches
     {
         public static bool CanPace => Has(DrawAll.Target, typeof(DrawAll));
-        public static bool CanResize => Has(AccessTools.Method(typeof(Camera), nameof(Camera.Render)), typeof(DrawOne))
-            && VideoStill.Targets().Any() && VideoStill.Targets().All(m => Has(m, typeof(VideoStill)));
+        public static bool CanPaceTruck => Has(AccessTools.Method(typeof(CCTVGridUI), "LateUpdate"), typeof(TruckGrid))
+            && Has(AccessTools.Method(typeof(CCTVMultiscreen), "LateUpdate"), typeof(TruckWall)) && Has(AccessTools.Method(typeof(Camera), nameof(Camera.Render)), typeof(DrawOne));
 
         private static bool Has(MethodBase method, Type patch) =>
             method != null && HarmonyLib.Harmony.GetPatchInfo(method)?.Prefixes.Any(p => p.PatchMethod.DeclaringType == patch) == true;
@@ -47,36 +45,50 @@ namespace CameraScreens
         }
     }
 
-    /// <summary>A photo: the game draws the camera once by itself, and then saves the picture in the size it has.</summary>
+    /// <summary>The grid of cameras in the truck: in each frame it switches the next camera on, and the others off.</summary>
+    [HarmonyPatch(typeof(CCTVGridUI), "LateUpdate")]
+    internal static class TruckGrid
+    {
+        private static bool Prefix()
+        {
+            try { return Feeds.MayGoOn(); }
+            catch (Exception ex)
+            {
+                Feeds.Stop(ex);
+                return true;
+            }
+        }
+    }
+
+    /// <summary>The wall of screens: in each frame it draws the next camera by itself.</summary>
+    [HarmonyPatch(typeof(CCTVMultiscreen), "LateUpdate")]
+    internal static class TruckWall
+    {
+        private static bool Prefix()
+        {
+            try
+            {
+                bool may = Feeds.MayGoOn();
+                Feeds.Wall(may);
+                return may;
+            }
+            catch (Exception ex)
+            {
+                Feeds.Stop(ex);
+                return true;
+            }
+        }
+
+        private static void Postfix() => Feeds.Wall(false);
+    }
+
+    /// <summary>One camera that the game draws by itself: of the wall of screens, or a photo.</summary>
     [HarmonyPatch(typeof(Camera), nameof(Camera.Render))]
     internal static class DrawOne
     {
         private static void Prefix(Camera __instance)
         {
-            if (!Feeds.AnySmall) return;
-            try { Feeds.BeforePhoto(__instance); }
-            catch (Exception ex) { Feeds.Stop(ex); }
-        }
-    }
-
-    /// <summary>
-    /// The picture of a video for the journal. The player who owns the camera draws it in a texture of its own; for the others
-    /// the game takes what is on the screen. The method has no name of its own, but no other method of CCTV gives a picture;
-    /// the game also has copies of it that it never uses.
-    /// </summary>
-    [HarmonyPatch]
-    internal static class VideoStill
-    {
-        public static IEnumerable<MethodBase> Targets() =>
-            typeof(CCTV).GetProperty("field_Public_Camera_0")?.PropertyType != typeof(Camera) ? Enumerable.Empty<MethodBase>()
-            : typeof(CCTV).GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly).Where(m =>
-                m.ReturnType == typeof(Texture2D) && m.GetParameters() is { Length: 1 } p && p[0].ParameterType == typeof(bool));
-        private static IEnumerable<MethodBase> TargetMethods() => Targets();
-
-        private static void Prefix(CCTV __instance)
-        {
-            if (!Feeds.AnySmall) return;
-            try { Feeds.BeforeStill(__instance.field_Public_Camera_0, __instance.GetComponentInParent<PhotonView>() is { } view && view.IsMine); }
+            try { Feeds.BeforeOne(__instance); }
             catch (Exception ex) { Feeds.Stop(ex); }
         }
     }

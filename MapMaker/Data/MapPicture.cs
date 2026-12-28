@@ -193,7 +193,7 @@ namespace MapMaker.Data
                 if (_floor >= 0) { Ground(); Garden(); }
                 foreach (RoomData low in _whole.Rooms.Where(r => r.Floor >= 0 && r.Floor < _floor)) Fill(new Box(low.X, low.Z, low.East, low.North).Wider(Layout.Half), "floor.concrete-dark", Outdoors); // its roof
                 foreach (RoomData room in _map.Rooms) Fill(new Box(room.X, room.Z, room.East, room.North), "floor." + Looks.Ground(room.Ground).Id, Inside, room.GroundTint);
-                foreach (Box closet in _closets) Fill(closet, "floor.wood", Inside);
+                foreach (WallPart part in _parts.Where(p => p.Kind == WallKind.Closet)) if (Layout.InsideOf(_map, part) is var closet) Fill(ClosetOf(part), "floor." + Looks.Ground(closet.Ground).Id, Inside, closet.GroundTint);
                 foreach (ItemData stairs in Stairs.From(_whole, _floor)) Steps(stairs, false);
                 foreach (ItemData stairs in Stairs.From(_whole, _floor - 1)) Steps(stairs, true);
                 Things();

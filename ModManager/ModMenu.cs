@@ -543,7 +543,7 @@ namespace ModManager
         {
             var rows = new List<Row>();
             foreach (var (name, reason) in ModList.Failed())
-                rows.Add(MenuRow.Info(name, "Not working", $"{name} doesn't work: {reason}. MelonLoader/Latest.log says more"));
+                rows.Add(MenuRow.Info(name, "Not working", $"{name} doesn't work: {reason}"));
             bool qol = false;
             foreach (ModInfo mod in ModList.Loaded())
             {
@@ -619,9 +619,9 @@ namespace ModManager
             MenuRow.Choice("Menu", DevOptions.Expert ? Expert : Easy, Views, v => DevOptions.SetExpert(v == Expert),
                 "Easy: only what you need. Expert: every setting. Your settings stay the same"),
             MenuRow.Choice("Theme", ModTheme.Names[Array.IndexOf(ModTheme.Ids, ModTheme.Id)], ModTheme.Names, name => ModTheme.Set(ModTheme.Ids[Array.IndexOf(ModTheme.Names, name)]),
-                "The colours of the map editor, the launcher and the messages of the mods. It works at once"),
+                "The colours of the map editor, the launcher and Mod Manager. It works at once"),
             MenuRow.Toggle("Developer logging", DevOptions.LoggingOn, DevOptions.SetLogging,
-                "On: all mods write what they do to MelonLoader/Latest.log, to find a problem. Off: only errors", expert: true),
+                "On: all mods write what they do to MelonLoader/Latest.log, to find a problem. Off: they write nothing", expert: true),
             Hint(DevOptions.Expert ? "Easy hides the settings you rarely need" : "Expert shows every setting of your mods")
         };
 

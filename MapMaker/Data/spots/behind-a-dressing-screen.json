@@ -1,0 +1,11 @@
+{
+  "format": 7,
+  "name": "Behind a dressing screen",
+  "items": [
+    {"id": 1, "asset": "hideout", "name": "Behind a dressing screen", "x": 0, "z": 0, "y": 0, "angle": 0, "box": [2.7, 2, 1.25]},
+    {"asset": "wooden-screen-1a", "x": 0, "z": -0.39, "y": 0, "angle": 0, "hide": 1},
+    {"asset": "suitcase-2", "x": -0.95, "z": 0.25, "y": 0, "angle": 15, "hide": 1, "only": "blocked"},
+    {"asset": "suitcase-4", "x": 0.95, "z": 0.25, "y": 0, "angle": 350, "hide": 1, "only": "blocked"},
+    {"asset": "barrier", "x": 0, "z": 0.232, "y": 0, "angle": 0, "hide": 1, "only": "blocked", "box": [2.7, 2, 0.79]}
+  ]
+}

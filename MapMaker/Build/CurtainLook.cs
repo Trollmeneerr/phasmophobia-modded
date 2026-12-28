@@ -29,7 +29,7 @@ namespace MapMaker.Build
             foreach (Transform one in look.GetComponentsInChildren<Transform>(true)) one.gameObject.layer = 0;
 
             Vector3 inward = Quaternion.Euler(0f, faces, 0f) * Vector3.forward, middle = new(part.X, Layout.BaseOf(part.Floor), part.Z);
-            float back = BeforeTheFrame(window, middle, inward);
+            float back = Mathf.Max(BeforeTheFrame(window, middle, inward) + part.CurtainOut, 0.02f); // never through the glass
             var holder = new GameObject("Curtain");
             look.transform.SetParent(holder.transform, true);
             Vector3 stretched = window.transform.lossyScale; // it is a part of the window, but has a size of its own
